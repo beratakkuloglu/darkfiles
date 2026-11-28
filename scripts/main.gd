@@ -59,7 +59,16 @@ var cut_actors: Control
 var cut_img: TextureRect
 var cut_img_prev: TextureRect   # geçişte eski resim, yenisinin altında söner
 var full_img: TextureRect       # oyun içi tam ekran resim (pencere, final)
-var car_parked: bool = false    # müze önünde araba durmadan inilemez
+var car_parked: bool = false
+var tik_tween: Tween            # yalan tiki (portrede)
+var lie_eye: TextureRect        # tikin üstünde yanıp sönen göz
+var sol_panel: Control          # final çözüm sayfası
+var sol_blanks: Array = []      # [{button, answer, word}]
+var sol_selected: int = -1
+var sol_pool: Control
+var sol_result: Label
+var sol_done: Callable
+var wall_panel: Control         # Vesper duvarı    # müze önünde araba durmadan inilemez
 var cut_text: Label
 var cut_cards: Array = []
 var cut_i: int = 0
@@ -2465,6 +2474,9 @@ func _interact(o: Dictionary) -> void:
 			_face_each_other(o)
 			start_dialogue(str(o["dialogue"]))
 		"look":
+			if bool(o.get("wall", false)):
+				_open_vesper_wall()
+				return
 			if o.has("fullscreen"):
 				var again: bool = looked.has(_look_key(o))
 				looked[_look_key(o)] = true
@@ -2641,6 +2653,8 @@ func _next_line() -> void:
 		return
 	var l: Array = line_queue.pop_front()
 	_show_line(str(l[0]), str(l[1]), true)
+	if l.size() > 2 and str(l[2]) == "LIE" and current_npc != "":
+		_offer_press(true)
 
 
 ## Konuşan kişinin adını, portresini ve metni gösterir.
@@ -2750,6 +2764,21 @@ func _add_choice(text: String, cb: Callable) -> Button:
 
 func _ask_topic(t: Dictionary, akey: String) -> void:
 	flags[akey] = true
+	var d: Dictionary = data["dialogues"][current_npc]
+	var lie: Dictionary = d.get("lie", {})
+	var on := str(lie.get("on", ""))
+	if on.begins_with("topic:") and not flags.has("pressed:" + current_npc):
+		var parts := on.split(":")
+		if int(parts[1]) == (d.get("topics", []) as Array).find(t):
+			var r: Dictionary = t.duplicate(true)
+			var li := int(parts[2])
+			var ls: Array = r.get("lines", [])
+			if li < ls.size():
+				var row: Array = (ls[li] as Array).duplicate()
+				row.append("LIE")
+				ls[li] = row
+			_run_result(r)
+			return
 	_run_result(t)
 
 
@@ -2787,12 +2816,121 @@ func start_dialogue(did: String) -> void:
 	play_lines(lines, _npc_menu)
 
 
+# ================================================================ yalan sezme
+
+## Yalan (ya da doğru) cümlede: tik oynar, "Bastır" seçeneği çıkar.
+## in_lines: konu satırının ortasında (Bastır/Devam), değilse soru menüsünde.
+func _offer_press(in_lines: bool) -> void:
+	var did := current_npc
+	var d: Dictionary = data["dialogues"][did]
+	var lie: Dictionary = d.get("lie", {})
+	if not lie.is_empty():
+		_play_tik(str(lie.get("tik", "")))
+	if in_lines:
+		var rest: Array = line_queue.duplicate()
+		var after := after_lines
+		var resume := func():
+			line_queue = rest
+			after_lines = after
+			_clear_choices()
+			_next_line()
+		var b := _add_choice("Bastır", _press_lie.bind(did, resume))
+		b.add_theme_color_override("font_color", C_YELLOW)
+		_add_choice("Devam", func():
+			_clear_choices()
+			_next_line())
+		continue_label.visible = false
+		_layout_dialog()
+	else:
+		var b2 := _add_choice("Bastır", _press_lie.bind(did, _npc_menu))
+		b2.add_theme_color_override("font_color", C_YELLOW)
+
+
+func _press_lie(did: String, resume: Callable) -> void:
+	flags["pressed:" + did] = true
+	_clear_choices()
+	var d: Dictionary = data["dialogues"][did]
+	if d.has("lie"):
+		var lie: Dictionary = d["lie"]
+		_sfx("deduce")
+		var lines: Array = (lie.get("press_lines", []) as Array).duplicate()
+		if lie.has("hint"):
+			lines.append(["", "İpucu: " + str(lie["hint"])])
+		if lie.has("hint_flag"):
+			flags[str(lie["hint_flag"])] = true
+		var gives := str(lie.get("gives", ""))
+		play_lines(lines, func():
+			if gives != "" and not clues.has(gives):
+				give_clue(gives, resume)
+			else:
+				resume.call())
+	else:
+		_sfx("wrong")
+		wrong_shows += 1
+		var lines2: Array = (d.get("truth_lines", []) as Array).duplicate()
+		lines2.append(_pick_quip("truth_quips"))
+		play_lines(lines2, resume)
+
+
+## Sağdaki büyük portrede <ad>_tik.png (32 px kareler) bir kez oynar, sonra normale döner.
+func _play_tik(tik_key: String) -> void:
+	var tex := _art(tik_key)
+	if tex == null or not big_portraits.has("right"):
+		return
+	var p: Dictionary = big_portraits["right"]
+	var fw := 32
+	var n := maxi(1, tex.get_width() / fw)
+	if tik_tween:
+		tik_tween.kill()
+	tik_tween = create_tween()
+	tik_tween.tween_interval(0.3)
+	for i in n:
+		tik_tween.tween_callback(_set_portrait_frame.bind(p, tex, i * fw, fw))
+		tik_tween.tween_interval(0.13)
+	tik_tween.tween_callback(func():
+		var base := _art(str(p["key"]))
+		if base:
+			_set_portrait_frame(p, base, 0, base.get_width()))
+	# küçük göz parıltısı
+	if lie_eye == null:
+		lie_eye = TextureRect.new()
+		lie_eye.texture = _art("ui/icon_eye")
+		lie_eye.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui_root.add_child(lie_eye)
+	if lie_eye.texture == null:
+		return
+	ui_root.move_child(lie_eye, -1)
+	var root: Control = p["root"]
+	lie_eye.position = Vector2(_portrait_home_x("right", root.size.x) + root.size.x - 18.0, root.position.y - 6.0)
+	lie_eye.visible = true
+	lie_eye.modulate.a = 0.0
+	var et := lie_eye.create_tween()
+	et.tween_interval(0.3)
+	for k in 3:
+		et.tween_property(lie_eye, "modulate:a", 1.0, 0.15)
+		et.tween_property(lie_eye, "modulate:a", 0.2, 0.2)
+	et.tween_property(lie_eye, "modulate:a", 0.0, 0.2)
+	et.tween_callback(func(): lie_eye.visible = false)
+
+
+func _set_portrait_frame(p: Dictionary, tex: Texture2D, x: int, w: int) -> void:
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2(x, 0, w, mini(BIG_PORTRAIT_ROWS, tex.get_height()))
+	(p["img"] as TextureRect).texture = at
+	for g in (p["glow"] as Control).get_children():
+		(g as TextureRect).texture = at
+
+
 func _npc_menu() -> void:
 	_clear_choices()
 	busy = true
 	dialog_panel.visible = true
 	var d: Dictionary = data["dialogues"][current_npc]
 	_show_line(str(d["name"]), "\"" + str(d.get("claim", "...")) + "\"", false)
+	var lie: Dictionary = d.get("lie", {})
+	if not flags.has("pressed:" + current_npc) and (str(lie.get("on", "")) == "claim" or bool(d.get("truth", false))):
+		_offer_press(false)
 	for t in d.get("topics", []):
 		if t.has("requires_clue") and not clues.has(t["requires_clue"]):
 			continue
@@ -2806,7 +2944,7 @@ func _npc_menu() -> void:
 	_add_choice("Kanıt göster", func(): open_notebook("show"))
 	var base := current_npc.rstrip("0123456789")
 	if _final_ready() and _is_suspect(base):
-		var sb := _add_choice("Bizimle FCD'ye geliyorsun. (Suçla)", _summon.bind(base))
+		var sb := _add_choice("Bizimle FCD'ye geliyorsun. (Suçla)", _summon_gate.bind(base))
 		sb.add_theme_color_override("font_color", C_YELLOW)
 	_add_choice("Ayrıl", _close_dialog)
 	_layout_dialog()
@@ -3174,7 +3312,7 @@ func _accuse(id: String) -> void:
 		play_lines(fin["lines"], func():
 			_close_dialog()
 			if fin.has("reveal_item"):
-				open_inspect(str(fin["reveal_item"]), func(): play_lines(fin.get("reveal_lines", []), _epilogue))
+				open_inspect(str(fin["reveal_item"]), func(): play_lines(_reveal_lines(), _epilogue))
 			else:
 				_epilogue())
 	else:
@@ -3194,6 +3332,374 @@ func _accuse(id: String) -> void:
 			tw.tween_callback(func():
 				fade_rect.color.a = 0.0
 				_play_cutscene(cards, func(): go_room(return_room, return_x))))
+
+
+## reveal_lines; Vesper ipuçlarının hepsi bulunduysa sona Oscar'ın satırı eklenir.
+func _reveal_lines() -> Array:
+	var lines: Array = (data["final"].get("reveal_lines", []) as Array).duplicate()
+	var w: Dictionary = data.get("vesper_wall", {})
+	if w.is_empty():
+		return lines
+	for pin in w.get("pins", []):
+		if not clues.has(str(pin["clue"])):
+			return lines
+	lines.append(w.get("all_line", []))
+	return lines
+
+
+# ================================================================ final çözüm sayfası
+
+## Suçlamadan önce: çözüm bir kez doğru yazılmalı. Sonra doğrudan sorguya.
+func _summon_gate(id: String) -> void:
+	if flags.has("cozum_tamam") or not data["final"].has("solution"):
+		_summon(id)
+		return
+	_open_solution(func(): _summon(id))
+
+
+func _sol_word_open(cond: String) -> bool:
+	if cond == "":
+		return true
+	if cond.begins_with("clue:"):
+		return clues.has(cond.substr(5))
+	if cond.begins_with("flag:"):
+		return flags.has(cond.substr(5))
+	return true
+
+
+func _sol_style(bg: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(1)
+	sb.content_margin_left = 4
+	sb.content_margin_right = 4
+	sb.content_margin_top = 1
+	sb.content_margin_bottom = 1
+	return sb
+
+
+func _sol_button(text: String, bg: Color) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_color_override("font_color", C_DARK)
+	b.add_theme_color_override("font_hover_color", Color("#7a1f12"))
+	b.add_theme_color_override("font_pressed_color", Color("#7a1f12"))
+	b.add_theme_color_override("font_disabled_color", Color(0.4, 0.33, 0.25, 0.5))
+	b.add_theme_stylebox_override("normal", _sol_style(bg, C_BROWN))
+	b.add_theme_stylebox_override("hover", _sol_style(bg.lightened(0.15), Color("#7a1f12")))
+	b.add_theme_stylebox_override("pressed", _sol_style(bg.lightened(0.15), Color("#7a1f12")))
+	b.add_theme_stylebox_override("disabled", _sol_style(Color(bg, 0.35), Color(C_BROWN, 0.3)))
+	return b
+
+
+func _sol_label(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 10)
+	l.add_theme_color_override("font_color", C_DARK)
+	return l
+
+
+func _open_solution(done: Callable) -> void:
+	var sol: Dictionary = data["final"]["solution"]
+	sol_done = done
+	busy = true
+	dialog_panel.visible = false
+	_hide_big_portraits()
+	_set_hud_visible(false)
+	if sol_panel != null:
+		sol_panel.queue_free()
+	sol_panel = Control.new()
+	sol_panel.size = Vector2(VIEW_W, VIEW_H)
+	sol_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	ui_root.add_child(sol_panel)
+	var bg := ColorRect.new()
+	bg.color = Color(0, 0, 0, 1)
+	bg.size = sol_panel.size
+	sol_panel.add_child(bg)
+	var tex := _art("ui/cozum_sayfasi")
+	if tex:
+		var img := TextureRect.new()
+		img.texture = tex
+		img.size = sol_panel.size
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		sol_panel.add_child(img)
+	# kağıdın üstüne yazının okunacağı açık bir yaprak
+	var sheet := PanelContainer.new()
+	sheet.position = Vector2(100, 40)
+	sheet.custom_minimum_size = Vector2(440, 280)
+	sheet.size = Vector2(440, 280)
+	var ss := _sol_style(Color(0.93, 0.85, 0.66, 0.88), Color(C_BROWN, 0.6))
+	ss.content_margin_left = 12
+	ss.content_margin_right = 12
+	ss.content_margin_top = 8
+	ss.content_margin_bottom = 8
+	sheet.add_theme_stylebox_override("panel", ss)
+	sol_panel.add_child(sheet)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 5)
+	sheet.add_child(box)
+	var title := _sol_label("ÇÖZÜM: Boş Vitrin")
+	title.add_theme_font_size_override("font_size", 13)
+	title.add_theme_color_override("font_color", Color("#7a1f12"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(title)
+	var help := _sol_label("Boşluğa tıkla, sonra kelimeyi seç. Kelimeler bulduğun kanıtlarla açılır.")
+	help.add_theme_font_size_override("font_size", 8)
+	help.add_theme_color_override("font_color", C_BROWN)
+	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(help)
+	sol_blanks.clear()
+	sol_selected = -1
+	var n := 1
+	for sen in sol["sentences"]:
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 3)
+		row.add_theme_constant_override("v_separation", 2)
+		box.add_child(row)
+		row.add_child(_sol_label(str(n) + "."))
+		n += 1
+		var parts: PackedStringArray = str(sen[0]).split("___")
+		var answers: Array = sen[1]
+		for i in parts.size():
+			if parts[i].strip_edges() != "":
+				for w in parts[i].strip_edges().split(" "):
+					row.add_child(_sol_label(w))
+			if i < parts.size() - 1:
+				var b := _sol_button("________", Color(0.98, 0.93, 0.78))
+				var idx := sol_blanks.size()
+				b.pressed.connect(_sol_click_blank.bind(idx))
+				row.add_child(b)
+				sol_blanks.append({"button": b, "answer": str(answers[i]), "word": ""})
+	var sep := HSeparator.new()
+	box.add_child(sep)
+	sol_pool = HFlowContainer.new()
+	sol_pool.add_theme_constant_override("h_separation", 3)
+	sol_pool.add_theme_constant_override("v_separation", 3)
+	box.add_child(sol_pool)
+	var shown := 0
+	for w in sol["words"]:
+		if not _sol_word_open(str(w[1])):
+			continue
+		var wb := _sol_button(str(w[0]), Color(0.85, 0.74, 0.52))
+		wb.set_meta("word", str(w[0]))
+		wb.pressed.connect(_sol_pick_word.bind(wb))
+		sol_pool.add_child(wb)
+		shown += 1
+	var locked := (sol["words"] as Array).size() - shown
+	if locked > 0:
+		var lk := _sol_label("(+" + str(locked) + " kelime kilitli)")
+		lk.add_theme_font_size_override("font_size", 8)
+		lk.add_theme_color_override("font_color", C_BROWN)
+		sol_pool.add_child(lk)
+	sol_result = _sol_label("")
+	sol_result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sol_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sol_result.add_theme_color_override("font_color", Color("#7a1f12"))
+	box.add_child(sol_result)
+	var btns := HBoxContainer.new()
+	btns.alignment = BoxContainer.ALIGNMENT_CENTER
+	btns.add_theme_constant_override("separation", 10)
+	box.add_child(btns)
+	var check := _sol_button("Kontrol et", Color(0.91, 0.77, 0.28))
+	check.pressed.connect(_sol_check)
+	btns.add_child(check)
+	var back := _sol_button("Vazgeç", Color(0.85, 0.74, 0.52))
+	back.pressed.connect(_close_solution.bind(false))
+	btns.add_child(back)
+	sol_panel.modulate.a = 0.0
+	sol_panel.create_tween().tween_property(sol_panel, "modulate:a", 1.0, 0.3)
+	_sfx("book")
+
+
+func _sol_refresh() -> void:
+	for i in sol_blanks.size():
+		var bl: Dictionary = sol_blanks[i]
+		var b: Button = bl["button"]
+		b.text = str(bl["word"]) if str(bl["word"]) != "" else "________"
+		var bgc := Color(0.98, 0.93, 0.78) if i != sol_selected else Color(0.95, 0.82, 0.4)
+		b.add_theme_stylebox_override("normal", _sol_style(bgc, Color("#7a1f12") if i == sol_selected else C_BROWN))
+	var used: Array = []
+	for bl in sol_blanks:
+		used.append(str(bl["word"]))
+	for c in sol_pool.get_children():
+		if c is Button:
+			(c as Button).disabled = used.has(str(c.get_meta("word")))
+
+
+func _sol_click_blank(i: int) -> void:
+	_sfx("click")
+	var bl: Dictionary = sol_blanks[i]
+	if str(bl["word"]) != "":
+		bl["word"] = ""
+	sol_selected = i
+	_sol_refresh()
+
+
+func _sol_pick_word(b: Button) -> void:
+	_sfx("click")
+	var target := sol_selected
+	if target < 0 or str(sol_blanks[target]["word"]) != "":
+		target = -1
+		for i in sol_blanks.size():
+			if str(sol_blanks[i]["word"]) == "":
+				target = i
+				break
+	if target < 0:
+		return
+	sol_blanks[target]["word"] = str(b.get_meta("word"))
+	# sıradaki boşluğu seç
+	sol_selected = -1
+	for i in sol_blanks.size():
+		if str(sol_blanks[i]["word"]) == "":
+			sol_selected = i
+			break
+	_sol_refresh()
+
+
+const SOL_SUFFIX := {0: "'ı", 1: "'i", 2: "'si", 3: "'ü", 4: "'ü", 5: "'i", 6: "'sı", 7: "'si", 8: "'i"}
+
+func _sol_check() -> void:
+	var ok := 0
+	for bl in sol_blanks:
+		if str(bl["word"]) == str(bl["answer"]):
+			ok += 1
+	if ok == sol_blanks.size():
+		_sfx("solve")
+		flags["cozum_tamam"] = true
+		_close_solution(true)
+		return
+	_sfx("wrong")
+	var q: Array = data["final"]["solution"].get("wrong_quips", [["Maya", "Olmamış, Penn."]])
+	var quip: Array = q[randi() % q.size()]
+	sol_result.text = str(sol_blanks.size()) + " boşluktan " + str(ok) + str(SOL_SUFFIX.get(ok, "'i")) + " doğru.\n" + str(quip[0]) + ": \"" + str(quip[1]) + "\""
+
+
+func _close_solution(solved: bool) -> void:
+	if sol_panel == null:
+		return
+	var panel := sol_panel
+	sol_panel = null
+	var tw := panel.create_tween()
+	tw.tween_property(panel, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(panel.queue_free)
+	_set_hud_visible(true)
+	if solved:
+		var cb := sol_done
+		sol_done = Callable()
+		play_lines(data["final"]["solution"].get("solved_lines", []), func():
+			if cb.is_valid():
+				cb.call())
+	else:
+		sol_done = Callable()
+		dialog_panel.visible = true
+		_npc_menu()
+
+
+# ================================================================ Vesper duvarı
+
+## Oscar'ın odasındaki pano: bulunan Vesper ipuçları iğnelenir, ortadaki karta kırmızı iple bağlanır.
+func _open_vesper_wall() -> void:
+	var w: Dictionary = data.get("vesper_wall", {})
+	busy = true
+	_set_hud_visible(false)
+	if wall_panel != null:
+		wall_panel.queue_free()
+	wall_panel = Control.new()
+	wall_panel.size = Vector2(VIEW_W, VIEW_H)
+	wall_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	ui_root.add_child(wall_panel)
+	ui_root.move_child(wall_panel, 0)
+	var bg := ColorRect.new()
+	bg.color = Color(0, 0, 0, 1)
+	bg.size = wall_panel.size
+	wall_panel.add_child(bg)
+	var tex := _art("ui/vesper_duvar")
+	if tex:
+		var img := TextureRect.new()
+		img.texture = tex
+		img.size = wall_panel.size
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		wall_panel.add_child(img)
+	var center := Vector2(VIEW_W / 2.0, 175.0)
+	var strings := Control.new()
+	strings.size = wall_panel.size
+	strings.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wall_panel.add_child(strings)
+	var found := 0
+	for pin in w.get("pins", []):
+		var pos := Vector2(float(pin["x"]), float(pin["y"]))
+		var cid := str(pin["clue"])
+		if clues.has(cid):
+			found += 1
+			var line := Line2D.new()
+			line.points = PackedVector2Array([pos, center])
+			line.width = 2.0
+			line.default_color = Color("#a3241a")
+			strings.add_child(line)
+			var it := _art("items/" + cid)
+			var card := TextureButton.new()
+			card.texture_normal = it
+			card.ignore_texture_size = true
+			card.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			card.size = Vector2(52, 52)
+			card.position = pos - card.size / 2.0
+			card.rotation_degrees = randf_range(-6.0, 6.0)
+			card.pivot_offset = card.size / 2.0
+			card.tooltip_text = str(data["clues"][cid].get("name", cid)) if data["clues"].has(cid) else cid
+			var txt := str(pin["text"])
+			card.pressed.connect(func():
+				_sfx("click")
+				play_lines([["Oscar", txt]], func(): dialog_panel.visible = false))
+			wall_panel.add_child(card)
+		else:
+			var q := Label.new()
+			q.text = "?"
+			q.add_theme_font_size_override("font_size", 22)
+			q.add_theme_color_override("font_color", Color(C_PALE, 0.55))
+			q.size = Vector2(52, 52)
+			q.position = pos - q.size / 2.0
+			q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			wall_panel.add_child(q)
+	var vk := _art(str(w.get("center", "items/v_kart")))
+	if vk:
+		var vt := TextureRect.new()
+		vt.texture = vk
+		vt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		vt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		vt.size = Vector2(60, 60)
+		vt.position = center - vt.size / 2.0
+		vt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		wall_panel.add_child(vt)
+	var close := _sol_button("Kapat", Color(0.85, 0.74, 0.52))
+	close.position = Vector2(VIEW_W - 70, BAR_H + 6)
+	close.pressed.connect(_close_vesper_wall)
+	wall_panel.add_child(close)
+	wall_panel.modulate.a = 0.0
+	wall_panel.create_tween().tween_property(wall_panel, "modulate:a", 1.0, 0.3)
+	var intro: Array = [["Oscar", "Vesper. " + str(found) + " / " + str((w.get("pins", []) as Array).size()) + " ipucu. Daha çok iğneye ihtiyacım var." if found < (w.get("pins", []) as Array).size() else "Hepsi aynı karta çıkıyor."]]
+	play_lines(intro, func(): dialog_panel.visible = false)
+
+
+func _close_vesper_wall() -> void:
+	if wall_panel == null:
+		return
+	_sfx("click")
+	var panel := wall_panel
+	wall_panel = null
+	_close_dialog()
+	_set_hud_visible(true)
+	var tw := panel.create_tween()
+	tw.tween_property(panel, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(panel.queue_free)
 
 
 ## Final sonrası kısa sahne: yakut yeniden vitrinde (data final.epilogue).

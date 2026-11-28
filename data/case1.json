@@ -860,6 +860,16 @@
        "Hâlâ yağıyor. Sürpriz."
       ]
      ]
+    },
+    {
+     "type": "look",
+     "name": "Vesper panosu",
+     "x": 226,
+     "y": 38,
+     "w": 18,
+     "h": 30,
+     "wall": true,
+     "lines": []
     }
    ],
    "sit_x": 140,
@@ -1867,6 +1877,25 @@
       ]
      ]
     }
+   },
+   "lie": {
+    "on": "claim",
+    "tik": "toby_tik",
+    "press_lines": [
+     [
+      "Oscar",
+      "Hatırlıyorsun. Sadece anlatmak istemiyorsun. Ensen kaşınıyor, Toby, hep yalan söylerken kaşınır."
+     ],
+     [
+      "Toby",
+      "Tamam! Bodrumdaydım. Amcamın şarap rafından bir şişe aldım, olay bu."
+     ],
+     [
+      "Toby",
+      "Orada tuhaf bir sandık vardı. Kilitliydi. Amcam ona eskiden kimseyi yaklaştırmazdı."
+     ]
+    ],
+    "hint": "Bodrumdaki sandığa bak."
    }
   },
   "vivian": {
@@ -1959,6 +1988,25 @@
       ]
      ]
     }
+   },
+   "lie": {
+    "on": "claim",
+    "tik": "vivian_tik",
+    "press_lines": [
+     [
+      "Oscar",
+      "Kulağınıza dokunup duruyorsunuz. Küpenizin teki eksik. Bence 21:30'da hâlâ buradaydınız."
+     ],
+     [
+      "Vivian",
+      "Peki. Biraz kaldım. Yazım için taşa yakından bakmak istedim."
+     ],
+     [
+      "Vivian",
+      "Vitrinin önündeydim, ışıklar gitti. Gelince taş yoktu. Hepsi bu, yemin ederim. Ve evet, korktum."
+     ]
+    ],
+    "hint": "Salonda Vivian'ın düşürdüğü bir şey olabilir."
    }
   },
   "gus": {
@@ -2031,6 +2079,25 @@
       ]
      ]
     }
+   },
+   "lie": {
+    "on": "claim",
+    "tik": "gus_tik",
+    "press_lines": [
+     [
+      "Oscar",
+      "Şu an bile esniyorsun, Gus. Gece kaçta uyudun?"
+     ],
+     [
+      "Gus",
+      "...Belki bir dakikalığına daldım. Harold Bey kahve getirmişti, çok naziktir. Sonra gözlerim kapandı."
+     ],
+     [
+      "Gus",
+      "Uyandığımda saat on bir olmuştu. Bunu kimseye söylemeyin, işimi kaybederim."
+     ]
+    ],
+    "hint": "Güvenlik odasındaki kahve fincanına bak."
    }
   },
   "harold": {
@@ -2177,6 +2244,25 @@
       ]
      ]
     }
+   },
+   "lie": {
+    "on": "topic:0:0",
+    "tik": "harold_tik",
+    "press_lines": [
+     [
+      "Oscar",
+      "Gözlüğünüz cebinizde, Harold. Kravatınızı da beşinci kez düzeltiyorsunuz."
+     ],
+     [
+      "Harold",
+      "...Bir telefon etmem gerekiyordu. Özel bir konu. Müdürün özel hayatı da mı suç oldu?"
+     ],
+     [
+      "Maya",
+      "Ofis hattının kayıtlarına bakalım, Penn."
+     ]
+    ],
+    "hint": "Harold'ın ofis telefonundan kimi aradığını bul."
    }
   },
   "toby2": {
@@ -2630,7 +2716,14 @@
       ]
      ]
     }
-   }
+   },
+   "truth": true,
+   "truth_lines": [
+    [
+     "Felix",
+     "Bana bakın, Bay Penn. Elim titriyor mu? Kırk bir yıl taş tuttum, titremez."
+    ]
+   ]
   },
   "edith": {
    "name": "Edith Crane",
@@ -2733,7 +2826,14 @@
       ]
      ]
     }
-   }
+   },
+   "truth": true,
+   "truth_lines": [
+    [
+     "Edith",
+     "Benim işim yalan yakalamak, Penn. Bu numarayı bana yapma."
+    ]
+   ]
   },
   "leo": {
    "name": "Leo Brandt",
@@ -3330,6 +3430,140 @@
      "Abartma."
     ]
    ]
+  },
+  "solution": {
+   "sentences": [
+    [
+     "___ bekçiye ___ verdi.",
+     [
+      "Harold",
+      "ilaçlı kahve"
+     ]
+    ],
+    [
+     "Saat ___'ta ışıkları ___ kapattı.",
+     [
+      "21:40",
+      "kendi ofisinden"
+     ]
+    ],
+    [
+     "Yakut ___ ___ düştü.",
+     [
+      "sahte tabandan",
+      "bodrumdaki sandığa"
+     ]
+    ],
+    [
+     "Sigortayı ___ çıkarmıştı. ___ İskele 14'teki alıcıya satacaktı.",
+     [
+      "iki katına",
+      "cam kopyayı"
+     ]
+    ]
+   ],
+   "words": [
+    [
+     "Harold",
+     ""
+    ],
+    [
+     "Toby",
+     "flag:seen_toby"
+    ],
+    [
+     "Vivian",
+     "flag:seen_vivian"
+    ],
+    [
+     "Gus",
+     "flag:seen_gus"
+    ],
+    [
+     "Felix",
+     "flag:seen_felix"
+    ],
+    [
+     "ilaçlı kahve",
+     "clue:fincan"
+    ],
+    [
+     "şampanya",
+     ""
+    ],
+    [
+     "21:40",
+     "clue:kamera"
+    ],
+    [
+     "22:05",
+     "clue:sigorta_arama"
+    ],
+    [
+     "21:20",
+     "clue:rosa_ifadesi"
+    ],
+    [
+     "kendi ofisinden",
+     "clue:kart"
+    ],
+    [
+     "sigorta kutusundan",
+     ""
+    ],
+    [
+     "sahte tabandan",
+     "clue:taban"
+    ],
+    [
+     "kırık camdan",
+     ""
+    ],
+    [
+     "bodrumdaki sandığa",
+     "clue:oluk"
+    ],
+    [
+     "Vivian'ın çantasına",
+     "clue:kupe"
+    ],
+    [
+     "iki katına",
+     "clue:sigorta"
+    ],
+    [
+     "yarıya",
+     ""
+    ],
+    [
+     "cam kopyayı",
+     "clue:replika"
+    ],
+    [
+     "gerçek yakutu",
+     ""
+    ]
+   ],
+   "wrong_quips": [
+    [
+     "Maya",
+     "Hikâye güzel ama olmamış, Penn."
+    ],
+    [
+     "Maya",
+     "Sahneye bununla çıkarsan yuhalanırsın."
+    ],
+    [
+     "Oscar",
+     "Bir kart yanlış yerde. Belki iki."
+    ]
+   ],
+   "solved_lines": [
+    [
+     "Oscar",
+     "Perde açılıyor."
+    ]
+   ]
   }
  },
  "speakers": {
@@ -3919,5 +4153,46 @@
     }
    ]
   }
- ]
+ ],
+ "truth_quips": [
+  [
+   "Maya",
+   "Adam doğruyu söylüyor, Penn. Her terleyen suçlu değil."
+  ],
+  [
+   "Maya",
+   "Seyircin bu numarayı sevmedi."
+  ],
+  [
+   "Oscar",
+   "...Tamam. Yanlış kart."
+  ]
+ ],
+ "vesper_wall": {
+  "center": "items/v_kart",
+  "pins": [
+   {
+    "clue": "afis",
+    "x": 225,
+    "y": 125,
+    "text": "Beş yıl önce arkasına biri '-V' yazmış. O gece kulisteydi."
+   },
+   {
+    "clue": "fatura",
+    "x": 415,
+    "y": 125,
+    "text": "Vesper & Co. Harold'a sahte tabanlı vitrini satan firma. Adresi boş bir depo."
+   },
+   {
+    "clue": "foto",
+    "x": 330,
+    "y": 262,
+    "text": "Yakasında V rozeti. Yüzü hep gölgede. Tesadüf mü? Ben tesadüfe inanmam."
+   }
+  ],
+  "all_line": [
+   "Oscar",
+   "'Valentino'ya selamlar.' Bu iş benimle ilgili. Hep öyleydi."
+  ]
+ }
 }
