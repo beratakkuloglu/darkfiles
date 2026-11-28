@@ -13,6 +13,7 @@ const DEFAULT_FLOOR_Y := 168.0   # mekanda "floor_y" yoksa zemin çizgisi
 const SPEED := 70.0
 const INTERACT_RANGE := 22.0
 const BAR_H := 30.0
+const FEET_MARGIN := 4.0   # ayakların siyah bandın üstünde kalan boşluğu (dünya pikseli)
 const CARD_W := 46.0              # kanıt tahtası kart ölçüsü
 const CARD_H := 56.0              # alt/üst siyah bant yüksekliği (ekran birimi)
 const TYPE_SPEED := 55.0         # daktilo efekti, saniyede karakter
@@ -160,6 +161,7 @@ var board_default_info: String = ""
 var notebook_info: Label
 var notebook_title: Label
 var progress_label: Label
+var tick_row: HBoxContainer      # gerekli sonuçlar: her biri için yeşil tik ya da boş kutu
 var link_button: Button
 var accuse_button: Button
 var accuse_panel: PanelContainer
@@ -685,6 +687,9 @@ func _build_ui() -> void:
 	progress_label.custom_minimum_size = Vector2(190, 0)
 	_paper_label(progress_label, 11, Color("#7a1f12"))
 	right.add_child(progress_label)
+	tick_row = HBoxContainer.new()
+	tick_row.add_theme_constant_override("separation", 3)
+	right.add_child(tick_row)
 	board_preview = TextureRect.new()
 	board_preview.custom_minimum_size = Vector2(190, 72)
 	board_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -876,20 +881,12 @@ func _build_menu() -> void:
 	line.create_tween().tween_property(line, "size:x", 210.0, 1.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	# Başlığın altında Oscar'ın kısa ön hikayesi (vaka adı Vaka seç ekranında).
 	var sub := Label.new()
-	sub.text = "Bir zamanlar adı Büyük Valentino'ydu."
+	sub.text = "Eski bir sihirbazın son numarası: gerçeği bulmak."
 	sub.position = Vector2(46, 128)
 	sub.size = Vector2(330, 16)
 	sub.add_theme_font_size_override("font_size", 11)
 	sub.add_theme_color_override("font_color", C_PALE)
 	menu_panel.add_child(sub)
-	var tag := Label.new()
-	tag.text = "1998'de son numarasında sahne çöktü. Herkes kaza dedi, o hâlâ inanmıyor. Şimdi FCD için yalancıları okuyor, kirasını da zar zor ödüyor."
-	tag.position = Vector2(46, 145)
-	tag.size = Vector2(300, 36)
-	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tag.add_theme_font_size_override("font_size", 9)
-	tag.add_theme_color_override("font_color", C_LIGHT)
-	menu_panel.add_child(tag)
 
 	var box := VBoxContainer.new()
 	box.position = Vector2(40, 192)
@@ -2123,9 +2120,9 @@ func load_room(id: String, spawn_x: float) -> void:
 	if bool(r.get("no_player", false)):
 		camera.position = Vector2(0, room_h / 2.0 - floor_y)
 	else:
-		camera.position = Vector2(0, -(VIEW_H / ZOOM / 2.0 - bar_w - 8.0))
+		camera.position = Vector2(0, -(VIEW_H / ZOOM / 2.0 - bar_w - FEET_MARGIN))
 	camera.limit_right = int(room_w)
-	camera.limit_bottom = int(maxf(room_h, floor_y + bar_w + 8.0))
+	camera.limit_bottom = int(maxf(room_h, floor_y + bar_w + FEET_MARGIN))
 	camera.reset_smoothing()
 	eye_on = false
 	eye_uses = 3
@@ -2699,6 +2696,21 @@ func _face_each_other(o: Dictionary) -> void:
 			(e["node"] as TextureRect).flip_h = (dx > 0.0) == faces_right
 
 
+## Odadaki herkesle en az bir kez konuşulmadan çıkılmaz; Maya uyarır.
+func _room_locked() -> bool:
+	if flags.has("vaka_kapandi") or room_id == "sorgu":
+		return false
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		if str(od["type"]) != "npc" or not (e["node"] as Control).visible:
+			continue
+		var did := str(od["dialogue"])
+		if not flags.has("seen_" + did):
+			play_lines([data.get("room_lock_line", ["Maya", "Penn, önce buradakilerle konuşalım."])], Callable())
+			return true
+	return false
+
+
 func _interact(o: Dictionary) -> void:
 	match str(o["type"]):
 		"clue":
@@ -2707,6 +2719,8 @@ func _interact(o: Dictionary) -> void:
 			else:
 				give_clue(str(o["id"]), Callable())
 		"door":
+			if _room_locked():
+				return
 			if bool(o.get("map", false)):
 				_sfx("car_door")
 				_open_map(false)
@@ -2748,6 +2762,8 @@ func _interact(o: Dictionary) -> void:
 			else:
 				play_lines(_fill_lines(o.get("lines_after", o.get("lines", []))), _refresh_visibility)
 		"car":
+			if _room_locked():
+				return
 			_board_car()
 
 
@@ -3286,18 +3302,27 @@ func _fill_notebook(info: String) -> void:
 	for rid in req:
 		if deductions.has(rid):
 			done += 1
-	# Gerekli sonuçların etiketleri çıkarım metnindeki parantezden: "(NASIL)" vb.
-	var tags := PackedStringArray()
-	for dd in data["deductions"]:
-		if req.has(dd["id"]) and not deductions.has(dd["id"]):
-			var tx := str(dd["text"])
-			var a := tx.rfind("(")
-			if a != -1 and tx.ends_with(")"):
-				var tg := tx.substr(a + 1, tx.length() - a - 2)
-				tags.append(tg)
-	progress_label.text = "Gerekli sonuçlar: " + str(done) + "/" + str(req.size())
-	if not tags.is_empty():
-		progress_label.text += "\nEksik: " + ", ".join(tags)
+	progress_label.text = "Suçluya giden yol: " + str(done) + "/" + str(req.size())
+	# Her gerekli sonuç için bir kutu: bulunanlarda yeşil tik.
+	for c in tick_row.get_children():
+		tick_row.remove_child(c)
+		c.queue_free()
+	var tick_tex := _art("ui/tick")
+	for i in req.size():
+		var on := i < done
+		if tick_tex:
+			var tr := TextureRect.new()
+			tr.texture = tick_tex
+			tr.custom_minimum_size = Vector2(14, 14)
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.modulate = Color(1, 1, 1) if on else Color(0.25, 0.2, 0.15, 0.45)
+			tick_row.add_child(tr)
+		else:
+			var box := ColorRect.new()
+			box.custom_minimum_size = Vector2(10, 10)
+			box.color = Color("#3d8b37") if on else Color(0.3, 0.22, 0.15, 0.5)
+			tick_row.add_child(box)
 	_update_hud()
 	link_button.visible = select_mode == ""
 	accuse_button.visible = false
@@ -4325,6 +4350,19 @@ func _apply_settings() -> void:
 	var want: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if bool(settings["fullscreen"]) else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.window_get_mode() != want:
 		DisplayServer.window_set_mode(want)
+		if want == DisplayServer.WINDOW_MODE_WINDOWED:
+			_fit_window()
+
+
+## Pencere modunda ekranın kullanılabilir alanına sığan en büyük tam katı (640x360 x N) seç, ortala.
+## Böylece görev çubuğu alttaki bandı ve HUD'u örtmez.
+func _fit_window() -> void:
+	var scr := DisplayServer.window_get_current_screen()
+	var area := DisplayServer.screen_get_usable_rect(scr)
+	var n := maxi(1, mini(int((area.size.x - 16) / VIEW_W), int((area.size.y - 48) / VIEW_H)))
+	var sz := Vector2i(int(VIEW_W) * n, int(VIEW_H) * n)
+	DisplayServer.window_set_size(sz)
+	DisplayServer.window_set_position(area.position + (area.size - sz) / 2)
 
 
 # ================================================================ eşya inceleme

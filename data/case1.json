@@ -84,10 +84,20 @@
    "bg": "#2b1d14",
    "objects": [
     {
+     "type": "door",
+     "to": "muze_onu",
+     "x": 39,
+     "spawn_x": 275,
+     "y": 8,
+     "w": 48,
+     "h": 86,
+     "label": "Çıkış"
+    },
+    {
      "type": "clue",
      "id": "ruj",
      "x": 224,
-     "y": 28,
+     "y": 32,
      "w": 5,
      "h": 5
     },
@@ -95,7 +105,7 @@
      "type": "clue",
      "id": "misafir",
      "x": 246,
-     "y": 28,
+     "y": 32,
      "w": 14,
      "h": 4
     },
@@ -103,14 +113,14 @@
      "type": "clue",
      "id": "sakiz",
      "x": 175,
-     "y": 0,
+     "y": 4,
      "w": 5,
      "h": 3
     },
     {
      "type": "npc",
      "dialogue": "toby",
-     "x": 130,
+     "x": 140,
      "hide_if_flag": [
       "gun2"
      ]
@@ -122,15 +132,15 @@
      "spawn_x": 45,
      "w": 36,
      "h": 85,
-     "y": 0
+     "y": 4
     },
     {
      "type": "npc",
      "dialogue": "rosa",
-     "x": 200
+     "x": 215
     }
    ],
-   "floor_y": 180,
+   "floor_y": 184,
    "enter_lines": [
     [
      "Maya",
@@ -155,7 +165,7 @@
    ],
    "place": "Finch-Moore Museum",
    "walk": [
-    72,
+    40,
     336
    ]
   },
@@ -171,13 +181,13 @@
      "spawn_x": 290,
      "w": 24,
      "h": 52,
-     "y": 0
+     "y": 5
     },
     {
      "type": "clue",
      "id": "kilit",
      "x": 180,
-     "y": 32,
+     "y": 37,
      "w": 6,
      "h": 6
     },
@@ -185,7 +195,7 @@
      "type": "clue",
      "id": "taban",
      "x": 168,
-     "y": 26,
+     "y": 31,
      "w": 16,
      "h": 3,
      "hidden": true,
@@ -195,7 +205,7 @@
      "type": "clue",
      "id": "kupe",
      "x": 192,
-     "y": 0,
+     "y": 5,
      "w": 4,
      "h": 4
     },
@@ -203,7 +213,7 @@
      "type": "clue",
      "id": "sac",
      "x": 162,
-     "y": 38,
+     "y": 43,
      "w": 3,
      "h": 6
     },
@@ -224,7 +234,7 @@
      "spawn_x": 55,
      "w": 24,
      "h": 52,
-     "y": 0
+     "y": 5
     },
     {
      "type": "npc",
@@ -238,7 +248,7 @@
      "type": "look",
      "name": "Vitrin",
      "x": 180,
-     "y": 20,
+     "y": 25,
      "w": 30,
      "h": 30,
      "requires_flag": "vaka_kapandi",
@@ -252,13 +262,13 @@
     {
      "type": "npc",
      "dialogue": "felix",
-     "x": 62,
+     "x": 284,
      "hide_if_flag": [
       "gun2"
      ]
     }
    ],
-   "floor_y": 183,
+   "floor_y": 188,
    "place": "Finch-Moore Museum",
    "walk": [
     10,
@@ -277,13 +287,13 @@
      "spawn_x": 295,
      "w": 30,
      "h": 68,
-     "y": 0
+     "y": 7
     },
     {
      "type": "clue",
      "id": "kamera",
      "x": 180,
-     "y": 34,
+     "y": 41,
      "w": 70,
      "h": 50
     },
@@ -291,7 +301,7 @@
      "type": "clue",
      "id": "kart",
      "x": 180,
-     "y": 27,
+     "y": 34,
      "w": 6,
      "h": 3
     },
@@ -299,7 +309,7 @@
      "type": "clue",
      "id": "fincan",
      "x": 196,
-     "y": 27,
+     "y": 34,
      "w": 6,
      "h": 6
     },
@@ -319,18 +329,18 @@
      "locked_text": "Kilitli. Anahtar Gus'ta. Önce onu biraz konuşturmam lazım.",
      "w": 30,
      "h": 68,
-     "y": 0
+     "y": 7
     },
     {
      "type": "clue",
      "id": "telefon",
      "x": 160,
-     "y": 27,
+     "y": 34,
      "w": 7,
      "h": 5
     }
    ],
-   "floor_y": 179,
+   "floor_y": 186,
    "place": "Finch-Moore Museum",
    "walk": [
     12,
@@ -349,13 +359,13 @@
      "spawn_x": 290,
      "w": 42,
      "h": 67,
-     "y": 0
+     "y": 4
     },
     {
      "type": "look",
      "name": "Çöp kovası",
      "x": 215,
-     "y": 0,
+     "y": 4,
      "w": 12,
      "h": 14,
      "lines": [
@@ -380,7 +390,7 @@
      "type": "clue",
      "id": "krem",
      "x": 112,
-     "y": 12,
+     "y": 16,
      "w": 6,
      "h": 7
     },
@@ -388,7 +398,7 @@
      "type": "clue",
      "id": "plan",
      "x": 103,
-     "y": 53,
+     "y": 57,
      "w": 43,
      "h": 27,
      "requires_flag": "taban_bulundu"
@@ -401,11 +411,11 @@
      "locked_text": "Bodrum kapısı kilitli. Gus'a göre anahtar Harold Bey'de.",
      "w": 38,
      "h": 67,
-     "y": 0,
+     "y": 4,
      "lock_flag": "depo_acik"
     }
    ],
-   "floor_y": 173,
+   "floor_y": 177,
    "place": "Finch-Moore Museum",
    "walk": [
     12,
@@ -424,13 +434,13 @@
      "spawn_x": 255,
      "w": 44,
      "h": 60,
-     "y": 0
+     "y": 5
     },
     {
      "type": "clue",
      "id": "bileklik",
      "x": 90,
-     "y": 0,
+     "y": 5,
      "w": 8,
      "h": 3
     },
@@ -448,7 +458,7 @@
      "type": "clue",
      "id": "oluk",
      "x": 316,
-     "y": 3,
+     "y": 8,
      "w": 30,
      "h": 80
     },
@@ -456,7 +466,7 @@
      "type": "clue",
      "id": "kol2",
      "x": 296,
-     "y": 0,
+     "y": 5,
      "w": 4,
      "h": 3
     },
@@ -464,7 +474,7 @@
      "type": "clue",
      "id": "replika_kutu",
      "x": 252,
-     "y": 0,
+     "y": 5,
      "w": 10,
      "h": 7
     },
@@ -472,13 +482,13 @@
      "type": "clue",
      "id": "fatura",
      "x": 70,
-     "y": 0,
+     "y": 5,
      "w": 12,
      "h": 8,
      "requires_flag": "rosa_cop"
     }
    ],
-   "floor_y": 175,
+   "floor_y": 180,
    "place": "Finch-Moore Museum",
    "walk": [
     12,
@@ -534,7 +544,7 @@
    "name": "Oscar's Room",
    "place": "FCD · Ravenport",
    "width": 344,
-   "floor_y": 178,
+   "floor_y": 185,
    "bg": "#241a12",
    "door_x": 280,
    "objects": [
@@ -546,13 +556,13 @@
      "w": 36,
      "h": 68,
      "label": "Hallway",
-     "y": 0
+     "y": 7
     },
     {
      "type": "look",
      "name": "Eski afiş",
      "x": 173,
-     "y": 43,
+     "y": 50,
      "w": 28,
      "h": 38,
      "lines": [
@@ -570,7 +580,7 @@
      "type": "look",
      "name": "Gazete kupürü",
      "x": 213,
-     "y": 36,
+     "y": 43,
      "w": 10,
      "h": 12,
      "lines": [
@@ -592,7 +602,7 @@
      "type": "look",
      "name": "Mektup",
      "x": 102,
-     "y": 0,
+     "y": 7,
      "w": 12,
      "h": 12,
      "lines": [
@@ -610,7 +620,7 @@
      "type": "look",
      "name": "Kahve fincanı",
      "x": 207,
-     "y": 21,
+     "y": 28,
      "w": 6,
      "h": 6,
      "lines": [
@@ -624,7 +634,7 @@
      "type": "look",
      "name": "Masadaki kağıtlar",
      "x": 178,
-     "y": 18,
+     "y": 25,
      "w": 16,
      "h": 10,
      "lines": [
@@ -642,7 +652,7 @@
      "type": "look",
      "name": "Sihirbaz şapkası",
      "x": 40,
-     "y": 43,
+     "y": 50,
      "w": 10,
      "h": 8,
      "lines": [
@@ -656,7 +666,7 @@
      "type": "look",
      "name": "Borç defteri",
      "x": 80,
-     "y": 43,
+     "y": 50,
      "w": 14,
      "h": 6,
      "lines": [
@@ -674,7 +684,7 @@
      "type": "look",
      "name": "Pencere",
      "x": 120,
-     "y": 30,
+     "y": 37,
      "w": 40,
      "h": 52,
      "fullscreen": "cutscene/pencere",
@@ -707,7 +717,7 @@
      "type": "look",
      "name": "Boş pano",
      "x": 226,
-     "y": 38,
+     "y": 45,
      "w": 18,
      "h": 30,
      "lines": [
@@ -729,7 +739,7 @@
    "name": "Hallway",
    "place": "FCD · Ravenport",
    "width": 668,
-   "floor_y": 173,
+   "floor_y": 176,
    "bg": "#2a2018",
    "elevator_x": 626,
    "objects": [
@@ -741,7 +751,7 @@
      "w": 26,
      "h": 58,
      "label": "Oscar's Room",
-     "y": 0
+     "y": 3
     },
     {
      "type": "look",
@@ -755,13 +765,13 @@
        "Su yine bitmiş. Kimse yenisini takmıyor. FCD'nin en eski çözülmemiş vakası."
       ]
      ],
-     "y": 4
+     "y": 7
     },
     {
      "type": "look",
      "name": "İlan panosu",
      "x": 460,
-     "y": 37,
+     "y": 40,
      "w": 46,
      "h": 20,
      "lines": [
@@ -779,7 +789,7 @@
      "w": 40,
      "h": 68,
      "label": "Elevator",
-     "y": 0
+     "y": 3
     }
    ],
    "walk": [
@@ -995,7 +1005,7 @@
    "name": "Harold's Study",
    "place": "Finch-Moore House",
    "width": 344,
-   "floor_y": 180,
+   "floor_y": 182,
    "bg": "#1d130d",
    "walk": [
     14,
@@ -1009,7 +1019,7 @@
      "spawn_x": 113,
      "w": 34,
      "h": 66,
-     "y": 0,
+     "y": 2,
      "label": "Dış kapı"
     },
     {
@@ -1025,7 +1035,7 @@
      "type": "clue",
      "id": "kol1",
      "x": 282,
-     "y": 28,
+     "y": 30,
      "w": 4,
      "h": 3
     },
@@ -1033,7 +1043,7 @@
      "type": "clue",
      "id": "sigorta",
      "x": 302,
-     "y": 29,
+     "y": 31,
      "w": 8,
      "h": 5
     },
@@ -1041,7 +1051,7 @@
      "type": "look",
      "name": "Portre",
      "x": 121,
-     "y": 65,
+     "y": 67,
      "w": 42,
      "h": 54,
      "lines": [
@@ -1055,7 +1065,7 @@
      "type": "look",
      "name": "Şömine",
      "x": 120,
-     "y": 0,
+     "y": 2,
      "w": 40,
      "h": 30,
      "lines": [
@@ -1069,7 +1079,7 @@
      "type": "look",
      "name": "İçki dolabı",
      "x": 179,
-     "y": 8,
+     "y": 10,
      "w": 30,
      "h": 50,
      "lines": [
@@ -1085,7 +1095,7 @@
    "name": "Garage",
    "place": "Finch-Moore House",
    "width": 344,
-   "floor_y": 178,
+   "floor_y": 182,
    "bg": "#141210",
    "walk": [
     14,
@@ -1109,14 +1119,14 @@
      "spawn_x": 300,
      "w": 32,
      "h": 62,
-     "y": 0,
+     "y": 4,
      "label": "Dışarı"
     },
     {
      "type": "look",
      "name": "Harold'ın arabası",
      "x": 196,
-     "y": -6,
+     "y": -2,
      "w": 70,
      "h": 30,
      "art": "araba_harold",
@@ -1145,7 +1155,7 @@
      "type": "look",
      "name": "Bagaj",
      "x": 148,
-     "y": 6,
+     "y": 10,
      "w": 30,
      "h": 20,
      "requires_flag": "araba_acik",
@@ -1165,7 +1175,7 @@
      "type": "look",
      "name": "Tezgâh",
      "x": 260,
-     "y": 20,
+     "y": 24,
      "w": 40,
      "h": 30,
      "lines": [
@@ -1181,7 +1191,7 @@
    "name": "Brandt Photo",
    "place": "Ravenport",
    "width": 344,
-   "floor_y": 180,
+   "floor_y": 182,
    "bg": "#1a0f0c",
    "walk": [
     14,
@@ -1195,7 +1205,7 @@
      "x": 20,
      "w": 26,
      "h": 64,
-     "y": 0,
+     "y": 2,
      "label": "Araba"
     },
     {
@@ -1208,7 +1218,7 @@
      "type": "look",
      "name": "Karanlık oda",
      "x": 252,
-     "y": 30,
+     "y": 32,
      "w": 70,
      "h": 50,
      "lines": [
@@ -1224,7 +1234,7 @@
    "name": "Moreau Workshop",
    "place": "Ravenport",
    "width": 344,
-   "floor_y": 184,
+   "floor_y": 188,
    "bg": "#18110b",
    "walk": [
     14,
@@ -1238,7 +1248,7 @@
      "x": 22,
      "w": 26,
      "h": 46,
-     "y": 0,
+     "y": 4,
      "label": "Araba"
     },
     {
@@ -1251,7 +1261,7 @@
      "type": "look",
      "name": "Cam fırını",
      "x": 194,
-     "y": 0,
+     "y": 4,
      "w": 30,
      "h": 40,
      "lines": [
@@ -1267,7 +1277,7 @@
    "name": "Crane Insurance",
    "place": "Ravenport",
    "width": 344,
-   "floor_y": 183,
+   "floor_y": 188,
    "bg": "#1a130b",
    "walk": [
     14,
@@ -1281,7 +1291,7 @@
      "x": 31,
      "w": 24,
      "h": 44,
-     "y": 0,
+     "y": 5,
      "label": "Araba"
     },
     {
@@ -1294,7 +1304,7 @@
      "type": "look",
      "name": "Dosya dolapları",
      "x": 116,
-     "y": 0,
+     "y": 5,
      "w": 40,
      "h": 38,
      "lines": [
@@ -1935,7 +1945,7 @@
     "taban",
     "plan"
    ],
-   "text": "Yakut sahte tabandan bodruma düştü. (NASIL)",
+   "text": "Yakut sahte tabandan bodruma düştü.",
    "where": "Felix'in vitrin hakkında söylediğini düşün, sonra vitrine Oscar'ın Gözü ile bak. Müdür ofisinde binanın planını ara."
   },
   {
@@ -1944,7 +1954,7 @@
     "fincan",
     "gus_ifadesi"
    ],
-   "text": "Harold bekçiyi uyuttu ve ışıkları kendi ofisinden kapattı. (FIRSAT)",
+   "text": "Harold bekçiyi uyuttu ve ışıkları kendi ofisinden kapattı.",
    "where": "Güvenlik odasındaki fincanı bul ve Gus'a göster."
   },
   {
@@ -1953,7 +1963,7 @@
     "sigorta",
     "kartvizit"
    ],
-   "text": "Harold hem sigortayı hem karaborsayı planlıyordu. (MOTİF)",
+   "text": "Harold hem sigortayı hem karaborsayı planlıyordu.",
    "where": "Harold'ın evindeki çalışma masasına ve garajdaki arabasına bak."
   },
   {
@@ -1962,7 +1972,7 @@
     "kol1",
     "kol2"
    ],
-   "text": "Harold oluk sistemini kendi elleriyle kurdu. (FİZİKSEL KANIT)",
+   "text": "Harold oluk sistemini kendi elleriyle kurdu.",
    "where": "Harold'ın evindeki masaya ve bodrumdaki sandığın çevresine bak."
   },
   {
@@ -1995,7 +2005,7 @@
     "sigorta_arama",
     "telefon"
    ],
-   "text": "Harold polisi aramadan 25 dakika önce sigortayı aradı. (ZAMANLAMA)",
+   "text": "Harold polisi aramadan 25 dakika önce sigortayı aradı.",
    "where": "Crane Sigorta'ya git. Güvenlik odasındaki telefon defterine bak."
   },
   {
@@ -2004,7 +2014,7 @@
     "replika_kutu",
     "replika"
    ],
-   "text": "Harold alıcıya cam kopyayı satacak, gerçek yakutu saklayacaktı. (ÇİFTE OYUN)",
+   "text": "Harold alıcıya cam kopyayı satacak, gerçek yakutu saklayacaktı.",
    "where": "Bodrumdaki raflara ve Harold'ın garajındaki arabanın bagajına bak."
   },
   {
@@ -4881,5 +4891,9 @@
    },
    "short": "Eski afiş"
   }
- }
+ },
+ "room_lock_line": [
+  "Maya",
+  "Penn, önce buradakilerle konuşalım. Sonra gezersin."
+ ]
 }
