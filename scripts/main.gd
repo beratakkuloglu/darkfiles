@@ -138,7 +138,7 @@ var drive_street_car: Control
 
 # Arayüz
 var ui_root: Control
-var msg_label: Label
+var msg_label: RichTextLabel
 var debt_label: Label
 var eye_button: Button
 var notebook_button: Button
@@ -148,7 +148,7 @@ var dialog_panel: PanelContainer
 var portrait_box: PanelContainer
 var portrait: TextureRect
 var name_label: Label
-var dialog_text: Label
+var dialog_text: RichTextLabel
 var continue_label: Label
 var dialog_choices: VBoxContainer
 var notebook_panel: PanelContainer
@@ -497,12 +497,10 @@ func _build_ui() -> void:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui_root.add_child(bar)
 
-	msg_label = Label.new()
+	msg_label = _make_rich(12, C_YELLOW)
 	msg_label.position = Vector2(0, BAR_H + 6)
 	msg_label.size = Vector2(VIEW_W, 24)
-	msg_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	msg_label.add_theme_color_override("font_color", C_YELLOW)
-	msg_label.add_theme_font_size_override("font_size", 12)
+	msg_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_root.add_child(msg_label)
 
 	debt_label = Label.new()
@@ -604,10 +602,9 @@ func _build_ui() -> void:
 	name_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	name_label.add_theme_font_size_override("font_size", 8)
 	vb.add_child(name_label)
-	dialog_text = Label.new()
-	dialog_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialog_text = _make_rich(10, C_PALE)
 	dialog_text.custom_minimum_size = Vector2(VIEW_W - 170, 22)
-	dialog_text.add_theme_font_size_override("font_size", 10)
+	dialog_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(dialog_text)
 	dialog_choices = VBoxContainer.new()
 	dialog_choices.add_theme_constant_override("separation", 1)
@@ -730,7 +727,8 @@ func _build_ui() -> void:
 	accuse_button.pressed.connect(_open_accuse)
 	right.add_child(accuse_button)
 	var close_btn := Button.new()
-	close_btn.text = "Kapat [Tab]"
+	close_btn.text = "Kapat"
+	_keycap_button(close_btn, "tab")
 	close_btn.pressed.connect(_close_notebook)
 	right.add_child(close_btn)
 
@@ -1021,13 +1019,10 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 		cut_text.add_theme_color_override("font_color", C_PALE)
 		cut_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(cut_text)
-		var hint := Label.new()
-		hint.text = "Tıkla / Boşluk: devam     Esc: atla"
-		hint.position = Vector2(0, VIEW_H - 22)
-		hint.size = Vector2(VIEW_W - 16, 14)
-		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		hint.add_theme_font_size_override("font_size", 9)
-		hint.add_theme_color_override("font_color", C_BROWN)
+		var hint := _make_rich(9, C_LIGHT)
+		_rich_set(hint, "{k:mouse_left} / {k:space} devam     {k:esc} atla", 13, HORIZONTAL_ALIGNMENT_RIGHT)
+		hint.position = Vector2(0, VIEW_H - 24)
+		hint.size = Vector2(VIEW_W - 16, 18)
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(hint)
 	ui_root.move_child(cut_panel, -1)
@@ -1232,7 +1227,7 @@ func _room_setup(id: String, spawn_x: float) -> void:
 		player.visible = false
 		if maya:
 			maya.visible = false
-		show_msg(str(data["rooms"][id].get("exit_hint", "E: dışarı çık")))
+		show_msg(str(data["rooms"][id].get("exit_hint", "{key:interact2} dışarı çık")))
 		return
 	match id:
 		"oscar_ofis":
@@ -1906,7 +1901,7 @@ func _car_arrive() -> void:
 	tw.tween_property(n, "position:x", final_x, 2.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(func():
 		car_parked = true
-		show_msg("Arabadan in: E / F"))
+		show_msg("Arabadan in: {key:interact2} / {key:interact}"))
 
 
 func _exit_car() -> void:
@@ -2847,7 +2842,7 @@ func _add_link_hint(lines: Array) -> void:
 	for d in _ready_pairs():
 		if not hinted.has(d["id"]):
 			hinted[d["id"]] = true
-			lines.append(["Oscar", "Dur bir dakika... Defterimdeki iki ipucu birbirine bağlanıyor. Kanıt tahtasına bakmalıyım. [Tab]"])
+			lines.append(["Oscar", "Dur bir dakika... Defterimdeki iki ipucu birbirine bağlanıyor. Kanıt tahtasına bakmalıyım. {key:notebook}"])
 			return
 
 
@@ -2931,7 +2926,7 @@ func _show_line(who: String, text: String, animate: bool) -> void:
 	name_label.text = who
 	name_label.visible = who != ""
 	_set_portrait(who)
-	dialog_text.text = text
+	_rich_set(dialog_text, text, 13, HORIZONTAL_ALIGNMENT_LEFT)
 	if animate:
 		typing = true
 		type_acc = 0.0
@@ -4135,7 +4130,7 @@ func _update_debt() -> void:
 
 
 func show_msg(t: String) -> void:
-	msg_label.text = t
+	_rich_set(msg_label, t, 15, HORIZONTAL_ALIGNMENT_CENTER)
 	msg_label.modulate.a = 1.0
 	if msg_tween:
 		msg_tween.kill()
@@ -4171,6 +4166,9 @@ func _overlay(title_text: String) -> Array:
 func _menu_btn(box: Control, text: String, cb: Callable) -> void:
 	var b := Button.new()
 	b.text = text
+	if text.ends_with(" [Esc]"):
+		b.text = text.trim_suffix(" [Esc]")
+		_keycap_button(b, "esc")
 	b.pressed.connect(func():
 		_sfx("click")
 		cb.call())
@@ -4436,11 +4434,13 @@ func _build_inspect() -> void:
 	var row := HBoxContainer.new()
 	right.add_child(row)
 	inspect_flip = Button.new()
-	inspect_flip.text = "Çevir [F]"
+	inspect_flip.text = "Çevir"
+	_keycap_button(inspect_flip, "f")
 	inspect_flip.pressed.connect(_flip_inspect)
 	row.add_child(inspect_flip)
 	var ok := Button.new()
-	ok.text = "Tamam [Boşluk]"
+	ok.text = "Tamam"
+	_keycap_button(ok, "space")
 	ok.pressed.connect(_close_inspect)
 	row.add_child(ok)
 
@@ -4890,7 +4890,8 @@ func _build_case_select() -> void:
 	tag.add_theme_color_override("font_color", C_PALE)
 	case_panel.add_child(tag)
 	var back := Button.new()
-	back.text = "Esc   Önceki menü"
+	back.text = "Önceki menü"
+	_keycap_button(back, "esc")
 	back.flat = true
 	back.focus_mode = Control.FOCUS_NONE
 	back.position = Vector2(14, VIEW_H - 30)
@@ -5029,6 +5030,76 @@ func _key(action: String) -> int:
 	return int(keys.get(action, DEFAULT_KEYS.get(action, 0)))
 
 
+# ================================================================ tuş resimleri (art/ui/keys)
+
+## Tuş kodu -> keys klasöründeki dosya adı.
+func _keycap_name(code: int) -> String:
+	match code:
+		KEY_SPACE: return "space"
+		KEY_ESCAPE: return "esc"
+		KEY_TAB: return "tab"
+		KEY_ENTER, KEY_KP_ENTER: return "enter"
+		KEY_SHIFT: return "shift"
+		KEY_F11: return "f11"
+	return OS.get_keycode_string(code).to_lower()
+
+
+func _keycap_tex(name: String) -> Texture2D:
+	var t := _art("ui/keys/" + name)
+	if t == null:
+		t = _art("ui/keys/key")
+	return t
+
+
+## Metindeki {key:eylem} (atanan tuş) ve {k:dosya} parçalarını tuş resmine çevirir.
+func _rich_set(rtl: RichTextLabel, text: String, img_h: int, align: HorizontalAlignment) -> void:
+	rtl.clear()
+	rtl.push_paragraph(align)
+	var i := 0
+	while i < text.length():
+		var a := text.find("{", i)
+		if a == -1:
+			rtl.add_text(text.substr(i))
+			break
+		var b := text.find("}", a)
+		if b == -1:
+			rtl.add_text(text.substr(i))
+			break
+		rtl.add_text(text.substr(i, a - i))
+		var tok := text.substr(a + 1, b - a - 1)
+		var tex: Texture2D = null
+		if tok.begins_with("key:"):
+			tex = _keycap_tex(_keycap_name(_key(tok.substr(4))))
+		elif tok.begins_with("k:"):
+			tex = _keycap_tex(tok.substr(2))
+		if tex:
+			rtl.add_image(tex, 0, img_h)
+		else:
+			rtl.add_text(text.substr(a, b - a + 1))
+		i = b + 1
+	rtl.pop()
+
+
+func _make_rich(font_size: int, col: Color) -> RichTextLabel:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = false
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.add_theme_font_size_override("normal_font_size", font_size)
+	r.add_theme_color_override("default_color", col)
+	r.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	r.add_theme_constant_override("shadow_offset_x", 1)
+	r.add_theme_constant_override("shadow_offset_y", 1)
+	return r
+
+
+func _keycap_button(b: Button, name: String) -> void:
+	b.icon = _keycap_tex(name)
+	b.expand_icon = false
+	b.add_theme_constant_override("icon_max_width", 34 if name == "space" else 18)
+
+
 func _key_name(action: String) -> String:
 	return OS.get_keycode_string(_key(action))
 
@@ -5044,10 +5115,8 @@ func _build_controls() -> void:
 	var panel := outer.get_parent() as Control
 	panel.custom_minimum_size = Vector2(340, 0)
 	panel.position = Vector2(VIEW_W / 2.0 - 170, 40)
-	var mouse := Label.new()
-	mouse.text = "Sol tık: yürü, incele, konuş     Esc: menü / geri"
-	mouse.add_theme_font_size_override("font_size", 9)
-	mouse.add_theme_color_override("font_color", C_LIGHT)
+	var mouse := _make_rich(9, C_LIGHT)
+	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri", 13, HORIZONTAL_ALIGNMENT_LEFT)
 	outer.add_child(mouse)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -5087,7 +5156,11 @@ func _build_controls() -> void:
 func _refresh_controls() -> void:
 	for action in rebind_buttons:
 		var b: Button = rebind_buttons[action]
-		b.text = "... bir tuşa bas" if rebinding == action else _key_name(str(action))
+		b.text = "... bir tuşa bas" if rebinding == action else ""
+		b.icon = null if rebinding == action else _keycap_tex(_keycap_name(_key(str(action))))
+		b.expand_icon = false
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.add_theme_constant_override("icon_max_width", 40)
 	if notebook_button:
 		notebook_button.text = _key_name("notebook") if notebook_button.icon else "Defter " + _key_name("notebook")
 	_update_eye_button()

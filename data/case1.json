@@ -160,7 +160,7 @@
     ],
     [
      "",
-     "Parlayan yerleri incele, insanlarla konuş. Kanıtları defterdeki Kanıt tahtasında ikişer bağla. Q: Oscar'ın Gözü, gizli ayrıntıları gösterir. Takılırsan Maya'ya tıkla."
+     "Parlayan yerleri incele, insanlarla konuş. Kanıtları defterdeki Kanıt tahtasında ikişer bağla. {key:eye} Oscar'ın Gözü, gizli ayrıntıları gösterir. Defter: {key:notebook}. Takılırsan Maya'ya tıkla."
     ]
    ],
    "place": "Finch-Moore Museum",
@@ -941,7 +941,7 @@
     "ev_garaj",
     150
    ],
-   "exit_hint": "E: bagajı kapat",
+   "exit_hint": "{key:interact2} bagajı kapat",
    "exit_sfx": "trunk_close",
    "enter_lines": [
     [
