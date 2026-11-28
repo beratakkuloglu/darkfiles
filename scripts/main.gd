@@ -60,6 +60,11 @@ var cut_img: TextureRect
 var cut_img_prev: TextureRect   # geçişte eski resim, yenisinin altında söner
 var full_img: TextureRect       # oyun içi tam ekran resim (pencere, final)
 var car_parked: bool = false
+var arriving: bool = false      # haritadan arabayla gelindi; araba yanaşır, sonra inilir
+var map_panel: Control          # şehir haritası
+var map_hint: Label
+var map_from_car: bool = false
+var phase_running: bool = false
 var tik_tween: Tween            # yalan tiki (portrede)
 var lie_eye: TextureRect        # tikin üstünde yanıp sönen göz
 var sol_panel: Control          # final çözüm sayfası
@@ -1256,26 +1261,30 @@ func _room_setup(id: String, spawn_x: float) -> void:
 			if not flags.has("koridor_done") and maya:
 				maya_x = spawn_x + 20.0
 				maya_go(maya_x, 1.0, Callable())
-		"muze_onu":
-			if not flags.has("arrived"):
-				in_car = true
-				player.visible = false
-				if maya:
-					maya.visible = false
-				car_parked = false
-				var car := _room_obj("car")
-				if not car.is_empty():
-					player.position.x = float(car["data"]["x"])
-					# Araba ekran açılmadan önce solda, görünmeyen yerde beklesin; _car_arrive sürer.
-					var cn: Control = car["node"]
-					if not cn.has_meta("final_x"):
-						cn.set_meta("final_x", cn.position.x)
-					cn.position.x = -cn.size.x * cn.scale.x - 40.0
-				camera.reset_smoothing()
+		_:
+			pass
+	if arriving and not _room_obj("car").is_empty():
+		in_car = true
+		player.visible = false
+		if maya:
+			maya.visible = false
+		car_parked = false
+		var car := _room_obj("car")
+		if not car.is_empty():
+			player.position.x = float(car["data"]["x"])
+			# Araba ekran açılmadan önce solda, görünmeyen yerde beklesin; _car_arrive sürer.
+			var cn: Control = car["node"]
+			if not cn.has_meta("final_x"):
+				cn.set_meta("final_x", cn.position.x)
+			cn.position.x = -cn.size.x * cn.scale.x - 40.0
+		camera.reset_smoothing()
 
 
 ## Kapıdan girip ekran açılınca: odaya özel sahne, yoksa "enter_lines".
 func _room_event() -> void:
+	if arriving:
+		_car_arrive()
+		return
 	match room_id:
 		"koridor":
 			if not flags.has("koridor_done"):
@@ -1284,10 +1293,6 @@ func _room_event() -> void:
 				play_lines(_scene("koridor"), func():
 					_close_dialog()
 					maya_go(elev - 12.0, 1.7, Callable()))
-				return
-		"muze_onu":
-			if not flags.has("arrived"):
-				_car_arrive()
 				return
 		"sorgu":
 			if summoned != "":
@@ -1369,7 +1374,7 @@ func _office_talk() -> void:
 func _board_car() -> void:
 	var car := _room_obj("car")
 	if car.is_empty():
-		_start_drive()
+		_open_map(false)
 		return
 	busy = true
 	var n: Control = car["node"]
@@ -1411,10 +1416,10 @@ func _board_car() -> void:
 		if maya:
 			maya.visible = false
 			maya.modulate.a = 1.0
-		_start_drive())
+		_open_map(true))
 
 
-func _start_drive() -> void:
+func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 	busy = true
 	_build_drive()   # tween'ler düğümlere şimdiden bağlanabilsin diye önce kur
 	drive_panel.visible = false
@@ -1439,19 +1444,33 @@ func _start_drive() -> void:
 		drive_offset = 0.0)
 	tw.tween_property(fade_rect, "color:a", 0.0, 0.8)
 	tw.tween_interval(1.0)
+	var lines: Array = []
+	if dest == "muze_onu" and not flags.has("drive_intro"):
+		flags["drive_intro"] = true
+		lines = _scene("drive")
 	tw.tween_callback(func():
-		play_lines(_scene("drive"), func():
+		play_lines(lines, func():
 			_close_dialog()
 			busy = true
+			var by_car := false
+			for o in data["rooms"][dest]["objects"]:
+				if str(o["type"]) == "car":
+					by_car = true
 			var t2 := create_tween()
-			t2.tween_interval(1.0)
+			t2.tween_interval(1.0 if not lines.is_empty() else 1.6)
 			t2.tween_property(fade_rect, "color:a", 1.0, 0.8)
 			t2.tween_callback(func():
 				driving = false
 				drive_panel.visible = false
-				load_room("muze_onu", 0.0))
+				arriving = by_car
+				load_room(dest, spawn))
 			t2.tween_property(fade_rect, "color:a", 0.0, 0.8)
-			t2.tween_callback(_car_arrive)))
+			t2.tween_callback(func():
+				if by_car:
+					_car_arrive()
+				else:
+					busy = false
+					_room_event())))
 
 
 ## Arabanın üstüne iki dönen teker koyar (art/araba_wheel.png). road: yolculukta sürekli döner.
@@ -1649,7 +1668,228 @@ func _update_drive(delta: float) -> void:
 		(l["node"] as Control).position.x = -fmod(drive_offset * sp, float(l["wrap"]))
 
 
-## Müzenin önünde araba soldan gelip yanaşır; E/F ya da tıklama ile inilir.
+# ================================================================ koşullar ve gün geçişleri
+
+## "flag:x", "clue:x", "ded:x" koşullarının hepsi tutmalı; "a|b" ikisinden biri yeter.
+func _cond_ok(reqs: Array) -> bool:
+	for r in reqs:
+		var any := false
+		for part in str(r).split("|"):
+			var kv := part.split(":")
+			var k := kv[0]
+			var v := kv[1] if kv.size() > 1 else ""
+			if (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)):
+				any = true
+		if not any:
+			return false
+	return true
+
+
+## data "phases": şartlar tamamlanınca bir kez oynar (gece biter, arama izni gelir...).
+func _check_phases() -> bool:
+	if _no_player() or room_id == "sorgu":
+		return false
+	for ph in data.get("phases", []):
+		var f := str(ph["flag"])
+		if flags.has(f):
+			continue
+		var rooms: Array = ph.get("rooms", [])
+		if not rooms.is_empty() and not rooms.has(room_id):
+			continue
+		if not _cond_ok(ph.get("requires", [])):
+			continue
+		flags[f] = true
+		_run_phase(ph)
+		return true
+	return false
+
+
+func _run_phase(ph: Dictionary) -> void:
+	phase_running = true
+	play_lines(ph.get("lines", []), func():
+		_close_dialog()
+		var cards: Array = ph.get("cards", [])
+		var goto: Array = ph.get("goto", [])
+		if goto.is_empty():
+			phase_running = false
+			_refresh_visibility()
+			_refresh_npc_marks()
+			return
+		busy = true
+		var tw := create_tween()
+		tw.tween_property(fade_rect, "color:a", 1.0, 0.6)
+		tw.tween_callback(func():
+			fade_rect.color.a = 0.0
+			_play_cutscene(cards, func():
+				load_room(str(goto[0]), float(goto[1]))
+				var t2 := create_tween()
+				t2.tween_property(fade_rect, "color:a", 0.0, 0.8)
+				t2.tween_callback(func():
+					phase_running = false
+					play_lines(ph.get("after_lines", []), Callable())))))
+
+
+# ================================================================ şehir haritası
+
+func _map_pin_open(pin: Dictionary) -> bool:
+	return _cond_ok(pin.get("requires", []))
+
+
+## Arabaya binince (ya da içerideki "Araba" kapısından) açılır. İğneye tıkla: yol, varış. Geri: iptal.
+func _open_map(from_car: bool) -> void:
+	var m: Dictionary = data.get("map", {})
+	if m.is_empty():
+		if from_car:
+			_start_drive()
+		return
+	busy = true
+	map_from_car = from_car
+	_set_hud_visible(false)
+	if map_panel != null:
+		map_panel.queue_free()
+	map_panel = Control.new()
+	map_panel.size = Vector2(VIEW_W, VIEW_H)
+	map_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	ui_root.add_child(map_panel)
+	var bg := ColorRect.new()
+	bg.color = Color(0, 0, 0, 1)
+	bg.size = map_panel.size
+	map_panel.add_child(bg)
+	var tex := _art(str(m.get("art", "ui/harita")))
+	var k := 1.0
+	var off := Vector2.ZERO
+	if tex:
+		k = maxf(VIEW_W / float(tex.get_width()), VIEW_H / float(tex.get_height()))
+		off = (Vector2(VIEW_W, VIEW_H) - Vector2(tex.get_size()) * k) / 2.0
+		var img := TextureRect.new()
+		img.texture = tex
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.size = Vector2(tex.get_size()) * k
+		img.position = off
+		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		map_panel.add_child(img)
+	var title := Label.new()
+	title.text = "RAVENPORT"
+	title.position = Vector2(0, BAR_H + 4)
+	title.size = Vector2(VIEW_W, 16)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 13)
+	title.add_theme_color_override("font_color", C_YELLOW)
+	title.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	title.add_theme_constant_override("outline_size", 4)
+	map_panel.add_child(title)
+	for pin in m.get("pins", []):
+		if not _map_pin_open(pin):
+			continue
+		var here := str(pin["room"]) == room_id
+		var pos := off + Vector2(float(pin["mx"]), float(pin["my"])) * k
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.text = "◆ " + str(pin["name"]) + ("  (buradasın)" if here else "")
+		b.add_theme_font_size_override("font_size", 9)
+		var col := C_PALE if here else C_YELLOW
+		b.add_theme_color_override("font_color", col)
+		b.add_theme_color_override("font_hover_color", Color(1, 1, 1))
+		b.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+		b.add_theme_constant_override("outline_size", 4)
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color(0.1, 0.06, 0.03, 0.75)
+		st.border_color = col
+		st.set_border_width_all(1)
+		st.content_margin_left = 4
+		st.content_margin_right = 4
+		var sh := st.duplicate() as StyleBoxFlat
+		sh.bg_color = Color(0.35, 0.22, 0.08, 0.9)
+		b.add_theme_stylebox_override("normal", st)
+		b.add_theme_stylebox_override("hover", sh)
+		b.add_theme_stylebox_override("pressed", sh)
+		map_panel.add_child(b)
+		b.reset_size()
+		b.position = Vector2(clampf(pos.x - 6.0, 4.0, VIEW_W - b.size.x - 4.0), clampf(pos.y - b.size.y / 2.0, BAR_H + 22.0, VIEW_H - BAR_H - 40.0))
+		var hint := str(pin.get("hint", ""))
+		b.mouse_entered.connect(func():
+			map_hint.text = "Oscar: " + hint)
+		b.mouse_exited.connect(func():
+			map_hint.text = "Gideceğin yeri seç.")
+		if here:
+			b.pressed.connect(_close_map.bind(true))
+		else:
+			b.pressed.connect(_travel.bind(pin))
+			if not flags.has("visited:" + str(pin["room"])):
+				var bt := b.create_tween().set_loops()
+				bt.tween_property(b, "modulate:a", 0.45, 0.6).set_trans(Tween.TRANS_SINE)
+				bt.tween_property(b, "modulate:a", 1.0, 0.6).set_trans(Tween.TRANS_SINE)
+	map_hint = Label.new()
+	map_hint.text = "Gideceğin yeri seç."
+	map_hint.position = Vector2(20, VIEW_H - BAR_H - 34)
+	map_hint.size = Vector2(VIEW_W - 40, 28)
+	map_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	map_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	map_hint.add_theme_font_size_override("font_size", 10)
+	map_hint.add_theme_color_override("font_color", C_PALE)
+	map_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	map_hint.add_theme_constant_override("outline_size", 4)
+	map_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_panel.add_child(map_hint)
+	var back := _sol_button("Geri", Color(0.85, 0.74, 0.52))
+	back.position = Vector2(12, BAR_H + 4)
+	back.pressed.connect(_close_map.bind(true))
+	map_panel.add_child(back)
+	map_panel.modulate.a = 0.0
+	map_panel.create_tween().tween_property(map_panel, "modulate:a", 1.0, 0.3)
+	_sfx("book")
+
+
+## cancel: Geri. Arabadan açıldıysa Oscar ve Maya arabadan iner.
+func _close_map(cancel: bool) -> void:
+	if map_panel == null:
+		return
+	_sfx("click")
+	var panel := map_panel
+	map_panel = null
+	panel.queue_free()
+	_set_hud_visible(true)
+	if cancel:
+		if map_from_car:
+			_unboard_car()
+		else:
+			busy = false
+
+
+func _travel(pin: Dictionary) -> void:
+	var dest := str(pin["room"])
+	flags["visited:" + dest] = true
+	var from_car := map_from_car
+	_close_map(false)
+	if from_car:
+		_start_drive(dest, float(pin.get("x", 60)))
+		return
+	# içeriden: önce dışarı çıkıp arabaya binilmiş sayılır
+	_sfx("engine")
+	_start_drive(dest, float(pin.get("x", 60)))
+
+
+## Haritada Geri: arabadan inilir, kimse bir yere gitmez.
+func _unboard_car() -> void:
+	var car := _room_obj("car")
+	var cx := float(car["data"]["x"]) if not car.is_empty() else player.position.x
+	player.position.x = clampf(cx + 26.0, walk_min, walk_max)
+	player.visible = true
+	player.modulate.a = 0.0
+	_sfx("car_door")
+	var tw := create_tween()
+	tw.tween_property(player, "modulate:a", 1.0, 0.3)
+	tw.tween_callback(func():
+		if maya:
+			maya_x = clampf(cx + 4.0, walk_min, walk_max)
+			maya.visible = true
+			maya.modulate.a = 0.0
+			maya_follow()
+			maya.create_tween().tween_property(maya, "modulate:a", 1.0, 0.3)
+		busy = false)
+
+
+## Araba soldan gelip yanaşır; E/F ya da tıklama ile inilir.
 func _car_arrive() -> void:
 	busy = true
 	in_car = true
@@ -1676,6 +1916,7 @@ func _exit_car() -> void:
 	if not in_car or not car_parked or (car_tween and car_tween.is_running()):
 		return
 	in_car = false
+	arriving = false
 	flags["arrived"] = true
 	var car := _room_obj("car")
 	var cx := float(car["data"]["x"]) if not car.is_empty() else player.position.x
@@ -2172,11 +2413,13 @@ func _hover_text(o: Dictionary) -> String:
 		"npc":
 			return "Konuş: " + _npc_label(str(o["dialogue"]))
 		"door":
+			if bool(o.get("map", false)):
+				return "Arabaya dön (harita)"
 			return "Git: " + str(data["rooms"][o["to"]]["name"])
 		"look":
 			return "Bak: " + str(o.get("name", ""))
 		"car":
-			return "Arabaya bin" if room_id == "sokak" else "Araba"
+			return "Arabaya bin"
 	return ""
 
 
@@ -2193,6 +2436,8 @@ func _process(delta: float) -> void:
 	_type_step(delta)
 	_update_hover()
 	if busy or paused:
+		return
+	if not phase_running and not in_car and _check_phases():
 		return
 	var dir := 0.0
 	if Input.is_action_pressed("ui_left") or Input.is_key_pressed(_key("left")):
@@ -2462,6 +2707,10 @@ func _interact(o: Dictionary) -> void:
 			else:
 				give_clue(str(o["id"]), Callable())
 		"door":
+			if bool(o.get("map", false)):
+				_sfx("car_door")
+				_open_map(false)
+				return
 			var lock := str(o.get("lock_flag", o.get("requires_flag", "")))
 			if lock != "" and not flags.has(lock):
 				play_lines([["Oscar", str(o.get("locked_text", "Kilitli."))]], Callable())
@@ -2499,10 +2748,7 @@ func _interact(o: Dictionary) -> void:
 			else:
 				play_lines(_fill_lines(o.get("lines_after", o.get("lines", []))), _refresh_visibility)
 		"car":
-			if room_id == "sokak":
-				_board_car()
-			else:
-				play_lines([["Oscar", "Daha yeni geldik. Önce yakut."]], Callable())
+			_board_car()
 
 
 ## Metindeki {debt} yerine güncel borç yazılır.
@@ -2591,7 +2837,14 @@ func _add_link_hint(lines: Array) -> void:
 
 func _hint_text() -> String:
 	if room_id in ["oscar_ofis", "koridor", "fcd", "sokak"]:
+		if flags.has("gun2"):
+			return "Maya: Araba aşağıda. Bin, haritadan bir yer seç."
 		return "Maya: Araba binanın önünde. Asansörle in, çıkıştan dışarı."
+	for ph in data.get("phases", []):
+		if not flags.has(str(ph["flag"])) and ph.has("hint"):
+			if _cond_ok(ph.get("hint_if", [])):
+				return "Maya: " + str(ph["hint"])
+			break
 	var req: Array = data["final"]["required"]
 	var ready_list := _ready_pairs()
 	var pick: Dictionary = {}
@@ -3770,7 +4023,7 @@ func _win() -> void:
 	t += "Yersiz kanıt gösterme (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
 	t += "Yanlış suçlama (" + str(wrong_accuse) + "): -$" + str(cut_acc) + "\n"
 	t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
-	t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nVesper & Co. ... Bu isim Oscar'ın peşini bırakmayacak."
+	t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
 	_show_line("VAKA KAPANDI", t, false)
 	_add_choice("Müzede dolaş", func():
 		_close_dialog()
