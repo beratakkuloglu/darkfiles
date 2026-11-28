@@ -4505,7 +4505,7 @@ func _show_inspect_side() -> void:
 		b.text = "?"
 		b.custom_minimum_size = Vector2(18, 18)
 		b.size = Vector2(18, 18)
-		b.position = Vector2(float(sp["x"]), float(sp["y"])) * INSPECT_SIZE - Vector2(9, 9)
+		b.position = Vector2(float(sp.get("x", 0.5)), float(sp.get("y", 0.5))) * INSPECT_SIZE - Vector2(9, 9)
 		b.add_theme_font_size_override("font_size", 11)
 		b.pressed.connect(_on_inspect_spot.bind(key))
 		inspect_spots.add_child(b)
