@@ -13,7 +13,7 @@ const DEFAULT_FLOOR_Y := 168.0   # mekanda "floor_y" yoksa zemin çizgisi
 const SPEED := 70.0
 const INTERACT_RANGE := 22.0
 const BAR_H := 30.0
-const FEET_MARGIN := 4.0   # ayakların siyah bandın üstünde kalan boşluğu (dünya pikseli)
+const FEET_MARGIN := 8.0   # ayakların siyah bandın üstünde kalan boşluğu (dünya pikseli)
 const CARD_W := 46.0              # kanıt tahtası kart ölçüsü
 const CARD_H := 56.0              # alt/üst siyah bant yüksekliği (ekran birimi)
 const TYPE_SPEED := 55.0         # daktilo efekti, saniyede karakter
@@ -1022,7 +1022,7 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 		cut_panel.add_child(cut_text)
 		var hint := _make_rich(9, C_LIGHT)
 		_rich_set(hint, "{k:mouse_left} / {k:space} devam     {k:esc} atla", 13, HORIZONTAL_ALIGNMENT_RIGHT)
-		hint.position = Vector2(0, VIEW_H - 24)
+		hint.position = Vector2(0, VIEW_H - 48)
 		hint.size = Vector2(VIEW_W - 16, 18)
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(hint)
@@ -2120,9 +2120,11 @@ func load_room(id: String, spawn_x: float) -> void:
 	if bool(r.get("no_player", false)):
 		camera.position = Vector2(0, room_h / 2.0 - floor_y)
 	else:
-		camera.position = Vector2(0, -(VIEW_H / ZOOM / 2.0 - bar_w - FEET_MARGIN))
+		# Alt bant resmin altından başlar: ayağın altında resmin zemin şeridi tamamen görünür.
+		var view_bottom := maxf(room_h, floor_y + FEET_MARGIN) + bar_w
+		camera.position = Vector2(0, view_bottom - VIEW_H / ZOOM / 2.0 - floor_y)
 	camera.limit_right = int(room_w)
-	camera.limit_bottom = int(maxf(room_h, floor_y + bar_w + FEET_MARGIN))
+	camera.limit_bottom = int(maxf(room_h, floor_y + FEET_MARGIN) + bar_w)
 	camera.reset_smoothing()
 	eye_on = false
 	eye_uses = 3
@@ -2728,6 +2730,12 @@ func _interact(o: Dictionary) -> void:
 			var lock := str(o.get("lock_flag", o.get("requires_flag", "")))
 			if lock != "" and not flags.has(lock):
 				play_lines([["Oscar", str(o.get("locked_text", "Kilitli."))]], Callable())
+			elif o.has("scene") and not flags.has("scene_seen:" + str(o["scene"])):
+				# Kapıdan geçerken bir kez oynayan ara sahne (ör. asansör).
+				flags["scene_seen:" + str(o["scene"])] = true
+				var to_id := str(o["to"])
+				var to_x := float(o["spawn_x"])
+				_show_fullscreen(str(o.get("scene_art", "")), _scene(str(o["scene"])), func(): go_room(to_id, to_x))
 			else:
 				go_room(str(o["to"]), float(o["spawn_x"]))
 		"npc":

@@ -181,13 +181,13 @@
      "spawn_x": 290,
      "w": 24,
      "h": 52,
-     "y": 5
+     "y": 1
     },
     {
      "type": "clue",
      "id": "kilit",
      "x": 180,
-     "y": 37,
+     "y": 33,
      "w": 6,
      "h": 6
     },
@@ -195,7 +195,7 @@
      "type": "clue",
      "id": "taban",
      "x": 168,
-     "y": 31,
+     "y": 27,
      "w": 16,
      "h": 3,
      "hidden": true,
@@ -205,7 +205,7 @@
      "type": "clue",
      "id": "kupe",
      "x": 192,
-     "y": 5,
+     "y": 1,
      "w": 4,
      "h": 4
     },
@@ -213,7 +213,7 @@
      "type": "clue",
      "id": "sac",
      "x": 162,
-     "y": 43,
+     "y": 39,
      "w": 3,
      "h": 6
     },
@@ -234,7 +234,7 @@
      "spawn_x": 55,
      "w": 24,
      "h": 52,
-     "y": 5
+     "y": 1
     },
     {
      "type": "npc",
@@ -248,7 +248,7 @@
      "type": "look",
      "name": "Vitrin",
      "x": 180,
-     "y": 25,
+     "y": 21,
      "w": 30,
      "h": 30,
      "requires_flag": "vaka_kapandi",
@@ -268,7 +268,7 @@
      ]
     }
    ],
-   "floor_y": 188,
+   "floor_y": 184,
    "place": "Finch-Moore Museum",
    "walk": [
     10,
@@ -287,13 +287,13 @@
      "spawn_x": 295,
      "w": 30,
      "h": 68,
-     "y": 7
+     "y": 5
     },
     {
      "type": "clue",
      "id": "kamera",
      "x": 180,
-     "y": 41,
+     "y": 39,
      "w": 70,
      "h": 50
     },
@@ -301,7 +301,7 @@
      "type": "clue",
      "id": "kart",
      "x": 180,
-     "y": 34,
+     "y": 32,
      "w": 6,
      "h": 3
     },
@@ -309,7 +309,7 @@
      "type": "clue",
      "id": "fincan",
      "x": 196,
-     "y": 34,
+     "y": 32,
      "w": 6,
      "h": 6
     },
@@ -329,18 +329,18 @@
      "locked_text": "Kilitli. Anahtar Gus'ta. Önce onu biraz konuşturmam lazım.",
      "w": 30,
      "h": 68,
-     "y": 7
+     "y": 5
     },
     {
      "type": "clue",
      "id": "telefon",
      "x": 160,
-     "y": 34,
+     "y": 32,
      "w": 7,
      "h": 5
     }
    ],
-   "floor_y": 186,
+   "floor_y": 184,
    "place": "Finch-Moore Museum",
    "walk": [
     12,
@@ -789,7 +789,9 @@
      "w": 40,
      "h": 68,
      "label": "Elevator",
-     "y": 3
+     "y": 3,
+     "scene": "asansor",
+     "scene_art": "cutscene/asansor"
     }
    ],
    "walk": [
@@ -1234,7 +1236,7 @@
    "name": "Moreau Workshop",
    "place": "Ravenport",
    "width": 344,
-   "floor_y": 188,
+   "floor_y": 184,
    "bg": "#18110b",
    "walk": [
     14,
@@ -1248,7 +1250,7 @@
      "x": 22,
      "w": 26,
      "h": 46,
-     "y": 4,
+     "y": 0,
      "label": "Araba"
     },
     {
@@ -1261,7 +1263,7 @@
      "type": "look",
      "name": "Cam fırını",
      "x": 194,
-     "y": 4,
+     "y": 0,
      "w": 30,
      "h": 40,
      "lines": [
@@ -1277,7 +1279,7 @@
    "name": "Crane Insurance",
    "place": "Ravenport",
    "width": 344,
-   "floor_y": 188,
+   "floor_y": 184,
    "bg": "#1a130b",
    "walk": [
     14,
@@ -1291,7 +1293,7 @@
      "x": 31,
      "w": 24,
      "h": 44,
-     "y": 5,
+     "y": 1,
      "label": "Araba"
     },
     {
@@ -1304,7 +1306,7 @@
      "type": "look",
      "name": "Dosya dolapları",
      "x": 116,
-     "y": 5,
+     "y": 1,
      "w": 40,
      "h": 38,
      "lines": [
@@ -4202,6 +4204,56 @@
    [
     "Oscar",
     "Eskiden o alkışları ben toplardım."
+   ]
+  ],
+  "asansor": [
+   [
+    "Oscar",
+    "Bu asansör hep bu kadar yavaş mıydı?"
+   ],
+   [
+    "Maya",
+    "Her bindiğimizde soruyorsun."
+   ],
+   [
+    "Oscar",
+    "Saçını arabada toplamışsın. Kahve de yok. Seni de yataktan kaldırmışlar."
+   ],
+   [
+    "Maya",
+    "Herkesi kaldırdılar. Sen hariç. Sen zaten masanda uyuyordun."
+   ],
+   [
+    "Oscar",
+    "Gözlerimi dinlendiriyordum."
+   ],
+   [
+    "Maya",
+    "Horlayarak."
+   ],
+   [
+    "Maya",
+    "Bu arada Bayan Kowalski yine aradı. On iki bin dört yüz seksen dolar, Penn."
+   ],
+   [
+    "Oscar",
+    "Borcumu benden iyi biliyorsun."
+   ],
+   [
+    "Maya",
+    "...Dosyanda yazıyor."
+   ],
+   [
+    "Oscar",
+    "Benim dosyam mı var?"
+   ],
+   [
+    "Maya",
+    "Herkesin var. Geldik. Şef'in yanında az konuş."
+   ],
+   [
+    "Oscar",
+    "Az konuşurum. Sadece doğru yerde."
    ]
   ]
  },
