@@ -119,6 +119,12 @@ var drive_panel: Control
 var drive_layers: Array = []      # [{node, speed, wrap}]
 var drive_offset: float = 0.0
 var driving: bool = false
+var day_time: String = "gece"          # sabah / ogle / aksam / gece; yolculuklarda sırayla ilerler
+var day_time_fresh: bool = false       # faz yeni sabah başlattı: ilk yolculuk saati ilerletmesin
+var drive_sky_nodes: Array = []        # yolculuk gökyüzü katmanları (saate göre değişir)
+const DAY_ORDER := ["sabah", "ogle", "aksam", "gece"]
+const DAY_NAMES := {"sabah": "Sabah", "ogle": "Öğlen", "aksam": "Akşam", "gece": "Gece"}
+const DAY_TINT := {"sabah": Color(1.25, 1.12, 1.0), "ogle": Color(1.4, 1.35, 1.25), "aksam": Color(1.25, 0.9, 0.75), "gece": Color(1, 1, 1)}
 var car_tween: Tween
 var player_walking_script := false   # arabaya yürürken yürüme animasyonu
 const EYE_TIME := 8.0
@@ -247,6 +253,10 @@ func _ready() -> void:
 	_build_sfx()
 	load_room(str(data["start_room"]), float(data["start_x"]))
 	_build_menu()
+	if Engine.has_meta("open_cases"):
+		# Vaka bitti: oyun baştan yüklendi, doğrudan vaka seçim ekranı açılsın.
+		Engine.remove_meta("open_cases")
+		_open_case_select.call_deferred()
 
 
 # ================================================================ kurulum
@@ -1245,8 +1255,24 @@ func _room_setup(id: String, spawn_x: float) -> void:
 					maya.visible = false
 		"sorgu":
 			if summoned != "":
-				_spawn_object({"type": "npc", "dialogue": summoned, "art": _npc_art(summoned), "x": 214}, _art("rooms/sorgu") != null)
-				player.position.x = 132.0
+				# Oscar ve şüpheli masada oturur (çizim varsa), Maya ayakta bekler.
+				var rr: Dictionary = data["rooms"]["sorgu"]
+				var sart := _npc_art(summoned)
+				var sit_art := sart + "_sit"
+				var npc_o := {"type": "npc", "dialogue": summoned, "art": sart, "x": float(rr.get("suspect_x", 214))}
+				if _art(sit_art) != null:
+					npc_o["art"] = sit_art
+					npc_o["idle"] = sit_art
+					npc_o["x"] = float(rr.get("suspect_sit_x", 198))
+				_spawn_object(npc_o, _art("rooms/sorgu") != null)
+				var osit := _art("oscar_sit_sorgu")
+				if osit != null:
+					player_pose = osit
+					player.position.x = float(rr.get("oscar_sit_x", 146))
+					player_sprite.position.y = -player_sprite.size.y + float(rr.get("sit_dy", 0.0))
+				else:
+					player.position.x = 132.0
+				_face(1.0)
 				if maya:
 					maya_x = 96.0
 				_refresh_npc_marks()
@@ -1419,6 +1445,7 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.5)
 	tw.tween_callback(func():
+		_advance_day_time()
 		drive_panel.visible = true
 		drive_street.visible = true
 		drive_road.visible = false
@@ -1570,7 +1597,7 @@ func _build_drive() -> void:
 		_drive_bg(drive_street, st, false)
 	elif sky_t and road_t:
 		# Ayrı sokak çizimi yoksa gökyüzü + yol katmanı durağan olarak kullanılır.
-		_drive_bg(drive_street, sky_t, false)
+		drive_sky_nodes.append(_drive_bg(drive_street, sky_t, false))
 		_drive_bg(drive_street, road_t, false)
 	else:
 		_build_drive_placeholder(drive_street, false)
@@ -1588,6 +1615,8 @@ func _build_drive() -> void:
 		any_layer = true
 		var sp := float(layer[1])
 		var trx := _drive_bg(drive_road, tex, sp > 0.0)
+		if str(layer[0]) == "drive/sky":
+			drive_sky_nodes.append(trx)
 		if sp > 0.0:
 			drive_layers.append({"node": trx, "speed": sp, "wrap": tex.get_width() * ZOOM})
 	if not any_layer:
@@ -1679,6 +1708,27 @@ func _cond_ok(reqs: Array) -> bool:
 
 
 ## data "phases": şartlar tamamlanınca bir kez oynar (gece biter, arama izni gelir...).
+## Her yolculukta günün saati bir adım ilerler (ikinci günden itibaren).
+## Gökyüzü: art/drive/sky_<saat>.png varsa o, yoksa gece çizimi saate göre renklenir.
+func _advance_day_time() -> void:
+	if flags.has("gun2"):
+		if day_time_fresh:
+			day_time_fresh = false
+		else:
+			day_time = DAY_ORDER[(DAY_ORDER.find(day_time) + 1) % DAY_ORDER.size()]
+	var sky := _art("drive/sky_" + day_time)
+	if sky == null:
+		sky = _art("drive/sky")
+	for n in drive_sky_nodes:
+		if is_instance_valid(n):
+			(n as TextureRect).texture = sky
+	var tint: Color = DAY_TINT[day_time] if _art("drive/sky_" + day_time) == null else Color(1, 1, 1)
+	if drive_panel:
+		drive_panel.modulate = tint
+	if flags.has("gun2"):
+		show_msg(str(DAY_NAMES[day_time]))
+
+
 func _check_phases() -> bool:
 	if _no_player() or room_id == "sorgu":
 		return false
@@ -1692,6 +1742,9 @@ func _check_phases() -> bool:
 		if not _cond_ok(ph.get("requires", [])):
 			continue
 		flags[f] = true
+		if ph.has("day_time"):
+			day_time = str(ph["day_time"])
+			day_time_fresh = true
 		_run_phase(ph)
 		return true
 	return false
@@ -2748,6 +2801,9 @@ func _interact(o: Dictionary) -> void:
 			if bool(o.get("wall", false)):
 				_open_vesper_wall()
 				return
+			if bool(o.get("final_reveal", false)):
+				_open_final_chest(o)
+				return
 			if o.has("fullscreen"):
 				var again: bool = looked.has(_look_key(o))
 				looked[_look_key(o)] = true
@@ -3290,6 +3346,8 @@ func _fill_notebook(info: String) -> void:
 		var rel: Array = ids.filter(func(i): return shows.has(i))
 		var rest: Array = ids.filter(func(i): return not shows.has(i))
 		ids = rel + rest
+	else:
+		ids = _board_order(ids)
 	for id in ids:
 		_add_board_card(str(id), shows.has(id))
 	board_content.custom_minimum_size = notebook_list.get_combined_minimum_size() + Vector2(12, 12)
@@ -3424,6 +3482,32 @@ func _add_board_card(id: String, relevant: bool) -> void:
 		gt.tween_property(b, "modulate", Color(1.3, 1.2, 0.85), 0.5)
 		gt.tween_property(b, "modulate", Color(1, 1, 1), 0.5)
 	board_cards[id] = b
+
+
+## Bağlanmış kanıtlar tahtada yan yana dursun: her bulunan sonucun iki kanıtı ardışık dizilir.
+func _board_order(ids: Array) -> Array:
+	var out: Array = []
+	for d in data["deductions"]:
+		if not deductions.has(d["id"]):
+			continue
+		var p: Array = d["pair"]
+		var a: String = str(p[0])
+		var b: String = str(p[1])
+		if not ids.has(a) or not ids.has(b):
+			continue
+		var ia := out.find(a)
+		var ib := out.find(b)
+		if ia == -1 and ib == -1:
+			out.append(a)
+			out.append(b)
+		elif ia != -1 and ib == -1:
+			out.insert(ia + 1, b)
+		elif ib != -1 and ia == -1:
+			out.insert(ib, a)
+	for i in ids:
+		if not out.has(i):
+			out.append(i)
+	return out
 
 
 ## Bulunan her sonuç için iki kanıtın raptiyeleri arasına kırmızı ip.
@@ -3597,7 +3681,12 @@ func _accuse(id: String) -> void:
 	if id == str(fin["culprit"]):
 		play_lines(fin["lines"], func():
 			_close_dialog()
-			if fin.has("reveal_item"):
+			if fin.has("reveal_item") and fin.has("chest_room"):
+				# Sandığı oyuncu kendisi açsın: bodruma gidilir, sandık parlar.
+				flags["sandik_bekliyor"] = true
+				summoned = ""
+				go_room(str(fin["chest_room"]), float(fin.get("chest_spawn_x", 120)))
+			elif fin.has("reveal_item"):
 				open_inspect(str(fin["reveal_item"]), func(): play_lines(_reveal_lines(), _epilogue))
 			else:
 				_epilogue())
@@ -3618,6 +3707,17 @@ func _accuse(id: String) -> void:
 			tw.tween_callback(func():
 				fade_rect.color.a = 0.0
 				_play_cutscene(cards, func(): go_room(return_room, return_x))))
+
+
+## Final: bodrumdaki sandık açılır, yakut incelenir, kapanış satırları ve epilog.
+func _open_final_chest(o: Dictionary) -> void:
+	var fin: Dictionary = data["final"]
+	flags.erase("sandik_bekliyor")
+	_sfx(str(o.get("sfx", "trunk_open")))
+	play_lines(_fill_lines(o.get("lines", [])), func():
+		_close_dialog()
+		_refresh_visibility()
+		open_inspect(str(fin["reveal_item"]), func(): play_lines(_reveal_lines(), _epilogue)))
 
 
 ## reveal_lines; Vesper ipuçlarının hepsi bulunduysa sona Oscar'ın satırı eklenir.
@@ -4062,8 +4162,9 @@ func _win() -> void:
 		_close_dialog()
 		summoned = ""
 		go_room("salon", 140.0))
-	_add_choice("Baştan oyna", func(): get_tree().reload_current_scene())
-	_add_choice("Çıkış", func(): get_tree().quit())
+	_add_choice("Vaka seçimine dön", func():
+		Engine.set_meta("open_cases", true)
+		get_tree().reload_current_scene())
 	_layout_dialog()
 
 

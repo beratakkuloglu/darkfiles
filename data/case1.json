@@ -486,6 +486,27 @@
      "w": 12,
      "h": 8,
      "requires_flag": "rosa_cop"
+    },
+    {
+     "type": "look",
+     "name": "Pirinç kilitli sandık",
+     "x": 186,
+     "y": 7,
+     "w": 16,
+     "h": 17,
+     "requires_flag": "sandik_bekliyor",
+     "final_reveal": true,
+     "sfx": "trunk_open",
+     "lines": [
+      [
+       "",
+       "Küçük pirinç anahtar kilide tam oturuyor. Klik."
+      ],
+      [
+       "Oscar",
+       "Bayanlar baylar... Kızıl Göz."
+      ]
+     ]
     }
    ],
    "floor_y": 180,
@@ -1322,7 +1343,7 @@
    "name": "Pier 14",
    "place": "Ravenport Docks",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 166,
    "bg": "#0e0d12",
    "rain": true,
    "walk": [
@@ -1347,14 +1368,14 @@
      "x": 16,
      "w": 24,
      "h": 50,
-     "y": 0,
+     "y": -6,
      "label": "Araba"
     },
     {
      "type": "look",
      "name": "Depo kapısı",
      "x": 110,
-     "y": 0,
+     "y": -6,
      "w": 76,
      "h": 78,
      "lines": [
@@ -1368,7 +1389,7 @@
      "type": "look",
      "name": "Liman defteri",
      "x": 238,
-     "y": 2,
+     "y": -4,
      "w": 16,
      "h": 34,
      "set_flag": "iskele_kaydi",
@@ -3695,8 +3716,12 @@
     "Gerçi iki gündür avukat istiyordunuz. Sonunda bir tane kazandınız."
    ],
    [
-    "",
-    "Bir saat sonra, bodrumdaki sandık açılır. İçinde kadife bir kese var."
+    "Maya",
+    "Sandık hâlâ bodrumda. Anahtar bizde."
+   ],
+   [
+    "Oscar",
+    "O zaman açılışı ben yapayım. Perdeyi kimseye bırakmam."
    ]
   ],
   "wrong": {
@@ -4129,7 +4154,9 @@
      "Perde açılıyor."
     ]
    ]
-  }
+  },
+  "chest_room": "depo",
+  "chest_spawn_x": 60
  },
  "speakers": {
   "Oscar": "oscar",
@@ -4892,7 +4919,8 @@
      "Arabaya binince harita açılır. Yeni yerler sarı iğneyle görünür, gitmediklerin yanıp söner."
     ]
    ],
-   "hint": "Bu gece herkesi dinle: Gus, Rosa, Felix, Vivian, Toby, Edith ve kapıdaki Leo. Güvenlik odasında kamera, kart kaydı, fincan ve telefon defteri var."
+   "hint": "Bu gece herkesi dinle: Gus, Rosa, Felix, Vivian, Toby, Edith ve kapıdaki Leo. Güvenlik odasında kamera, kart kaydı, fincan ve telefon defteri var.",
+   "day_time": "sabah"
   },
   {
    "flag": "arama_izni",
