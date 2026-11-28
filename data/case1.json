@@ -544,7 +544,7 @@
    "name": "Oscar's Room",
    "place": "FCD · Ravenport",
    "width": 344,
-   "floor_y": 185,
+   "floor_y": 182,
    "bg": "#241a12",
    "door_x": 280,
    "objects": [
@@ -556,13 +556,13 @@
      "w": 36,
      "h": 68,
      "label": "Hallway",
-     "y": 7
+     "y": 4
     },
     {
      "type": "look",
      "name": "Eski afiş",
      "x": 173,
-     "y": 50,
+     "y": 47,
      "w": 28,
      "h": 38,
      "lines": [
@@ -580,7 +580,7 @@
      "type": "look",
      "name": "Gazete kupürü",
      "x": 213,
-     "y": 43,
+     "y": 40,
      "w": 10,
      "h": 12,
      "lines": [
@@ -602,7 +602,7 @@
      "type": "look",
      "name": "Mektup",
      "x": 102,
-     "y": 7,
+     "y": 4,
      "w": 12,
      "h": 12,
      "lines": [
@@ -620,7 +620,7 @@
      "type": "look",
      "name": "Kahve fincanı",
      "x": 207,
-     "y": 28,
+     "y": 25,
      "w": 6,
      "h": 6,
      "lines": [
@@ -634,7 +634,7 @@
      "type": "look",
      "name": "Masadaki kağıtlar",
      "x": 178,
-     "y": 25,
+     "y": 22,
      "w": 16,
      "h": 10,
      "lines": [
@@ -652,7 +652,7 @@
      "type": "look",
      "name": "Sihirbaz şapkası",
      "x": 40,
-     "y": 50,
+     "y": 47,
      "w": 10,
      "h": 8,
      "lines": [
@@ -666,7 +666,7 @@
      "type": "look",
      "name": "Borç defteri",
      "x": 80,
-     "y": 50,
+     "y": 47,
      "w": 14,
      "h": 6,
      "lines": [
@@ -684,7 +684,7 @@
      "type": "look",
      "name": "Pencere",
      "x": 120,
-     "y": 37,
+     "y": 34,
      "w": 40,
      "h": 52,
      "fullscreen": "cutscene/pencere",
@@ -717,7 +717,7 @@
      "type": "look",
      "name": "Boş pano",
      "x": 226,
-     "y": 45,
+     "y": 42,
      "w": 18,
      "h": 30,
      "lines": [

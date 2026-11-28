@@ -66,6 +66,7 @@ var map_panel: Control          # şehir haritası
 var map_hint: Label
 var map_from_car: bool = false
 var phase_running: bool = false
+var window_fitted: bool = false
 var tik_tween: Tween            # yalan tiki (portrede)
 var lie_eye: TextureRect        # tikin üstünde yanıp sönen göz
 var sol_panel: Control          # final çözüm sayfası
@@ -511,7 +512,7 @@ func _build_ui() -> void:
 	_update_debt()
 
 	notebook_button = _hud_button("ui/icon_notebook", "Defter", _key_name("notebook"))
-	notebook_button.position = Vector2(VIEW_W - 100, VIEW_H - BAR_H + 2)
+	notebook_button.position = Vector2(VIEW_W - 100, 2)
 	notebook_button.pressed.connect(func(): open_notebook(""))
 	ui_root.add_child(notebook_button)
 
@@ -523,14 +524,14 @@ func _build_ui() -> void:
 	eye_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_root.add_child(eye_bar)
 	eye_button = _hud_button("ui/icon_eye", "Göz", _key_name("eye"))
-	eye_button.position = Vector2(VIEW_W - 64, VIEW_H - BAR_H + 2)
+	eye_button.position = Vector2(VIEW_W - 64, 2)
 	eye_button.pressed.connect(toggle_eye)
 	ui_root.add_child(eye_button)
 	_update_eye_button()
 
 	accuse_hud = Button.new()
 	accuse_hud.text = "SUÇLA"
-	accuse_hud.position = Vector2(VIEW_W / 2.0 - 30, VIEW_H - BAR_H + 2)
+	accuse_hud.position = Vector2(VIEW_W / 2.0 - 30, 2)
 	accuse_hud.add_theme_color_override("font_color", C_YELLOW)
 	accuse_hud.visible = false
 	accuse_hud.pressed.connect(func():
@@ -745,7 +746,7 @@ func _build_ui() -> void:
 	menu_button = _hud_button("", "", "")
 	menu_button.custom_minimum_size = Vector2(20, BAR_H - 4)
 	menu_button.size = Vector2(20, BAR_H - 4)
-	menu_button.position = Vector2(8, VIEW_H - BAR_H + 2)
+	menu_button.position = Vector2(8, 2)
 	menu_button.tooltip_text = "Menü (Esc)"
 	for i in 3:
 		var ln := ColorRect.new()
@@ -1060,14 +1061,14 @@ func _show_cut_card() -> void:
 			var at := _art(str(a[0]))
 			if at == null:
 				continue
-			var tr := TextureRect.new()
-			tr.texture = at
-			tr.size = at.get_size()
-			tr.scale = Vector2(k, k) * float(a[4] if a.size() > 4 else 1.0)
-			tr.position = off + Vector2(float(a[1]) * k - at.get_width() * tr.scale.x / 2.0, float(a[2]) * k - at.get_height() * tr.scale.y)
-			tr.flip_h = a.size() > 3 and bool(a[3])
-			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			cut_actors.add_child(tr)
+			var trx := TextureRect.new()
+			trx.texture = at
+			trx.size = at.get_size()
+			trx.scale = Vector2(k, k) * float(a[4] if a.size() > 4 else 1.0)
+			trx.position = off + Vector2(float(a[1]) * k - at.get_width() * trx.scale.x / 2.0, float(a[2]) * k - at.get_height() * trx.scale.y)
+			trx.flip_h = a.size() > 3 and bool(a[3])
+			trx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cut_actors.add_child(trx)
 	cut_actors.modulate.a = 0.0
 	if c.has("sfx"):
 		_sfx(str(c["sfx"]))
@@ -1530,20 +1531,20 @@ func _make_drive_car(parent: Control, x: float) -> Control:
 
 ## 344x192 çizimi 2x büyütüp ekrana ortalar.
 func _drive_bg(parent: Control, tex: Texture2D, tile: bool) -> TextureRect:
-	var tr := TextureRect.new()
-	tr.texture = tex
-	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var trx := TextureRect.new()
+	trx.texture = tex
+	trx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if tile:
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_TILE
-		tr.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-		tr.size = Vector2(VIEW_W / ZOOM + tex.get_width() * 2.0, tex.get_height())
+		trx.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		trx.stretch_mode = TextureRect.STRETCH_TILE
+		trx.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		trx.size = Vector2(VIEW_W / ZOOM + tex.get_width() * 2.0, tex.get_height())
 	else:
-		tr.size = tex.get_size()
-	tr.scale = Vector2(ZOOM, ZOOM)
-	tr.position = Vector2(-(tex.get_width() * ZOOM - VIEW_W) / 2.0 if not tile else 0.0, -(tex.get_height() * ZOOM - VIEW_H) / 2.0)
-	parent.add_child(tr)
-	return tr
+		trx.size = tex.get_size()
+	trx.scale = Vector2(ZOOM, ZOOM)
+	trx.position = Vector2(-(tex.get_width() * ZOOM - VIEW_W) / 2.0 if not tile else 0.0, -(tex.get_height() * ZOOM - VIEW_H) / 2.0)
+	parent.add_child(trx)
+	return trx
 
 
 ## Çizimler: art/drive/street.png (sokak, 344x192), art/drive/sky.png (gökyüzü, sabit),
@@ -1586,9 +1587,9 @@ func _build_drive() -> void:
 			continue
 		any_layer = true
 		var sp := float(layer[1])
-		var tr := _drive_bg(drive_road, tex, sp > 0.0)
+		var trx := _drive_bg(drive_road, tex, sp > 0.0)
 		if sp > 0.0:
-			drive_layers.append({"node": tr, "speed": sp, "wrap": tex.get_width() * ZOOM})
+			drive_layers.append({"node": trx, "speed": sp, "wrap": tex.get_width() * ZOOM})
 	if not any_layer:
 		_build_drive_placeholder(drive_road, true)
 	var car := _make_drive_car(drive_road, VIEW_W / 2.0 - _car_w() / 2.0)
@@ -1800,9 +1801,11 @@ func _open_map(from_car: bool) -> void:
 		b.position = Vector2(clampf(pos.x - 6.0, 4.0, VIEW_W - b.size.x - 4.0), clampf(pos.y - b.size.y / 2.0, BAR_H + 22.0, VIEW_H - BAR_H - 40.0))
 		var hint := str(pin.get("hint", ""))
 		b.mouse_entered.connect(func():
-			map_hint.text = "Oscar: " + hint)
+			if is_instance_valid(map_hint):
+				map_hint.text = "Oscar: " + hint)
 		b.mouse_exited.connect(func():
-			map_hint.text = "Gideceğin yeri seç.")
+			if is_instance_valid(map_hint):
+				map_hint.text = "Gideceğin yeri seç.")
 		if here:
 			b.pressed.connect(_close_map.bind(true))
 		else:
@@ -1839,6 +1842,8 @@ func _close_map(cancel: bool) -> void:
 	_sfx("click")
 	var panel := map_panel
 	map_panel = null
+	map_hint = null
+	panel.visible = false
 	panel.queue_free()
 	_set_hud_visible(true)
 	if cancel:
@@ -3143,7 +3148,7 @@ func _play_tik(tik_key: String) -> void:
 		return
 	var p: Dictionary = big_portraits["right"]
 	var fw := 32
-	var n := maxi(1, tex.get_width() / fw)
+	var n := maxi(1, floori(tex.get_width() / float(fw)))
 	if tik_tween:
 		tik_tween.kill()
 	tik_tween = create_tween()
@@ -3306,13 +3311,13 @@ func _fill_notebook(info: String) -> void:
 	for i in req.size():
 		var on := i < done
 		if tick_tex:
-			var tr := TextureRect.new()
-			tr.texture = tick_tex
-			tr.custom_minimum_size = Vector2(14, 14)
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			tr.modulate = Color(1, 1, 1) if on else Color(0.25, 0.2, 0.15, 0.45)
-			tick_row.add_child(tr)
+			var trx := TextureRect.new()
+			trx.texture = tick_tex
+			trx.custom_minimum_size = Vector2(14, 14)
+			trx.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			trx.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			trx.modulate = Color(1, 1, 1) if on else Color(0.25, 0.2, 0.15, 0.45)
+			tick_row.add_child(trx)
 		else:
 			var box := ColorRect.new()
 			box.custom_minimum_size = Vector2(10, 10)
@@ -4350,17 +4355,21 @@ func _apply_settings() -> void:
 		DisplayServer.window_set_mode(want)
 		if want == DisplayServer.WINDOW_MODE_WINDOWED:
 			_fit_window()
+	elif want == DisplayServer.WINDOW_MODE_WINDOWED and not window_fitted:
+		_fit_window()
+	window_fitted = true
 
 
-## Pencere modunda ekranın kullanılabilir alanına sığan en büyük tam katı (640x360 x N) seç, ortala.
-## Böylece görev çubuğu alttaki bandı ve HUD'u örtmez.
+## Pencere modunda ekrana sığan en büyük tam kat (1080p ekranda 1920x1080), sol üstten başlar.
+## HUD üst bantta olduğu için görev çubuğu en fazla alt bandı örter.
 func _fit_window() -> void:
 	var scr := DisplayServer.window_get_current_screen()
-	var area := DisplayServer.screen_get_usable_rect(scr)
-	var n := maxi(1, mini(int((area.size.x - 16) / VIEW_W), int((area.size.y - 48) / VIEW_H)))
+	var full := DisplayServer.screen_get_size(scr)
+	var n := maxi(1, mini(floori(full.x / VIEW_W), floori(full.y / VIEW_H)))
 	var sz := Vector2i(int(VIEW_W) * n, int(VIEW_H) * n)
 	DisplayServer.window_set_size(sz)
-	DisplayServer.window_set_position(area.position + (area.size - sz) / 2)
+	var pos := DisplayServer.screen_get_position(scr) + Vector2i(int((full.x - sz.x) / 2.0), int((full.y - sz.y) / 2.0))
+	DisplayServer.window_set_position(pos)
 
 
 # ================================================================ eşya inceleme
@@ -5044,8 +5053,8 @@ func _keycap_name(code: int) -> String:
 	return OS.get_keycode_string(code).to_lower()
 
 
-func _keycap_tex(name: String) -> Texture2D:
-	var t := _art("ui/keys/" + name)
+func _keycap_tex(key_id: String) -> Texture2D:
+	var t := _art("ui/keys/" + key_id)
 	if t == null:
 		t = _art("ui/keys/key")
 	return t
@@ -5094,10 +5103,10 @@ func _make_rich(font_size: int, col: Color) -> RichTextLabel:
 	return r
 
 
-func _keycap_button(b: Button, name: String) -> void:
-	b.icon = _keycap_tex(name)
+func _keycap_button(b: Button, key_id: String) -> void:
+	b.icon = _keycap_tex(key_id)
 	b.expand_icon = false
-	b.add_theme_constant_override("icon_max_width", 34 if name == "space" else 18)
+	b.add_theme_constant_override("icon_max_width", 34 if key_id == "space" else 18)
 
 
 func _key_name(action: String) -> String:
