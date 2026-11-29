@@ -5,71 +5,71 @@
  "cutscene": [
   {
    "style": "note",
-   "text": "Sorduğun her soru, gösterdiğin her kanıt, suçladığın her kişi... Hepsi hikayeyi değiştirir."
+   "text": "Hangi soruyu sorduğun, kime ne gösterdiğin, kimi suçladığın... Hepsi hikayeyi değiştirir."
   },
   {
    "art": "drive/sky",
-   "text": "Ravenport, 2003. Yağmur yağıyor. Burada hep yağar zaten."
+   "text": "Ravenport, 2003. Yağmur yağıyor. Burada zaten hep yağar."
   },
   {
    "art": "cutscene/sahne_parlak",
-   "text": "Beş yıl önce bu şehir adımı haykırıyordu. Büyük Valentino. Evet, ben."
+   "text": "Beş yıl önce bütün şehir adımı bağırıyordu. Büyük Valentino. Evet, o benim."
   },
   {
    "art": "cutscene/sahne",
-   "text": "Sonra son numaramda bir şeyler ters gitti. O geceden sonra kimse bilet almadı."
+   "text": "Sonra son numaramda bir şey ters gitti. O geceden sonra kimse bilet almadı."
   },
   {
-   "text": "Şimdi 12.480 dolar borcum ve bir ev sahibim var. İkisi de pek sabırlı sayılmaz."
+   "text": "Şimdi 12.480 dolar borcum var, bir de ev sahibim. İkisinin de sabrı tükenmek üzere."
   },
   {
-   "text": "Bir konuda hâlâ iyiyim: seyircinin ellerini okurum. FCD beni bu yüzden tuttu. Bir haftadır oradayım ve henüz hiçbir şey çözmedim."
+   "text": "Hâlâ iyi olduğum tek şey insanların ellerini okumak. FCD beni bu yüzden aldı. Bir haftadır oradayım, daha hiçbir şey çözemedim."
   },
   {
    "art": "rooms/muze_onu",
-   "text": "O gece büroda soğumuş kahvemi içiyordum. Şehrin öbür ucunda ise bir yakut, kilitli bir vitrinden sırra kadem basmıştı."
+   "text": "O gece büroda buz gibi olmuş kahvemi içiyordum. Şehrin öbür ucunda da bir yakut, kilitli vitrinden buhar olup uçmuştu."
   }
  ],
  "wrong_quips": [
   [
    "Maya",
-   "Penn, bunun konuyla ne alakası var Allah aşkına?"
+   "Penn, bunun konuyla ne alakası var allah aşkına?"
   ],
   [
    "Maya",
-   "Çok etkileyici. Hiçbir şey kanıtlamadın ama."
+   "Çok güzel. Ama hiçbir şey kanıtlamadın."
   ],
   [
    "Maya",
-   "Bunu gösterince kendini zeki mi hissettin?"
+   "Bunu gösterince kendini akıllı mı hissettin?"
   ],
   [
    "Maya",
-   "Devam et, biraz daha rezil et beni."
+   "Devam et, beni biraz daha rezil et."
   ],
   [
    "Oscar",
-   "...Bunu neden gösterdim, ben de bilmiyorum."
+   "...Bunu niye gösterdim, ben de bilmiyorum."
   ],
   [
    "Maya",
-   "Önce düşün, sonra göster. Bu sırayla."
+   "Önce düşün, sonra göster. Sırası bu."
   ],
   [
    "Oscar",
-   "Seyirci alkışlamadı. Yanlış numara."
+   "Kimse alkışlamadı. Yanlış numara."
   ],
   [
    "Maya",
-   "Alakasız bir şeyi bu kadar ciddi bir yüzle gösterebilen tek kişi sensin."
+   "Alakasız bir şeyi bu kadar ciddi suratla gösteren bir sen varsın."
   ],
   [
    "Oscar",
-   "Hıh. Yüzünde tek kas kıpırdamadı. Demek alakası yok."
+   "Hıh. Yüzünde tek kas oynamadı. Demek alakası yok."
   ],
   [
    "Maya",
-   "Şef bunu duysa maaşından keserdi. Açıkçası haklı da olurdu."
+   "Şef duysa maaşından keserdi. Haksız da sayılmazdı hani."
   ]
  ],
  "link_fail_quips": [
@@ -115,15 +115,15 @@
    "enter_lines": [
     [
      "Maya",
-     "Bekçi, eksper, kuyumcu ve müdürün yeğeni. Müdür hariç kimse çıkmamış."
+     "Bekçi, eksper, kuyumcu, bir de müdürün yeğeni. Müdür dışında kimse çıkmamış."
     ],
     [
      "Oscar",
-     "Sorgu nasıl yapılıyor? Lambayı yüzlerine mi tutuyoruz?"
+     "Sorgu nasıl oluyor? Lambayı suratlarına mı tutuyoruz?"
     ],
     [
      "Maya",
-     "Konuşuyoruz, Penn. Ben sorarım, sen ellerine bak."
+     "Konuşuyoruz, Penn. Ben sorarım, sen ellerine bakarsın."
     ],
     [
      "",
@@ -198,7 +198,7 @@
      "lines": [
       [
        "Oscar",
-       "Yerinde, parlıyor. Vitrini de bu sefer düzgün bir camcıya yaptırsınlar."
+       "Yerinde, parıl parıl. Bu sefer vitrini düzgün bir camcıya yaptırsınlar bari."
       ]
      ]
     },
@@ -312,7 +312,7 @@
       ],
       [
        "Oscar",
-       "Kilidi açabilirim. Sanırım. Bir kere bir kelepçeden çıkmıştım."
+       "Kilidi açabilirim. Galiba. Bir keresinde kelepçeden çıkmıştım."
       ],
       [
        "Maya",
@@ -338,11 +338,11 @@
      "lines": [
       [
        "Oscar",
-       "Bütün salonun ışığı bu panelden yanıp sönüyor. Müdürün ofisinde."
+       "Salonun bütün ışıkları bu panelden açılıp kapanıyor. Hem de müdürün odasında."
       ],
       [
        "Maya",
-       "Yani ışığı söndürmek için buraya girmek gerekiyor."
+       "Yani ışığı söndüren bu odaya girmiş."
       ]
      ]
     }
@@ -392,31 +392,31 @@
       ],
       [
        "Maya",
-       "Toby. Sandık için izin var. Amcan da arabamın arka koltuğunda."
+       "Toby. Sandığı açma iznimiz var. Amcan da şu an benim arabamın arka koltuğunda."
       ],
       [
        "Toby",
-       "...Ama yine de söyledi."
+       "...Ama yine de dedi."
       ],
       [
        "Oscar",
-       "Söz veriyorum, sandığa dokunmayacağım. Sadece anahtar dokunacak."
+       "Söz, sandığa dokunmayacağım. Sadece anahtar dokunacak."
       ],
       [
        "Toby",
-       "Bu... teknik olarak doğru. Peki."
+       "Bu... aslında doğru. Peki."
       ],
       [
        "",
-       "Küçük pirinç anahtar kilide tam oturuyor. Klik."
+       "Küçük pirinç anahtar kilide cuk diye oturuyor. Klik."
       ],
       [
        "Oscar",
-       "Bayanlar baylar... Kızıl Göz."
+       "Hanımlar beyler... Kızıl Göz."
       ],
       [
        "Toby",
-       "Amcam bunu bilseydi çok kızardı. Gerçi... biliyormuş zaten."
+       "Amcam bunu bilse çok kızardı. Gerçi... biliyormuş zaten."
       ]
      ]
     },
@@ -451,7 +451,7 @@
      "lines": [
       [
        "Maya",
-       "Pirinç kilitli. İzinsiz açmıyoruz, Penn."
+       "Kilidi pirinç. İzin olmadan açmıyoruz, Penn."
       ],
       [
        "Oscar",
@@ -459,7 +459,7 @@
       ],
       [
        "Maya",
-       "Bilmek yetmez. Kanıtlamak lazım."
+       "Bilmek yetmez. Kanıtlayacağız."
       ]
      ]
     }
@@ -544,11 +544,11 @@
      "lines": [
       [
        "Oscar",
-       "Gloriana Tiyatrosu, 1998. Biletler üç dakikada tükenmişti."
+       "Gloriana Tiyatrosu, 1998. Biletler üç dakikada bitmişti."
       ],
       [
        "Oscar",
-       "Şimdiyse bu odanın kirasını zar zor ödüyorum."
+       "Şimdi bu odanın kirasını bile zor ödüyorum."
       ]
      ]
     },
@@ -566,11 +566,11 @@
       ],
       [
        "",
-       "Kenarında Oscar'ın el yazısı: 'Kaza değildi.'"
+       "Kenarına Oscar el yazısıyla not düşmüş: 'Kaza değildi.'"
       ],
       [
        "Oscar",
-       "Beş yıldır kimse inanmadı. Kanıtlayana kadar da inanmayacaklar."
+       "Beş yıldır kimse inanmadı. Kanıtlamadan da inanmayacaklar."
       ]
      ]
     },
@@ -584,7 +584,7 @@
      "lines": [
       [
        "",
-       "Bayan Kowalski'den: 'Bay Penn, üç aylık kira. Cuma'ya kadar. Yoksa tavşanınızı alıp gidin.'"
+       "Bayan Kowalski'den: 'Bay Penn, üç aylık kira. Cumaya kadar. Yoksa tavşanınızı alın, gidin.'"
       ],
       [
        "Oscar",
@@ -602,7 +602,7 @@
      "lines": [
       [
        "Oscar",
-       "Üçüncü fincan. Artık kafein için değil, alışkanlıktan."
+       "Üçüncü fincan. Artık kafein için değil, alışkanlıktan içiyorum."
       ]
      ]
     },
@@ -648,11 +648,11 @@
      "lines": [
       [
        "",
-       "Dosya dolabının üstünde kirli bir defter. Son satırda kırmızı kalemle: TOPLAM BORÇ ${debt}."
+       "Dolabın üstünde kirli bir defter. Son satırda kırmızı kalemle: TOPLAM BORÇ ${debt}."
       ],
       [
        "Oscar",
-       "Her vaka bu rakamı biraz küçültüyor. Her kira günü yeniden büyütüyor."
+       "Her vaka bu rakamı biraz eritiyor. Her kira günü yine şişiriyor."
       ]
      ]
     },
@@ -667,7 +667,7 @@
      "lines": [
       [
        "Oscar",
-       "Ravenport. Buradan bakınca fena görünmüyor. Aşağı inince anlarsın."
+       "Ravenport. Buradan bakınca fena durmuyor. Aşağı inince görürsün."
       ],
       [
        "Oscar",
@@ -675,17 +675,17 @@
       ],
       [
        "Oscar",
-       "Karşıdaki neonun yarısı üç yıldır yanmıyor. Kimse de tamir ettirmiyor."
+       "Karşıdaki tabelanın yarısı üç yıldır yanmıyor. Kimse de tamir ettirmiyor."
       ],
       [
        "Oscar",
-       "Eskiden bu sokaklarda afişim asılıydı. Şimdi adımı hatırlayan tek kişi ev sahibim."
+       "Eskiden bu sokaklarda afişlerim asılıydı. Şimdi adımı hatırlayan tek kişi ev sahibim."
       ]
      ],
      "lines_after": [
       [
        "Oscar",
-       "Hâlâ yağıyor. Sürpriz."
+       "Hâlâ yağıyor. Ne sürpriz."
       ]
      ]
     },
@@ -699,7 +699,7 @@
      "lines": [
       [
        "Oscar",
-       "Boş bir mantar pano. Bir gün buraya bir şey asacağım."
+       "Boş bir mantar pano. Bir gün buraya da bir şey asarım."
       ]
      ]
     }
@@ -738,7 +738,7 @@
      "lines": [
       [
        "Oscar",
-       "Su yine bitmiş. Kimse yenisini takmıyor. FCD'nin en eski çözülmemiş vakası."
+       "Damacana yine bitmiş. Kimse yenisini takmıyor. FCD'nin en eski çözülmemiş vakası."
       ]
      ],
      "y": 4
@@ -818,7 +818,7 @@
     ],
     [
      "Oscar",
-     "Seyirci hazır. Ben hazır mıyım, emin değilim."
+     "Seyirci hazır. Ben hazır mıyım, bilmiyorum."
     ]
    ],
    "objects": [
@@ -886,7 +886,7 @@
      "lines": [
       [
        "Oscar",
-       "Yedek lastik hiç kullanılmamış. Harold lastik değiştirecek adam değil."
+       "Yedek lastik hiç kullanılmamış. Harold lastik değiştirecek adama benzemiyor."
       ]
      ]
     }
@@ -900,7 +900,7 @@
    "enter_lines": [
     [
      "Oscar",
-     "Yedek lastik, iki koli ve bir evrak çantası. Harold'ın bagajı ofisinden daha düzenli."
+     "Yedek lastik, iki koli, bir evrak çantası. Harold'ın bagajı odasından daha derli toplu."
     ]
    ]
   },
@@ -922,7 +922,7 @@
     ],
     [
      "Oscar",
-     "Belki ışıkta daha iyi uyuyordur. Ben bilemem. Ben sahnede sadece migren taklidi yapardım."
+     "Belki ışıkta daha iyi uyuyordur. Ne bileyim. Ben sahnede sadece migren numarası yapardım."
     ]
    ],
    "objects": [
@@ -1017,7 +1017,7 @@
      "lines": [
       [
        "Oscar",
-       "Dedesi. Kızıl Göz'ü Burma'dan getiren adam. Bakışı torununa benziyor. Ya da tersi."
+       "Dedesi. Kızıl Göz'ü Burma'dan getiren adam. Bakışı torununa benziyor. Ya da tam tersi."
       ]
      ]
     },
@@ -1031,7 +1031,7 @@
      "lines": [
       [
        "Oscar",
-       "Migreni olan adam şöminenin dibinde oturur mu? Bilmiyorum. Ben migren olunca yatağa girerdim."
+       "Migreni olan adam şöminenin dibinde oturur mu? Bilmem. Benim başım ağrıyınca yorganı kafama çekerdim."
       ]
      ]
     },
@@ -1045,7 +1045,7 @@
      "lines": [
       [
        "Oscar",
-       "Yirmi yıllık viski. Benim dolabımda sadece fatura var."
+       "Yirmi yıllık viski. Benim dolabımda fatura var sadece."
       ]
      ]
     }
@@ -1064,11 +1064,11 @@
    "enter_lines": [
     [
      "Maya",
-     "Arama izni elimizde. Ne bulursak delil."
+     "Arama izni geldi. Ne bulursak delil."
     ],
     [
      "Oscar",
-     "O zaman bagajdan başlayalım. İnsanlar en ağır sırlarını hep arkada taşır."
+     "O zaman bagajdan başlayalım. İnsan en ağır sırrını hep arkada taşır."
     ]
    ],
    "objects": [
@@ -1097,7 +1097,7 @@
      "lines": [
       [
        "",
-       "Oscar anahtarlıktaki kumandaya basar. Bip bip. Kilitler açılır, farlar bir kez yanıp söner."
+       "Oscar anahtarlıktaki kumandaya basıyor. Bip bip. Kilitler açılıyor, farlar bir kez yanıp sönüyor."
       ],
       [
        "Oscar",
@@ -1107,7 +1107,7 @@
      "lines_after": [
       [
        "Oscar",
-       "Kapılar açık. Asıl merak ettiğim bagaj."
+       "Kapılar açık. Benim merak ettiğim bagaj."
       ]
      ]
     },
@@ -1127,7 +1127,7 @@
      "lines": [
       [
        "",
-       "Anahtar kilitte döner, bagaj kapağı ağır ağır kalkar."
+       "Anahtar kilitte dönüyor, bagaj kapağı ağır ağır kalkıyor."
       ]
      ]
     },
@@ -1141,7 +1141,7 @@
      "lines": [
       [
        "Oscar",
-       "Lehim, ince tel, metal kesme makası. Oluğu burada hazırlamış."
+       "Lehim, ince tel, metal makası. Oluğu burada hazırlamış."
       ]
      ]
     }
@@ -1178,7 +1178,7 @@
      "lines": [
       [
        "Oscar",
-       "Kırmızı ışık, ipte kuruyan fotoğraflar. Leo'nun bütün hayatı mandala asılı."
+       "Kırmızı ışık, ipte kuruyan fotoğraflar. Leo'nun bütün hayatı mandallara asılı."
       ]
      ]
     }
@@ -1221,7 +1221,7 @@
      "lines": [
       [
        "Oscar",
-       "Fırın hâlâ sıcak. Felix camı burada döküyor. Camla taşın farkını o anlar, ben anlamam."
+       "Fırın hâlâ sıcak. Felix camı burada döküyor. Camla taşı o ayırt eder, ben edemem."
       ]
      ]
     }
@@ -1258,7 +1258,7 @@
      "lines": [
       [
        "Oscar",
-       "Ravenport'un bütün sırları bu çekmecelerde. Alfabetik."
+       "Ravenport'un bütün sırları bu çekmecelerde. Alfabetik sırayla."
       ]
      ]
     }
@@ -1278,11 +1278,11 @@
    "enter_lines": [
     [
      "Maya",
-     "İskele 14. Gündüz bile iç karartıcı."
+     "İskele 14. Gündüz bile insanın içini karartıyor."
     ],
     [
      "Oscar",
-     "Gece daha güzel. Karanlık, burayı olduğundan dürüst gösterir."
+     "Gece daha güzel. Karanlıkta burası olduğu gibi görünüyor."
     ]
    ],
    "objects": [
@@ -1306,7 +1306,7 @@
      "lines": [
       [
        "Oscar",
-       "Kilitli. Zincir yepyeni. Eski kapıya yeni zincir, saklanacak bir şey var demek."
+       "Kilitli. Zincir yepyeni. Eski kapıya yeni zincir takan bir şey saklıyordur."
       ]
      ]
     },
@@ -1322,7 +1322,7 @@
      "lines": [
       [
        "",
-       "Fener direğine asılı, ıslak bir kayıt defteri."
+       "Fener direğine asılmış, sırılsıklam bir kayıt defteri."
       ],
       [
        "",
@@ -1330,13 +1330,13 @@
       ],
       [
        "Oscar",
-       "Cuma gecesi, 23:30. Biri burada bir alışveriş bekliyor."
+       "Cuma gecesi, 23:30. Burada biri bir alışveriş bekliyor."
       ]
      ],
      "lines_after": [
       [
        "Oscar",
-       "Cuma, 23:30. Lucky Sal. Unutmam."
+       "Cuma, 23:30. Lucky Sal. Aklımda."
       ]
      ]
     }
@@ -1346,7 +1346,7 @@
  "clues": {
   "kamera": {
    "name": "Kamera kaydı",
-   "desc": "21:30'da salon ışıkları dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
+   "desc": "21:30'da salonun ışıkları dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
    "inspect": {
     "front": [
      {
@@ -1365,7 +1365,7 @@
   },
   "fincan": {
    "name": "Gus'ın fincanı",
-   "desc": "Üstünde BOSS yazıyor. Müdürün fincanı. Dibinde beyaz bir tortu.",
+   "desc": "Üstünde BOSS yazıyor. Müdürün fincanı. Dibinde beyaz bir tortu var.",
    "analysis": "Toz güçlü bir uyku ilacı.",
    "inspect": {
     "front": [
@@ -1379,7 +1379,7 @@
      {
       "x": 0.5,
       "y": 0.6,
-      "text": "Dipte beyaz, tebeşir gibi bir tortu."
+      "text": "Dibinde tebeşir gibi beyaz bir tortu."
      }
     ]
    },
@@ -1388,7 +1388,7 @@
   },
   "kart": {
    "name": "Kart kaydı",
-   "desc": "21:28'de müdürün kartı ofis kapısını açmış. Işık paneli o ofiste.",
+   "desc": "21:28'de müdürün kartıyla ofis kapısı açılmış. Işık paneli o odada.",
    "inspect": {
     "front": [
      {
@@ -1408,7 +1408,7 @@
   },
   "kupe": {
    "name": "Zümrüt küpe",
-   "desc": "Vitrinin dibinde, yeşil taşlı bir küpe. Vivian'ın kulağındakinin eşi.",
+   "desc": "Vitrinin dibinde yeşil taşlı bir küpe. Vivian'ın kulağındakinin eşi.",
    "inspect": {
     "front": [
      {
@@ -1421,7 +1421,7 @@
      {
       "x": 0.5,
       "y": 0.88,
-      "text": "Kilidi kırık değil, açık. Düşmüş, koparılmamış."
+      "text": "Kilidi kırılmamış, açık. Kopmamış, düşmüş."
      }
     ]
    },
@@ -1430,13 +1430,13 @@
   },
   "sigorta": {
    "name": "Sigorta poliçesi",
-   "desc": "Kızıl Göz'ün poliçesi üç ay önce iki katına çıkarılmış.",
+   "desc": "Kızıl Göz'ün sigortası üç ay önce iki katına çıkarılmış.",
    "inspect": {
     "front": [
      {
       "x": 0.25,
       "y": 0.17,
-      "text": "Yakutun sigorta değeri: 50.000 dolar. Eski poliçede bunun yarısıydı."
+      "text": "Yakutun sigorta değeri 50.000 dolar. Eski poliçede bunun yarısıymış."
      }
     ],
     "back": [
@@ -1452,26 +1452,26 @@
   },
   "taban": {
    "name": "Sahte taban",
-   "desc": "Vitrinin tabanı dönen bir kapak. Altında bodruma inen bir oluk var.",
+   "desc": "Vitrinin tabanı dönen bir kapak. Altından bodruma bir oluk iniyor.",
    "comment": "Kaybolan Kuş. Bu numarayı yedi yıl yaptım.",
    "inspect": {
     "front": [
      {
       "x": 0.72,
       "y": 0.42,
-      "text": "Tabanı çevreleyen kıl inceliğinde bir çizgi."
+      "text": "Tabanın çevresinde kıl gibi ince bir çizgi."
      },
      {
       "x": 0.17,
       "y": 0.52,
-      "text": "Köşede minik bir menteşe. Taban aşağı açılıyor."
+      "text": "Köşede minicik bir menteşe. Taban aşağı açılıyor."
      }
     ],
     "back": [
      {
       "x": 0.5,
       "y": 0.44,
-      "text": "Altta bir yay ve oluk. Kuş kutuya girer, aşağı düşer."
+      "text": "Altında bir yay ve bir oluk. Kuş kutuya girer, aşağı düşer."
      }
     ]
    },
@@ -1481,7 +1481,7 @@
   "anahtar": {
    "name": "Harold'ın anahtarlığı",
    "short": "Anahtarlık",
-   "desc": "Harold'ın cebinden, el sıkışırken. Bodrum kapısının anahtarı ve küçük pirinç bir anahtar.",
+   "desc": "El sıkışırken Harold'ın cebinden aldım. Bodrum kapısının anahtarı, bir de küçük pirinç bir anahtar.",
    "comment": "Elini sıktım. Anahtarlarını da. Eski alışkanlık. Maya görmedi. Yani görmemiş gibi yaptı.",
    "inspect": {
     "front": [
@@ -1495,7 +1495,7 @@
      {
       "x": 0.6,
       "y": 0.5,
-      "text": "Küçük pirinç bir anahtar. Bir sandığa benziyor."
+      "text": "Küçük pirinç bir anahtar. Sandık anahtarına benziyor."
      }
     ]
    },
@@ -1504,20 +1504,20 @@
   "yakut": {
    "name": "Kızıl Göz",
    "short": "Kızıl Göz",
-   "desc": "41 karatlık Burma yakutu. Sandığın dibinde, kadife bir keseye sarılı.",
+   "desc": "41 karat Burma yakutu. Sandığın dibinde, kadife bir keseye sarılı.",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.45,
-      "text": "Kenarında küçük bir çentik. Müze kataloğundaki fotoğrafla birebir aynı."
+      "text": "Kenarında küçük bir çentik var. Müze kataloğundaki fotoğrafın aynısı."
      }
     ],
     "back": [
      {
       "x": 0.5,
       "y": 0.55,
-      "text": "Kesenin içinde katlanmış bir not: 'Cuma, İskele 14.' Alıcı gelmeyecek artık."
+      "text": "Kesenin içinde katlanmış bir not: 'Cuma, İskele 14.' Alıcı artık boşuna bekler."
      }
     ]
    }
@@ -1525,14 +1525,14 @@
   "sise": {
    "name": "Viski şişesi",
    "short": "Viski",
-   "desc": "Müdürün ofisinde, bodrum kapısının dibinde. Yarısı bitmiş, ağzında hâlâ ıslaklık var.",
+   "desc": "Müdürün odasında, bodrum kapısının dibinde. Yarısı bitmiş, ağzı hâlâ ıslak.",
    "comment": "Biri burada oturup içmiş. Hem de pahalısından.",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.4,
-      "text": "Etiket: 18 yıllık. Müdürün dolabından."
+      "text": "Etiketinde 18 yıllık yazıyor. Müdürün dolabından."
      }
     ]
    }
@@ -1563,7 +1563,7 @@
     "sigorta",
     "taban"
    ],
-   "text": "Harold taşı kendi bodrumunda saklayıp sigortayı alacaktı.",
+   "text": "Harold taşı kendi bodrumunda saklayıp sigortadan parayı alacaktı.",
    "where": "Harold'ın evinde bir şey olmalı."
   }
  ],
@@ -1573,23 +1573,23 @@
    "intro": [
     [
      "Şef Calloway",
-     "Gel evlat. Gala ortasında ışıklar dört saniye sönmüş. Işık gelince Kızıl Göz yokmuş."
+     "Gel bakalım. Gala ortasında ışıklar dört saniye sönmüş. Işık gelince Kızıl Göz yok."
     ],
     [
      "Oscar",
-     "Şef, ben dedektif değilim. Geçen ay kayıp bir kedi aramaya çıktım, kedi beni buldu."
+     "Şefim, ben dedektif değilim ki. Geçen ay kayıp bir kedi aramaya çıktım, kedi beni buldu."
     ],
     [
      "Şef Calloway",
-     "Dört saniyede kaybolan bir taş bir numaradır. Numaralardan sen anlarsın. Cole işi bilir, sen ona yardım et."
+     "Dört saniyede kaybolan taş numaradır. Numaradan da sen anlarsın. Cole işini bilir, sen ona yardım et."
     ],
     [
      "Maya",
-     "Hiçbir şeye dokunma. Bir şey fark edersen önce bana söyle."
+     "Hiçbir şeye elini sürme. Bir şey görürsen önce bana söyle."
     ]
    ],
    "intro_flag": "briefed",
-   "claim": "Müze bekliyor, evlat.",
+   "claim": "Müze bekliyor, hadi.",
    "topics": [
     {
      "q": "Müdür nerede?",
@@ -1605,7 +1605,7 @@
      "lines": [
       [
        "Şef Calloway",
-       "Çünkü sen seyirciye bakarın kimin yalan söylediğini bilirsin. Öyle demiştin. Hadi bakalım."
+       "Çünkü seyirciye bakıp kimin yalan söylediğini anlarmışsın. Kendin söylemiştin. Göster bakalım."
       ]
      ]
     }
@@ -1620,10 +1620,10 @@
     ],
     [
      "Oscar",
-     "Benim ilk haftam. Demek ki sen kıdemlisin."
+     "Benimki ilk hafta. Yani kıdemli sensin."
     ]
    ],
-   "claim": "Kahve makinesi bozuk, haberiniz olsun.",
+   "claim": "Bu arada kahve makinesi bozuk.",
    "topics": []
   },
   "riley": {
@@ -1634,7 +1634,7 @@
      "İçeride dört kişi kaldı. Kimseyi bırakmadık."
     ]
    ],
-   "claim": "Hâlâ buradayım. Hâlâ ıslağım.",
+   "claim": "Hâlâ buradayım. Hâlâ sırılsıklamım.",
    "topics": []
   },
   "alvarez": {
@@ -1642,11 +1642,11 @@
    "intro": [
     [
      "Alvarez",
-     "Annem sizi seyretmeye gelmişti. Kuşu kaybettiğiniz gece."
+     "Annem sizi izlemeye gelmişti. Kuşu kaybettiğiniz gece."
     ],
     [
      "Oscar",
-     "Herkesin annesi o geceye gelmiş. Salon iki yüz kişilikti."
+     "O geceye herkesin annesi gelmiş. Salon iki yüz kişilikti."
     ]
    ],
    "claim": "Kapıyı tutuyorum.",
@@ -1661,14 +1661,14 @@
     ],
     [
      "Oscar",
-     "Ben de polis bekliyordum. Beni yolladılar."
+     "Ben de polis bekliyordum. Beni gönderdiler."
     ]
    ],
    "claim": "Işıklar söndüğünde salondaydım. Herkes gibi.",
    "can_press": true,
    "topics": [
     {
-     "q": "Amcan nasıl biri?",
+     "q": "Amcan nasıl biridir?",
      "lines": [
       [
        "Toby",
@@ -1677,11 +1677,11 @@
      ]
     },
     {
-     "q": "Neden kapıya bakıp duruyorsun?",
+     "q": "Niye boyuna kapıya bakıyorsun?",
      "lines": [
       [
        "Oscar",
-       "Gözün hep o kapıya kayıyor. Müdürün ofisine."
+       "Gözün hep o kapıya kayıyor. Müdürün odasına."
       ],
       [
        "Toby",
@@ -1697,7 +1697,7 @@
     "press_lines": [
      [
       "Oscar",
-      "Salondaysan şu viski şişesi amcanın ofisinde, bodrum kapısının dibinde ne arıyor? Ceketinde de örümcek ağı var."
+      "Salondaydın da şu viski şişesinin amcanın odasında, bodrum kapısının dibinde ne işi var? Ceketinde örümcek ağı da var."
      ],
      [
       "Toby",
@@ -1705,17 +1705,17 @@
      ],
      [
       "Maya",
-      "Bir sarhoş, bir kilitli kapı. Not ettim."
+      "Bir sarhoş, bir kilitli kapı. Not aldım."
      ]
     ],
     "nofact_lines": [
      [
       "Oscar",
-      "Bir şey saklıyorsun ama ne olduğunu bilmiyorum."
+      "Bir şey saklıyorsun ama ne olduğunu çıkaramadım."
      ],
      [
       "Toby",
-      "O zaman ben de söylemem."
+      "Ben de söylemem o zaman."
      ]
     ]
    },
@@ -1732,7 +1732,7 @@
      "lines": [
       [
        "Toby",
-       "O benim değil... Tamam, benim. Amcam dolabını kilitlemeyi unutmuş."
+       "O benim değil... Tamam, benim. Amcam dolabı kilitlemeyi unutmuş."
       ]
      ]
     }
@@ -1743,7 +1743,7 @@
    "intro": [
     [
      "Gus",
-     "Gus Bailey, gece bekçisi. Yirmi iki yıl. Bir kez bile bir şey kaybolmadı."
+     "Gus Bailey, gece bekçisi. Yirmi iki yıldır buradayım. Bir kere bile bir şey kaybolmadı."
     ],
     [
      "Oscar",
@@ -1754,15 +1754,15 @@
      "Bu gece hariç."
     ]
    ],
-   "claim": "Bütün gece ekranların başındaydım. Gözümü kırpmadım.",
+   "claim": "Bütün gece ekranların başındaydım. Gözümü bile kırpmadım.",
    "can_press": true,
    "topics": [
     {
-     "q": "Işıklar neden söndü?",
+     "q": "Işıklar niye söndü?",
      "lines": [
       [
        "Gus",
-       "Bilmiyorum. Işık paneli müdürün ofisinde, ben dokunamam."
+       "Bilmiyorum. Işık paneli müdürün odasında, ben elimi süremem."
       ]
      ]
     },
@@ -1787,11 +1787,11 @@
      ],
      [
       "Gus",
-      "...Uyuyakaldım. Kahveden sonra başım döndü. Kimseye söylemeyin, işimi kaybederim."
+      "...Uyuyakaldım. Kahveden sonra başım döndü. Kimseye söylemeyin, işimden olurum."
      ],
      [
       "Oscar",
-      "İş kaybetmek iyi bir şey değil. Biliyorum. Söylemem."
+      "İşten olmak kötü. Bilirim. Söylemem."
      ],
      [
       "Maya",
@@ -1801,21 +1801,21 @@
     "nofact_lines": [
      [
       "Oscar",
-      "Gözlerinizde bir şey var. Ne olduğunu bilmiyorum ama."
+      "Gözlerinizde bir şey var. Ama ne, bilmiyorum."
      ],
      [
       "Gus",
-      "Yorgunluk, bay sihirbaz. Yirmi iki yıllık yorgunluk."
+      "Yorgunluk, sihirbaz bey. Yirmi iki yıllık yorgunluk."
      ]
     ]
    },
    "angry_lines": [
     [
      "Gus",
-     "Ben yirmi iki yıldır buradayım, bay sihirbaz. Siz dün geldiniz."
+     "Ben yirmi iki yıldır buradayım, sihirbaz bey. Siz dün geldiniz."
     ]
    ],
-   "angry_claim": "Ekranlara bakıyorum. Siz de bakın isterseniz, sessizce.",
+   "angry_claim": "Ekranlara bakıyorum. İsterseniz siz de bakın, ama sessizce.",
    "angry_lock": 0,
    "show": {
     "fincan": {
@@ -1841,14 +1841,14 @@
     ],
     [
      "Oscar",
-     "Kuş ertesi gün bulundu. Gazete onu yazmadı."
+     "Kuş ertesi gün bulundu. Gazeteler onu yazmadı."
     ],
     [
      "Vivian",
      "Ben mücevher eksperiyim. Harold galadan önce taşa yakından bakmama izin vermedi."
     ]
    ],
-   "claim": "21:15'te çıktım. Sıkıcı bir partiydi.",
+   "claim": "21:15'te çıktım. Çok sıkıcı bir partiydi.",
    "can_press": true,
    "topics": [
     {
@@ -1865,7 +1865,7 @@
      "lines": [
       [
        "Vivian",
-       "Uzaktan gerçekti. Yakından bakmama izin verseydi söylerdim."
+       "Uzaktan gerçekti. Yakından baksaydım söylerdim."
       ]
      ]
     }
@@ -1877,31 +1877,31 @@
     "press_lines": [
      [
       "Oscar",
-      "Kulağınıza dokunup duruyorsunuz. Küpenizin teki yok. Vitrinin dibinde buldum."
+      "Boyuna kulağınızı elliyorsunuz. Küpenizin teki yok. Ben de vitrinin dibinde buldum."
      ],
      [
       "Vivian",
-      "Peki. Vitrinin önündeydim. Işıklar gitti, geldiğinde taş yoktu. Dokunmadım bile. Ve evet, korktum."
+      "Peki. Vitrinin önündeydim. Işıklar gitti, geldiğinde taş yoktu. Elimi bile sürmedim. Ve evet, korktum."
      ]
     ],
     "nofact_lines": [
      [
       "Oscar",
-      "Kulağınıza dokunup duruyorsunuz. Neden, bilmiyorum."
+      "Boyuna kulağınızı elliyorsunuz. Neden, bilmiyorum."
      ],
      [
       "Vivian",
-      "Kaşınıyor, Bay Penn. Sihir değil."
+      "Kaşınıyor, Penn. Sihir değil."
      ]
     ]
    },
    "angry_lines": [
     [
      "Vivian",
-     "Bir sihirbazın beni sorguya çekmesi. Galanın en eğlenceli kısmı buymuş."
+     "Bir sihirbaz beni sorguya çekiyor. Galanın en eğlenceli yeri burasıymış."
     ]
    ],
-   "angry_claim": "Avukatımı mı çağırayım, yoksa kendiniz mi gidersiniz?",
+   "angry_claim": "Avukatımı mı arayayım, yoksa kendiniz mi gidersiniz?",
    "angry_lock": 1,
    "show": {
     "kupe": {
@@ -1926,11 +1926,11 @@
    "can_press": true,
    "topics": [
     {
-     "q": "Vitrinde bir tuhaflık var mı?",
+     "q": "Vitrinde bir tuhaflık gördünüz mü?",
      "lines": [
       [
        "Felix",
-       "Gözüme bir şey çarpmadı. Yaşlıyım, gözüm eskisi gibi değil."
+       "Gözüme bir şey çarpmadı. Yaşlandım, gözlerim eskisi gibi değil."
       ]
      ]
     },
@@ -1947,7 +1947,7 @@
    "angry_lines": [
     [
      "Felix",
-     "Otuz yıl o taşa baktım, Bay Penn. Ben çalsaydım bu kadar ucuz bir numarayla çalmazdım."
+     "Otuz yıl o taşa baktım evladım. Ben çalsam bu kadar ucuz bir numarayla çalmazdım."
     ]
    ],
    "angry_claim": "Söyleyeceğimi söyledim.",
@@ -1959,11 +1959,11 @@
    "intro": [
     [
      "Felix",
-     "Bütün gece düşündüm. Galadan önce vitrine vurmuştum, alışkanlık. Çınlamadı. Guruldadı. Altı boş bir kutu gibi."
+     "Bütün gece düşündüm. Galadan önce vitrine tıklatmıştım, alışkanlık. Çınlamadı, guruldadı. Altı boş bir kutu gibi."
     ],
     [
      "Oscar",
-     "Altı boş bir kutu. Ben böyle bir kutuyla yedi yıl ekmek yedim."
+     "Altı boş bir kutu. Ben öyle bir kutuyla yedi yıl ekmek yedim."
     ],
     [
      "Felix",
@@ -1971,7 +1971,7 @@
     ],
     [
      "Oscar",
-     "Kuş kutuya girer, taban döner, kuş aşağı düşer. Seyirci uçup gittiğini sanır."
+     "Kuş kutuya girer, taban döner, kuş aşağı düşer. Seyirci de uçup gitti sanır."
     ],
     [
      "Maya",
@@ -1979,18 +1979,18 @@
     ],
     [
      "Oscar",
-     "Belki. Emin değilim. Ama vitrine bir daha bakmak istiyorum."
+     "Olabilir. Emin değilim. Ama o vitrine bir daha bakmak istiyorum."
     ]
    ],
    "intro_flag": "guruldar",
-   "claim": "Taşı ben korurum, Bay Penn. Çalmam.",
+   "claim": "O taşı ben korurum evladım. Çalmam.",
    "topics": [
     {
      "q": "Harold'la aranız nasıl?",
      "lines": [
       [
        "Felix",
-       "Bir yıl önce taşı satmak istedi. Karşı çıktım. Bir daha açmadı."
+       "Bir yıl önce taşı satmak istedi. Karşı çıktım. Bir daha da açmadı."
       ]
      ]
     }
@@ -2001,14 +2001,14 @@
    "intro": [
     [
      "Harold",
-     "Bay Penn. Gazeteden tanıyorum. Benim yakutumu bir sihirbaz mı bulacak?"
+     "Penn. Gazeteden tanıyorum sizi. Benim yakutumu bir sihirbaz mı bulacak?"
     ],
     [
      "Oscar",
-     "Ben de aynı şeyi sordum, efendim."
+     "Ben de aynısını sordum, Harold Bey."
     ]
    ],
-   "claim": "Işıklar söndüğünde salondaydım, misafirlerimle.",
+   "claim": "Işıklar söndüğünde salondaydım, misafirlerimin yanında.",
    "can_press": true,
    "topics": [
     {
@@ -2025,11 +2025,11 @@
      "lines": [
       [
        "Oscar",
-       "Size yardım edeceğimize söz olsun, efendim."
+       "Size yardım edeceğiz, söz. Elinizi sıkayım."
       ],
       [
        "Harold",
-       "...Elbette."
+       "...Tabii."
       ],
       [
        "",
@@ -2050,11 +2050,11 @@
     "press_lines": [
      [
       "Oscar",
-      "Salonda değildiniz. Kartınız 21:28'de ofis kapınızı açmış. Işık paneli de ofiste."
+      "Salonda değildiniz. Kartınız 21:28'de odanızın kapısını açmış. Işık paneli de orada."
      ],
      [
       "Harold",
-      "Avukatım olmadan bu konuşmaya devam etmem."
+      "Avukatım gelmeden bu konuşmaya devam etmem."
      ]
     ],
     "nofact_lines": [
@@ -2064,17 +2064,17 @@
      ],
      [
       "Harold",
-      "İyi giyinmeyi severim, Bay Penn."
+      "Şık giyinmeyi severim, Penn."
      ]
     ]
    },
    "angry_lines": [
     [
      "Harold",
-     "Evimdesiniz, Bay Penn. Kapı arkanızda."
+     "Evimdesiniz, Penn. Kapı arkanızda."
     ]
    ],
-   "angry_claim": "Avukatım olmadan konuşmuyorum.",
+   "angry_claim": "Avukatım olmadan konuşmam.",
    "show": {
     "sigorta": {
      "lines": [
@@ -2084,7 +2084,7 @@
       ],
       [
        "Maya",
-       "İki katına çıkarmak suç değil. Üç ay önce çıkarmak ilginç."
+       "Sigortayı iki katına çıkarmak suç değil. Üç ay önce çıkarmak ilginç ama."
       ]
      ]
     }
@@ -2095,11 +2095,11 @@
    "intro": [
     [
      "Toby",
-     "Amcam giderken \"kimse o sandığa dokunmasın\" dedi."
+     "Amcam giderken 'kimse o sandığa dokunmasın' dedi."
     ],
     [
      "Oscar",
-     "Tutuklanmadan önce mi söyledi, sonra mı?"
+     "Tutuklanmadan önce mi dedi, sonra mı?"
     ],
     [
      "Toby",
@@ -2107,11 +2107,11 @@
     ],
     [
      "Maya",
-     "Amcan ölmedi, Toby. Arabamın arka koltuğunda."
+     "Amcan ölmedi, Toby. Arabamın arka koltuğunda oturuyor."
     ],
     [
      "Toby",
-     "Yine de. Ben buradan ayrılmıyorum."
+     "Olsun. Ben buradan ayrılmıyorum."
     ]
    ],
    "claim": "Sandığı bekliyorum. Amcam öyle dedi.",
@@ -2151,31 +2151,31 @@
   "lines": [
    [
     "Maya",
-    "Bay Finch-Moore, Gus'a kahveyi siz götürdünüz. Kendi fincanınızla."
+    "Harold Bey, Gus'a kahveyi siz götürdünüz. Kendi fincanınızla."
    ],
    [
     "Oscar",
-    "Sonra 21:28'de ofise girdiniz ve ışığı söndürdünüz. Dört saniye. Taban döndü, yakut bodruma düştü."
+    "Sonra 21:28'de odanıza girip ışığı söndürdünüz. Dört saniye. Taban döndü, yakut bodruma düştü."
    ],
    [
     "Maya",
-    "Üç ay önce poliçeyi iki katına çıkardınız. Felix taşı satmanıza izin vermedi."
+    "Üç ay önce de sigortayı iki katına çıkardınız. Çünkü Felix taşı satmanıza izin vermedi."
    ],
    [
     "Harold",
-    "Müze batıyordu. Dedemin müzesi. Sigorta parasıyla iki yıl daha açık kalacaktı."
+    "Müze batıyordu. Dedemin müzesi. Sigorta parasıyla iki yıl daha kapıyı açık tutacaktım."
    ],
    [
     "Oscar",
-    "Ben bu numarayı yedi yıl yaptım, Bay Finch-Moore. Seyirci her seferinde alkışladı. Ama kuşu hep geri getirirdim."
+    "Ben bu numarayı yedi yıl yaptım, Harold Bey. Seyirci her seferinde alkışladı. Ama ben kuşu hep geri getirirdim."
    ],
    [
     "Maya",
-    "Sayın Harold Finch-Moore, tutuklusunuz. Susma hakkına sahipsiniz. Söylediğiniz her şey aleyhinize delil olarak kullanılabilir."
+    "Harold Finch-Moore, tutuklusunuz. Susma hakkınız var. Söyleyeceğiniz her şey aleyhinize kullanılabilir."
    ],
    [
     "Maya",
-    "Sandık için artık izin var. Hadi, Penn. Açılışı sen yap."
+    "Sandık için artık izin var. Hadi Penn, aç bakalım."
    ]
   ],
   "wrong": {
@@ -2192,7 +2192,7 @@
    "vivian": [
     [
      "Vivian",
-     "Şantajcı olabilirim, hırsız değilim."
+     "Şantajcı olabilirim ama hırsız değilim."
     ],
     [
      "Maya",
@@ -2206,13 +2206,13 @@
     ],
     [
      "Maya",
-     "Uyuyan adam yakut çalmaz, Penn."
+     "Uyuyan adam yakut çalamaz, Penn."
     ]
    ],
    "felix": [
     [
      "Felix",
-     "Kendi temizlediğim taşı mı?"
+     "Kendi elimle temizlediğim taşı mı?"
     ],
     [
      "Maya",
@@ -2223,7 +2223,7 @@
   "interrogation_intro": [
    [
     "",
-    "FCD sorgu odası. Tek ampul, metal masa."
+    "FCD sorgu odası. Tek ampul, metal bir masa."
    ],
    [
     "Maya",
@@ -2238,7 +2238,7 @@
    ],
    [
     "Oscar",
-    "Bu bir iltifat mıydı?"
+    "Bu iltifat mıydı şimdi?"
    ],
    [
     "Maya",
@@ -2249,7 +2249,7 @@
    "harold": [
     [
      "Harold",
-     "Ben bu müzenin müdürüyüm! ...Pekala. Ama bu aileme yapılmış bir hakarettir."
+     "Ben bu müzenin müdürüyüm! ...Peki. Ama bu aileme yapılmış bir hakarettir."
     ]
    ],
    "toby": [
@@ -2267,13 +2267,13 @@
    "gus": [
     [
      "Gus",
-     "Vardiyam bitmedi ki! ...Peki nöbeti kim tutacak? Tamam, geliyorum."
+     "Nöbetim bitmedi ki! ...Peki burayı kim bekleyecek? Tamam, geliyorum."
     ]
    ],
    "felix": [
     [
      "Felix",
-     "Kırk bir yıl sonra kelepçeyle mi çıkacağım? ...Peki. Eldivenlerimi takabilir miyim?"
+     "Kırk bir yıl sonra kelepçeyle mi çıkacağım buradan? ...Peki. Eldivenlerimi takabilir miyim bari?"
     ]
    ]
   },
@@ -2289,7 +2289,7 @@
        true
       ]
      ],
-     "text": "Toby FCD'nin önünde kaldırıma çöktü. 'Annem bunu duyarsa beni evden atar' diye söylendi."
+     "text": "Toby FCD'nin önünde kaldırıma çöktü. 'Annem duyarsa beni evden atar' diye söylendi."
     },
     {
      "art": "rooms/sokak",
@@ -2307,7 +2307,7 @@
        false
       ]
      ],
-     "text": "Maya ona sıcak bir kahve uzattı. Bana tek kelime etmedi. Bu, bağırmasından daha kötüydü."
+     "text": "Maya ona sıcak bir kahve uzattı. Bana tek kelime etmedi. Bağırsa daha iyiydi."
     }
    ],
    "vivian": [
@@ -2322,7 +2322,7 @@
        true
       ]
      ],
-     "text": "Vivian kapıdan çıkar çıkmaz bir sigara yaktı. Dumanı yağmura üfledi."
+     "text": "Vivian kapıdan çıkar çıkmaz bir sigara yaktı, dumanını yağmura üfledi."
     },
     {
      "art": "rooms/sokak",
@@ -2340,7 +2340,7 @@
        false
       ]
      ],
-     "text": "'Bir dahaki sefere avukatımla gelirim, sihirbaz. Senin numaraların ona işlemez.'"
+     "text": "'Bir dahaki sefere avukatımla gelirim, sihirbaz. Senin numaraların ona sökmez.'"
     }
    ],
    "gus": [
@@ -2354,7 +2354,7 @@
        true
       ]
      ],
-     "text": "Gus durmadan saatine baktı. 'Nöbetim yarım kaldı. Harold bunu duyarsa işimden olurum.'"
+     "text": "Gus durmadan saatine baktı. 'Nöbetim yarım kaldı. Harold duyarsa işimden olurum.'"
     },
     {
      "art": "rooms/sokak",
@@ -2372,17 +2372,17 @@
        false
       ]
      ],
-     "text": "Yol boyunca arka koltukta terledi. Maya onu müzenin kapısına kadar bıraktı ve özür diledi. Benim yerime."
+     "text": "Yol boyunca arka koltukta ter döktü. Maya onu müzenin kapısına kadar bıraktı ve özür diledi. Benim yerime."
     }
    ],
    "felix": [
     {
      "art": "rooms/sokak",
-     "text": "Felix kaldırımda eldivenlerini tek tek çıkardı. 'Kırk bir yıl' dedi, kimseye değil."
+     "text": "Felix kaldırımda eldivenlerini teker teker çıkardı. 'Kırk bir yıl' dedi, kimseye değil."
     },
     {
      "art": "rooms/sokak",
-     "text": "Maya onu müzeye kadar bıraktı. Ben arabada kaldım. Bazen insan kendi yüzüne bakamaz."
+     "text": "Maya onu müzeye kadar bıraktı. Ben arabadan inmedim. İnsan bazen kendi yüzüne bakamıyor."
     }
    ]
   },
@@ -2393,7 +2393,7 @@
     "text": "Dönüş yolu uzun sürdü. Yağmur, silecekler ve Maya'nın sessizliği."
    },
    {
-    "text": "Yakut hâlâ kayıp ve gerçek hırsız bir yerlerde gülüyor. Baştan bakmam lazım."
+    "text": "Yakut hâlâ kayıp, gerçek hırsız da bir yerde bıyık altından gülüyor. Baştan bakmam lazım."
    }
   ],
   "epilogue": {
@@ -2405,19 +2405,19 @@
     ],
     [
      "Felix",
-     "Kızıl Göz'e kırk bir yıl baktım. Hiç bu kadar güzel görünmemişti."
+     "Kırk bir yıldır Kızıl Göz'e bakarım. Hiç bu kadar güzel görünmemişti."
     ],
     [
      "Oscar",
-     "Bir gece ortadan kaybolunca öyle oluyor. Ben beş yıldır deniyorum, bende işe yaramadı."
+     "Bir gece kaybolunca öyle oluyor. Ben beş yıldır deniyorum, bende işe yaramadı."
     ],
     [
      "Maya",
-     "FCD ödemeni yarın yatırıyor."
+     "FCD paranı yarın yatırıyor."
     ],
     [
      "Oscar",
-     "Bayan Kowalski'ye yeter. Bana bir kahve parası kalır belki."
+     "Bayan Kowalski'ye yeter. Belki bana bir kahve parası da kalır."
     ],
     [
      "Maya",
@@ -2523,11 +2523,11 @@
    "wrong_quips": [
     [
      "Maya",
-     "Hikâye güzel ama olmamış, Penn."
+     "Hikaye güzel ama olmamış, Penn."
     ],
     [
      "Maya",
-     "Sahneye bununla çıkarsan yuhalanırsın."
+     "Sahneye bununla çıksan yuhalanırsın."
     ],
     [
      "Oscar",
@@ -2587,7 +2587,7 @@
    ],
    [
     "Maya",
-    "Şef de biliyor. Kalk."
+    "Şef de biliyor. Kalk hadi."
    ]
   ],
   "ofis_after": [
@@ -2603,13 +2603,13 @@
   "koridor": [
    [
     "Maya",
-    "Asansör koridorun sonunda. Yetiş."
+    "Asansör koridorun sonunda. Gel hadi."
    ]
   ],
   "drive": [
    [
     "Maya",
-    "Kurallar basit. Kimseyi suçlamazsın. Bir şey bulursan bana gösterirsin."
+    "Kurallar basit. Kimseyi suçlamıyorsun. Bir şey bulursan bana gösteriyorsun."
    ],
    [
     "Oscar",
@@ -2625,7 +2625,7 @@
    ],
    [
     "Maya",
-    "Bu sefer geri vermek yok. Kanıt torbası var."
+    "Bu sefer geri vermek yok. Kanıt torbasına."
    ]
   ],
   "asansor": [
@@ -2651,26 +2651,26 @@
    ],
    [
     "Maya",
-    "Horlayarak."
+    "Horlaya horlaya."
    ],
    [
     "Oscar",
-    "Cole, gerçekten neden beni istiyorlar? Ben bir haftadır buradayım."
+    "Cole, ciddi soruyorum, neden ben? Bir haftadır buradayım."
    ],
    [
     "Maya",
-    "Bilmiyorum. Şefe sor. Ve içeride az konuş."
+    "Bilmiyorum. Şefe sor. İçeride de az konuş."
    ]
   ]
  },
  "accuse_quips": [
   [
    "Maya",
-   "Yanlış kişiyi sorgu odasına getirdin. Şef bunu rapora yazacak."
+   "Yanlış kişiyi sorguya getirdin. Şef bunu rapora yazacak."
   ],
   [
    "Maya",
-   "Tebrikler Penn. Masum birine kelepçe göstermiş oldun."
+   "Aferin Penn. Masum birine kelepçe göstermiş oldun."
   ],
   [
    "Oscar",
@@ -2699,11 +2699,11 @@
      "lines": [
       [
        "Vivian",
-       "Belki benimdir. Vitrinin yanında durmak suç değil."
+       "Benim olabilir. Vitrinin yanında durmak suç değil."
       ],
       [
        "Maya",
-       "Değil. Ama yalan söylediğini gösterir."
+       "Değil. Ama yalan söylediğini gösteriyor."
       ]
      ]
     },
@@ -2712,11 +2712,11 @@
      "lines": [
       [
        "Vivian",
-       "Henüz."
+       "Daha."
       ],
       [
        "Oscar",
-       "Henüz."
+       "Daha."
       ]
      ]
     }
@@ -2775,11 +2775,11 @@
      "lines": [
       [
        "Harold",
-       "Taşın değeri arttı. Piyasa bu. Siz anlamazsınız."
+       "Taşın değeri arttı. Piyasa böyle. Siz anlamazsınız."
       ],
       [
        "Maya",
-       "Anlamaya çalışıyoruz, Bay Finch-Moore."
+       "Anlamaya çalışıyoruz, Harold Bey."
       ]
      ]
     },
@@ -2806,7 +2806,7 @@
    "lines": [
     [
      "Maya",
-     "Kahveyi gerçekten bitirdin mi, yoksa yine yarım mı bıraktın?"
+     "Kahveyi bitirdin mi, yoksa yine yarım mı bıraktın?"
     ]
    ],
    "choices": [
@@ -2815,7 +2815,7 @@
      "reply": [
       [
        "Maya",
-       "Senin dürüstlükle ne alakan var, Penn?"
+       "Senin dürüstlükle ne işin var, Penn?"
       ]
      ]
     },
@@ -2828,7 +2828,7 @@
       ],
       [
        "Oscar",
-       "Sırada bekleyen çok fatura var. Kalbim sıra alsın."
+       "Sırada çok fatura var. Kalbim de sıra alsın."
       ]
      ]
     }
@@ -2840,7 +2840,7 @@
    "lines": [
     [
      "Maya",
-     "Müzeler beni hep geriyor. Herkes fısıldıyor, sanki ölüler dinliyormuş gibi."
+     "Müzeler beni hep geriyor. Herkes fısıldaşıyor, sanki ölüler dinliyormuş gibi."
     ]
    ],
    "choices": [
@@ -2853,7 +2853,7 @@
       ],
       [
        "Oscar",
-       "Her gece. Sonra uyanıyorum ve kira geliyor aklıma."
+       "Her gece. Sonra uyanıyorum, aklıma kira geliyor."
       ]
      ]
     },
@@ -2874,16 +2874,16 @@
    "lines": [
     [
      "Maya",
-     "Babam da gece bekçisiydi. Bütün gece monitöre bakardı, hiçbir şey olmasın diye dua ederek."
+     "Babam da gece bekçisiydi. Bütün gece ekrana bakardı, bir şey olmasın diye dua ederek."
     ]
    ],
    "choices": [
     {
-     "text": "Polis olmanın sebebi bu mu?",
+     "text": "Polis olman bu yüzden mi?",
      "reply": [
       [
        "Maya",
-       "Bir şey olduğunda gelen biri olayım istedim. Evet."
+       "Bir şey olunca gelen kişi ben olayım istedim. Evet."
       ]
      ]
     },
@@ -2892,7 +2892,7 @@
      "reply": [
       [
        "Maya",
-       "Sen nereden bileceksin? Senin hayatın hep gösteri oldu."
+       "Sen nereden bileceksin? Senin hayatın hep gösteriydi."
       ],
       [
        "Oscar",
@@ -2913,7 +2913,7 @@
    ],
    "choices": [
     {
-     "text": "Lavanta, suçluluğun kokusudur.",
+     "text": "Lavanta suçluluğun kokusudur.",
      "reply": [
       [
        "Maya",
@@ -2922,15 +2922,15 @@
      ]
     },
     {
-     "text": "Para her zaman lavanta kokar.",
+     "text": "Para hep lavanta kokar.",
      "reply": [
       [
        "Maya",
-       "Senin cüzdanın neden kokmuyor peki?"
+       "Senin cüzdanın niye kokmuyor peki?"
       ],
       [
        "Oscar",
-       "Boş olduğu için."
+       "Boş da ondan."
       ]
      ]
     }
@@ -2942,7 +2942,7 @@
    "lines": [
     [
      "Maya",
-     "Akademide beni bir bodrumda sınava sokmuşlardı. Işıklar söndü ve kimse gelmedi."
+     "Akademide beni bir bodrumda sınava sokmuşlardı. Işıklar söndü, kimse gelmedi."
     ]
    ],
    "choices": [
@@ -2951,7 +2951,7 @@
      "reply": [
       [
        "Maya",
-       "Hayır. Kızdım. Kızgınlık korkudan daha çok işe yarar."
+       "Hayır. Sinirlendim. Sinir korkudan daha çok işe yarar."
       ]
      ]
     },
@@ -2977,7 +2977,7 @@
    "lines": [
     [
      "Maya",
-     "Kırk bir yıl aynı binada. Ben aynı dairede üç yıl dayanamadım."
+     "Kırk bir yıl aynı binada. Ben aynı evde üç yıl dayanamadım."
     ]
    ],
    "choices": [
@@ -2986,7 +2986,7 @@
      "reply": [
       [
        "Maya",
-       "Ya sen, Penn? Sen neye aitsin?"
+       "Ya sen, Penn? Sen nereye aitsin?"
       ],
       [
        "Oscar",
@@ -3013,11 +3013,11 @@
  "truth_quips": [
   [
    "Maya",
-   "Adam doğruyu söylüyor, Penn. Her terleyen suçlu değil."
+   "Adam doğruyu söylüyor, Penn. Terleyen herkes suçlu değil."
   ],
   [
    "Maya",
-   "Seyircin bu numarayı sevmedi."
+   "Seyirci bu numarayı sevmedi."
   ],
   [
    "Oscar",
@@ -3031,7 +3031,7 @@
     "clue": "afis",
     "x": 225,
     "y": 125,
-    "text": "Beş yıl önce arkasına biri '-V' yazmış. O gece kulisteydi."
+    "text": "Beş yıl önce arkasına biri '-V' yazmış. O gece kulisteymiş."
    },
    {
     "clue": "fatura",
@@ -3043,7 +3043,7 @@
     "clue": "foto",
     "x": 330,
     "y": 262,
-    "text": "Yakasında V rozeti. Yüzü hep gölgede. Tesadüf mü? Ben tesadüfe inanmam."
+    "text": "Yakasında V rozeti var. Yüzü hep gölgede. Tesadüf mü? Ben tesadüfe inanmam."
    }
   ],
   "all_line": [
@@ -3126,7 +3126,7 @@
     ],
     [
      "Oscar",
-     "Yakutu çalınan adam eve gidip yatar mı? Ben olsam vitrinin önünde ağlardım."
+     "Yakutu çalınan adam evine gidip yatar mı? Ben olsam vitrinin önünde ağlardım."
     ]
    ],
    "cards": [
@@ -3147,7 +3147,7 @@
    "after_lines": [
     [
      "Maya",
-     "Günaydın, Penn. Harold'ın adresi bende. Felix de atölyesine çağırmıştı."
+     "Günaydın Penn. Harold'ın adresi bende. Felix de atölyesine çağırmıştı."
     ],
     [
      "",
