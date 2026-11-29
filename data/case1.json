@@ -16,8 +16,14 @@
    "text": "Beş yıl önce bütün şehir adımı bağırıyordu. Büyük Valentino. Evet, o benim."
   },
   {
+   "text": "Sahnede yalnız değildim. Danny Rourke, çocukluk arkadaşım. Numaraları o kurardı, alkışı ben toplardım."
+  },
+  {
    "art": "cutscene/sahne",
-   "text": "Sonra son numaramda bir şey ters gitti. O geceden sonra kimse bilet almadı."
+   "text": "Sonra son numaramda bir şey ters gitti. Danny sahnede kayboldu ve bir daha ortaya çıkmadı."
+  },
+  {
+   "text": "Kanalı üç gün taradılar. Ceset çıkmadı. Gazeteler 'kaza' yazdı. O geceden sonra da kimse bilet almadı."
   },
   {
    "text": "Şimdi 12.480 dolar borcum var, bir de ev sahibim. İkisinin de sabrı tükenmek üzere."
@@ -567,6 +573,10 @@
       [
        "",
        "Kenarına Oscar el yazısıyla not düşmüş: 'Kaza değildi.'"
+      ],
+      [
+       "Oscar",
+       "Danny'nin fotoğrafını koymamışlar. Sadece benimkini. Kaybolan o, suçlu ben."
       ],
       [
        "Oscar",
