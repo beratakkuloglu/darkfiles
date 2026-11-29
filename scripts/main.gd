@@ -204,6 +204,7 @@ var msg_tween: Tween
 
 # Ayarlar ve duraklatma
 const SETTINGS_PATH := "user://settings.cfg"
+const SAVE_PATH := "user://kayit.json"   # otomatik kayıt: kanıt bulununca, sonuç kartında ve oda değişince
 var settings := {"music": 0.7, "sfx": 0.8, "fullscreen": true, "text_speed": 1, "atmosphere": true, "brightness": 0.5}
 var pause_panel: Control
 var settings_panel: Control
@@ -922,8 +923,13 @@ func _build_menu() -> void:
 	box.position = Vector2(40, 192)
 	box.add_theme_constant_override("separation", 6)
 	menu_panel.add_child(box)
-	var play := _menu_item(box, "VAKA SEÇ", true, _open_case_select)
-	play.grab_focus.call_deferred()
+	if FileAccess.file_exists(SAVE_PATH):
+		var cont := _menu_item(box, "DEVAM ET", true, _continue_game)
+		cont.grab_focus.call_deferred()
+		_menu_item(box, "Vaka Seç", false, _open_case_select)
+	else:
+		var play := _menu_item(box, "VAKA SEÇ", true, _open_case_select)
+		play.grab_focus.call_deferred()
 	_menu_item(box, "Kontroller", false, open_controls)
 	_menu_item(box, "Ayarlar", false, open_settings)
 	_menu_item(box, "Çıkış", false, func(): get_tree().quit())
@@ -988,11 +994,67 @@ func _menu_item(box: Control, text: String, big: bool, cb: Callable) -> Button:
 	return b
 
 
+# ================================================================ kayıt
+
+const SAVE_KEYS := ["flags", "clues", "lab_done", "deductions", "pending_lab", "eye_uses", "debt",
+	"wrong_shows", "wrong_press", "wrong_accuse", "final_hint_shown", "hinted", "looked",
+	"found_details", "day_time", "day_time_fresh", "drives_today"]
+
+
+## Sorgu, araba, ara sahne gibi yarım anlarda kayıt alınmaz; bir sonraki uygun anda alınır.
+func _save_game() -> void:
+	if in_menu or room_id == "" or room_id == "sorgu" or summoned != "" or flags.has("vaka_kapandi") or _no_player():
+		return
+	var st := {"version": 1, "case": 1, "room": room_id, "x": player.position.x}
+	for k in SAVE_KEYS:
+		st[k] = get(k)
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(st))
+
+
+func _delete_save() -> void:
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(SAVE_PATH)
+
+
+func _continue_game() -> void:
+	if not in_menu:
+		return
+	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if f == null:
+		return
+	var st = JSON.parse_string(f.get_as_text())
+	if typeof(st) != TYPE_DICTIONARY or not data["rooms"].has(str(st.get("room", ""))):
+		_delete_save()
+		_open_case_select()
+		return
+	_sfx("click")
+	in_menu = false
+	for k in SAVE_KEYS:
+		if not st.has(k):
+			continue
+		var v = st[k]
+		var cur = get(k)
+		# JSON sayıları float döner: int alanlara geri çevir.
+		if typeof(cur) == TYPE_INT:
+			v = int(v)
+		set(k, v)
+	_update_debt()
+	var tw := create_tween()
+	tw.tween_property(menu_panel, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(func():
+		menu_panel.visible = false
+		_set_hud_visible(true)
+		go_room(str(st["room"]), float(st.get("x", 100.0))))
+
+
 func _start_game() -> void:
 	if not in_menu:
 		return
 	_sfx("click")
 	in_menu = false
+	_delete_save()   # vakaya baştan başlamak eski kaydı siler
 	var tw := create_tween()
 	tw.tween_property(menu_panel, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(func():
@@ -1211,7 +1273,8 @@ func go_room(id: String, spawn_x: float) -> void:
 				busy_before_pause = false
 			else:
 				busy = false
-				_room_event())
+				_room_event()
+				_save_game.call_deferred())
 
 
 # ================================================================ açılış akışı
@@ -2838,7 +2901,7 @@ func _interact(o: Dictionary) -> void:
 			_face_each_other(o)
 			start_dialogue(str(o["dialogue"]))
 		"look":
-			if bool(o.get("wall", false)):
+			if bool(o.get("wall", false)) and _wall_found() > 0:
 				_open_vesper_wall()
 				return
 			if bool(o.get("final_reveal", false)):
@@ -2904,6 +2967,7 @@ func give_clue(id: String, done: Callable) -> void:
 			done.call()
 		return
 	clues[id] = true
+	_save_game()
 	_sfx("pickup")
 	var c: Dictionary = data["clues"][id]
 	if c.has("sets_flag"):
@@ -3653,6 +3717,7 @@ func _try_link(a: String, b: String) -> String:
 			if deductions.has(d["id"]):
 				return "Bu bağlantıyı zaten kurdun."
 			deductions[d["id"]] = true
+			_save_game()
 			_sfx("deduce")
 			var t := "YENİ SONUÇ:\n" + str(d["text"])
 			if _final_ready() and not final_hint_shown:
@@ -3884,7 +3949,7 @@ func _open_solution(done: Callable) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 5)
 	sheet.add_child(box)
-	var title := _sol_label("ÇÖZÜM: Boş Vitrin")
+	var title := _sol_label("ÇÖZÜM: Kızıl Göz")
 	title.add_theme_font_size_override("font_size", 13)
 	title.add_theme_color_override("font_color", Color("#7a1f12"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -4044,6 +4109,15 @@ func _close_solution(solved: bool) -> void:
 # ================================================================ Vesper duvarı
 
 ## Oscar'ın odasındaki pano: bulunan Vesper ipuçları iğnelenir, ortadaki karta kırmızı iple bağlanır.
+## Vesper duvarında bulunan ipucu sayısı (hiç yoksa pano sıradan bir bak gibi davranır).
+func _wall_found() -> int:
+	var n := 0
+	for pin in data.get("vesper_wall", {}).get("pins", []):
+		if clues.has(str(pin["clue"])):
+			n += 1
+	return n
+
+
 func _open_vesper_wall() -> void:
 	var w: Dictionary = data.get("vesper_wall", {})
 	busy = true
@@ -4146,6 +4220,7 @@ func _close_vesper_wall() -> void:
 ## Final sonrası kısa sahne: yakut yeniden vitrinde (data final.epilogue).
 func _epilogue() -> void:
 	flags["vaka_kapandi"] = true
+	_delete_save()
 	var ep: Dictionary = data["final"].get("epilogue", {})
 	if ep.is_empty():
 		_win()
@@ -4931,7 +5006,7 @@ func _talk_to_maya() -> void:
 
 ## Vaka listesi. Yeni vaka eklenince buraya bir satır: kapak art/ui/<cover>.png (320x180).
 const CASES := [
-	{"no": 1, "title": "BOŞ VİTRİN", "tag": "Finch-Moore Müzesi. Kızıl Göz yakutu bir gecede kayboldu.", "cover": "ui/case1_cover", "fallback": "rooms/hol", "open": true},
+	{"no": 1, "title": "KIZIL GÖZ", "tag": "Finch-Moore Müzesi. Kızıl Göz yakutu bir gecede kayboldu.", "cover": "ui/case1_cover", "fallback": "rooms/hol", "open": true},
 	{"no": 2, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/fcd", "open": false},
 	{"no": 3, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/oscar_ofis", "open": false},
 	{"no": 4, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/sokak", "open": false},

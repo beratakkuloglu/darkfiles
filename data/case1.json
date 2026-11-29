@@ -1,5 +1,5 @@
 {
- "case_name": "Vaka 1: Boş Vitrin",
+ "case_name": "Vaka 1: Kızıl Göz",
  "start_room": "oscar_ofis",
  "start_x": 117,
  "cutscene": [
@@ -468,6 +468,15 @@
        "Bilmek yetmez. Kanıtlayacağız."
       ]
      ]
+    },
+    {
+     "type": "clue",
+     "id": "afis",
+     "x": 220,
+     "y": 67,
+     "w": 30,
+     "h": 28,
+     "hidden": true
     }
    ],
    "floor_y": 172,
@@ -701,7 +710,7 @@
     },
     {
      "type": "look",
-     "name": "Boş pano",
+     "name": "Pano",
      "x": 226,
      "y": 40,
      "w": 18,
@@ -711,7 +720,9 @@
        "Oscar",
        "Boş bir mantar pano. Bir gün buraya da bir şey asarım."
       ]
-     ]
+     ],
+     "wall": true,
+     "keep": true
     }
    ],
    "sit_x": 140,
@@ -1058,6 +1069,15 @@
        "Yirmi yıllık viski. Benim dolabımda fatura var sadece."
       ]
      ]
+    },
+    {
+     "type": "clue",
+     "id": "fatura",
+     "x": 278,
+     "y": 22,
+     "w": 14,
+     "h": 8,
+     "hidden": true
     }
    ]
   },
@@ -1546,6 +1566,55 @@
      }
     ]
    }
+  },
+  "afis": {
+   "name": "Eski gösteri afişi",
+   "desc": "'Büyük Valentino' afişi, Oscar'ın eski sahne adı. Köşede Vesper & Co. damgası var. Oscar bunu kimseye söylemiyor.",
+   "comment": "...Bunu sonra düşüneceğim.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.47,
+      "y": 0.3,
+      "text": "'Büyük Valentino'. Benim eski sahne adım. Genç ve kendinden emin halim."
+     },
+     {
+      "x": 0.75,
+      "y": 0.88,
+      "text": "Köşede matbaa damgası: Vesper & Co."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.55,
+      "y": 0.5,
+      "text": "El yazısı: 'Final perdesinden sonra kuliste buluşalım. -V' V... Kim bu V?"
+     }
+    ]
+   },
+   "short": "Eski afiş"
+  },
+  "fatura": {
+   "name": "Vesper & Co. faturası",
+   "desc": "Harold'ın masasının çekmecesinde. 'Özel vitrin ve oluk sistemi', üç ay önce, Harold adına. Satıcı: Vesper & Co.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.45,
+      "y": 0.42,
+      "text": "'Özel vitrin ve oluk sistemi'. Müşteri: Harold Finch-Moore. Satıcı: Vesper & Co."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.3,
+      "y": 0.68,
+      "text": "Tarih üç ay önce. Ödeme nakit. Adres boş bir depo."
+     }
+    ]
+   },
+   "short": "Vesper faturası",
+   "comment": "Vesper & Co. Bu ismi bir yerden hatırlıyorum."
   }
  },
  "deductions": [
@@ -3201,5 +3270,26 @@
   "Maya",
   "Penn, önce buradakilerle konuşalım. Sonra gezersin."
  ],
- "press_warning": "Penn. Kimin üzerine gittiğine dikkat et. Bu insanların hepsi şüpheli değil."
+ "press_warning": "Penn. Kimin üzerine gittiğine dikkat et. Bu insanların hepsi şüpheli değil.",
+ "vesper_wall": {
+  "center": "items/v_kart",
+  "pins": [
+   {
+    "clue": "afis",
+    "x": 225,
+    "y": 125,
+    "text": "Beş yıl önceki afişim. Arkasına biri '-V' yazmış. O gece kulisteymiş."
+   },
+   {
+    "clue": "fatura",
+    "x": 415,
+    "y": 125,
+    "text": "Vesper & Co. Harold'a sahte tabanlı vitrini satan firma. Adresi boş bir depo."
+   }
+  ],
+  "all_line": [
+   "Oscar",
+   "Afişim ve Harold'ın vitrini. İkisinin de altında aynı isim. Bu iş benimle ilgili."
+  ]
+ }
 }
