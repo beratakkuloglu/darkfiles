@@ -358,7 +358,8 @@ func _art(key: String) -> Texture2D:
 	var fb: Dictionary = data.get("art_fallback", {})
 	if not fb.is_empty():
 		var base := key.get_slice("_", 0)
-		if fb.has(base):
+		# Karakterin kendi duruş çizimi geldiyse eksik kareler için başkasının çizimine dönülmez.
+		if fb.has(base) and not ResourceLoader.exists("res://art/" + base + ".png"):
 			var alt := str(fb[base]) + key.substr(base.length())
 			if ResourceLoader.exists("res://art/" + alt + ".png"):
 				return load("res://art/" + alt + ".png")
