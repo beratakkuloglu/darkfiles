@@ -366,13 +366,13 @@
      "spawn_x": 255,
      "w": 44,
      "h": 60,
-     "y": 1
+     "y": -3
     },
     {
      "type": "look",
      "name": "Pirinç kilitli sandık",
      "x": 186,
-     "y": 3,
+     "y": -1,
      "w": 16,
      "h": 17,
      "requires_flag": "sandik_bekliyor",
@@ -393,7 +393,7 @@
      "type": "look",
      "name": "Oluk",
      "x": 316,
-     "y": 4,
+     "y": 0,
      "w": 30,
      "h": 80,
      "lines": [
@@ -411,7 +411,7 @@
      "type": "look",
      "name": "Kilitli sandık",
      "x": 186,
-     "y": 3,
+     "y": -1,
      "w": 16,
      "h": 17,
      "hide_if_flag": [
@@ -433,7 +433,7 @@
      ]
     }
    ],
-   "floor_y": 176,
+   "floor_y": 172,
    "place": "Finch-Moore Museum",
    "walk": [
     12,
