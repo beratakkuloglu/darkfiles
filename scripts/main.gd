@@ -49,6 +49,7 @@ var eye_on: bool = false
 var eye_uses: int = 3
 var debt: int = 12480
 var wrong_shows: int = 0
+var wrong_press: int = 0   # doğru söyleyen birinin üzerine gidildi
 var final_hint_shown: bool = false
 var hinted: Dictionary = {}
 var looked: Dictionary = {}
@@ -113,6 +114,7 @@ var maya_script: bool = false     # true: Maya senaryoyla yürür, Oscar'ı taki
 var maya_target: float = 0.0
 var maya_speed: float = 1.0
 var maya_cb: Callable = Callable()
+var player_shadow: Polygon2D = null
 var player_pose: Texture2D = null  # oturma gibi sabit poz (null: normal animasyon)
 var in_car: bool = false
 var drive_panel: Control
@@ -270,8 +272,11 @@ func _build_player() -> void:
 		maya_idle = _strip_frames(_art("maya_idle"), mtex.get_width())
 		if maya_idle.is_empty():
 			maya_idle = [mtex]
+	if maya:
+		_add_shadow(maya, Vector2(mtex.get_width() / 2.0, mtex.get_height() - 0.5), true)
 	player = Node2D.new()
 	add_child(player)
+	player_shadow = _add_shadow(player, Vector2(0, -0.5), false)
 	var tex := _art("oscar")
 	if tex:
 		player_sprite = _child_tex(player, Vector2(-tex.get_width() / 2.0, -tex.get_height()), tex)
@@ -290,6 +295,21 @@ func _build_player() -> void:
 	camera.position_smoothing_speed = 6.0
 	player.add_child(camera)
 	camera.make_current()
+
+
+## Ayak altına yumuşak, yarı saydam bir gölge: karakterler zemine bassın, havada durmasın.
+func _add_shadow(parent: CanvasItem, center: Vector2, behind: bool) -> Polygon2D:
+	var sh := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for i in range(16):
+		var a := TAU * i / 16.0
+		pts.append(Vector2(cos(a) * 9.0, sin(a) * 2.0))
+	sh.polygon = pts
+	sh.color = Color(0, 0, 0, 0.38)
+	sh.position = center
+	sh.show_behind_parent = behind
+	parent.add_child(sh)
+	return sh
 
 
 ## Yan yana eşit karelerden oluşan bir şeridi karelere böler.
@@ -2285,6 +2305,8 @@ func _spawn_object(o: Dictionary, has_bg: bool) -> void:
 	if t == "npc":
 		n.pivot_offset = Vector2(w / 2.0, h)
 		n.scale = Vector2(char_scale, char_scale)
+		if not bool(o.get("no_shadow", false)):
+			_add_shadow(n, Vector2(w / 2.0, h - 0.5), true)
 	if t == "car":
 		n.pivot_offset = Vector2(w / 2.0, h)
 		n.scale = Vector2(CAR_SCALE, CAR_SCALE) * char_scale
@@ -2782,7 +2804,10 @@ func _interact(o: Dictionary) -> void:
 				return
 			var lock := str(o.get("lock_flag", o.get("requires_flag", "")))
 			if lock != "" and not flags.has(lock):
-				play_lines([["Oscar", str(o.get("locked_text", "Kilitli."))]], Callable())
+				if o.has("locked_lines"):
+					play_lines(o["locked_lines"], Callable())
+				else:
+					play_lines([["Oscar", str(o.get("locked_text", "Kilitli."))]], Callable())
 			elif o.has("scene") and not flags.has("scene_seen:" + str(o["scene"])):
 				# Kapıdan geçerken bir kez oynayan ara sahne (ör. asansör).
 				flags["scene_seen:" + str(o["scene"])] = true
@@ -3167,7 +3192,7 @@ func _offer_press(in_lines: bool) -> void:
 			after_lines = after
 			_clear_choices()
 			_next_line()
-		var b := _add_choice("Bastır", _press_lie.bind(did, resume))
+		var b := _add_choice("Üzerine git", _press_lie.bind(did, resume))
 		b.add_theme_color_override("font_color", C_YELLOW)
 		_add_choice("Devam", func():
 			_clear_choices()
@@ -3175,16 +3200,22 @@ func _offer_press(in_lines: bool) -> void:
 		continue_label.visible = false
 		_layout_dialog()
 	else:
-		var b2 := _add_choice("Bastır", _press_lie.bind(did, _npc_menu))
+		var b2 := _add_choice("Üzerine git", _press_lie.bind(did, _npc_menu))
 		b2.add_theme_color_override("font_color", C_YELLOW)
 
 
 func _press_lie(did: String, resume: Callable) -> void:
-	flags["pressed:" + did] = true
 	_clear_choices()
 	var d: Dictionary = data["dialogues"][did]
+	var nm: String = str(d["name"]).split(" ")[0]
 	if d.has("lie"):
 		var lie: Dictionary = d["lie"]
+		var needs := str(lie.get("needs", ""))
+		if needs != "" and not clues.has(needs):
+			# Yalan var ama elde kanıt yok: Oscar takılır, ceza yok, sonra yeniden denenebilir.
+			play_lines(lie.get("nofact_lines", [["Oscar", "Bir şey saklıyorsunuz. Ama ne olduğunu bilmiyorum."], [nm, "O zaman ben de söylemem."]]), resume)
+			return
+		flags["pressed:" + did] = true
 		_sfx("deduce")
 		var lines: Array = (lie.get("press_lines", []) as Array).duplicate()
 		if lie.has("hint"):
@@ -3198,10 +3229,13 @@ func _press_lie(did: String, resume: Callable) -> void:
 			else:
 				resume.call())
 	else:
+		# Doğru söyleyen birinin üzerine gidildi: kırılır, tavrı değişir, raporda kesinti.
+		flags["pressed:" + did] = true
+		flags["kizgin:" + did] = true
 		_sfx("wrong")
-		wrong_shows += 1
-		var lines2: Array = (d.get("truth_lines", []) as Array).duplicate()
-		lines2.append(_pick_quip("truth_quips"))
+		wrong_press += 1
+		var lines2: Array = (d.get("angry_lines", d.get("truth_lines", [])) as Array).duplicate()
+		lines2.append(["Maya", str(data.get("press_warning", "Penn. Kimin üzerine gittiğine dikkat et."))])
 		play_lines(lines2, resume)
 
 
@@ -3260,11 +3294,17 @@ func _npc_menu() -> void:
 	busy = true
 	dialog_panel.visible = true
 	var d: Dictionary = data["dialogues"][current_npc]
-	_show_line(str(d["name"]), "\"" + str(d.get("claim", "...")) + "\"", false)
+	var angry := flags.has("kizgin:" + current_npc)
+	var claim_txt := str(d.get("angry_claim", d.get("claim", "..."))) if angry else str(d.get("claim", "..."))
+	_show_line(str(d["name"]), "\"" + claim_txt + "\"", false)
 	var lie: Dictionary = d.get("lie", {})
-	if not flags.has("pressed:" + current_npc) and (str(lie.get("on", "")) == "claim" or bool(d.get("truth", false))):
+	if bool(d.get("can_press", false)) and not flags.has("pressed:" + current_npc):
 		_offer_press(false)
+	var ti := -1
 	for t in d.get("topics", []):
+		ti += 1
+		if angry and int(d.get("angry_lock", -1)) == ti:
+			continue
 		if t.has("requires_clue") and not clues.has(t["requires_clue"]):
 			continue
 		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
@@ -4140,12 +4180,13 @@ func _win() -> void:
 	var fin: Dictionary = data["final"]
 	var base: int = int(fin.get("reward", 900))
 	var cut_show := wrong_shows * 25
+	var cut_press := wrong_press * 50
 	var cut_acc := wrong_accuse * 150
 	var total_clues: int = data["clues"].size() - (1 if fin.has("reveal_item") else 0)
 	var bonus := 0
 	if clues.size() >= total_clues:
 		bonus = 100
-	var pay := maxi(150, base - cut_show - cut_acc + bonus)
+	var pay := maxi(150, base - cut_show - cut_acc - cut_press + bonus)
 	debt -= pay
 	_update_debt()
 	_clear_choices()
@@ -4154,6 +4195,8 @@ func _win() -> void:
 	var t := "Şef Calloway'in raporu\n"
 	t += "Vaka ücreti: $" + str(base) + "\n"
 	t += "Yersiz kanıt gösterme (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
+	if wrong_press > 0:
+		t += "Masum birinin üzerine gitme (" + str(wrong_press) + "): -$" + str(cut_press) + "\n"
 	t += "Yanlış suçlama (" + str(wrong_accuse) + "): -$" + str(cut_acc) + "\n"
 	t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
 	t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
