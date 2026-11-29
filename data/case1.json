@@ -369,6 +369,13 @@
      "y": -3
     },
     {
+     "type": "npc",
+     "dialogue": "toby_depo",
+     "art": "toby",
+     "x": 228,
+     "requires_flag": "sandik_bekliyor"
+    },
+    {
      "type": "look",
      "name": "Pirinç kilitli sandık",
      "x": 186,
@@ -380,12 +387,36 @@
      "sfx": "trunk_open",
      "lines": [
       [
+       "Toby",
+       "Dur! O sandığa dokunamazsınız. Amcam öyle dedi."
+      ],
+      [
+       "Maya",
+       "Toby. Sandık için izin var. Amcan da arabamın arka koltuğunda."
+      ],
+      [
+       "Toby",
+       "...Ama yine de söyledi."
+      ],
+      [
+       "Oscar",
+       "Söz veriyorum, sandığa dokunmayacağım. Sadece anahtar dokunacak."
+      ],
+      [
+       "Toby",
+       "Bu... teknik olarak doğru. Peki."
+      ],
+      [
        "",
        "Küçük pirinç anahtar kilide tam oturuyor. Klik."
       ],
       [
        "Oscar",
        "Bayanlar baylar... Kızıl Göz."
+      ],
+      [
+       "Toby",
+       "Amcam bunu bilseydi çok kızardı. Gerçi... biliyormuş zaten."
       ]
      ]
     },
@@ -2058,6 +2089,33 @@
      ]
     }
    }
+  },
+  "toby_depo": {
+   "name": "Toby",
+   "intro": [
+    [
+     "Toby",
+     "Amcam giderken \"kimse o sandığa dokunmasın\" dedi."
+    ],
+    [
+     "Oscar",
+     "Tutuklanmadan önce mi söyledi, sonra mı?"
+    ],
+    [
+     "Toby",
+     "Kelepçeyi takarlarken. Bence son arzusu sayılır."
+    ],
+    [
+     "Maya",
+     "Amcan ölmedi, Toby. Arabamın arka koltuğunda."
+    ],
+    [
+     "Toby",
+     "Yine de. Ben buradan ayrılmıyorum."
+    ]
+   ],
+   "claim": "Sandığı bekliyorum. Amcam öyle dedi.",
+   "topics": []
   }
  },
  "final": {

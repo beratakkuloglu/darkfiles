@@ -123,6 +123,7 @@ var drive_offset: float = 0.0
 var driving: bool = false
 var day_time: String = "gece"          # sabah / ogle / aksam / gece; yolculuklarda sırayla ilerler
 var day_time_fresh: bool = false       # faz yeni sabah başlattı: ilk yolculuk saati ilerletmesin
+var drives_today: int = 0             # ikinci gün yapılan yolculuk sayısı (her 2 yolculukta saat ilerler)
 var drive_sky_nodes: Array = []        # yolculuk gökyüzü katmanları (saate göre değişir)
 const DAY_ORDER := ["sabah", "ogle", "aksam", "gece"]
 const DAY_NAMES := {"sabah": "Sabah", "ogle": "Öğlen", "aksam": "Akşam", "gece": "Gece"}
@@ -1731,11 +1732,15 @@ func _cond_ok(reqs: Array) -> bool:
 ## Her yolculukta günün saati bir adım ilerler (ikinci günden itibaren).
 ## Gökyüzü: art/drive/sky_<saat>.png varsa o, yoksa gece çizimi saate göre renklenir.
 func _advance_day_time() -> void:
+	var prev := day_time
 	if flags.has("gun2"):
+		# Gün sabah başlar, her iki yolculukta bir adım ilerler, gecede durur (başa sarmaz).
 		if day_time_fresh:
 			day_time_fresh = false
+			drives_today = 0
 		else:
-			day_time = DAY_ORDER[(DAY_ORDER.find(day_time) + 1) % DAY_ORDER.size()]
+			drives_today += 1
+		day_time = DAY_ORDER[mini(drives_today / 2, DAY_ORDER.size() - 1)]
 	var sky := _art("drive/sky_" + day_time)
 	if sky == null:
 		sky = _art("drive/sky")
@@ -1745,7 +1750,7 @@ func _advance_day_time() -> void:
 	var tint: Color = DAY_TINT[day_time] if _art("drive/sky_" + day_time) == null else Color(1, 1, 1)
 	if drive_panel:
 		drive_panel.modulate = tint
-	if flags.has("gun2"):
+	if flags.has("gun2") and (day_time != prev or drives_today == 0):
 		show_msg(str(DAY_NAMES[day_time]))
 
 
@@ -2141,6 +2146,16 @@ func _npc_walk_up(e: Dictionary, done: Callable) -> void:
 		done.call())
 
 
+## Dış mekanlar günün saatine göre: rooms/<id>_<saat>.png, sabah/öğlen için rooms/<id>_gunduz.png, yoksa gece çizimi.
+func _room_tex(id: String) -> Texture2D:
+	var t := _art("rooms/" + id + "_" + day_time)
+	if t == null and day_time in ["sabah", "ogle"]:
+		t = _art("rooms/" + id + "_gunduz")
+	if t == null:
+		t = _art("rooms/" + id)
+	return t
+
+
 func load_room(id: String, spawn_x: float) -> void:
 	room_id = id
 	for c in room_layer.get_children():
@@ -2164,7 +2179,7 @@ func load_room(id: String, spawn_x: float) -> void:
 	if player_sprite:
 		player_sprite.pivot_offset = Vector2(player_sprite.size.x / 2.0, player_sprite.size.y)
 		player_sprite.scale = Vector2(char_scale, char_scale)
-	var bg_tex := _art("rooms/" + id)
+	var bg_tex := _room_tex(id)
 	room_h = WORLD_H
 	if bg_tex:
 		room_w = maxf(room_w, bg_tex.get_width())
@@ -2181,7 +2196,7 @@ func load_room(id: String, spawn_x: float) -> void:
 	walk_max = float(wl[1])
 	for o in r["objects"]:
 		_spawn_object(o, bg_tex != null)
-	if bool(r.get("rain", false)):
+	if bool(r.get("rain", false)) and not (day_time in ["sabah", "ogle"] and _room_tex(id) != _art("rooms/" + id)):
 		_add_rain()
 	player.position = Vector2(clampf(spawn_x, walk_min, walk_max), floor_y)
 	maya_x = clampf(spawn_x + (-22.0 if spawn_x > room_w / 2.0 else 22.0) * char_scale, walk_min, walk_max)
