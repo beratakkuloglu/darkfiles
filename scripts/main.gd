@@ -33,6 +33,7 @@ const C_YELLOW := Color("#e8c547")
 const C_PALE := Color("#f2e3b3")
 
 var data: Dictionary = {}
+var case_no: int = 1   # yüklü vaka (data/case<N>.json)
 var room_id: String = ""
 var walk_min := 8.0
 var walk_max := 336.0
@@ -240,8 +241,10 @@ var big_portraits: Dictionary = {}   # "left" / "right" -> {"root", "img", "glow
 
 
 func _ready() -> void:
-	var f := FileAccess.open("res://data/case1.json", FileAccess.READ)
+	case_no = int(Engine.get_meta("case_no", 1))
+	var f := FileAccess.open("res://data/case%d.json" % case_no, FileAccess.READ)
 	data = JSON.parse_string(f.get_as_text())
+	_load_progress()
 	# Araba içi çizimi varsa ipuçları torpido/bagajda; yoksa otoparktaki arabada.
 	if ResourceLoader.exists("res://art/rooms/araba_ic.png"):
 		flags["has_car_art"] = true
@@ -257,7 +260,14 @@ func _ready() -> void:
 	_build_sfx()
 	load_room(str(data["start_room"]), float(data["start_x"]))
 	_build_menu()
-	if Engine.has_meta("open_cases"):
+	if Engine.has_meta("autostart"):
+		# Vaka seçiminde başka bir vaka seçildi: o vakanın verisiyle yeniden yüklendik, doğrudan başla.
+		Engine.remove_meta("autostart")
+		_start_game.call_deferred()
+	elif Engine.has_meta("autocontinue"):
+		Engine.remove_meta("autocontinue")
+		_continue_game.call_deferred()
+	elif Engine.has_meta("open_cases"):
 		# Vaka bitti: oyun baştan yüklendi, doğrudan vaka seçim ekranı açılsın.
 		Engine.remove_meta("open_cases")
 		_open_case_select.call_deferred()
@@ -343,6 +353,15 @@ func _art(key: String) -> Texture2D:
 	var p := "res://art/" + key + ".png"
 	if ResourceLoader.exists(p):
 		return load(p)
+	# Çizimi henüz gelmemiş karakter: vaka verisindeki "art_fallback" geçici olarak başka bir çizimi kullanır
+	# (ör. "nina" -> "vivian"; nina_walk -> vivian_walk). Gerçek çizim gelince kendiliğinden o kullanılır.
+	var fb: Dictionary = data.get("art_fallback", {})
+	if not fb.is_empty():
+		var base := key.get_slice("_", 0)
+		if fb.has(base):
+			var alt := str(fb[base]) + key.substr(base.length())
+			if ResourceLoader.exists("res://art/" + alt + ".png"):
+				return load("res://art/" + alt + ".png")
 	return null
 
 
@@ -1005,12 +1024,39 @@ const SAVE_KEYS := ["flags", "clues", "lab_done", "deductions", "pending_lab", "
 func _save_game() -> void:
 	if in_menu or room_id == "" or room_id == "sorgu" or summoned != "" or flags.has("vaka_kapandi") or _no_player():
 		return
-	var st := {"version": 1, "case": 1, "room": room_id, "x": player.position.x}
+	var st := {"version": 1, "case": case_no, "room": room_id, "x": player.position.x}
 	for k in SAVE_KEYS:
 		st[k] = get(k)
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(st))
+
+
+## Vakalar arası kalıcı ilerleme: borç ve bitirilen vakalar (user://ilerleme.json).
+const PROGRESS_PATH := "user://ilerleme.json"
+
+
+func _load_progress() -> void:
+	if not FileAccess.file_exists(PROGRESS_PATH):
+		return
+	var f := FileAccess.open(PROGRESS_PATH, FileAccess.READ)
+	var pr = JSON.parse_string(f.get_as_text()) if f else null
+	if typeof(pr) == TYPE_DICTIONARY and pr.has("debt"):
+		debt = int(pr["debt"])
+
+
+func _save_progress() -> void:
+	var done: Array = []
+	if FileAccess.file_exists(PROGRESS_PATH):
+		var rf := FileAccess.open(PROGRESS_PATH, FileAccess.READ)
+		var old = JSON.parse_string(rf.get_as_text()) if rf else null
+		if typeof(old) == TYPE_DICTIONARY:
+			done = old.get("done", [])
+	if not done.has(case_no):
+		done.append(case_no)
+	var f := FileAccess.open(PROGRESS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"debt": debt, "done": done}))
 
 
 func _delete_save() -> void:
@@ -1025,6 +1071,11 @@ func _continue_game() -> void:
 	if f == null:
 		return
 	var st = JSON.parse_string(f.get_as_text())
+	if typeof(st) == TYPE_DICTIONARY and int(st.get("case", 1)) != case_no:
+		Engine.set_meta("case_no", int(st.get("case", 1)))
+		Engine.set_meta("autocontinue", true)
+		get_tree().reload_current_scene()
+		return
 	if typeof(st) != TYPE_DICTIONARY or not data["rooms"].has(str(st.get("room", ""))):
 		_delete_save()
 		_open_case_select()
@@ -3949,7 +4000,7 @@ func _open_solution(done: Callable) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 5)
 	sheet.add_child(box)
-	var title := _sol_label("ÇÖZÜM: Kızıl Göz")
+	var title := _sol_label("ÇÖZÜM: " + str(data.get("case_name", "")).get_slice(": ", 1))
 	title.add_theme_font_size_override("font_size", 13)
 	title.add_theme_color_override("font_color", Color("#7a1f12"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -4279,6 +4330,7 @@ func _win() -> void:
 	var pay := maxi(150, base - cut_show - cut_acc - cut_press + bonus)
 	debt -= pay
 	_update_debt()
+	_save_progress()
 	_clear_choices()
 	busy = true
 	dialog_panel.visible = true
@@ -4291,7 +4343,7 @@ func _win() -> void:
 	t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
 	t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
 	_show_line("VAKA KAPANDI", t, false)
-	_add_choice("Müzede dolaş", func():
+	_add_choice(str(data["final"].get("stay_label", "Etrafta dolaş")), func():
 		_close_dialog()
 		summoned = ""
 		go_room("salon", 140.0))
@@ -5007,7 +5059,7 @@ func _talk_to_maya() -> void:
 ## Vaka listesi. Yeni vaka eklenince buraya bir satır: kapak art/ui/<cover>.png (320x180).
 const CASES := [
 	{"no": 1, "title": "KIZIL GÖZ", "tag": "Finch-Moore Müzesi. Kızıl Göz yakutu bir gecede kayboldu.", "cover": "ui/case1_cover", "fallback": "rooms/hol", "open": true},
-	{"no": 2, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/fcd", "open": false},
+	{"no": 2, "title": "GECE YAYINI", "tag": "Ravenport Radyosu. Bir sunucu canlı yayında vuruldu. Ya da öyle sandılar.", "cover": "ui/case2_cover", "fallback": "rooms/fcd", "open": true},
 	{"no": 3, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/oscar_ofis", "open": false},
 	{"no": 4, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/sokak", "open": false},
 ]
@@ -5225,6 +5277,11 @@ func _case_start() -> void:
 	var c: Dictionary = CASES[case_idx]
 	if not bool(c["open"]):
 		_sfx("wrong")
+		return
+	if int(c["no"]) != case_no:
+		Engine.set_meta("case_no", int(c["no"]))
+		Engine.set_meta("autostart", true)
+		get_tree().reload_current_scene()
 		return
 	case_panel.create_tween().tween_property(case_panel, "modulate:a", 0.0, 0.4)
 	_start_game()

@@ -2629,7 +2629,8 @@
    ]
   },
   "chest_room": "depo",
-  "chest_spawn_x": 60
+  "chest_spawn_x": 60,
+  "stay_label": "Müzede dolaş"
  },
  "speakers": {
   "Oscar": "oscar",
