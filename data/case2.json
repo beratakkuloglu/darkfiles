@@ -496,7 +496,7 @@
    "name": "Ravenport Radyosu",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 178,
+   "floor_y": 172,
    "bg": "#21180f",
    "walk": [
     14,
@@ -520,14 +520,14 @@
      "spawn_x": 470,
      "w": 34,
      "h": 62,
-     "y": 6,
+     "y": 0,
      "label": "Dışarı"
     },
     {
      "type": "clue",
      "id": "giris_defteri",
      "x": 215,
-     "y": 29,
+     "y": 23,
      "w": 18,
      "h": 9
     },
@@ -535,7 +535,7 @@
      "type": "look",
      "name": "Duvardaki fotoğraflar",
      "x": 166,
-     "y": 36,
+     "y": 30,
      "w": 38,
      "h": 33,
      "lines": [
@@ -572,7 +572,7 @@
      "spawn_x": 50,
      "w": 31,
      "h": 55,
-     "y": 6
+     "y": 0
     }
    ]
   },
@@ -684,7 +684,7 @@
    "name": "Kontrol Odası",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 177,
+   "floor_y": 171,
    "bg": "#1a130c",
    "walk": [
     14,
@@ -698,7 +698,7 @@
      "spawn_x": 290,
      "w": 52,
      "h": 99,
-     "y": 6
+     "y": 0
     },
     {
      "type": "npc",
@@ -710,7 +710,7 @@
      "type": "clue",
      "id": "bant_makinesi",
      "x": 244,
-     "y": 33,
+     "y": 27,
      "w": 36,
      "h": 34
     },
@@ -718,7 +718,7 @@
      "type": "look",
      "name": "Saat",
      "x": 148,
-     "y": 112,
+     "y": 106,
      "w": 21,
      "h": 21,
      "lines": [
@@ -735,7 +735,7 @@
      "spawn_x": 50,
      "w": 24,
      "h": 100,
-     "y": 6,
+     "y": 0,
      "lock_flag": "gun2",
      "locked_lines": [
       [
@@ -758,7 +758,7 @@
    "name": "Nina'nın Ofisi",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 178,
+   "floor_y": 172,
    "bg": "#20160e",
    "walk": [
     14,
@@ -778,13 +778,13 @@
      "spawn_x": 290,
      "w": 33,
      "h": 64,
-     "y": 6
+     "y": 0
     },
     {
      "type": "clue",
      "id": "daktilo",
      "x": 215,
-     "y": 34,
+     "y": 28,
      "w": 20,
      "h": 11
     },
@@ -792,7 +792,7 @@
      "type": "look",
      "name": "Fotoğraflar",
      "x": 135,
-     "y": 51,
+     "y": 45,
      "w": 70,
      "h": 80,
      "lines": [
@@ -808,7 +808,7 @@
    "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
-   "floor_y": 178,
+   "floor_y": 172,
    "bg": "#22170e",
    "walk": [
     14,
@@ -844,7 +844,7 @@
      "spawn_x": 275,
      "w": 26,
      "h": 97,
-     "y": 6,
+     "y": 0,
      "label": "Dışarı"
     },
     {
@@ -857,7 +857,7 @@
      "type": "look",
      "name": "Raftaki radyo",
      "x": 104,
-     "y": 96,
+     "y": 90,
      "w": 18,
      "h": 16,
      "lines": [

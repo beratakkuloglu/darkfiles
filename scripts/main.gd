@@ -2295,8 +2295,12 @@ func _npc_walk_up(e: Dictionary, done: Callable) -> void:
 	for a in npc_anims:
 		if a["node"] == n:
 			anim = a
-	if not anim.is_empty():
-		anim["moving"] = true
+	# Yürüme çizimi olmayan (sabit) NPC kaymasın: yerinde durup konuşur.
+	if anim.is_empty() or (anim["walk"] as Array).is_empty():
+		busy = false
+		done.call()
+		return
+	anim["moving"] = true
 	var step := func(x: float) -> void:
 		o["x"] = x
 		n.position.x = x - n.size.x / 2.0
