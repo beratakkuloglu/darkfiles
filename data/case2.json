@@ -499,10 +499,6 @@
    ],
    "enter_lines": [
     [
-     "Oscar",
-     "Gece yarısı bir radyo binası. Her şey fısıltıyla konuşuyor, kapılar bile."
-    ],
-    [
      "Maya",
      "İçeride iki kişi kaldı. Ses teknisyeni ve yapımcı."
     ],
@@ -514,14 +510,13 @@
    "objects": [
     {
      "type": "door",
-     "to": "sokak",
-     "map": true,
+     "to": "radyo_onu",
      "x": 63,
-     "spawn_x": 60,
+     "spawn_x": 275,
      "w": 26,
      "h": 62,
      "y": 0,
-     "label": "Arabaya dön"
+     "label": "Dışarı"
     },
     {
      "type": "clue",
@@ -589,7 +584,7 @@
    "enter_lines": [
     [
      "Maya",
-     "Cesedi aldılar. Hiçbir şeye dokunma."
+     "Adli tıp birazdan gelir. Hiçbir şeye dokunma."
     ],
     [
      "Oscar",
@@ -605,6 +600,32 @@
      "w": 30,
      "h": 62,
      "y": 0
+    },
+    {
+     "type": "look",
+     "name": "Sid Harlow",
+     "art": "ceset",
+     "x": 120,
+     "y": 0,
+     "w": 44,
+     "h": 14,
+     "hide_if_flag": [
+      "gun2"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Çarşafın altından bir el sarkıyor. Parmaklarında mürekkep var, yüzük yok."
+      ],
+      [
+       "Maya",
+       "Göğsünden tek kurşun. Mikrofonun dibine düşmüş."
+      ],
+      [
+       "Oscar",
+       "Yirmi yıl bu mikrofona konuşmuş. Son sözünü de buraya söylemiş olmalı."
+      ]
+     ]
     },
     {
      "type": "clue",
@@ -800,7 +821,7 @@
    "enter_lines": [
     [
      "Oscar",
-     "Kahve kokusu, yanmış yağ, radyoda hava durumu. Bugün de yağmur."
+     "Kahve kokusu, yanmış yağ, radyoda hava durumu. Bugün de hava kapalı."
     ],
     [
      "",
@@ -808,7 +829,7 @@
     ],
     [
      "",
-     "Maya olduğu yerde dondu. Çocuk yağmurun içinde kayboldu."
+     "Maya olduğu yerde dondu. Çocuk sokağın kalabalığına karıştı."
     ],
     [
      "Oscar",
@@ -822,14 +843,13 @@
    "objects": [
     {
      "type": "door",
-     "to": "sokak",
-     "map": true,
+     "to": "diner_onu",
      "x": 30,
-     "spawn_x": 60,
+     "spawn_x": 275,
      "w": 30,
      "h": 62,
      "y": 0,
-     "label": "Arabaya dön"
+     "label": "Dışarı"
     },
     {
      "type": "npc",
@@ -851,6 +871,74 @@
       ]
      ]
     }
+   ]
+  },
+  "radyo_onu": {
+   "name": "Radyo Binası",
+   "place": "Ravenport Radyosu",
+   "width": 344,
+   "floor_y": 170,
+   "bg": "#121018",
+   "rain": true,
+   "enter_lines": [
+    [
+     "Oscar",
+     "Gece yarısı bir radyo binası. Her şey fısıltıyla konuşuyor, kapılar bile."
+    ],
+    [
+     "Maya",
+     "Kapıda iki ekip arabası. Adli tıp içeride."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "car",
+     "x": 70,
+     "y": -16
+    },
+    {
+     "type": "door",
+     "to": "radyo_lobi",
+     "x": 275,
+     "spawn_x": 90,
+     "y": 0,
+     "w": 30,
+     "h": 62,
+     "label": "Ravenport Radyosu"
+    }
+   ],
+   "walk": [
+    20,
+    330
+   ]
+  },
+  "diner_onu": {
+   "name": "Lorraine's Diner",
+   "place": "Mercer Caddesi",
+   "width": 344,
+   "floor_y": 170,
+   "bg": "#121018",
+   "rain": true,
+   "objects": [
+    {
+     "type": "car",
+     "x": 70,
+     "y": -16
+    },
+    {
+     "type": "door",
+     "to": "diner",
+     "x": 275,
+     "spawn_x": 60,
+     "y": 0,
+     "w": 30,
+     "h": 62,
+     "label": "Lorraine's Diner"
+    }
+   ],
+   "walk": [
+    20,
+    330
    ]
   }
  },
@@ -1559,8 +1647,8 @@
    {
     "id": "radyo",
     "name": "Ravenport Radyosu",
-    "room": "radyo_lobi",
-    "x": 60,
+    "room": "radyo_onu",
+    "x": 110,
     "mx": 230,
     "my": 70,
     "requires": [],
@@ -1569,8 +1657,8 @@
    {
     "id": "diner",
     "name": "Lorraine'in dineri",
-    "room": "diner",
-    "x": 60,
+    "room": "diner_onu",
+    "x": 110,
     "mx": 90,
     "my": 110,
     "requires": [
