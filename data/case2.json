@@ -809,7 +809,7 @@
    ]
   },
   "diner": {
-   "name": "Lorraine's Diner",
+   "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
    "floor_y": 172,
@@ -913,7 +913,7 @@
    ]
   },
   "diner_onu": {
-   "name": "Lorraine's Diner",
+   "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
    "floor_y": 170,
@@ -933,7 +933,7 @@
      "y": 0,
      "w": 30,
      "h": 62,
-     "label": "Lorraine's Diner"
+     "label": "Lorraine'in Kafesi"
     }
    ],
    "walk": [
@@ -1656,7 +1656,7 @@
    },
    {
     "id": "diner",
-    "name": "Lorraine'in dineri",
+    "name": "Lorraine'in kafesi",
     "room": "diner_onu",
     "x": 110,
     "mx": 90,
@@ -1712,7 +1712,7 @@
    "after_lines": [
     [
      "Maya",
-     "Günaydın. Şef otopsiyi bekliyor. Lorraine Harlow da dinerda çalışıyor. Nina'nın ofisi için izni aldım."
+     "Günaydın. Şef otopsiyi bekliyor. Lorraine Harlow da kafede çalışıyor. Nina'nın ofisi için izni aldım."
     ],
     [
      "",
