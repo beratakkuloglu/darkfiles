@@ -823,6 +823,28 @@
    "walk": [
     20,
     330
+   ],
+   "enter_lines": [
+    [
+     "Maya",
+     "Kızıl Göz. Kilitli vitrin, çalışan alarm, kapıda bekçi. Sabah vitrin boş."
+    ],
+    [
+     "Oscar",
+     "Kilitli kutudan bir şey kaybolduysa ya kutu yalan söylüyor ya da kutuyu açan."
+    ],
+    [
+     "Maya",
+     "Sen sihirbazdın. Bir yakutu nasıl kaybettirirdin?"
+    ],
+    [
+     "Oscar",
+     "Herkes vitrine bakarken cebime koyardım. Asıl soru şu: o gece vitrine kim bakmıyordu?"
+    ],
+    [
+     "Maya",
+     "Onu müzede soracağız. Arabaya bin."
+    ]
    ]
   },
   "muze_onu": {

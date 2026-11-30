@@ -496,7 +496,7 @@
    "name": "Ravenport Radyosu",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 178,
    "bg": "#21180f",
    "walk": [
     14,
@@ -520,14 +520,14 @@
      "spawn_x": 470,
      "w": 34,
      "h": 62,
-     "y": 0,
+     "y": 6,
      "label": "Dışarı"
     },
     {
      "type": "clue",
      "id": "giris_defteri",
      "x": 215,
-     "y": 23,
+     "y": 29,
      "w": 18,
      "h": 9
     },
@@ -535,7 +535,7 @@
      "type": "look",
      "name": "Duvardaki fotoğraflar",
      "x": 166,
-     "y": 30,
+     "y": 36,
      "w": 38,
      "h": 33,
      "lines": [
@@ -572,7 +572,7 @@
      "spawn_x": 50,
      "w": 31,
      "h": 55,
-     "y": 0
+     "y": 6
     }
    ]
   },
@@ -580,7 +580,7 @@
    "name": "Stüdyo",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 170,
+   "floor_y": 176,
    "bg": "#1d140d",
    "walk": [
     14,
@@ -594,6 +594,10 @@
     [
      "Oscar",
      "Mikrofon hâlâ açık. Sanki Sid birazdan geri gelecek."
+    ],
+    [
+     "Oscar",
+     "Kontrol odası kapısına bir not sıkıştırılmış: 'Bu koltuk benim olacak, Harlow. -T' Kibir var, kan yok."
     ]
    ],
    "objects": [
@@ -604,7 +608,7 @@
      "spawn_x": 290,
      "w": 31,
      "h": 60,
-     "y": 0
+     "y": 6
     },
     {
      "type": "look",
@@ -612,7 +616,7 @@
      "art": "ceset",
      "front": true,
      "x": 228,
-     "y": -16,
+     "y": -10,
      "w": 44,
      "h": 14,
      "hide_if_flag": [
@@ -637,7 +641,7 @@
      "type": "clue",
      "id": "mektup",
      "x": 117,
-     "y": 42,
+     "y": 48,
      "w": 50,
      "h": 34
     },
@@ -645,7 +649,7 @@
      "type": "clue",
      "id": "kahve",
      "x": 207,
-     "y": 26,
+     "y": 32,
      "w": 8,
      "h": 8
     },
@@ -653,7 +657,7 @@
      "type": "clue",
      "id": "sozlesme",
      "x": 221,
-     "y": 20,
+     "y": 26,
      "w": 16,
      "h": 10
     },
@@ -661,23 +665,9 @@
      "type": "clue",
      "id": "bant_kutusu",
      "x": 189,
-     "y": 0,
+     "y": 6,
      "w": 14,
      "h": 14
-    },
-    {
-     "type": "look",
-     "name": "Kapıdaki not",
-     "x": 300,
-     "y": 32,
-     "w": 8,
-     "h": 8,
-     "lines": [
-      [
-       "Oscar",
-       "Kapıya sıkıştırılmış bir not: 'Bu koltuk benim olacak, Harlow. -T' Kibir var, kan yok."
-      ]
-     ]
     },
     {
      "type": "door",
@@ -686,7 +676,7 @@
      "spawn_x": 50,
      "w": 31,
      "h": 60,
-     "y": 0
+     "y": 6
     }
    ]
   },
@@ -694,7 +684,7 @@
    "name": "Kontrol Odası",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 171,
+   "floor_y": 177,
    "bg": "#1a130c",
    "walk": [
     14,
@@ -708,7 +698,7 @@
      "spawn_x": 290,
      "w": 52,
      "h": 99,
-     "y": 0
+     "y": 6
     },
     {
      "type": "npc",
@@ -720,7 +710,7 @@
      "type": "clue",
      "id": "bant_makinesi",
      "x": 244,
-     "y": 27,
+     "y": 33,
      "w": 36,
      "h": 34
     },
@@ -728,7 +718,7 @@
      "type": "look",
      "name": "Saat",
      "x": 148,
-     "y": 106,
+     "y": 112,
      "w": 21,
      "h": 21,
      "lines": [
@@ -745,7 +735,7 @@
      "spawn_x": 50,
      "w": 24,
      "h": 100,
-     "y": 0,
+     "y": 6,
      "lock_flag": "gun2",
      "locked_lines": [
       [
@@ -768,7 +758,7 @@
    "name": "Nina'nın Ofisi",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 178,
    "bg": "#20160e",
    "walk": [
     14,
@@ -788,13 +778,13 @@
      "spawn_x": 290,
      "w": 33,
      "h": 64,
-     "y": 0
+     "y": 6
     },
     {
      "type": "clue",
      "id": "daktilo",
      "x": 215,
-     "y": 28,
+     "y": 34,
      "w": 20,
      "h": 11
     },
@@ -802,7 +792,7 @@
      "type": "look",
      "name": "Fotoğraflar",
      "x": 135,
-     "y": 45,
+     "y": 51,
      "w": 70,
      "h": 80,
      "lines": [
@@ -818,7 +808,7 @@
    "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 178,
    "bg": "#22170e",
    "walk": [
     14,
@@ -854,7 +844,7 @@
      "spawn_x": 275,
      "w": 26,
      "h": 97,
-     "y": 0,
+     "y": 6,
      "label": "Dışarı"
     },
     {
@@ -867,7 +857,7 @@
      "type": "look",
      "name": "Raftaki radyo",
      "x": 104,
-     "y": 90,
+     "y": 96,
      "w": 18,
      "h": 16,
      "lines": [
