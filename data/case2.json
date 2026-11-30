@@ -862,14 +862,14 @@
    "inspect": {
     "front": [
      {
-      "x": 0.4,
+      "x": 0.55,
       "y": 0.6,
       "text": "Fincanda SID yazıyor. Kahvenin üstü kaymak bağlamış."
      }
     ],
     "back": [
      {
-      "x": 0.22,
+      "x": 0.12,
       "y": 0.45,
       "text": "Kulpu kırık. Sid her gece aynı fincandan içermiş."
      }
@@ -885,29 +885,29 @@
     "front": [
      {
       "x": 0.5,
-      "y": 0.4,
+      "y": 0.3,
       "text": "Ölüm saati: 21:45 ile 22:15 arası."
      }
     ],
     "back": [
      {
-      "x": 0.5,
-      "y": 0.55,
-      "text": "Adli tıp mührü. Altında bir kahve halkası."
+      "x": 0.6,
+      "y": 0.6,
+      "text": "Arkasında bir kahve halkası. Şef bunu da kendi masasında okumuş."
      }
     ]
    }
   },
   "bant_kutusu": {
    "name": "Boş makara kutusu",
-   "desc": "Stüdyonun çöp kutusunda. Etiket: 'SH-1123, 21:15, yedek'.",
+   "desc": "Stüdyonun çöp kutusunda. Etiket: 'SH-1123, 21:15'. Yedek bant kutusu.",
    "short": "Makara kutusu",
    "inspect": {
     "front": [
      {
       "x": 0.5,
-      "y": 0.4,
-      "text": "El yazısıyla: 'SH-1123, 21:15, YEDEK'."
+      "y": 0.45,
+      "text": "El yazısıyla: 'SH-1123, 21:15'. Yedek bant."
      }
     ],
     "back": [
@@ -927,16 +927,21 @@
    "inspect": {
     "front": [
      {
-      "x": 0.5,
-      "y": 0.4,
-      "text": "Makaranın etiketi: SH-1123."
+      "x": 0.4,
+      "y": 0.22,
+      "text": "Takılı makara: SH-1123."
+     },
+     {
+      "x": 0.72,
+      "y": 0.45,
+      "text": "Sayaç 23 dakikada durmuş. Yayın da tam 23 dakika sürdü."
      }
     ],
     "back": [
      {
-      "x": 0.5,
-      "y": 0.55,
-      "text": "Sayaç 23 dakikada durmuş. Yayın da tam 23 dakika sürdü."
+      "x": 0.6,
+      "y": 0.85,
+      "text": "Kablolar yayın masasına bağlı. Bant buradan yayına verilmiş."
      }
     ]
    }
@@ -948,16 +953,21 @@
    "inspect": {
     "front": [
      {
-      "x": 0.5,
+      "x": 0.3,
       "y": 0.4,
       "text": "Nina Voss 21:40. Çıkış yazılmamış."
+     },
+     {
+      "x": 0.72,
+      "y": 0.4,
+      "text": "Lorraine Harlow 21:50. Teddy Marsh 22:15."
      }
     ],
     "back": [
      {
       "x": 0.5,
-      "y": 0.55,
-      "text": "Lorraine Harlow 21:50. Teddy Marsh 22:15."
+      "y": 0.5,
+      "text": "Deri kapak. Yıllardır aynı defter, kimse değiştirmemiş."
      }
     ]
    }
@@ -991,16 +1001,16 @@
    "inspect": {
     "front": [
      {
-      "x": 0.5,
-      "y": 0.4,
-      "text": "'Sevgili Sid...' Bütün 'e' harfleri yarım basmış."
+      "x": 0.45,
+      "y": 0.45,
+      "text": "'Sevgili Sid...' Bütün 'e' harfleri yarım basmış. İmza: Gece Kuşu."
      }
     ],
     "back": [
      {
       "x": 0.5,
-      "y": 0.55,
-      "text": "İmza: Gece Kuşu. Pul yok, elden bırakılmış."
+      "y": 0.45,
+      "text": "Zarfın arkası boş. Gönderen adresi yok."
      }
     ]
    }
@@ -1013,15 +1023,15 @@
     "front": [
      {
       "x": 0.5,
-      "y": 0.4,
+      "y": 0.15,
       "text": "Bir kelime yazdım. 'e' harfi yarım basıyor."
      }
     ],
     "back": [
      {
       "x": 0.5,
-      "y": 0.55,
-      "text": "Altında bir deste boş kağıt ve Sid'in programının metni."
+      "y": 0.12,
+      "text": "Arkada bir kağıt kalmış: Sid'in programının metni."
      }
     ]
    },

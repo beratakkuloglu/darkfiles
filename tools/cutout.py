@@ -37,6 +37,7 @@ def main():
     p.add_argument("--seeds", default="", help="x,y;x,y as fractions of the (half) image")
     p.add_argument("--tol", type=int, default=45)
     p.add_argument("--size", type=int, default=192)
+    p.add_argument("--pure", type=int, default=0, help="also clear enclosed near-white pixels (every channel >= this)")
     a = p.parse_args()
     im = Image.open(a.src).convert("RGBA")
     if a.half == "left":
@@ -49,6 +50,13 @@ def main():
         fx, fy = (float(v) for v in s.split(","))
         seeds.append((int(fx * w), int(fy * h)))
     flood(im, seeds, a.tol)
+    if a.pure:
+        px = im.load()
+        for y in range(h):
+            for x in range(w):
+                r, g, b, al = px[x, y]
+                if al and min(r, g, b) >= a.pure:
+                    px[x, y] = (0, 0, 0, 0)
     # soften the edge: semi-transparent fringe pixels next to the background
     im = im.crop(im.getchannel("A").getbbox())
     im.thumbnail((a.size, a.size), Image.LANCZOS)
