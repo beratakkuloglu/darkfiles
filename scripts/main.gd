@@ -2356,6 +2356,8 @@ func load_room(id: String, spawn_x: float) -> void:
 		room_h = maxf(WORLD_H, bg_tex.get_height() / bg_k)
 		var bg_node := _child_tex(room_layer, Vector2.ZERO, bg_tex)
 		bg_node.scale = Vector2.ONE / bg_k
+		if bg_k > 1.0:
+			bg_node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		bg_nodes.append(bg_node)
 	else:
 		_draw_fallback_room(r)

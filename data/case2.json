@@ -610,8 +610,9 @@
      "type": "look",
      "name": "Sid Harlow",
      "art": "ceset",
+     "front": true,
      "x": 228,
-     "y": -5,
+     "y": -16,
      "w": 44,
      "h": 14,
      "hide_if_flag": [
