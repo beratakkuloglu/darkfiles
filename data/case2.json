@@ -912,21 +912,21 @@
    "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
-   "floor_y": 160,
+   "floor_y": 170,
    "bg": "#121018",
    "rain": true,
    "objects": [
     {
      "type": "car",
      "x": 70,
-     "y": -16
+     "y": -6
     },
     {
      "type": "door",
      "to": "diner",
      "x": 296,
      "spawn_x": 60,
-     "y": 0,
+     "y": 10,
      "w": 31,
      "h": 64,
      "label": "Lorraine'in Kafesi"
