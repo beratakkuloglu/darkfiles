@@ -190,6 +190,11 @@ var case_idx := 0
 var case_widgets: Dictionary = {}
 var fade_rect: ColorRect
 var sfx: Dictionary = {}
+const MUSIC_DB := -6.0
+var music_player: AudioStreamPlayer
+var static_player: AudioStreamPlayer
+var music_key := ""
+var music_tween: Tween
 
 # Diyalog durumu
 var line_queue: Array = []
@@ -967,6 +972,7 @@ func _build_menu() -> void:
 	_set_hud_visible(false)
 	busy = true
 	in_menu = true
+	_play_music("menu")
 	_build_pause()
 	_build_settings()
 
@@ -1215,6 +1221,9 @@ func _show_cut_card() -> void:
 			trx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cut_actors.add_child(trx)
 	cut_actors.modulate.a = 0.0
+	if c.has("music"):
+		_play_music(str(c["music"]))
+	_set_radio(bool(c.get("radio", false)))
 	if c.has("sfx"):
 		_sfx(str(c["sfx"]))
 	cut_text.visible_ratio = 0.0
@@ -1251,6 +1260,7 @@ func _end_cutscene() -> void:
 	if not in_cutscene:
 		return
 	in_cutscene = false
+	_set_radio(false)
 	if cut_tween:
 		cut_tween.kill()
 	var tw := create_tween()
@@ -1279,7 +1289,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		if ResourceLoader.exists(p):
 			var a := AudioStreamPlayer.new()
@@ -1288,18 +1298,56 @@ func _build_sfx() -> void:
 			a.bus = "SFX"
 			add_child(a)
 			sfx[n] = a
-	# Arka plan müziği: sfx/music.mp3 (Berat'ın seçtiği parça) yoksa sfx/music.wav.
-	var music_path := "res://sfx/music.mp3"
-	if not ResourceLoader.exists(music_path):
-		music_path = "res://sfx/music.wav"
-	if ResourceLoader.exists(music_path):
-		var m := AudioStreamPlayer.new()
-		m.stream = load(music_path)
-		m.volume_db = -6.0
-		m.bus = "Music"
-		add_child(m)
-		m.finished.connect(m.play)
-		m.play()
+	# Müzik: music/<anahtar>.mp3. Menü "menu", vaka verisinde "music" (ör. vaka2), sorguda "music_tense" (varsayılan sorgu).
+	music_player = AudioStreamPlayer.new()
+	music_player.volume_db = MUSIC_DB
+	music_player.bus = "Music"
+	add_child(music_player)
+	music_player.finished.connect(music_player.play)
+	# Radyo cızırtısı: ara sahne kartında "radio": true iken döngüde çalar.
+	if ResourceLoader.exists("res://sfx/radio_static.wav"):
+		static_player = AudioStreamPlayer.new()
+		static_player.stream = load("res://sfx/radio_static.wav")
+		static_player.volume_db = -10.0
+		static_player.bus = "SFX"
+		add_child(static_player)
+		static_player.finished.connect(static_player.play)
+
+
+## Müziği değiştir (yumuşak geçiş). Dosya yoksa çalan müzik sürer.
+func _play_music(key: String) -> void:
+	if key == "" or key == music_key or music_player == null:
+		return
+	var p := "res://music/" + key + ".mp3"
+	if not ResourceLoader.exists(p):
+		return
+	music_key = key
+	var stream: AudioStream = load(p)
+	if music_tween:
+		music_tween.kill()
+	music_tween = create_tween()
+	if music_player.playing:
+		music_tween.tween_property(music_player, "volume_db", -40.0, 0.8)
+	music_tween.tween_callback(func():
+		music_player.stream = stream
+		music_player.volume_db = -40.0
+		music_player.play())
+	music_tween.tween_property(music_player, "volume_db", MUSIC_DB, 1.2)
+
+
+## Radyo sahnesi: cızırtıyı aç/kapat, müziği arkaya çek.
+func _set_radio(on: bool) -> void:
+	if static_player == null or on == static_player.playing:
+		return
+	if on:
+		static_player.play()
+	else:
+		static_player.stop()
+	if music_player:
+		if music_tween:
+			music_tween.kill()
+		music_tween = create_tween()
+		music_tween.tween_property(music_player, "volume_db", MUSIC_DB - 14.0 if on else MUSIC_DB, 0.6)
 
 
 func _sfx(n: String) -> void:
@@ -2294,6 +2342,10 @@ func load_room(id: String, spawn_x: float) -> void:
 	if player_sprite:
 		player_sprite.pivot_offset = Vector2(player_sprite.size.x / 2.0, player_sprite.size.y)
 		player_sprite.scale = Vector2(char_scale, char_scale)
+	var mk := str(data.get("music", ""))
+	if id == "sorgu" and summoned != "":
+		mk = str(data.get("music_tense", "sorgu"))
+	_play_music(mk)
 	var bg_tex := _room_tex(id)
 	room_h = WORLD_H
 	if bg_tex:

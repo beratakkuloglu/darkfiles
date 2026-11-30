@@ -19,23 +19,28 @@
   },
   {
    "art": "cutscene/radyo",
-   "text": "Geceleri uyuyamıyorum. Ravenport'ta benim gibi uyuyamayanların bir programı var: Gece Yarısı Mektupları."
+   "text": "Geceleri uyuyamıyorum. Ravenport'ta benim gibi uyuyamayanların bir programı var: Gece Yarısı Mektupları.",
+   "radio": true
   },
   {
    "art": "cutscene/radyo",
-   "text": "'Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru, siz de öyle olun. İlk mektubumuz Gece Kuşu'ndan...'"
+   "text": "'Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru, siz de öyle olun. İlk mektubumuz Gece Kuşu'ndan...'",
+   "radio": true
   },
   {
    "art": "cutscene/pencere",
-   "text": "Pencereye baktım. Yağmur camdan oluk gibi akıyordu. Güldüm. Sid hiç dışarı bakmazdı galiba."
+   "text": "Pencereye baktım. Yağmur camdan oluk gibi akıyordu. Güldüm. Sid hiç dışarı bakmazdı galiba.",
+   "radio": true
   },
   {
    "style": "note",
-   "sfx": "wrong",
-   "text": "BAM."
+   "sfx": "gunshot",
+   "text": "BAM.",
+   "radio": true
   },
   {
-   "text": "Sonra cızırtı. Sonra hiçbir şey."
+   "text": "Sonra cızırtı. Sonra hiçbir şey.",
+   "radio": true
   }
  ],
  "wrong_quips": [
@@ -2077,5 +2082,6 @@
     ]
    ]
   }
- }
+ },
+ "music": "vaka2"
 }
