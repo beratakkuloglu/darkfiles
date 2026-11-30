@@ -491,7 +491,7 @@
    "name": "Ravenport Radyosu",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 180,
+   "floor_y": 172,
    "bg": "#21180f",
    "walk": [
     14,
@@ -511,9 +511,9 @@
     {
      "type": "door",
      "to": "radyo_onu",
-     "x": 63,
-     "spawn_x": 275,
-     "w": 26,
+     "x": 41,
+     "spawn_x": 470,
+     "w": 34,
      "h": 62,
      "y": 0,
      "label": "Dışarı"
@@ -521,18 +521,18 @@
     {
      "type": "clue",
      "id": "giris_defteri",
-     "x": 147,
-     "y": 24,
-     "w": 22,
-     "h": 6
+     "x": 215,
+     "y": 23,
+     "w": 18,
+     "h": 9
     },
     {
      "type": "look",
      "name": "Duvardaki fotoğraflar",
-     "x": 145,
-     "y": 41,
-     "w": 48,
-     "h": 30,
+     "x": 166,
+     "y": 30,
+     "w": 38,
+     "h": 33,
      "lines": [
       [
        "Oscar",
@@ -548,7 +548,7 @@
      "type": "npc",
      "dialogue": "ray",
      "art": "ray",
-     "x": 215,
+     "x": 115,
      "hide_if_flag": [
       "gun2"
      ]
@@ -557,16 +557,16 @@
      "type": "npc",
      "dialogue": "teddy",
      "art": "teddy",
-     "x": 215,
+     "x": 115,
      "requires_flag": "gun2"
     },
     {
      "type": "door",
      "to": "studyo",
-     "x": 283,
+     "x": 311,
      "spawn_x": 50,
-     "w": 34,
-     "h": 66,
+     "w": 31,
+     "h": 55,
      "y": 0
     }
    ]
@@ -688,7 +688,7 @@
    "name": "Kontrol Odası",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 171,
    "bg": "#1a130c",
    "walk": [
     14,
@@ -698,33 +698,33 @@
     {
      "type": "door",
      "to": "studyo",
-     "x": 30,
+     "x": 43,
      "spawn_x": 290,
-     "w": 30,
-     "h": 62,
+     "w": 52,
+     "h": 99,
      "y": 0
     },
     {
      "type": "npc",
      "dialogue": "nina",
      "art": "nina",
-     "x": 150
+     "x": 200
     },
     {
      "type": "clue",
      "id": "bant_makinesi",
-     "x": 255,
-     "y": 0,
-     "w": 22,
+     "x": 244,
+     "y": 27,
+     "w": 36,
      "h": 34
     },
     {
      "type": "look",
      "name": "Saat",
-     "x": 200,
-     "y": 60,
-     "w": 10,
-     "h": 10,
+     "x": 148,
+     "y": 106,
+     "w": 21,
+     "h": 21,
      "lines": [
       [
        "Oscar",
@@ -735,10 +735,10 @@
     {
      "type": "door",
      "to": "nina_ofis",
-     "x": 312,
+     "x": 328,
      "spawn_x": 50,
-     "w": 30,
-     "h": 62,
+     "w": 24,
+     "h": 100,
      "y": 0,
      "lock_flag": "gun2",
      "locked_lines": [
@@ -778,27 +778,27 @@
     {
      "type": "door",
      "to": "kontrol",
-     "x": 30,
+     "x": 39,
      "spawn_x": 290,
-     "w": 30,
-     "h": 62,
+     "w": 33,
+     "h": 64,
      "y": 0
     },
     {
      "type": "clue",
      "id": "daktilo",
-     "x": 180,
-     "y": 22,
-     "w": 16,
-     "h": 10
+     "x": 215,
+     "y": 28,
+     "w": 20,
+     "h": 11
     },
     {
      "type": "look",
      "name": "Fotoğraflar",
-     "x": 240,
+     "x": 135,
      "y": 45,
-     "w": 46,
-     "h": 28,
+     "w": 70,
+     "h": 80,
      "lines": [
       [
        "Oscar",
@@ -876,8 +876,8 @@
   "radyo_onu": {
    "name": "Radyo Binası",
    "place": "Ravenport Radyosu",
-   "width": 344,
-   "floor_y": 170,
+   "width": 688,
+   "floor_y": 152,
    "bg": "#121018",
    "rain": true,
    "enter_lines": [
@@ -899,24 +899,24 @@
     {
      "type": "door",
      "to": "radyo_lobi",
-     "x": 275,
+     "x": 490,
      "spawn_x": 90,
      "y": 0,
-     "w": 30,
-     "h": 62,
+     "w": 55,
+     "h": 74,
      "label": "Ravenport Radyosu"
     }
    ],
    "walk": [
     20,
-    330
+    600
    ]
   },
   "diner_onu": {
    "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
-   "floor_y": 170,
+   "floor_y": 160,
    "bg": "#121018",
    "rain": true,
    "objects": [
@@ -928,11 +928,11 @@
     {
      "type": "door",
      "to": "diner",
-     "x": 275,
+     "x": 296,
      "spawn_x": 60,
      "y": 0,
-     "w": 30,
-     "h": 62,
+     "w": 31,
+     "h": 64,
      "label": "Lorraine'in Kafesi"
     }
    ],
@@ -1062,21 +1062,21 @@
   },
   "sozlesme": {
    "name": "New York sözleşmesi",
-   "desc": "Sid'in çekmecesinde. Sid programı New York'a götürüyormuş. 'Yapımcı' satırında Nina'nın adı çizilmiş.",
+   "desc": "Sid'in çekmecesinde. New York'tan bir yapım anlaşması. 'Producer' satırındaki isim karalanmış.",
    "short": "Sözleşme",
    "inspect": {
     "front": [
      {
-      "x": 0.5,
-      "y": 0.4,
-      "text": "'Yapımcı: Nina Voss'. Üstü kara kalemle, bastıra bastıra çizilmiş."
+      "x": 0.62,
+      "y": 0.55,
+      "text": "'Producer' satırındaki isim bastıra bastıra karalanmış. Altından bir N okunuyor."
      }
     ],
     "back": [
      {
-      "x": 0.5,
-      "y": 0.55,
-      "text": "İmza: Sid Harlow. Tarih geçen hafta."
+      "x": 0.7,
+      "y": 0.85,
+      "text": "İmza: Alex Mercer, New York'taki yapımcı. Sid programı ona götürüyormuş. Nina'sız."
      }
     ]
    },
