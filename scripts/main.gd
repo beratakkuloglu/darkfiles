@@ -439,10 +439,9 @@ func _build_atmosphere() -> void:
 	layer.add_child(dust)
 
 
-## Piksel yazı tipi (Pixelify Sans, OFL lisanslı, Türkçe karakterli); yoksa Godot'un varsayılanı.
-## Okunaklı yazı tipi (Rubik, OFL): diyalog ve arayüz. Ekran çözünürlüğünde net çizilir.
+## Diyalog ve arayüz: daktilo yazısı (Courier Prime Bold, OFL, Türkçe karakterli). Ekran çözünürlüğünde net çizilir.
 func _ui_font() -> Font:
-	var p := "res://fonts/Rubik-Medium.ttf"
+	var p := "res://fonts/CourierPrime-Bold.ttf"
 	if not ResourceLoader.exists(p):
 		return null
 	var f: FontFile = load(p)
@@ -452,11 +451,11 @@ func _ui_font() -> Font:
 	return f
 
 
-## Dünyadaki yazılar (kapı tabelaları) için MSDF Rubik: kamera yakınlaştırınca bulanıklaşmaz.
+## Dünyadaki yazılar (kapı tabelaları) için MSDF Libre Franklin: kamera yakınlaştırınca bulanıklaşmaz.
 var _wfont: Font = null
 func _world_font() -> Font:
 	if _wfont == null:
-		var p := "res://fonts/Rubik-Medium.ttf"
+		var p := "res://fonts/LibreFranklin-ExtraBold.ttf"
 		if not ResourceLoader.exists(p):
 			return null
 		var f := (load(p) as FontFile).duplicate() as FontFile
@@ -467,13 +466,13 @@ func _world_font() -> Font:
 	return _wfont
 
 
-## Pixel yazı tipi (Pixelify Sans, OFL): sadece büyük başlıklar.
+## Başlık yazısı (Libre Franklin ExtraBold, OFL): kalın, dar dizi jeneriği havası. Başlıklar ve menü.
 func _title_font() -> Font:
-	var p := "res://fonts/PixelifySans-Medium.ttf"
+	var p := "res://fonts/LibreFranklin-ExtraBold.ttf"
 	if not ResourceLoader.exists(p):
 		return null
 	var f: FontFile = load(p)
-	f.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 	f.hinting = TextServer.HINTING_NONE
 	return f
 
@@ -945,7 +944,7 @@ func _build_menu() -> void:
 	menu_panel.add_child(sub)
 
 	var box := VBoxContainer.new()
-	box.position = Vector2(40, 192)
+	box.position = Vector2(40, 156)
 	box.add_theme_constant_override("separation", 6)
 	menu_panel.add_child(box)
 	if FileAccess.file_exists(SAVE_PATH):
@@ -985,7 +984,7 @@ func _menu_item(box: Control, text: String, big: bool, cb: Callable) -> Button:
 	b.custom_minimum_size = Vector2(190 if big else 150, 34 if big else 22)
 	b.add_theme_font_size_override("font_size", 20 if big else 14)
 	var tf := _title_font()
-	if big and tf:
+	if tf:
 		b.add_theme_font_override("font", tf)
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color(0.06, 0.04, 0.02, 0.75) if big else Color(0, 0, 0, 0)

@@ -86,4 +86,4 @@ Palet: `#0f0b08`, `#2b1d14`, `#5a3d2b`, `#8a6a4f`, `#e8c547`, `#f2e3b3`.
 
 ## Yazı tipi
 
-`fonts/Rubik-Medium.ttf` (Rubik, SIL Open Font License): diyalog ve arayüz, okunaklı olsun diye. `fonts/PixelifySans-Medium.ttf` (Pixelify Sans, OFL): sadece büyük başlık. İkisi de ticari kullanımda serbest.
+`fonts/CourierPrime-Bold.ttf` (Courier Prime, SIL Open Font License): diyalog ve arayüz, daktilo havası. `fonts/LibreFranklin-ExtraBold.ttf` (Libre Franklin, OFL): başlıklar, menü ve kapı tabelaları. İkisi de ticari kullanımda serbest.

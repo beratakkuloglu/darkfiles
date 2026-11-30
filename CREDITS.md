@@ -10,4 +10,4 @@ Diğer efektler (diyalog sesi, çakmak, araba kumandası, doğru kanıt sesi) oy
 "Twelve Steps In The Rain" (lisansı yayın öncesi kontrol edilecek).
 
 ## Yazı tipleri
-Rubik ve Pixelify Sans, SIL Open Font License.
+Courier Prime ve Libre Franklin, SIL Open Font License.
