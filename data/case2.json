@@ -862,15 +862,15 @@
    "inspect": {
     "front": [
      {
-      "x": 0.5,
-      "y": 0.4,
+      "x": 0.4,
+      "y": 0.6,
       "text": "Fincanda SID yazıyor. Kahvenin üstü kaymak bağlamış."
      }
     ],
     "back": [
      {
-      "x": 0.5,
-      "y": 0.55,
+      "x": 0.22,
+      "y": 0.45,
       "text": "Kulpu kırık. Sid her gece aynı fincandan içermiş."
      }
     ]
