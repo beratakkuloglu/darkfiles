@@ -491,7 +491,7 @@
    "name": "Ravenport Radyosu",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 180,
    "bg": "#21180f",
    "walk": [
     14,
@@ -516,9 +516,9 @@
      "type": "door",
      "to": "sokak",
      "map": true,
-     "x": 30,
+     "x": 63,
      "spawn_x": 60,
-     "w": 30,
+     "w": 26,
      "h": 62,
      "y": 0,
      "label": "Arabaya dön"
@@ -526,18 +526,18 @@
     {
      "type": "clue",
      "id": "giris_defteri",
-     "x": 118,
-     "y": 22,
-     "w": 14,
-     "h": 8
+     "x": 147,
+     "y": 24,
+     "w": 22,
+     "h": 6
     },
     {
      "type": "look",
      "name": "Duvardaki fotoğraflar",
-     "x": 170,
-     "y": 45,
-     "w": 40,
-     "h": 24,
+     "x": 145,
+     "y": 41,
+     "w": 48,
+     "h": 30,
      "lines": [
       [
        "Oscar",
@@ -553,7 +553,7 @@
      "type": "npc",
      "dialogue": "ray",
      "art": "ray",
-     "x": 200,
+     "x": 215,
      "hide_if_flag": [
       "gun2"
      ]
@@ -562,16 +562,16 @@
      "type": "npc",
      "dialogue": "teddy",
      "art": "teddy",
-     "x": 200,
+     "x": 215,
      "requires_flag": "gun2"
     },
     {
      "type": "door",
      "to": "studyo",
-     "x": 312,
+     "x": 283,
      "spawn_x": 50,
-     "w": 30,
-     "h": 62,
+     "w": 34,
+     "h": 66,
      "y": 0
     }
    ]
