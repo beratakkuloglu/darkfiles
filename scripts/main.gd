@@ -2297,9 +2297,14 @@ func load_room(id: String, spawn_x: float) -> void:
 	var bg_tex := _room_tex(id)
 	room_h = WORLD_H
 	if bg_tex:
-		room_w = maxf(room_w, bg_tex.get_width())
-		room_h = maxf(WORLD_H, bg_tex.get_height())
-		bg_nodes.append(_child_tex(room_layer, Vector2.ZERO, bg_tex))
+		# Yüksek çözünürlüklü mekan (ör. 688x384): iki kat ayrıntı, dünyada 344x192 yer kaplar.
+		# Pencere tam sayı katıyla büyüdüğü için her doku pikseli ekranda net kalır.
+		var bg_k := maxf(1.0, floorf(bg_tex.get_height() / 190.0))
+		room_w = maxf(room_w, bg_tex.get_width() / bg_k)
+		room_h = maxf(WORLD_H, bg_tex.get_height() / bg_k)
+		var bg_node := _child_tex(room_layer, Vector2.ZERO, bg_tex)
+		bg_node.scale = Vector2.ONE / bg_k
+		bg_nodes.append(bg_node)
 	else:
 		_draw_fallback_room(r)
 	# Yürünebilir aralık: "walk": [min, max] (ör. holde soldaki kapıların üstüne basılmasın).
