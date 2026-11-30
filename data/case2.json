@@ -575,7 +575,7 @@
    "name": "Stüdyo",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 170,
    "bg": "#1d140d",
    "walk": [
     14,
@@ -595,18 +595,18 @@
     {
      "type": "door",
      "to": "radyo_lobi",
-     "x": 30,
+     "x": 39,
      "spawn_x": 290,
-     "w": 30,
-     "h": 62,
+     "w": 31,
+     "h": 60,
      "y": 0
     },
     {
      "type": "look",
      "name": "Sid Harlow",
      "art": "ceset",
-     "x": 120,
-     "y": 0,
+     "x": 228,
+     "y": -5,
      "w": 44,
      "h": 14,
      "hide_if_flag": [
@@ -630,40 +630,40 @@
     {
      "type": "clue",
      "id": "mektup",
-     "x": 80,
-     "y": 40,
-     "w": 26,
-     "h": 20
+     "x": 117,
+     "y": 42,
+     "w": 50,
+     "h": 34
     },
     {
      "type": "clue",
      "id": "kahve",
-     "x": 170,
-     "y": 22,
+     "x": 207,
+     "y": 26,
      "w": 8,
      "h": 8
     },
     {
      "type": "clue",
      "id": "sozlesme",
-     "x": 190,
-     "y": 14,
-     "w": 14,
-     "h": 8
+     "x": 221,
+     "y": 20,
+     "w": 16,
+     "h": 10
     },
     {
      "type": "clue",
      "id": "bant_kutusu",
-     "x": 222,
+     "x": 189,
      "y": 0,
-     "w": 10,
-     "h": 12
+     "w": 14,
+     "h": 14
     },
     {
      "type": "look",
      "name": "Kapıdaki not",
-     "x": 312,
-     "y": 30,
+     "x": 300,
+     "y": 32,
      "w": 8,
      "h": 8,
      "lines": [
@@ -676,10 +676,10 @@
     {
      "type": "door",
      "to": "kontrol",
-     "x": 312,
+     "x": 304,
      "spawn_x": 50,
-     "w": 30,
-     "h": 62,
+     "w": 31,
+     "h": 60,
      "y": 0
     }
    ]
