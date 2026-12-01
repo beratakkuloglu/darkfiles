@@ -517,7 +517,7 @@
      "type": "door",
      "to": "radyo_onu",
      "x": 41,
-     "spawn_x": 232,
+     "spawn_x": 236,
      "w": 34,
      "h": 62,
      "y": 0,
@@ -873,7 +873,7 @@
    "name": "Radyo Binası",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 163,
+   "floor_y": 158,
    "bg": "#121018",
    "rain": true,
    "enter_lines": [
@@ -890,16 +890,16 @@
     {
      "type": "car",
      "x": 70,
-     "y": -17
+     "y": -24
     },
     {
      "type": "door",
      "to": "radyo_lobi",
-     "x": 232,
+     "x": 236,
      "spawn_x": 90,
      "y": 6,
      "w": 40,
-     "h": 57,
+     "h": 59,
      "label": "Ravenport Radyosu"
     }
    ],
