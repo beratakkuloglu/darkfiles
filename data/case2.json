@@ -841,7 +841,7 @@
      "type": "door",
      "to": "diner_onu",
      "x": 32,
-     "spawn_x": 275,
+     "spawn_x": 300,
      "w": 39,
      "h": 81,
      "y": 10,
@@ -912,23 +912,23 @@
    "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
-   "floor_y": 170,
+   "floor_y": 152,
    "bg": "#121018",
    "rain": true,
    "objects": [
     {
      "type": "car",
      "x": 70,
-     "y": -6
+     "y": -24
     },
     {
      "type": "door",
      "to": "diner",
-     "x": 296,
+     "x": 315,
      "spawn_x": 60,
-     "y": 10,
-     "w": 31,
-     "h": 64,
+     "y": 8,
+     "w": 30,
+     "h": 60,
      "label": "Lorraine'in Kafesi"
     }
    ],
