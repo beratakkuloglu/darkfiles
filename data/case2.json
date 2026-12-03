@@ -580,7 +580,7 @@
    "name": "Stüdyo",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 183,
+   "floor_y": 179,
    "bg": "#1d140d",
    "walk": [
     14,
@@ -593,7 +593,7 @@
     ],
     [
      "Oscar",
-     "Lambası hâlâ yanıyor. Sanki Sid birazdan geri gelecek."
+     "Mikrofon hâlâ açık. Sanki Sid birazdan geri gelecek."
     ],
     [
      "Oscar",
@@ -604,11 +604,11 @@
     {
      "type": "door",
      "to": "radyo_lobi",
-     "x": 41,
+     "x": 40,
      "spawn_x": 315,
-     "w": 34,
-     "h": 67,
-     "y": 13
+     "w": 30,
+     "h": 60,
+     "y": 9
     },
     {
      "type": "look",
@@ -616,7 +616,7 @@
      "art": "ceset",
      "front": true,
      "x": 205,
-     "y": -4,
+     "y": -3,
      "w": 44,
      "h": 14,
      "hide_if_flag": [
@@ -629,54 +629,54 @@
       ],
       [
        "Maya",
-       "Göğsünden tek kurşun. Masasının dibine düşmüş."
+       "Göğsünden tek kurşun. Mikrofonun dibine düşmüş."
       ],
       [
        "Oscar",
-       "Yirmi yıl bu masadan şehre konuşmuş. Son sözünü de burada söylemiş olmalı."
+       "Yirmi yıl bu mikrofona konuşmuş. Son sözünü de buraya söylemiş olmalı."
       ]
      ]
     },
     {
      "type": "clue",
      "id": "mektup",
-     "x": 178,
-     "y": 43,
-     "w": 20,
-     "h": 10
-    },
-    {
-     "type": "clue",
-     "id": "kahve",
-     "x": 223,
-     "y": 43,
-     "w": 10,
-     "h": 11
-    },
-    {
-     "type": "clue",
-     "id": "sozlesme",
-     "x": 205,
-     "y": 43,
+     "x": 174,
+     "y": 33,
      "w": 14,
      "h": 8
     },
     {
      "type": "clue",
+     "id": "kahve",
+     "x": 201,
+     "y": 33,
+     "w": 8,
+     "h": 9
+    },
+    {
+     "type": "clue",
+     "id": "sozlesme",
+     "x": 188,
+     "y": 33,
+     "w": 12,
+     "h": 6
+    },
+    {
+     "type": "clue",
      "id": "bant_kutusu",
-     "x": 165,
-     "y": 2,
-     "w": 14,
-     "h": 10
+     "x": 160,
+     "y": 0,
+     "w": 12,
+     "h": 8
     },
     {
      "type": "door",
      "to": "kontrol",
-     "x": 302,
+     "x": 305,
      "spawn_x": 50,
-     "w": 35,
-     "h": 67,
-     "y": 13
+     "w": 30,
+     "h": 60,
+     "y": 9
     }
    ]
   },
