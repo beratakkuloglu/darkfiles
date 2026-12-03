@@ -569,7 +569,7 @@
      "type": "door",
      "to": "studyo",
      "x": 333,
-     "spawn_x": 50,
+     "spawn_x": 60,
      "w": 20,
      "h": 73,
      "y": 11
@@ -580,7 +580,7 @@
    "name": "Stüdyo",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 184,
+   "floor_y": 183,
    "bg": "#1d140d",
    "walk": [
     14,
@@ -593,7 +593,7 @@
     ],
     [
      "Oscar",
-     "Mikrofon hâlâ açık. Sanki Sid birazdan geri gelecek."
+     "Lambası hâlâ yanıyor. Sanki Sid birazdan geri gelecek."
     ],
     [
      "Oscar",
@@ -604,19 +604,19 @@
     {
      "type": "door",
      "to": "radyo_lobi",
-     "x": 39,
-     "spawn_x": 290,
-     "w": 31,
-     "h": 60,
-     "y": 14
+     "x": 41,
+     "spawn_x": 315,
+     "w": 34,
+     "h": 67,
+     "y": 13
     },
     {
      "type": "look",
      "name": "Sid Harlow",
      "art": "ceset",
      "front": true,
-     "x": 228,
-     "y": -2,
+     "x": 205,
+     "y": -4,
      "w": 44,
      "h": 14,
      "hide_if_flag": [
@@ -629,54 +629,54 @@
       ],
       [
        "Maya",
-       "Göğsünden tek kurşun. Mikrofonun dibine düşmüş."
+       "Göğsünden tek kurşun. Masasının dibine düşmüş."
       ],
       [
        "Oscar",
-       "Yirmi yıl bu mikrofona konuşmuş. Son sözünü de buraya söylemiş olmalı."
+       "Yirmi yıl bu masadan şehre konuşmuş. Son sözünü de burada söylemiş olmalı."
       ]
      ]
     },
     {
      "type": "clue",
      "id": "mektup",
-     "x": 117,
-     "y": 56,
-     "w": 50,
-     "h": 34
-    },
-    {
-     "type": "clue",
-     "id": "kahve",
-     "x": 207,
-     "y": 40,
-     "w": 8,
-     "h": 8
-    },
-    {
-     "type": "clue",
-     "id": "sozlesme",
-     "x": 221,
-     "y": 34,
-     "w": 16,
+     "x": 178,
+     "y": 43,
+     "w": 20,
      "h": 10
     },
     {
      "type": "clue",
-     "id": "bant_kutusu",
-     "x": 189,
-     "y": 14,
+     "id": "kahve",
+     "x": 223,
+     "y": 43,
+     "w": 10,
+     "h": 11
+    },
+    {
+     "type": "clue",
+     "id": "sozlesme",
+     "x": 205,
+     "y": 43,
      "w": 14,
-     "h": 14
+     "h": 8
+    },
+    {
+     "type": "clue",
+     "id": "bant_kutusu",
+     "x": 165,
+     "y": 2,
+     "w": 14,
+     "h": 10
     },
     {
      "type": "door",
      "to": "kontrol",
-     "x": 304,
+     "x": 302,
      "spawn_x": 50,
-     "w": 31,
-     "h": 60,
-     "y": 14
+     "w": 35,
+     "h": 67,
+     "y": 13
     }
    ]
   },
@@ -695,7 +695,7 @@
      "type": "door",
      "to": "studyo",
      "x": 43,
-     "spawn_x": 290,
+     "spawn_x": 285,
      "w": 52,
      "h": 99,
      "y": 0
