@@ -496,11 +496,11 @@
    "name": "Ravenport Radyosu",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 166,
+   "floor_y": 170,
    "bg": "#21180f",
    "walk": [
     14,
-    326
+    330
    ],
    "enter_lines": [
     [
@@ -516,28 +516,28 @@
     {
      "type": "door",
      "to": "radyo_onu",
-     "x": 47,
+     "x": 43,
      "spawn_x": 236,
-     "w": 62,
-     "h": 78,
-     "y": 11,
+     "w": 74,
+     "h": 88,
+     "y": 6,
      "label": "Dışarı"
     },
     {
      "type": "clue",
      "id": "giris_defteri",
-     "x": 220,
-     "y": 38,
-     "w": 28,
-     "h": 12
+     "x": 217,
+     "y": 32,
+     "w": 20,
+     "h": 6
     },
     {
      "type": "look",
      "name": "Duvardaki fotoğraflar",
-     "x": 158,
-     "y": 46,
-     "w": 47,
-     "h": 30,
+     "x": 172,
+     "y": 52,
+     "w": 41,
+     "h": 47,
      "lines": [
       [
        "Oscar",
@@ -568,11 +568,11 @@
     {
      "type": "door",
      "to": "studyo",
-     "x": 333,
+     "x": 318,
      "spawn_x": 60,
-     "w": 20,
-     "h": 73,
-     "y": 11
+     "w": 40,
+     "h": 82,
+     "y": 6
     }
    ]
   },
@@ -605,7 +605,7 @@
      "type": "door",
      "to": "radyo_lobi",
      "x": 40,
-     "spawn_x": 315,
+     "spawn_x": 300,
      "w": 30,
      "h": 60,
      "y": 9
