@@ -40,6 +40,10 @@
    "radio": true
   },
   {
+   "text": "Hemen ardından bir kadın sesi: \"Sid!\" Acı dolu bir çığlık. Biraz fazla temiz.",
+   "radio": true
+  },
+  {
    "text": "Sonra cızırtı. Sonra hiçbir şey.",
    "radio": true
   }
@@ -569,8 +573,8 @@
     },
     {
      "type": "npc",
-     "dialogue": "teddy",
-     "art": "teddy",
+     "dialogue": "ray2",
+     "art": "ray",
      "x": 115,
      "requires_flag": "gun2"
     },
@@ -603,10 +607,6 @@
     [
      "Oscar",
      "Mikrofon hâlâ açık. Sanki Sid birazdan geri gelecek."
-    ],
-    [
-     "Oscar",
-     "Kontrol odası kapısına bir not sıkıştırılmış: 'Bu koltuk benim olacak, Harlow. -T' Kibir var, kan yok."
     ]
    ],
    "objects": [
@@ -648,6 +648,14 @@
     },
     {
      "type": "clue",
+     "id": "tehdit_notu",
+     "x": 296,
+     "y": 34,
+     "w": 10,
+     "h": 10
+    },
+    {
+     "type": "clue",
      "id": "mektup",
      "x": 174,
      "y": 33,
@@ -686,6 +694,40 @@
      "w": 30,
      "h": 60,
      "y": 9
+    },
+    {
+     "type": "look",
+     "name": "Kapıdaki levha",
+     "x": 40,
+     "y": 66,
+     "w": 24,
+     "h": 6,
+     "lines": [
+      [
+       "",
+       "Kapının üstünde pirinç bir levha: SES YALITIMLI."
+      ],
+      [
+       "Oscar",
+       "İçeride ne olursa olsun, dışarıda kimse duymaz. Kullanışlı."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "ajanda",
+     "x": 182,
+     "y": 30,
+     "w": 8,
+     "h": 6,
+     "requires_flag": "gun2"
+    },
+    {
+     "type": "npc",
+     "dialogue": "teddy",
+     "art": "teddy",
+     "x": 112,
+     "requires_flag": "gun2"
     }
    ]
   },
@@ -713,7 +755,10 @@
      "type": "npc",
      "dialogue": "nina",
      "art": "nina",
-     "x": 200
+     "x": 200,
+     "hide_if_flag": [
+      "gun2"
+     ]
     },
     {
      "type": "clue",
@@ -745,21 +790,30 @@
      "w": 24,
      "h": 100,
      "y": 0,
-     "lock_flag": "gun2",
+     "lock_flag": "izin_nina",
      "locked_lines": [
       [
        "Maya",
-       "Gece yarısı bir ofisi kurcalayamayız, Penn. Sabah izin alırım."
+       "İzin yok, Penn. Kapı kolu da buna dahil."
       ],
       [
        "Oscar",
-       "Sadece kapı koluna bakacaktım."
+       "Kapı kolu masumdur."
       ],
       [
        "Maya",
-       "Bakmak da yok."
+       "Kimse masum değil."
       ]
      ]
+    },
+    {
+     "type": "clue",
+     "id": "tabanca",
+     "x": 305,
+     "y": 60,
+     "w": 14,
+     "h": 10,
+     "requires_flag": "gun2"
     }
    ]
   },
@@ -777,6 +831,10 @@
     [
      "Maya",
      "İzin elimde. Ne bulursak delil."
+    ],
+    [
+     "Nina",
+     "İzniniz var, biliyorum. Kutuları karıştırmayın lütfen. Taşınıyorum."
     ]
    ],
    "objects": [
@@ -807,9 +865,23 @@
      "lines": [
       [
        "Oscar",
-       "Duvarda Sid'in fotoğrafları. Hepsinde Sid önde. Nina hep kenarda, yarısı kadrajdan taşmış."
+       "Duvarda Sid'in fotoğrafları. Hepsinde Sid önde, gülüyor."
+      ],
+      [
+       "Maya",
+       "Nina hiçbirinde yok."
+      ],
+      [
+       "Oscar",
+       "Çünkü fotoğrafları o çekmiş."
       ]
      ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "nina2",
+     "art": "nina",
+     "x": 110
     }
    ]
   },
@@ -860,7 +932,17 @@
      "type": "npc",
      "dialogue": "lorraine",
      "art": "lorraine",
-     "x": 205
+     "x": 205,
+     "hide_if_flag": [
+      "pressed:lorraine"
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "lorraine2",
+     "art": "lorraine",
+     "x": 205,
+     "requires_flag": "pressed:lorraine"
     },
     {
      "type": "look",
@@ -873,6 +955,24 @@
       [
        "Oscar",
        "Raftaki radyo Teddy'nin sabah programını çalıyor. Herkes Sid'i anıyor. En çok da Teddy."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Tezgahtaki gazete",
+     "x": 120,
+     "y": 40,
+     "w": 16,
+     "h": 6,
+     "lines": [
+      [
+       "",
+       "Sabah gazetesi: 'RADYO GECESİ KANLI BİTTİ'. Altta hava durumu: 'Yağmur dün 21:40'ta başladı.'"
+      ],
+      [
+       "Oscar",
+       "Sid 23:00'te 'kupkuru' demişti. Ya hiç pencereye bakmadı, ya da o cümleyi 23:00'te söylemedi."
       ]
      ]
     }
@@ -972,7 +1072,7 @@
   },
   "otopsi": {
    "name": "Otopsi raporu",
-   "desc": "Şef Calloway'den. Ölüm saati 21:45 ile 22:15 arası.",
+   "desc": "Şef Calloway'den. Ölüm saati 21:45 ile 22:15 arası. Tek kurşun, yakın mesafe.",
    "short": "Otopsi",
    "inspect": {
     "front": [
@@ -993,7 +1093,7 @@
   },
   "bant_kutusu": {
    "name": "Boş makara kutusu",
-   "desc": "Stüdyonun çöp kutusunda. Etiket: 'SH-1123, 21:15'. Yedek bant kutusu.",
+   "desc": "Stüdyonun çöp kutusunda. Etiket: 'SH-1123, yedek, 21:15'.",
    "short": "Makara kutusu",
    "inspect": {
     "front": [
@@ -1041,7 +1141,7 @@
   },
   "giris_defteri": {
    "name": "Giriş defteri",
-   "desc": "Lobide. Nina Voss 21:40 giriş, çıkış yok. Lorraine Harlow 21:50, Teddy Marsh 22:15.",
+   "desc": "Lobide. Nina Voss 20:00 giriş, çıkış yok. Lorraine Harlow 21:50-22:00. Teddy Marsh 22:15-22:20. Ray Dunn: 'vardiya'.",
    "short": "Giriş defteri",
    "inspect": {
     "front": [
@@ -1129,6 +1229,116 @@
     ]
    },
    "comment": "Gece Kuşu'nun mektupları bu masadan çıkmış."
+  },
+  "tehdit_notu": {
+   "name": "Tehdit notu",
+   "desc": "Stüdyonun kontrol odası kapısına sıkıştırılmış. Daktiloyla: 'Bu koltuk benim olacak, Harlow. -T'. Bütün 'e' harfleri yarım basmış.",
+   "short": "Not",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "Daktiloyla yazılmış. 'e' harflerinin alt yarısı hiç çıkmamış."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.15,
+      "text": "Arkası boş. Bir parça bantla kapıya yapıştırılmış."
+     }
+    ]
+   },
+   "comment": "Kibir var, kan yok. Bir de yarım 'e'ler."
+  },
+  "tabanca": {
+   "name": "Sid'in tabancası",
+   "desc": "Kontrol odası rafında, 'ARŞİV - R.D.' etiketli bir makara kutusunun içinde. Tek kurşun eksik.",
+   "short": "Tabanca",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Küçük, kısa namlulu bir tabanca. Kabzası aşınmış, yıllardır bir çekmecede durmuş gibi."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.55,
+      "y": 0.5,
+      "text": "Altı yuvadan biri boş."
+     }
+    ]
+   },
+   "comment": "Ray'in etiketi. Ray'in rafı. Fazla kolay."
+  },
+  "ajanda": {
+   "name": "Sid'in ajandası",
+   "desc": "Stüdyo masasının çekmecesinde. Dün geceki satır: '21:50 L. - zarfı ver (N için)'.",
+   "short": "Ajanda",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Kapağında kahve halkası. Sid her şeyi buraya yazarmış."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.45,
+      "text": "'21:50 L. - zarf'. Yanında yuvarlak içinde bir 'N'."
+     }
+    ]
+   },
+   "comment": "L. Lorraine. N kim? Zarfın içinde ne var?"
+  },
+  "plak_karti": {
+   "name": "Efekt plağı kartı",
+   "desc": "Ray'den. 'Silah sesi #4' plağı geçen salı arşivden alınmış. Kartta isim yok. İkinci arşiv anahtarı Sid'in masasındaymış.",
+   "short": "Plak kartı",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Kağıt kılıfta siyah bir plak. Etiket: SFX 4."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "Ödünç kartı. Geçen salı tarihli bir damga var, isim sütunu boş."
+     }
+    ]
+   },
+   "comment": "Dün geceki silah sesi 1987'den. Ray kaydetmiş."
+  },
+  "zarf": {
+   "name": "Mühürlü zarf",
+   "desc": "Lorraine'den. Üstünde 'Nina' yazıyor. İçinde yeni bir sözleşme sayfası: yapımcı Nina Voss, Sid'in el yazısıyla. Altında: 'Gece Kuşu, bu sefer adın en üstte. -S'.",
+   "short": "Zarf",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Üstünde siyah mürekkeple: 'Nina'."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.35,
+      "text": "Yeni sözleşme. Yapımcı satırında Nina Voss. Altta Sid'in el yazısı: 'Gece Kuşu, bu sefer adın en üstte.'"
+     }
+    ]
+   },
+   "comment": "Sid biliyormuş. Ve Nina'yı yanında götürecekmiş."
   }
  },
  "deductions": [
@@ -1139,7 +1349,7 @@
     "otopsi"
    ],
    "text": "Sid 23:00'ten bir saat önce ölmüş. O zaman 23:00'te kim konuştu?",
-   "where": "Stüdyodaki kahveye ve otopsi raporuna bak."
+   "where": "Stüdyodaki kahveye ve Şef'in otopsi raporuna bak."
   },
   {
    "id": "d_bant",
@@ -1147,17 +1357,53 @@
     "bant_kutusu",
     "bant_makinesi"
    ],
-   "text": "Herkesin duyduğu ölüm bir banttı. Sid 'kupkuru' dediğinde dışarıda tufan vardı.",
-   "where": "Çöpteki kutuya ve kontrol odasındaki makineye bak."
+   "text": "Herkesin duyduğu ölüm bir banttı. 21:15'te kaydedilmiş. Sid 'kupkuru' derken hava gerçekten kuruymuş.",
+   "where": "Çöpteki makara kutusuna ve kontrol odasındaki bant makinesine bak."
+  },
+  {
+   "id": "d_ray",
+   "pair": [
+    "tabanca",
+    "plak_karti"
+   ],
+   "text": "Silah da silah sesi de arşivden. Ray'in etiketi, Ray'in kaydı.",
+   "where": ""
+  },
+  {
+   "id": "d_lorraine",
+   "pair": [
+    "giris_defteri",
+    "otopsi"
+   ],
+   "text": "Lorraine içerideyken Sid ölmüş. Saat tam oturuyor.",
+   "where": ""
+  },
+  {
+   "id": "d_tuzak",
+   "pair": [
+    "tehdit_notu",
+    "mektup"
+   ],
+   "text": "Notu Teddy yazmadı. Gece Kuşu'nun daktilosu yazdı. Biri Teddy'yi yakmaya çalışmış.",
+   "where": "Kapıdaki notu panodaki mektuplarla karşılaştır."
   },
   {
    "id": "d_perde",
    "pair": [
-    "mektup",
-    "daktilo"
+    "daktilo",
+    "mektup"
    ],
-   "text": "Mektupları da programı da Nina yazıyordu. Sid sadece okuyordu.",
-   "where": "Panodaki mektuplara ve Nina'nın ofisine bak."
+   "text": "Gece Kuşu Nina. Sekiz yıldır mektupları da şakaları da o yazıyormuş. Sid sadece okuyordu.",
+   "where": "Nina'nın ofisindeki daktiloya bak."
+  },
+  {
+   "id": "d_motif",
+   "pair": [
+    "sozlesme",
+    "zarf"
+   ],
+   "text": "Sid, Nina'nın adını sözleşmeden silmiş, sonra geri yazmış. Nina zarfı hiç görmedi.",
+   "where": "Sid Lorraine'e bir şey vermiş. Lorraine'i sıkıştır."
   }
  ],
  "speakers": {
@@ -1276,7 +1522,7 @@
       ],
       [
        "Ray",
-       "Bantları sıralarken bir yudum. Tamam, iki. Uyuyakaldım. Ama kimseyi vurmadım."
+       "Biri kapıya bir şişe bırakmış. Kimseye ait değilmiş gibi duruyordu. Uyuyakaldım. Ama kimseyi vurmadım."
       ]
      ]
     },
@@ -1285,7 +1531,20 @@
      "lines": [
       [
        "Ray",
-       "Sesi altın gibiydi. Kendisi... çay taşıyan çocuğun adını sekiz yılda öğrenemedi. Çocuk bendim."
+       "Sesi altın gibiydi. Çay taşıyan çocuğun adını sekiz yılda öğrenemedi. Çocuk bendim."
+      ]
+     ]
+    },
+    {
+     "q": "Stüdyo neden kimseyi duymuyor?",
+     "lines": [
+      [
+       "Ray",
+       "Ses yalıtımlı. Seksenlerde ben döşedim. İçeride bomba patlasa lobi duymaz."
+      ],
+      [
+       "Ray",
+       "Sid de bunu severdi. Kimse onun bağırdığını duymazdı."
       ]
      ]
     }
@@ -1293,7 +1552,7 @@
    "angry_lines": [
     [
      "Ray",
-     "Ben mi? Sekiz yıldır bu binanın kablosunu ben çekiyorum! Gidin başka kapıyı çalın."
+     "Ben mi? Otuz yıldır bu binanın kablosunu ben çekiyorum! Gidin başka kapıyı çalın."
     ]
    ],
    "angry_claim": "Söyleyeceğimi söyledim. Arşivdeydim.",
@@ -1304,14 +1563,18 @@
    "intro": [
     [
      "Nina",
-     "Siz FCD'densiniz. Ben Nina, yapımcıyım. Yani yapımcıydım. Pardon, ne diyeceğimi bilmiyorum."
+     "Siz FCD'densiniz. Ben Nina, yapımcıyım. Yani... yapımcıydım. Pardon."
+    ],
+    [
+     "Nina",
+     "Kahve ister misiniz? Bir şey yapmazsam bayılacağım."
     ],
     [
      "Oscar",
-     "Bir şey demeyin. Oturun biraz."
+     "Sıcak. Teşekkürler."
     ]
    ],
-   "claim": "Silah sesi geldiğinde camın arkasındaydım. Sid'le yayındaydım, sesim kayıtta var.",
+   "claim": "Camdan izliyordum. Yayındaydık. Vurulduğunu gördüm.",
    "can_press": true,
    "topics": [
     {
@@ -1319,7 +1582,7 @@
      "lines": [
       [
        "Nina",
-       "Sekiz yıl. Karı koca gibiydik. Küsüp barışırdık."
+       "Sekiz yıl. Karı koca gibiydik. Küsüp barışırdık. Daha çok küserdik."
       ]
      ]
     },
@@ -1328,7 +1591,20 @@
      "lines": [
       [
        "Nina",
-       "Bir dinleyici. Her gece mektup bırakır. Sid onları severdi."
+       "Bir dinleyici. Her gece kapıya bir mektup bırakır. Sid onları çok severdi."
+      ],
+      [
+       "Nina",
+       "...Herkes severdi."
+      ]
+     ]
+    },
+    {
+     "q": "Silah sesinden sonra ne yaptınız?",
+     "lines": [
+      [
+       "Nina",
+       "Bağırdım. Mikrofon açıktı, şehrin yarısı duydu. Rezil oldum."
       ]
      ]
     }
@@ -1340,15 +1616,19 @@
     "press_lines": [
      [
       "Oscar",
-      "Makinedeki sayaç 23 dakikada durmuş. Yayın da tam 23 dakika. Siz Sid'le konuşmuyordunuz, bir bandı dinliyordunuz."
+      "Sayaç 23 dakikada durmuş. Yayın da 23 dakika. Siz Sid'i izlemiyordunuz, bir bandı dinliyordunuz."
      ],
      [
       "Nina",
-      "Yayında konuşuyordum! Yayının canlı olduğunu kim söyledi ki..."
+      "Hayır! Ben canlıydım. Bağırdım, sesimi herkes duydu!"
+     ],
+     [
+      "Oscar",
+      "Sizin sesiniz canlıydı. Sid'inki değil."
      ],
      [
       "Nina",
-      "...Demek istediğim, öyle değil. Yorgunum."
+      "...Yorgunum. Avukatım olmadan bir şey demeyeceğim."
      ],
      [
       "Maya",
@@ -1379,7 +1659,7 @@
    "can_press": true,
    "topics": [
     {
-     "q": "Sigortanın mirasçısı sizsiniz, biliyor muydunuz?",
+     "q": "Sigortanın mirasçısı sizsiniz.",
      "lines": [
       [
        "Lorraine",
@@ -1411,8 +1691,12 @@
       "Tamam. Gittim. Para istedim, vermedi, bağrıştık. On dakikada çıktım."
      ],
      [
+      "Maya",
+      "Ölüm saati 21:45 ile 22:15 arası."
+     ],
+     [
       "Lorraine",
-      "Kapıdan çıkarken hâlâ yaşıyordu. Koca ağzını da kapatmıyordu."
+      "Çıkarken yaşıyordu. Koca ağzını kapatmıyordu. Yemin ederim."
      ]
     ],
     "nofact_lines": [
@@ -1432,18 +1716,22 @@
    "intro": [
     [
      "Teddy",
-     "Teddy Marsh. Sabah programı. Belki dinlemişsinizdir, şehrin yarısı dinler."
-    ],
-    [
-     "Oscar",
-     "Ben gece insanıyım."
+     "...ve Ravenport, dün gece hepimiz bir sesimizi kaybettik. Reklamlar."
     ],
     [
      "Teddy",
-     "Belli."
+     "FCD. Harika. Sabah programına konu çıktı."
+    ],
+    [
+     "Oscar",
+     "Sid'in koltuğu rahat mı?"
+    ],
+    [
+     "Teddy",
+     "Henüz ısıtamadım."
     ]
    ],
-   "claim": "22:15'te uğradım, kapıya bir not bıraktım, çıktım. İçeri girmedim.",
+   "claim": "Binaya hiç girmedim. O not da benim değil.",
    "can_press": true,
    "topics": [
     {
@@ -1456,23 +1744,222 @@
      ]
     },
     {
-     "q": "Sid'le en son ne zaman konuştunuz?",
+     "q": "Not neden sizin değil?",
      "lines": [
       [
        "Teddy",
-       "Geçen hafta. Bana 'sabahçı' dedi. Hakaret olarak."
+       "Ben daktilo kullanmam. Hiç imzamı gördünüz mü? Kocamandır."
+      ],
+      [
+       "Teddy",
+       "Bu binada daktilo kalan tek yer Nina'nın ofisi. O da nostalji."
       ]
      ]
     }
    ],
-   "angry_lines": [
+   "lie": {
+    "on": "claim",
+    "tik": "teddy_tik",
+    "needs": "giris_defteri",
+    "press_lines": [
+     [
+      "Oscar",
+      "Defterde 22:15."
+     ],
+     [
+      "Teddy",
+      "Peki. Girdim. Kapıya bir şişe bıraktım, 'barışalım' diye. Bunu programda söylersem biterim."
+     ],
+     [
+      "Teddy",
+      "Stüdyo kilitliydi. ON AIR lambası yanıyordu."
+     ],
+     [
+      "Oscar",
+      "22:15'te mi? Program 23:00'te başlar."
+     ],
+     [
+      "Teddy",
+      "Ben de ona şaştım. Prova yapıyor sandım."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Kravatınızı ikinci kez düzelttiniz."
+     ],
+     [
+      "Teddy",
+      "Sabah programı, dedektif. Kravat her şeydir."
+     ]
+    ]
+   }
+  },
+  "nina2": {
+   "name": "Nina Voss",
+   "intro": [],
+   "claim": "Sid'siz bir program yok ki. Kutuları topluyorum, o kadar.",
+   "topics": [
+    {
+     "q": "Nereye taşınıyorsunuz?",
+     "lines": [
+      [
+       "Nina",
+       "Bilmiyorum. Belki annemin yanına. Belki hiçbir yere."
+      ]
+     ]
+    },
+    {
+     "q": "Bu fotoğrafları kim çekti?",
+     "lines": [
+      [
+       "Nina",
+       "Hepsini ben. Bu yüzden hiçbirinde yokum."
+      ],
+      [
+       "Oscar",
+       "Arkadaki kişi."
+      ],
+      [
+       "Nina",
+       "Bir radyoda herkes arkadadır, Bay Penn. Bir kişi hariç."
+      ]
+     ]
+    },
+    {
+     "q": "Daktilonuz eski.",
+     "requires_clue": "daktilo",
+     "lines": [
+      [
+       "Nina",
+       "Annemindi. 'e' harfi hep yarım basar. Huyu bu."
+      ],
+      [
+       "Oscar",
+       "Gece Kuşu'nun mektuplarında da öyle."
+      ],
+      [
+       "Nina",
+       "...Çok daktilo var dünyada."
+      ]
+     ]
+    }
+   ]
+  },
+  "ray2": {
+   "name": "Ray Dunn",
+   "intro": [
     [
-     "Teddy",
-     "Beni mi suçluyorsunuz? Beni mi? Avukatımın numarasını yazın bari, yavaş yavaş söyleyeyim."
+     "Ray",
+     "Yine mi siz? Uyumadım. Kimse uyumadı."
     ]
    ],
-   "angry_claim": "Bu konuşmayı sabah programımda anlatacağım.",
-   "angry_lock": 0
+   "claim": "Sid'in silahından haberim yoktu. Silahla işim olmaz.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Dün gece kapıda bir şişe vardı.",
+     "lines": [
+      [
+       "Ray",
+       "Teddy'nin şişesi. Üstünde 'barışalım mı' yazıyordu. Sid'e yazılmış. Sid içmezdi, ben içtim. Biri içmeliydi."
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "ray_tik",
+    "needs": "tabanca",
+    "gives": "plak_karti",
+    "press_lines": [
+     [
+      "Oscar",
+      "Sid'in tabancası senin kutundan çıktı, Ray."
+     ],
+     [
+      "Ray",
+      "Benim kutum mu? O raftaki her kutuda benim etiketim var! Otuz yıldır ben yapıştırıyorum!"
+     ],
+     [
+      "Ray",
+      "...Tamam. Biliyordum. Yıllardır Sid'in çekmecesindeydi, bir hayranı yüzünden. Yerini bilen bir ben değildim."
+     ],
+     [
+      "Ray",
+      "Ama size bir şey diyeyim. Dün geceki silah sesi... onu ben kaydettim."
+     ],
+     [
+      "Oscar",
+      "Ne?"
+     ],
+     [
+      "Ray",
+      "Seksen yedi. Dört numara. Boş kovan, otopark. Sonunda ıslık gibi bir sekme var, duyan tanır."
+     ],
+     [
+      "Ray",
+      "O plağı geçen salı biri arşivden almış. Kartta isim yok. İkinci anahtar Sid'in masasındaydı."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Silah lafı geçince ellerini cebine soktun."
+     ],
+     [
+      "Ray",
+      "Üşüyorum, Penn. Bodrumda kalorifer yok."
+     ]
+    ]
+   }
+  },
+  "lorraine2": {
+   "name": "Lorraine Harlow",
+   "intro": [],
+   "claim": "Bana hiçbir şey vermedi. Bir kuruş bile.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Sid'le neden ayrıldınız?",
+     "lines": [
+      [
+       "Lorraine",
+       "O mikrofonla evliydi. Ben gündüz çalışırdım, o gece. Sekiz yıl aynı evde iki yabancı."
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "lorraine_tik",
+    "needs": "ajanda",
+    "gives": "zarf",
+    "press_lines": [
+     [
+      "Oscar",
+      "Sid'in ajandası: '21:50 L. Zarfı ver.'"
+     ],
+     [
+      "Lorraine",
+      "Para sandım. Açsaydım alırdım, yalan yok."
+     ],
+     [
+      "Lorraine",
+      "'Yarın Nina'ya ver,' dedi. 'Benden almaz.' Sekiz yıl karısıydım, beni postacı yaptı."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Çantanıza bir kez daha baktınız."
+     ],
+     [
+      "Lorraine",
+      "Bahşiş koyuyorum, Penn. Siz de koyabilirsiniz."
+     ]
+    ]
+   }
   }
  },
  "scenes": {
@@ -1638,6 +2125,37 @@
      ]
     }
    ]
+  },
+  {
+   "id": "tabanca",
+   "room": "kontrol",
+   "requires_flag": "gun2",
+   "lines": [
+    [
+     "Maya",
+     "Ray yapıyorsa çok kötü yapıyor. Silahı kendi kutusuna koyan katil..."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Ya da biri onun yaptığını düşünmemizi istiyor.",
+     "reply": [
+      [
+       "Maya",
+       "Ya da öyle. Sen sihirbazsın, sen söyle."
+      ]
+     ]
+    },
+    {
+     "text": "Sarhoş adam her şeyi yapar.",
+     "reply": [
+      [
+       "Maya",
+       "Bant kurgulamak dışında."
+      ]
+     ]
+    }
+   ]
   }
  ],
  "map": {
@@ -1693,17 +2211,23 @@
     "clue:bant_kutusu",
     "clue:bant_makinesi",
     "clue:giris_defteri",
+    "clue:tehdit_notu",
+    "clue:mektup",
     "flag:seen_nina",
     "flag:seen_ray"
    ],
    "lines": [
     [
      "Maya",
-     "Bu gecelik bu kadar. Sabah Nina'nın ofisi için izin alırım."
+     "Elimizde bir tehdit notu ve bir isim var. Sabah Teddy Marsh'ı bulacağız."
     ],
     [
      "Oscar",
-     "Sid'in kahvesi bir saattir soğukmuş. Kafama takıldı."
+     "Sid 'kupkuru' dedi. Ben camdan sağanak izliyordum."
+    ],
+    [
+     "Maya",
+     "Belki pencereye bakmadı."
     ]
    ],
    "cards": [
@@ -1724,22 +2248,51 @@
    "after_lines": [
     [
      "Maya",
-     "Günaydın. Şef otopsiyi bekliyor. Lorraine Harlow da kafede çalışıyor. Nina'nın ofisi için izni aldım."
+     "Günaydın. Şef otopsiyi bekliyor."
+    ],
+    [
+     "Maya",
+     "Teddy Marsh radyoda, Sid'in koltuğunda sabah programı yapıyor. Sid'in eski karısı Lorraine de kafede çalışıyor."
     ],
     [
      "",
      "Arabaya binince harita açılır. Gitmediğin yerler yanıp söner."
     ]
    ],
-   "hint": "Bu gece Nina ve Ray ile konuş. Stüdyoda kahve ve çöp kutusu, kontrol odasında bant makinesi, lobide giriş defteri var.",
+   "hint": "Bu gece Nina ve Ray ile konuş. Stüdyoda kahve, mektuplar, çöp kutusu ve kapıdaki not; kontrol odasında bant makinesi; lobide giriş defteri var.",
    "day_time": "sabah"
+  },
+  {
+   "flag": "izin_nina",
+   "rooms": [],
+   "requires": [
+    "ded:d_tuzak"
+   ],
+   "day_time": "ogle",
+   "lines": [
+    [
+     "Maya",
+     "Notu Teddy yazmadıysa, Gece Kuşu'nun daktilosu yazdı."
+    ],
+    [
+     "Oscar",
+     "Teddy binada daktilo kalan tek yerin Nina'nın ofisi olduğunu söyledi."
+    ],
+    [
+     "Maya",
+     "Şef'i aradım. Nina'nın ofisi için izin çıktı. Kontrol odasının yanındaki kapı."
+    ]
+   ],
+   "hint": "Kapıdaki not ile Gece Kuşu mektuplarını tahtada bağla."
   }
  ],
  "final": {
   "required": [
    "d_erken",
    "d_bant",
-   "d_perde"
+   "d_tuzak",
+   "d_perde",
+   "d_motif"
   ],
   "culprit": "nina",
   "reward": 1100,
@@ -1801,11 +2354,23 @@
   "lines": [
    [
     "Maya",
-    "Bayan Voss, 23:00'te herkes Sid'in vurulduğunu duydu. Ama Sid 22:00'de ölmüştü."
+    "Kayıt başladı. Bayan Voss, dün gece 23:00'te herkes Sid'in vurulduğunu duydu."
    ],
    [
     "Oscar",
-    "Siz 21:15'te Sid'e yedek bir bölüm kaydettirdiniz. Sonuna da kendi silah sesinizi eklediniz."
+    "Ama Sid 22:00'de ölmüştü. Kahvesi bir saattir soğuktu."
+   ],
+   [
+    "Nina",
+    "Ben adli tıpçı değilim."
+   ],
+   [
+    "Oscar",
+    "Sahnede buna 'Kaybolan Adam' derdik. Seyirci adamın kaybolduğunu gördüğünü sanır. Oysa adam çoktan perdenin arkasındadır."
+   ],
+   [
+    "Oscar",
+    "Siz 21:15'te Sid'e yedek bir bölüm kaydettirdiniz. Sonuna Ray'in seksen yedideki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
    ],
    [
     "Nina",
@@ -1813,44 +2378,72 @@
    ],
    [
     "Oscar",
-    "Sözleşmede adınızın üstü çizilmiş. Kara kalemle. Çok bastırarak."
+    "Tabancayı Ray'in kutusuna koydunuz. Teddy'nin notunu da kendi daktilonuzda yazdınız. Ama daktilonuzun 'e'si sizi ele veriyor. Sekiz yıldır veriyor."
    ],
    [
     "Nina",
-    "...Sekiz yıl. Mektupları ben yazdım. Şakaları ben yazdım. Gece Kuşu bendim. Dinleyiciler onu sevdi."
+    "..."
    ],
    [
     "Nina",
-    "New York'a giderken bana veda bile etmeyecekti. Adımı çizdiği kalemle bir de imza attı."
+    "Gece Kuşu bendim. Mektupları ben yazdım. Şakaları ben yazdım. Dinleyiciler onu sevdi."
+   ],
+   [
+    "Nina",
+    "New York'a giderken bana veda bile etmeyecekti. Adımı kara kalemle çizdi. Masasında bıraktı ki göreyim."
    ],
    [
     "Oscar",
-    "Benim de bir ortağım vardı. Danny. Numaraları o kurardı, alkışı ben toplardım."
+    "Bunu size bırakmış. Lorraine'e emanet etmiş. 'Benden almaz' demiş."
+   ],
+   [
+    "",
+    "Nina zarfı açtı. Yeni bir sözleşme sayfası. Yapımcı: Nina Voss. Altında Sid'in el yazısı."
+   ],
+   [
+    "Nina",
+    "'Gece Kuşu, bu sefer adın en üstte.'"
+   ],
+   [
+    "Nina",
+    "...Biliyormuş."
    ],
    [
     "Oscar",
-    "Arkadaki kişi her şeyi duyar, Bayan Voss. Öndeki hiçbir şey duymaz."
+    "Benim de bir ortağım vardı. Danny. Numaraları o kurardı, alkışı ben toplardım. Ona hiç teşekkür etmedim."
+   ],
+   [
+    "Oscar",
+    "Arkadaki kişi her şeyi duyar, Bayan Voss. Öndeki hiçbir şey duymaz. Bazen duyar. Geç duyar."
    ],
    [
     "Maya",
-    "Nina Voss, tutuklusunuz. Susma hakkınız var."
+    "Nina Voss, Sid Harlow'u öldürmekten tutuklusunuz. Susma hakkınız var."
+   ],
+   [
+    "Nina",
+    "Siz dinliyordunuz, değil mi? Sesinizden anladım."
+   ],
+   [
+    "Maya",
+    "Her gece."
    ]
   ],
   "wrong": {
    "ray": [
     [
      "Ray",
-     "Ben uyuyordum! Arşivin kapısı da içeriden kilitliydi!"
+     "Silahı kendi kutuma koyup kendi plak kartımı size verdim, öyle mi?"
     ],
     [
      "Maya",
-     "Sarhoş adam bant kurgulayamaz, Penn."
+     "Doğru söylüyor, Penn. Katil aptal olabilir ama bu kadar değil."
     ]
    ],
    "lorraine": [
     [
      "Lorraine",
-     "Kapıdan çıktığımda yaşıyordu dedim. Fişim de var."
+     "O adamı öldürecek olsam sekiz yıl önce öldürürdüm. Fırsatım çoktu."
     ],
     [
      "Maya",
@@ -1860,11 +2453,11 @@
    "teddy": [
     [
      "Teddy",
-     "Bu çok çirkin bir an. Sabah programımda anlatacağım."
+     "Bu anı programda anlatacağım. Adınızı da hecelerim."
     ],
     [
      "Maya",
-     "Kibir suç değil, Penn. Bir daha düşün."
+     "Kibir suç değil. O not daktiloyla yazılmış, Penn."
     ]
    ]
   },
@@ -1880,7 +2473,7 @@
        true
       ]
      ],
-     "text": "Ray kaldırımda cebinden küçük bir şişe çıkardı, baktı, geri koydu."
+     "text": "Ray kaldırımda cebinden küçük bir şişe çıkardı, baktı, çöpe attı."
     }
    ],
    "lorraine": [
@@ -1943,15 +2536,19 @@
     ],
     [
      "Maya",
-     "Her gece dinlerdim."
+     "Mektupları o yazıyormuş. Ben Sid'i sevdiğimi sanıyordum."
     ],
     [
      "Oscar",
-     "Ben de. Uyuyamıyorsan konuşuruz istersen."
+     "Seyirci hep öndekini sever. Arkadaki bunu bilir."
     ],
     [
      "Maya",
-     "Sen konuşursan uyurum zaten."
+     "Sen hangisisin, Penn?"
+    ],
+    [
+     "Oscar",
+     "Ben öndeydim. Bedelini ödedim."
     ],
     [
      "Oscar",
@@ -2000,19 +2597,25 @@
      ]
     ],
     [
-     "23:00'te çalan ___ idi.",
+     "23:00'te duyulan ___ idi.",
      [
       "bir bant"
      ]
     ],
     [
-     "Bandı ___ çaldı.",
+     "Teddy'nin notunu ___ yazdı.",
      [
       "Nina"
      ]
     ],
     [
-     "Çünkü Sid onu ___ siliyordu.",
+     "Silahı ___ kutusuna sakladı.",
+     [
+      "Ray'in"
+     ]
+    ],
+    [
+     "Çünkü Sid onu ___ sildiğini sandı.",
      [
       "sözleşmeden"
      ]
@@ -2040,16 +2643,16 @@
      "flag:seen_nina"
     ],
     [
-     "Ray",
+     "Teddy",
+     "flag:seen_teddy"
+    ],
+    [
+     "Ray'in",
      "flag:seen_ray"
     ],
     [
-     "Lorraine",
+     "Lorraine'in",
      "flag:seen_lorraine"
-    ],
-    [
-     "Teddy",
-     "flag:seen_teddy"
     ],
     [
      "sözleşmeden",
