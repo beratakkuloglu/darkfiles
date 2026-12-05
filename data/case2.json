@@ -14,8 +14,9 @@
    "text": "Hangi soruyu sorduğun, kime ne gösterdiğin, kimi suçladığın... Hepsi hikayeyi değiştirir."
   },
   {
-   "art": "drive/sky",
-   "text": "Kızıl Göz'den bir hafta sonra. Kira ödendi. Bayan Kowalski bana ilk kez gülümsedi."
+   "art": "cutscene/kowalski",
+   "text": "Kızıl Göz'den bir hafta sonra. Kira ödendi. Bayan Kowalski bana ilk kez gülümsedi.",
+   "art_alt": "drive/sky"
   },
   {
    "art": "cutscene/radyo",
@@ -160,7 +161,7 @@
       ],
       [
        "Oscar",
-       "Şimdi bu odanın kirasını bile zor ödüyorum."
+       "Bu ay kirayı ödedim. Gloriana'dan beri en büyük başarım bu olabilir."
       ]
      ]
     },
@@ -200,11 +201,15 @@
      "lines": [
       [
        "",
-       "Bayan Kowalski'den: 'Bay Penn, üç aylık kira. Cumaya kadar. Yoksa tavşanınızı alın, gidin.'"
+       "Bayan Kowalski'den yeni bir not: 'Bay Penn, kira için teşekkürler. Gelecek ay da böyle olsun.'"
+      ],
+      [
+       "",
+       "Altında küçük bir ek: 'Tavşan konusunda hâlâ ciddiyim.'"
       ],
       [
        "Oscar",
-       "Tavşanım yok. Artık yok."
+       "Tavşanım yok. Ama kadın artık merdivende selam veriyor. İlerleme."
       ]
      ]
     },
@@ -218,7 +223,7 @@
      "lines": [
       [
        "Oscar",
-       "Üçüncü fincan. Artık kafein için değil, alışkanlıktan içiyorum."
+       "Dün geceden kalma. Sid'i dinlerken içiyordum. Soğuk, ama atmaya elim gitmiyor."
       ]
      ]
     },
@@ -232,7 +237,7 @@
      "lines": [
       [
        "Oscar",
-       "Bir deste iskambil, bir yığın ödenmemiş fatura. Destede 51 kart var, kupa ası hep kayıp."
+       "Bir deste iskambil ve müze işinin makbuzu. Faturalar azaldı ama bitmedi. Destede hâlâ 51 kart var."
       ],
       [
        "Oscar",
@@ -315,7 +320,7 @@
      "lines": [
       [
        "Oscar",
-       "Boş bir mantar pano. Bir gün buraya da bir şey asarım."
+       "Kızıl Göz dosyasını kaldırdım. Pano yine boş. Bu şehirde uzun süre boş kalmaz."
       ]
      ],
      "keep": true
@@ -385,7 +390,11 @@
      "lines": [
       [
        "",
-       "'KAYIP: Mavi kupa. Sahibi Şef Calloway. Bulan dokunmasın, getirsin.'"
+       "'BULUNDU: Mavi kupa. Şef Calloway teşekkür eder. Kimse bir daha dokunmasın.'"
+      ],
+      [
+       "Oscar",
+       "Kupa bulundu. Damacana hâlâ boş. Öncelikler."
       ]
      ]
     },
@@ -1221,14 +1230,18 @@
    "intro": [
     [
      "Memur Park",
-     "Siz yeni danışmansınız, değil mi? Ben de yeniyim. İkinci haftam."
+     "Danışman Penn! Müzedeki yakut işini duydum. Bütün kat onu konuşuyor."
     ],
     [
      "Oscar",
-     "Benimki ilk hafta. Yani kıdemli sensin."
+     "Bütün kat dediğin sen ve kahve makinesi."
+    ],
+    [
+     "Memur Park",
+     "Makine hâlâ bozuk. Ama ben artık üçüncü haftamdayım."
     ]
    ],
-   "claim": "Bu arada kahve makinesi bozuk.",
+   "claim": "Radyo işi kötü. Şef sabahtan beri ikinci paket sigarada.",
    "topics": []
   },
   "ray": {
@@ -1638,7 +1651,8 @@
     "mx": 164,
     "my": 128,
     "requires": [],
-    "hint": "Büro. Şef orada."
+    "hint": "Büro. Şef orada.",
+    "emoji": "🚨"
    },
    {
     "id": "radyo",
@@ -1648,7 +1662,8 @@
     "mx": 230,
     "my": 70,
     "requires": [],
-    "hint": "Radyo binası. Sid'in son yayını."
+    "hint": "Radyo binası. Sid'in son yayını.",
+    "emoji": "📻"
    },
    {
     "id": "diner",
@@ -1660,7 +1675,8 @@
     "requires": [
      "flag:gun2"
     ],
-    "hint": "Sid'in eski karısı burada çalışıyor."
+    "hint": "Sid'in eski karısı burada çalışıyor.",
+    "emoji": "☕"
    }
   ]
  },

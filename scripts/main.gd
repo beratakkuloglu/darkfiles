@@ -645,19 +645,17 @@ func _build_ui() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
 	name_label = Label.new()
-	# Konuşanın adı, dosya sekmesi gibi sarı etiket üstünde koyu yazı.
-	var tag := StyleBoxFlat.new()
-	tag.bg_color = C_YELLOW
-	tag.content_margin_left = 6
-	tag.content_margin_right = 6
-	tag.content_margin_top = 1
-	tag.content_margin_bottom = 1
-	name_label.add_theme_stylebox_override("normal", tag)
-	name_label.add_theme_color_override("font_color", C_BLACK)
+	# Konuşanın adı: kutusuz, başlık fontuyla sarı yazı + koyu kontur (jenerik havası).
+	var ntf := _title_font()
+	if ntf:
+		name_label.add_theme_font_override("font", ntf)
+	name_label.add_theme_color_override("font_color", C_YELLOW)
+	name_label.add_theme_color_override("font_outline_color", C_BLACK)
+	name_label.add_theme_constant_override("outline_size", 3)
 	name_label.add_theme_constant_override("shadow_offset_x", 0)
 	name_label.add_theme_constant_override("shadow_offset_y", 0)
 	name_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	name_label.add_theme_font_size_override("font_size", 8)
+	name_label.add_theme_font_size_override("font_size", 10)
 	vb.add_child(name_label)
 	dialog_text = _make_rich(10, C_PALE)
 	dialog_text.custom_minimum_size = Vector2(VIEW_W - 170, 22)
@@ -1187,6 +1185,9 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 func _show_cut_card() -> void:
 	var c: Dictionary = cut_cards[cut_i]
 	var tex: Texture2D = _art(str(c["art"])) if c.has("art") else null
+	# "art_alt": asıl çizim henüz yoksa geçici resim.
+	if tex == null and c.has("art_alt"):
+		tex = _art(str(c["art_alt"]))
 	var old_tex: Texture2D = cut_img.texture
 	cut_img.texture = tex
 	# Aynı resim tekrar belirmez; farklı resme geçerken eskisi yavaşça söner (crossfade).
@@ -1235,6 +1236,12 @@ func _show_cut_card() -> void:
 		cut_tween.parallel().tween_property(cut_img_prev, "modulate:a", 0.0, 1.6)
 	cut_tween.parallel().tween_property(cut_actors, "modulate:a", 1.0, 0.6)
 	cut_tween.parallel().tween_property(cut_text, "visible_ratio", 1.0, 0.035 * cut_text.text.length())
+	# Yazı akarken daktilo sesi (sfx/daktilo varsa), yazı bitince susar.
+	if sfx.has("daktilo") and cut_text.text.length() > 4:
+		_sfx("daktilo")
+		var tt := create_tween()
+		tt.tween_interval(0.035 * cut_text.text.length())
+		tt.tween_callback(_stop_sfx.bind("daktilo"))
 
 
 func _cut_advance() -> void:
@@ -1246,8 +1253,11 @@ func _cut_advance() -> void:
 		cut_img_prev.modulate.a = 0.0
 		cut_actors.modulate.a = 1.0
 		cut_text.visible_ratio = 1.0
+		_stop_sfx("daktilo")
 		return
-	_sfx("blip")
+	_stop_sfx("daktilo")
+	# Eski "blip" bayat bulundu: kart geçişinde sadece sfx/kart varsa o çalar (yoksa sessiz).
+	_sfx("kart")
 	cut_i += 1
 	if cut_i >= cut_cards.size():
 		_end_cutscene()
@@ -1259,6 +1269,7 @@ func _end_cutscene() -> void:
 	if not in_cutscene:
 		return
 	in_cutscene = false
+	_stop_sfx("daktilo")
 	_set_radio(false)
 	if cut_tween:
 		cut_tween.kill()
@@ -1288,8 +1299,11 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo"]:
 		var p: String = "res://sfx/" + n + ".wav"
+		for ext in [".ogg", ".mp3"]:
+			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
+				p = "res://sfx/" + n + ext
 		if ResourceLoader.exists(p):
 			var a := AudioStreamPlayer.new()
 			a.stream = load(p)
@@ -1347,6 +1361,11 @@ func _set_radio(on: bool) -> void:
 			music_tween.kill()
 		music_tween = create_tween()
 		music_tween.tween_property(music_player, "volume_db", MUSIC_DB - 14.0 if on else MUSIC_DB, 0.6)
+
+
+func _stop_sfx(n: String) -> void:
+	if sfx.has(n):
+		(sfx[n] as AudioStreamPlayer).stop()
 
 
 func _sfx(n: String) -> void:
@@ -2018,7 +2037,13 @@ func _open_map(from_car: bool) -> void:
 		var pos := off + Vector2(float(pin["mx"]), float(pin["my"])) * k
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
-		b.text = "◆ " + str(pin["name"]) + ("  (buradasın)" if here else "")
+		# Simge: art/ui/map_<id>.png varsa resim, yoksa pin "emoji" (ör. 🚨 📻), o da yoksa ◆.
+		var ic := _art("ui/map_" + str(pin["id"]))
+		var mark := "" if ic else str(pin.get("emoji", "◆")) + " "
+		if ic:
+			b.icon = ic
+			b.expand_icon = false
+		b.text = mark + str(pin["name"]) + ("  (buradasın)" if here else "")
 		b.add_theme_font_size_override("font_size", 9)
 		var col := C_PALE if here else C_YELLOW
 		b.add_theme_color_override("font_color", col)
@@ -5230,7 +5255,6 @@ func _build_case_select() -> void:
 	band.color = Color(0.95, 0.89, 0.7, 0.92)
 	band.position = Vector2(VIEW_W / 2.0 - 130, VIEW_H - 88)
 	band.size = Vector2(260, 30)
-	band.rotation = deg_to_rad(-1.2)
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	case_panel.add_child(band)
 	var start := Button.new()
@@ -5260,7 +5284,7 @@ func _build_case_select() -> void:
 	_keycap_button(back, "esc")
 	back.flat = true
 	back.focus_mode = Control.FOCUS_NONE
-	back.position = Vector2(14, VIEW_H - 30)
+	back.position = Vector2(14, VIEW_H - 38)
 	back.add_theme_font_size_override("font_size", 10)
 	back.add_theme_color_override("font_color", C_LIGHT)
 	back.add_theme_color_override("font_hover_color", C_YELLOW)

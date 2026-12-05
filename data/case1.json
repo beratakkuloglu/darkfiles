@@ -3164,7 +3164,8 @@
     "mx": 164,
     "my": 128,
     "requires": [],
-    "hint": "Büro. Kahve kötü, sandalye gıcırtılı. Evim gibi."
+    "hint": "Büro. Kahve kötü, sandalye gıcırtılı. Evim gibi.",
+    "emoji": "🚨"
    },
    {
     "id": "muze",
@@ -3174,7 +3175,8 @@
     "mx": 204,
     "my": 39,
     "requires": [],
-    "hint": "Müze. Vitrin hâlâ boş."
+    "hint": "Müze. Vitrin hâlâ boş.",
+    "emoji": "🏛"
    },
    {
     "id": "ev",
@@ -3186,7 +3188,8 @@
     "requires": [
      "flag:gun2"
     ],
-    "hint": "Harold'ın evi. Migrenine bir bakalım."
+    "hint": "Harold'ın evi. Migrenine bir bakalım.",
+    "emoji": "🏠"
    },
    {
     "id": "felix",
@@ -3198,7 +3201,8 @@
     "requires": [
      "flag:gun2"
     ],
-    "hint": "Felix'in atölyesi. Yarın uğrayın demişti."
+    "hint": "Felix'in atölyesi. Yarın uğrayın demişti.",
+    "emoji": "🔧"
    }
   ]
  },
