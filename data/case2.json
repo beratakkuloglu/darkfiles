@@ -1239,7 +1239,7 @@
      {
       "x": 0.5,
       "y": 0.4,
-      "text": "Daktiloyla yazılmış. 'e' harflerinin alt yarısı hiç çıkmamış."
+      "text": "Daktiloyla yazılmış. Harflere yakından bakınca 'e'lerin alt yarısı soluk."
      }
     ],
     "back": [
@@ -1298,7 +1298,7 @@
   },
   "plak_karti": {
    "name": "Efekt plağı kartı",
-   "desc": "Ray'den. 'Silah sesi #4' plağı geçen salı arşivden alınmış. Kartta isim yok. İkinci arşiv anahtarı Sid'in masasındaymış.",
+   "desc": "Ray'den. 'Silah sesi #4' plağı geçen salı rafta yokmuş. Kartta son kayıt 1998, ondan sonra kimse imza atmamış. İkinci arşiv anahtarı Sid'in masasındaymış.",
    "short": "Plak kartı",
    "inspect": {
     "front": [
@@ -1310,9 +1310,9 @@
     ],
     "back": [
      {
-      "x": 0.5,
-      "y": 0.4,
-      "text": "Ödünç kartı. Geçen salı tarihli bir damga var, isim sütunu boş."
+      "x": 0.25,
+      "y": 0.3,
+      "text": "Ödünç kartı. Son damga 12 Ekim 1998. İsim sütunu boş. Plağı alan imza atmamış."
      }
     ]
    },
@@ -1899,7 +1899,7 @@
      ],
      [
       "Ray",
-      "O plağı geçen salı biri arşivden almış. Kartta isim yok. İkinci anahtar Sid'in masasındaydı."
+      "O plak geçen salı rafta yoktu. Kartta son kayıt doksan sekizden, kimse imza atmamış. İkinci anahtar Sid'in masasındaydı."
      ]
     ],
     "nofact_lines": [
