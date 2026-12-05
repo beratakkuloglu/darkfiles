@@ -2652,7 +2652,11 @@
   },
   "chest_room": "depo",
   "chest_spawn_x": 60,
-  "stay_label": "Müzede dolaş"
+  "stay_label": "Müzede dolaş",
+  "stay_room": [
+   "salon",
+   140
+  ]
  },
  "speakers": {
   "Oscar": "oscar",

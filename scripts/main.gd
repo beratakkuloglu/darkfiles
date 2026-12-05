@@ -4444,7 +4444,12 @@ func _win() -> void:
 	_add_choice(str(data["final"].get("stay_label", "Etrafta dolaş")), func():
 		_close_dialog()
 		summoned = ""
-		go_room("salon", 140.0))
+		# Vaka verisi "stay_room": [oda, x]; yoksa ya da oda bu vakada yoksa FCD'ye dönülür.
+		var stay: Array = data["final"].get("stay_room", ["fcd", 160])
+		var sr: String = str(stay[0])
+		if not (data["rooms"] as Dictionary).has(sr):
+			sr = "fcd" if (data["rooms"] as Dictionary).has("fcd") else str(data["start_room"])
+		go_room(sr, float(stay[1])))
 	_add_choice("Vaka seçimine dön", func():
 		Engine.set_meta("open_cases", true)
 		get_tree().reload_current_scene())
