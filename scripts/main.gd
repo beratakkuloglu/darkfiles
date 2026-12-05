@@ -64,6 +64,7 @@ var cut_img_prev: TextureRect   # geçişte eski resim, yenisinin altında söne
 var full_img: TextureRect       # oyun içi tam ekran resim (pencere, final)
 var car_parked: bool = false
 var arriving: bool = false      # haritadan arabayla gelindi; araba yanaşır, sonra inilir
+var drive_road_nodes: Array = []  # yol katmanı (gündüz lambasız çizime döner)
 var map_panel: Control          # şehir haritası
 var map_hint: Label
 var map_from_car: bool = false
@@ -1800,7 +1801,7 @@ func _build_drive() -> void:
 	elif sky_t and road_t:
 		# Ayrı sokak çizimi yoksa gökyüzü + yol katmanı durağan olarak kullanılır.
 		drive_sky_nodes.append(_drive_bg(drive_street, sky_t, false))
-		_drive_bg(drive_street, road_t, false)
+		drive_road_nodes.append(_drive_bg(drive_street, road_t, false))
 	else:
 		_build_drive_placeholder(drive_street, false)
 	drive_street_car = _make_drive_car(drive_street, -200.0)
@@ -1819,6 +1820,8 @@ func _build_drive() -> void:
 		var trx := _drive_bg(drive_road, tex, sp > 0.0)
 		if str(layer[0]) == "drive/sky":
 			drive_sky_nodes.append(trx)
+		elif str(layer[0]) == "drive/road":
+			drive_road_nodes.append(trx)
 		if sp > 0.0:
 			drive_layers.append({"node": trx, "speed": sp, "wrap": tex.get_width() * ZOOM})
 	if not any_layer:
@@ -1928,6 +1931,13 @@ func _advance_day_time() -> void:
 	for n in drive_sky_nodes:
 		if is_instance_valid(n):
 			(n as TextureRect).texture = sky
+	# Sabah/öğle: sokak lambaları yanmaz, lambasız yol çizimi (drive/road_gunduz) kullanılır.
+	var road: Texture2D = _art("drive/road_gunduz") if day_time in ["sabah", "ogle"] else null
+	if road == null:
+		road = _art("drive/road")
+	for n in drive_road_nodes:
+		if is_instance_valid(n):
+			(n as TextureRect).texture = road
 	var tint: Color = DAY_TINT[day_time] if _art("drive/sky_" + day_time) == null else Color(1, 1, 1)
 	if drive_panel:
 		drive_panel.modulate = tint
