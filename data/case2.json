@@ -569,14 +569,16 @@
      "x": 115,
      "hide_if_flag": [
       "gun2"
-     ]
+     ],
+     "y": -4
     },
     {
      "type": "npc",
      "dialogue": "ray2",
      "art": "ray",
      "x": 115,
-     "requires_flag": "gun2"
+     "requires_flag": "gun2",
+     "y": -4
     },
     {
      "type": "door",
