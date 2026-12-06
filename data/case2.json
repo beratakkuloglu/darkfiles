@@ -733,7 +733,7 @@
    "name": "Kontrol Odası",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 171,
+   "floor_y": 172,
    "bg": "#1a130c",
    "walk": [
     14,
@@ -743,10 +743,10 @@
     {
      "type": "door",
      "to": "studyo",
-     "x": 43,
+     "x": 37,
      "spawn_x": 285,
-     "w": 52,
-     "h": 99,
+     "w": 51,
+     "h": 79,
      "y": 0
     },
     {
@@ -761,18 +761,18 @@
     {
      "type": "clue",
      "id": "bant_makinesi",
-     "x": 244,
-     "y": 27,
-     "w": 36,
-     "h": 34
+     "x": 238,
+     "y": 25,
+     "w": 32,
+     "h": 30
     },
     {
      "type": "look",
      "name": "Saat",
-     "x": 148,
-     "y": 106,
-     "w": 21,
-     "h": 21,
+     "x": 143,
+     "y": 116,
+     "w": 19,
+     "h": 19,
      "lines": [
       [
        "Oscar",
@@ -783,10 +783,10 @@
     {
      "type": "door",
      "to": "nina_ofis",
-     "x": 328,
+     "x": 320,
      "spawn_x": 50,
-     "w": 24,
-     "h": 100,
+     "w": 38,
+     "h": 76,
      "y": 0,
      "lock_flag": "izin_nina",
      "locked_lines": [
@@ -807,8 +807,8 @@
     {
      "type": "clue",
      "id": "tabanca",
-     "x": 305,
-     "y": 60,
+     "x": 271,
+     "y": 54,
      "w": 14,
      "h": 10,
      "requires_flag": "gun2"
@@ -819,7 +819,7 @@
    "name": "Nina'nın Ofisi",
    "place": "Ravenport Radyosu",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 166,
    "bg": "#20160e",
    "walk": [
     14,
@@ -839,27 +839,27 @@
     {
      "type": "door",
      "to": "kontrol",
-     "x": 39,
+     "x": 36,
      "spawn_x": 290,
-     "w": 33,
-     "h": 64,
-     "y": 0
+     "w": 44,
+     "h": 78,
+     "y": 6
     },
     {
      "type": "clue",
      "id": "daktilo",
-     "x": 215,
-     "y": 28,
-     "w": 20,
-     "h": 11
+     "x": 216,
+     "y": 27,
+     "w": 24,
+     "h": 15
     },
     {
      "type": "look",
      "name": "Fotoğraflar",
-     "x": 135,
-     "y": 45,
+     "x": 140,
+     "y": 56,
      "w": 70,
-     "h": 80,
+     "h": 46,
      "lines": [
       [
        "Oscar",
@@ -879,7 +879,7 @@
      "type": "npc",
      "dialogue": "nina2",
      "art": "nina",
-     "x": 110
+     "x": 180
     }
    ]
   },
