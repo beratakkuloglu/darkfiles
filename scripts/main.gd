@@ -194,6 +194,7 @@ var sfx: Dictionary = {}
 const MUSIC_DB := -6.0
 var music_player: AudioStreamPlayer
 var static_player: AudioStreamPlayer
+var voice_player: AudioStreamPlayer   # kart seslendirmesi (sfx/voice/<ad>)
 var music_key := ""
 var music_tween: Tween
 
@@ -1227,6 +1228,7 @@ func _show_cut_card() -> void:
 	_set_radio(bool(c.get("radio", false)))
 	if c.has("sfx"):
 		_sfx(str(c["sfx"]))
+	_play_voice(str(c.get("voice", "")))
 	cut_text.visible_ratio = 0.0
 	cut_img.modulate.a = 1.0 if same else 0.0
 	if cut_tween:
@@ -1257,6 +1259,7 @@ func _cut_advance() -> void:
 		_stop_sfx("daktilo")
 		return
 	_stop_sfx("daktilo")
+	_play_voice("")
 	# Eski "blip" bayat bulundu: kart geçişinde sadece sfx/kart varsa o çalar (yoksa sessiz).
 	_sfx("kart")
 	cut_i += 1
@@ -1271,6 +1274,7 @@ func _end_cutscene() -> void:
 		return
 	in_cutscene = false
 	_stop_sfx("daktilo")
+	_play_voice("")
 	_set_radio(false)
 	if cut_tween:
 		cut_tween.kill()
@@ -1362,6 +1366,24 @@ func _set_radio(on: bool) -> void:
 			music_tween.kill()
 		music_tween = create_tween()
 		music_tween.tween_property(music_player, "volume_db", MUSIC_DB - 14.0 if on else MUSIC_DB, 0.6)
+
+
+## Kart seslendirmesi: "voice": "<ad>" -> sfx/voice/<ad>.wav/.ogg/.mp3. Boş ad sesi durdurur.
+func _play_voice(n: String) -> void:
+	if voice_player == null:
+		voice_player = AudioStreamPlayer.new()
+		voice_player.bus = "SFX"
+		add_child(voice_player)
+	voice_player.stop()
+	if n == "":
+		return
+	for ext in [".wav", ".ogg", ".mp3"]:
+		var p: String = "res://sfx/voice/" + n + ext
+		if ResourceLoader.exists(p):
+			voice_player.stream = load(p)
+			voice_player.volume_db = -2.0
+			voice_player.play()
+			return
 
 
 func _stop_sfx(n: String) -> void:

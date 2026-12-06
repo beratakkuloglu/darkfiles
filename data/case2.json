@@ -26,7 +26,8 @@
   {
    "art": "cutscene/radyo",
    "text": "'Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru, siz de öyle olun. İlk mektubumuz Gece Kuşu'ndan...'",
-   "radio": true
+   "radio": true,
+   "voice": "sid_yayin"
   },
   {
    "art": "cutscene/pencere",
