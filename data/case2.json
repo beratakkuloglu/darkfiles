@@ -609,6 +609,18 @@
     [
      "Oscar",
      "Mikrofon hâlâ açık. Sanki Sid birazdan geri gelecek."
+    ],
+    [
+     "Maya",
+     "Kapının içi kauçuk kaplı. Bu oda ses yalıtımlı."
+    ],
+    [
+     "Oscar",
+     "Yani burada biri vurulsa, lobideki adam ayık olsa bile duymazdı. Ama 23:00'te bütün şehir duydu."
+    ],
+    [
+     "Maya",
+     "Radyodan, Penn. Herkes radyodan duydu."
     ]
    ],
    "objects": [
@@ -696,24 +708,6 @@
      "w": 30,
      "h": 60,
      "y": 9
-    },
-    {
-     "type": "look",
-     "name": "Kapıdaki levha",
-     "x": 40,
-     "y": 66,
-     "w": 24,
-     "h": 6,
-     "lines": [
-      [
-       "",
-       "Kapının üstünde pirinç bir levha: SES YALITIMLI."
-      ],
-      [
-       "Oscar",
-       "İçeride ne olursa olsun, dışarıda kimse duymaz. Kullanışlı."
-      ]
-     ]
     },
     {
      "type": "clue",
