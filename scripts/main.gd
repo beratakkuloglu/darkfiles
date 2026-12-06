@@ -251,6 +251,7 @@ func _ready() -> void:
 	case_no = int(Engine.get_meta("case_no", 1))
 	var f := FileAccess.open("res://data/case%d.json" % case_no, FileAccess.READ)
 	data = JSON.parse_string(f.get_as_text())
+	day_time = str(data.get("day_time", "gece"))   # vaka günün hangi saatinde başlıyor (Vaka 3: akşam)
 	_load_progress()
 	# Araba içi çizimi varsa ipuçları torpido/bagajda; yoksa otoparktaki arabada.
 	if ResourceLoader.exists("res://art/rooms/araba_ic.png"):
@@ -1053,16 +1054,37 @@ func _load_progress() -> void:
 
 func _save_progress() -> void:
 	var done: Array = []
+	var story: Dictionary = {}
 	if FileAccess.file_exists(PROGRESS_PATH):
 		var rf := FileAccess.open(PROGRESS_PATH, FileAccess.READ)
 		var old = JSON.parse_string(rf.get_as_text()) if rf else null
 		if typeof(old) == TYPE_DICTIONARY:
 			done = old.get("done", [])
+			story = old.get("story", {})
 	if not done.has(case_no):
 		done.append(case_no)
 	var f := FileAccess.open(PROGRESS_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"debt": debt, "done": done}))
+		f.store_string(JSON.stringify({"debt": debt, "done": done, "story": story}))
+
+
+## Sonraki vakalara taşınan kararlar (ör. benny, polis, maya_guven) progress dosyasında "story" altında.
+func _save_story(keys: Array) -> void:
+	var pr: Dictionary = {}
+	if FileAccess.file_exists(PROGRESS_PATH):
+		var rf := FileAccess.open(PROGRESS_PATH, FileAccess.READ)
+		var old = JSON.parse_string(rf.get_as_text()) if rf else null
+		if typeof(old) == TYPE_DICTIONARY:
+			pr = old
+	var story: Dictionary = pr.get("story", {})
+	for k in keys:
+		if flags.has(str(k)):
+			story[str(k)] = true
+	pr["story"] = story
+	pr["debt"] = debt
+	var f := FileAccess.open(PROGRESS_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(pr))
 
 
 func _delete_save() -> void:
@@ -1923,11 +1945,16 @@ func _update_drive(delta: float) -> void:
 func _cond_ok(reqs: Array) -> bool:
 	for r in reqs:
 		var any := false
-		for part in str(r).split("|"):
+		for part0 in str(r).split("|"):
+			var part: String = str(part0)
+			var neg := part.begins_with("!")
+			if neg:
+				part = part.substr(1)
 			var kv := part.split(":")
 			var k := kv[0]
 			var v := kv[1] if kv.size() > 1 else ""
-			if (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)):
+			var hit: bool = (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v))
+			if hit != neg:
 				any = true
 		if not any:
 			return false
@@ -1990,6 +2017,12 @@ func _check_phases() -> bool:
 
 func _run_phase(ph: Dictionary) -> void:
 	phase_running = true
+	if ph.has("choices"):
+		var rest := ph.duplicate()
+		rest.erase("choices")
+		rest["lines"] = []
+		play_lines(ph.get("lines", []), func(): _offer_choices(ph["choices"], func(): _run_phase(rest)))
+		return
 	play_lines(ph.get("lines", []), func():
 		_close_dialog()
 		var cards: Array = ph.get("cards", [])
@@ -2328,11 +2361,7 @@ func _interjection_talk(it: Dictionary) -> void:
 		_clear_choices()
 		busy = true
 		dialog_panel.visible = true
-		for ch in it.get("choices", []):
-			var c: Dictionary = ch
-			_add_choice(str(c["text"]), func():
-				play_lines(c.get("lines", []), Callable()))
-		_layout_dialog())
+		_offer_choices(it.get("choices", []), Callable()))
 
 
 ## Şüpheli itiraz etmeden önce yürüyerek Oscar'ın yanına gelir (art/<ad>_walk.png).
@@ -3242,12 +3271,51 @@ func _clue_text(id: String) -> String:
 # ================================================================ diyalog
 
 func play_lines(lines: Array, done: Callable) -> void:
-	line_queue = lines.duplicate()
+	line_queue = _filter_lines(lines)
 	after_lines = done
 	busy = true
 	dialog_panel.visible = true
 	_clear_choices()
 	_next_line()
+
+
+## Satırın üçüncü öğesi "if:flag:x,!flag:y" ise şart tutmayan satır atlanır (kararlara göre değişen metin).
+func _filter_lines(lines: Array) -> Array:
+	var out: Array = []
+	for l in lines:
+		var row: Array = l
+		if row.size() > 2 and str(row[2]).begins_with("if:"):
+			if not _cond_ok(Array(str(row[2]).substr(3).split(","))):
+				continue
+			row = [row[0], row[1]]
+		out.append(row)
+	return out
+
+
+## Oyuncu kararı: her seçenek {text, lines, set_flag (metin ya da liste), debt (+/-), requires, choices (iç içe)}.
+func _offer_choices(chs: Array, done: Callable) -> void:
+	_clear_choices()
+	busy = true
+	dialog_panel.visible = true
+	for ch in chs:
+		var c: Dictionary = ch
+		if c.has("requires") and not _cond_ok(c["requires"]):
+			continue
+		_add_choice(str(c["text"]), func():
+			var sf = c.get("set_flag", [])
+			for f in (sf if typeof(sf) == TYPE_ARRAY else [sf]):
+				flags[str(f)] = true
+			if c.has("debt"):
+				debt += int(c["debt"])
+				_update_debt()
+			play_lines(_fill_lines(c.get("lines", [])), func():
+				if c.has("choices"):
+					_offer_choices(c["choices"], done)
+				elif done.is_valid():
+					done.call()
+				else:
+					_close_dialog()))
+	_layout_dialog()
 
 
 func _next_line() -> void:
@@ -3559,6 +3627,8 @@ func _npc_menu() -> void:
 			continue
 		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
 			continue
+		if t.has("hide_if_flag") and flags.has(t["hide_if_flag"]):
+			continue
 		var akey := "asked:" + current_npc + ":" + str(t["q"])
 		var b := _add_choice("Sor: " + str(t["q"]), _ask_topic.bind(t, akey))
 		if flags.has(akey):
@@ -3576,7 +3646,11 @@ func _npc_menu() -> void:
 func _run_result(r: Dictionary) -> void:
 	if r.has("set_flag"):
 		flags[r["set_flag"]] = true
-	play_lines(r.get("lines", []), _after_result.bind(str(r.get("gives_clue", ""))))
+	var after := _after_result.bind(str(r.get("gives_clue", "")))
+	if r.has("choices"):
+		play_lines(r.get("lines", []), func(): _offer_choices(r["choices"], after))
+		return
+	play_lines(r.get("lines", []), after)
 
 
 func _after_result(gives: String) -> void:
@@ -3979,10 +4053,16 @@ func _accuse(id: String) -> void:
 				go_room(str(fin["chest_room"]), float(fin.get("chest_spawn_x", 120)))
 			elif fin.has("reveal_item"):
 				open_inspect(str(fin["reveal_item"]), func(): play_lines(_reveal_lines(), _epilogue))
+			elif fin.has("choice"):
+				# Final kararı (ör. Vaka 3 Benny'nin sırrı): satırlar, seçim, sonra epilog.
+				var fc: Dictionary = fin["choice"]
+				play_lines(fc.get("lines", []), func(): _offer_choices(fc.get("choices", []), _epilogue))
 			else:
 				_epilogue())
 	else:
 		wrong_accuse += 1
+		if fin.has("wrong_flag"):
+			flags[str(fin["wrong_flag"])] = true
 		_sfx("wrong")
 		var lines: Array = (fin["wrong"].get(id, []) as Array).duplicate()
 		lines.append(_pick_quip("accuse_quips"))
@@ -4448,20 +4528,27 @@ func _win() -> void:
 	if clues.size() >= total_clues:
 		bonus = 100
 	var pay := maxi(150, base - cut_show - cut_acc - cut_press + bonus)
+	if fin.has("fixed_pay"):
+		pay = int(fin["fixed_pay"])
 	debt -= pay
 	_update_debt()
 	_save_progress()
+	if fin.has("carry_flags"):
+		_save_story(fin["carry_flags"])
 	_clear_choices()
 	busy = true
 	dialog_panel.visible = true
 	var t := "Şef Calloway'in raporu\n"
-	t += "Vaka ücreti: $" + str(base) + "\n"
-	t += "Yersiz kanıt gösterme (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
-	if wrong_press > 0:
-		t += "Masum birinin üzerine gitme (" + str(wrong_press) + "): -$" + str(cut_press) + "\n"
-	t += "Yanlış suçlama (" + str(wrong_accuse) + "): -$" + str(cut_acc) + "\n"
-	t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
-	t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
+	if fin.has("pay_text"):
+		t = str(fin["pay_text"]) + "\nKalan borç: $" + str(debt)
+	if not fin.has("pay_text"):
+		t += "Vaka ücreti: $" + str(base) + "\n"
+		t += "Yersiz kanıt gösterme (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
+		if wrong_press > 0:
+			t += "Masum birinin üzerine gitme (" + str(wrong_press) + "): -$" + str(cut_press) + "\n"
+		t += "Yanlış suçlama (" + str(wrong_accuse) + "): -$" + str(cut_acc) + "\n"
+		t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
+		t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
 	_show_line("VAKA KAPANDI", t, false)
 	_add_choice(str(data["final"].get("stay_label", "Etrafta dolaş")), func():
 		_close_dialog()
@@ -5185,7 +5272,7 @@ func _talk_to_maya() -> void:
 const CASES := [
 	{"no": 1, "title": "KIZIL GÖZ", "tag": "Finch-Moore Müzesi. Kızıl Göz yakutu bir gecede kayboldu.", "cover": "ui/case1_cover", "fallback": "rooms/hol", "open": true},
 	{"no": 2, "title": "GECE YAYINI", "tag": "Ravenport Radyosu. Bir sunucu canlı yayında vuruldu. Ya da öyle sandılar.", "cover": "ui/case2_cover", "fallback": "rooms/fcd", "open": true},
-	{"no": 3, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/oscar_ofis", "open": false},
+	{"no": 3, "title": "KAYIP ÇOCUK", "tag": "Bayan Kowalski'nin torunu okuldan dönmedi. Kapının altında bir fidye notu var.", "cover": "ui/case3_cover", "fallback": "rooms/oscar_ofis", "open": true},
 	{"no": 4, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/sokak", "open": false},
 ]
 

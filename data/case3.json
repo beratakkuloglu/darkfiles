@@ -1,0 +1,3578 @@
+{
+ "case_name": "Vaka 3: Kayıp Çocuk",
+ "start_room": "oscar_ofis",
+ "start_x": 117,
+ "day_time": "aksam",
+ "music": "vaka3",
+ "art_fallback": {
+  "abbott": "felix",
+  "kowalski": "edith",
+  "benny": "toby",
+  "frankie": "leo",
+  "stan": "gus",
+  "hale": "harold"
+ },
+ "cutscene": [
+  {
+   "style": "note",
+   "text": "Hangi soruyu sorduğun, kime ne gösterdiğin, kimi suçladığın... Hepsi hikayeyi değiştirir."
+  },
+  {
+   "art": "cutscene/kowalski_kapi",
+   "art_alt": "cutscene/kowalski",
+   "text": "Gece Yayını'ndan üç gün sonra. Kira yine gecikmişti."
+  },
+  {
+   "art": "cutscene/kowalski_kapi",
+   "art_alt": "cutscene/kowalski",
+   "text": "Bayan Kowalski kapımı hep yumruğuyla çalar. O akşam parmağıyla çaldı."
+  },
+  {
+   "art": "cutscene/kowalski_kapi",
+   "art_alt": "cutscene/kowalski",
+   "text": "Elinde kapısının altından atılmış bir kağıt vardı. \"Benny eve gelmedi\" dedi. Kirayı sormadı. Kirayı sormaması beni her şeyden çok korkuttu."
+  },
+  {
+   "style": "note",
+   "text": "Cole'u aradım. On dakikada geldi."
+  }
+ ],
+ "wrong_quips": [
+  [
+   "Maya",
+   "Penn, bunun konuyla ne alakası var allah aşkına?"
+  ],
+  [
+   "Maya",
+   "Çok güzel. Ama hiçbir şey kanıtlamadın."
+  ],
+  [
+   "Maya",
+   "Bunu gösterince kendini akıllı mı hissettin?"
+  ],
+  [
+   "Maya",
+   "Devam et, beni biraz daha rezil et."
+  ],
+  [
+   "Oscar",
+   "...Bunu niye gösterdim, ben de bilmiyorum."
+  ],
+  [
+   "Maya",
+   "Önce düşün, sonra göster. Sırası bu."
+  ],
+  [
+   "Oscar",
+   "Kimse alkışlamadı. Yanlış numara."
+  ],
+  [
+   "Maya",
+   "Alakasız bir şeyi bu kadar ciddi suratla gösteren bir sen varsın."
+  ],
+  [
+   "Oscar",
+   "Hıh. Yüzünde tek kas oynamadı. Demek alakası yok."
+  ],
+  [
+   "Maya",
+   "Şef duysa maaşından keserdi. Haksız da sayılmazdı hani."
+  ]
+ ],
+ "link_fail_quips": [
+  "Yok. Bu ikisi birbirini hiç tanımıyor.",
+  "Bağlantı yok. Ama ip güzel duruyor, hakkını vereyim.",
+  "Maya bunu görse gülerdi. Maya hiç gülmez ama."
+ ],
+ "accuse_quips": [
+  [
+   "Maya",
+   "Yanlış kişi, Penn. Saat işliyor."
+  ],
+  [
+   "Maya",
+   "Bunu yaparken Benny o soğukta bekliyor."
+  ],
+  [
+   "Oscar",
+   "Yanlış kart. Ve bu sefer seyirci on beş yaşında."
+  ]
+ ],
+ "truth_quips": [
+  [
+   "Maya",
+   "Adam doğruyu söylüyor, Penn. Terleyen herkes suçlu değil."
+  ],
+  [
+   "Maya",
+   "Seyirci bu numarayı sevmedi."
+  ],
+  [
+   "Oscar",
+   "...Tamam. Yanlış kart."
+  ]
+ ],
+ "room_lock_line": [
+  "Maya",
+  "Penn, önce buradakilerle konuşalım. Vaktimiz az ama bu kadar az değil."
+ ],
+ "press_warning": "Penn. Kimin üzerine gittiğine dikkat et. Herkes şüpheli değil.",
+ "rooms": {
+  "oscar_ofis": {
+   "name": "Oscar's Room",
+   "place": "FCD · Ravenport",
+   "width": 344,
+   "floor_y": 180,
+   "bg": "#241a12",
+   "door_x": 280,
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 280,
+     "spawn_x": 70,
+     "w": 36,
+     "h": 68,
+     "label": "Hallway",
+     "y": 2
+    },
+    {
+     "type": "look",
+     "name": "Eski afiş",
+     "x": 173,
+     "y": 45,
+     "w": 28,
+     "h": 38,
+     "lines": [
+      [
+       "Oscar",
+       "Gloriana Tiyatrosu, 1998. Biletler üç dakikada bitmişti."
+      ],
+      [
+       "Oscar",
+       "Bu gece afişe bakamıyorum. Alt katta bir kadın torununu bekliyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Gazete kupürü",
+     "x": 213,
+     "y": 38,
+     "w": 10,
+     "h": 12,
+     "lines": [
+      [
+       "",
+       "Eski bir gazete kupürü: 'VALENTINO'NUN NUMARASI FELAKETLE BİTTİ.'"
+      ],
+      [
+       "",
+       "Kenarına Oscar el yazısıyla not düşmüş: 'Kaza değildi.'"
+      ],
+      [
+       "Oscar",
+       "Danny'nin fotoğrafını koymamışlar. Sadece benimkini. Kaybolan o, suçlu ben."
+      ],
+      [
+       "Oscar",
+       "Beş yıldır kimse inanmadı. Kanıtlamadan da inanmayacaklar."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Mektup",
+     "x": 102,
+     "y": 2,
+     "w": 12,
+     "h": 12,
+     "lines": [
+      [
+       "",
+       "Bayan Kowalski'nin geçen haftaki notu: 'Penn, kira yine gecikti. Tavşan hâlâ bende.'"
+      ],
+      [
+       "Oscar",
+       "Bay Fındık. Eski gösteri ortağım. Kira ödenene kadar rehin. Kadın onu benden iyi besliyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kahve fincanı",
+     "x": 207,
+     "y": 23,
+     "w": 6,
+     "h": 6,
+     "lines": [
+      [
+       "Oscar",
+       "Boş. Bu sabah Walter'ın makinesi bozuktu, kahvesiz çıktım."
+      ],
+      [
+       "Oscar",
+       "Yirmi iki yılda ilk defa. Garip bir gün olacağını o zaman anlamalıydım."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Masadaki kağıtlar",
+     "x": 178,
+     "y": 20,
+     "w": 16,
+     "h": 10,
+     "lines": [
+      [
+       "Oscar",
+       "Bir deste iskambil ve faturalar. Destede hâlâ 51 kart var. Hangisinin eksik olduğunu biliyorum."
+      ],
+      [
+       "Oscar",
+       "Bu gece kart çevirecek havada değilim."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Sihirbaz şapkası",
+     "x": 40,
+     "y": 45,
+     "w": 10,
+     "h": 8,
+     "lines": [
+      [
+       "Oscar",
+       "Boş. Baktım. İki kere."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Borç defteri",
+     "x": 80,
+     "y": 45,
+     "w": 14,
+     "h": 6,
+     "lines": [
+      [
+       "",
+       "Son satırda kırmızı kalemle: TOPLAM BORÇ ${debt}."
+      ],
+      [
+       "Oscar",
+       "Kowalski: üç ay. Bu gece kalemi tutarken elim titredi. Bu sefer kira için değil."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Pencere",
+     "x": 120,
+     "y": 32,
+     "w": 40,
+     "h": 52,
+     "fullscreen": "cutscene/pencere",
+     "lines": [
+      [
+       "Oscar",
+       "Karşıda Walter'ın dükkanı. Işıkları hiç sönmez."
+      ],
+      [
+       "Oscar",
+       "Yirmi iki yıldır sabahları oradan kahve alırım. Para vermem. Walter da almaz."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Walter'ın dükkanında ışık yanıyor. Her zamanki gibi."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Pano",
+     "x": 226,
+     "y": 40,
+     "w": 18,
+     "h": 30,
+     "lines": [
+      [
+       "Oscar",
+       "Boş pano. Fidye notunu buraya asmayacağım. Kowalski görürse yıkılır."
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "look",
+     "name": "Radyo",
+     "x": 195,
+     "y": 22,
+     "w": 10,
+     "h": 8,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Kapalı. Sid'den beri açmadım."
+      ]
+     ]
+    }
+   ],
+   "sit_x": 140,
+   "sit_dy": 0,
+   "walk": [
+    12,
+    330
+   ]
+  },
+  "koridor": {
+   "name": "Hallway",
+   "place": "FCD · Ravenport",
+   "width": 668,
+   "floor_y": 173,
+   "bg": "#2a2018",
+   "elevator_x": 626,
+   "objects": [
+    {
+     "type": "door",
+     "to": "oscar_ofis",
+     "x": 60,
+     "spawn_x": 270,
+     "w": 26,
+     "h": 58,
+     "label": "Oscar's Room",
+     "y": 0
+    },
+    {
+     "type": "door",
+     "to": "kowalski_ev",
+     "x": 300,
+     "spawn_x": 50,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Kowalski"
+    },
+    {
+     "type": "look",
+     "name": "Su sebili",
+     "x": 90,
+     "w": 12,
+     "h": 36,
+     "lines": [
+      [
+       "Oscar",
+       "Damacana yine bitmiş. Kimse yenisini takmıyor. FCD'nin en eski çözülmemiş vakası."
+      ]
+     ],
+     "y": 4
+    },
+    {
+     "type": "look",
+     "name": "İlan panosu",
+     "x": 460,
+     "y": 37,
+     "w": 46,
+     "h": 20,
+     "lines": [
+      [
+       "",
+       "Panoya biri elle yazılmış bir kağıt iliştirmiş: 'KAYIP: BENNY KOWALSKI, 15 yaşında. Görenler 3. kata.'"
+      ],
+      [
+       "Oscar",
+       "Kowalski'nin el yazısı. Harfler titrek, ama hiçbirinde imla hatası yok."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "fcd",
+     "x": 626,
+     "spawn_x": 40,
+     "w": 40,
+     "h": 68,
+     "label": "Elevator",
+     "y": 0,
+     "scene": "asansor",
+     "scene_art": "cutscene/asansor"
+    }
+   ],
+   "walk": [
+    30,
+    655
+   ],
+   "enter_lines": [
+    [
+     "Maya",
+     "Kowalski'nin kapısı açık. Ayakkabılarını sil, Penn. Ciddiyim."
+    ]
+   ]
+  },
+  "kowalski_ev": {
+   "name": "Kowalski'nin Evi",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#2a1e16",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Otuz yıldır kira ödediğim kadının evine ilk defa giriyorum."
+    ],
+    [
+     "Maya",
+     "Notu atan merdivenden yukarı çıkmamış. Islak ayak izi yok. Binayı tanıyan biri."
+    ],
+    [
+     "",
+     "Parlayan yerleri incele, insanlarla konuş. Defter: {key:notebook}. Oscar'ın Gözü: {key:eye}."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 30,
+     "spawn_x": 300,
+     "w": 30,
+     "h": 60,
+     "y": 0,
+     "label": "Koridor"
+    },
+    {
+     "type": "npc",
+     "dialogue": "kowalski",
+     "art": "kowalski",
+     "x": 130
+    },
+    {
+     "type": "clue",
+     "id": "fidye_notu",
+     "x": 196,
+     "y": 24,
+     "w": 12,
+     "h": 8
+    },
+    {
+     "type": "look",
+     "name": "Duvardaki fotoğraf",
+     "x": 230,
+     "y": 50,
+     "w": 16,
+     "h": 18,
+     "lines": [
+      [
+       "Oscar",
+       "Bir köpek pisti. Elinde bilet, gülen bir adam."
+      ],
+      [
+       "Kowalski",
+       "Kocamdı. Köpeklere bayılırdı. Köpekler de ona bayılırdı. Evi onlara yedirdi."
+      ],
+      [
+       "",
+       "Kowalski fotoğrafı duvara doğru çevirdi."
+      ],
+      [
+       "Kowalski",
+       "Başka soru?"
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Satranç kupası",
+     "x": 250,
+     "y": 40,
+     "w": 10,
+     "h": 14,
+     "lines": [
+      [
+       "Oscar",
+       "'Eyalet Gençler Satranç, İkincilik. B. Kowalski.'"
+      ],
+      [
+       "Kowalski",
+       "Birinci olabilirdi. Rakibine acıdı. O çocuk herkese acır."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Tavşan kafesi",
+     "x": 80,
+     "y": 0,
+     "w": 22,
+     "h": 16,
+     "lines": [
+      [
+       "Oscar",
+       "Merhaba, ortak. Seni iyi beslediklerini görüyorum."
+      ],
+      [
+       "Kowalski",
+       "Kiranı ödeyince alırsın. Havuç da benden. Onu da yazıyorum."
+      ],
+      [
+       "Oscar",
+       "Bay Fındık bana bakmıyor. Bugün havucunu Benny vermedi."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kurabiye kutusu",
+     "x": 170,
+     "y": 26,
+     "w": 10,
+     "h": 8,
+     "lines": [
+      [
+       "Kowalski",
+       "Üç bin dolar. Otuz yılın kirası. Seninkiler içinde yok, merak etme."
+      ],
+      [
+       "Oscar",
+       "Fidye on iki bin. Kadın kutuyu kapatırken elleri titremedi. Benimkiler titredi."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Telefon",
+     "x": 210,
+     "y": 26,
+     "w": 10,
+     "h": 8,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Siyah, ağır bir telefon. Kowalski iki dakikada bir ona bakıyor."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "benny_oda",
+     "x": 312,
+     "spawn_x": 50,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Benny'nin odası"
+    }
+   ]
+  },
+  "benny_oda": {
+   "name": "Benny'nin Odası",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#22202a",
+   "walk": [
+    14,
+    330
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "kowalski_ev",
+     "x": 30,
+     "spawn_x": 300,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Oturma odası"
+    },
+    {
+     "type": "look",
+     "name": "Satranç tahtası",
+     "x": 150,
+     "y": 24,
+     "w": 20,
+     "h": 8,
+     "lines": [
+      [
+       "Oscar",
+       "Yarım kalmış bir oyun. Beyaz kazanıyor."
+      ],
+      [
+       "Oscar",
+       "Bir taş eksik. Beyaz at."
+      ],
+      [
+       "Maya",
+       "Belki düşmüştür."
+      ],
+      [
+       "Oscar",
+       "Bu çocuk tahtasından taş düşürmez, Cole. Bak, piyonlar bile hizada."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "benny_not",
+     "x": 200,
+     "y": 24,
+     "w": 10,
+     "h": 6
+    },
+    {
+     "type": "look",
+     "name": "Pencere",
+     "x": 260,
+     "y": 50,
+     "w": 30,
+     "h": 36,
+     "lines": [
+      [
+       "Oscar",
+       "Karşıda Walter'ın dükkanının ışığı. Benny buradan her gece onu görüyormuş."
+      ],
+      [
+       "Oscar",
+       "Ben de ofisimden görüyorum. Aynı ışığa bakıp hiçbir şey görmemişiz."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kitaplık",
+     "x": 90,
+     "y": 30,
+     "w": 24,
+     "h": 40,
+     "lines": [
+      [
+       "Oscar",
+       "Satranç kitapları. Bir tane de 'Olasılık Hesabına Giriş'. Kenarları kıvrılmış."
+      ],
+      [
+       "Maya",
+       "On beş yaşında olasılık hesabı mı okuyor?"
+      ],
+      [
+       "Oscar",
+       "Ya çok zeki, ya çok borçlu. Genelde ikisi birden."
+      ]
+     ]
+    }
+   ]
+  },
+  "fcd": {
+   "name": "Bullpen",
+   "width": 344,
+   "floor_y": 181,
+   "bg": "#1f1a14",
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 30,
+     "spawn_x": 600,
+     "w": 30,
+     "h": 46,
+     "label": "Elevator",
+     "y": -2
+    },
+    {
+     "type": "npc",
+     "dialogue": "park",
+     "art": "memur2",
+     "x": 150
+    },
+    {
+     "type": "npc",
+     "dialogue": "sef",
+     "art": "memur1",
+     "x": 270
+    },
+    {
+     "type": "door",
+     "to": "sokak",
+     "x": 330,
+     "spawn_x": 65,
+     "w": 16,
+     "h": 54,
+     "label": "Exit",
+     "y": -2
+    }
+   ],
+   "place": "FCD · Ravenport",
+   "walk": [
+    18,
+    334
+   ]
+  },
+  "sokak": {
+   "name": "Mercer St.",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 170,
+   "bg": "#121018",
+   "rain": true,
+   "objects": [
+    {
+     "type": "door",
+     "to": "fcd",
+     "x": 45,
+     "spawn_x": 310,
+     "y": 12,
+     "w": 26,
+     "h": 58,
+     "label": "FCD Office"
+    },
+    {
+     "type": "car",
+     "x": 262,
+     "y": -16
+    }
+   ],
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Maya",
+     "Arabaya bin, Penn. Harita yolda.",
+     "if:flag:gece"
+    ]
+   ]
+  },
+  "sorgu": {
+   "name": "Interrogation Room",
+   "place": "FCD · Ravenport",
+   "width": 344,
+   "floor_y": 184,
+   "bg": "#1a1410",
+   "objects": []
+  },
+  "bakkal_onu": {
+   "name": "Abbott Bakkaliyesi",
+   "place": "Delancey · Ravenport",
+   "width": 344,
+   "floor_y": 160,
+   "bg": "#121018",
+   "rain": true,
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Walter'ın dükkanı. Bu saatte bile ışıkları yanık."
+    ],
+    [
+     "Maya",
+     "Mahalle arama ekibi kurmuş. Sandviçleri kim dağıtıyor?"
+    ],
+    [
+     "Oscar",
+     "Kim olacak. Walter."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "car",
+     "x": 60,
+     "y": -24
+    },
+    {
+     "type": "clue",
+     "id": "telefon",
+     "x": 120,
+     "y": 20,
+     "w": 16,
+     "h": 40
+    },
+    {
+     "type": "npc",
+     "dialogue": "abbott",
+     "art": "abbott",
+     "x": 200,
+     "hide_if_flag": [
+      "safak"
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "corek",
+     "x": 226,
+     "y": 18,
+     "w": 12,
+     "h": 6,
+     "hide_if_flag": [
+      "safak"
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Arama ekibi",
+     "x": 290,
+     "y": 0,
+     "w": 30,
+     "h": 40,
+     "hide_if_flag": [
+      "safak"
+     ],
+     "lines": [
+      [
+       "",
+       "Mahalleden altı yedi kişi. Fenerler, termoslar, Benny'nin okul fotoğrafının fotokopileri."
+      ],
+      [
+       "Oscar",
+       "Kimse kimseye 'bulamayacağız' demiyor. Herkes birbirine çörek uzatıyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Vitrin",
+     "x": 250,
+     "y": 30,
+     "w": 40,
+     "h": 30,
+     "lines": [
+      [
+       "Oscar",
+       "Raflar, elma kasaları, bir de kahve makinesi. Yirmi iki yıldır aynı yerde."
+      ],
+      [
+       "Oscar",
+       "Arka tarafta depo var. Penceresi buzlu."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "bakkal",
+     "x": 236,
+     "spawn_x": 60,
+     "y": 2,
+     "w": 22,
+     "h": 58,
+     "label": "Bakkal",
+     "lock_flag": "safak",
+     "locked_lines": [
+      [
+       "Oscar",
+       "Kapalı. Walter dışarıda, mahalleyi doyuruyor."
+      ],
+      [
+       "Maya",
+       "Gece yarısı birinin dükkanına izinsiz girmeyiz, Penn."
+      ]
+     ]
+    }
+   ]
+  },
+  "bakkal": {
+   "name": "Abbott Bakkaliyesi",
+   "place": "Delancey · Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#2a2014",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Walter",
+     "Günaydın, Oscar Bey. Makine düzeldi. Bulamadınız mı? Allah'ım."
+    ],
+    [
+     "Walter",
+     "İçin. Sıcak. Bedava. Her zamanki gibi."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "bakkal_onu",
+     "x": 30,
+     "spawn_x": 236,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Dışarı"
+    },
+    {
+     "type": "npc",
+     "dialogue": "abbott2",
+     "art": "abbott",
+     "x": 150
+    },
+    {
+     "type": "clue",
+     "id": "fis_rulosu",
+     "x": 118,
+     "y": 22,
+     "w": 10,
+     "h": 8
+    },
+    {
+     "type": "clue",
+     "id": "makine",
+     "x": 180,
+     "y": 22,
+     "w": 10,
+     "h": 12
+    },
+    {
+     "type": "look",
+     "name": "Raflar",
+     "x": 90,
+     "y": 50,
+     "w": 50,
+     "h": 40,
+     "lines": [
+      [
+       "Oscar",
+       "Konserveler, un çuvalları, tarçın kavanozları. Hepsi tam yerinde."
+      ],
+      [
+       "Oscar",
+       "Walter'ın dükkanında her şey hep yerindedir. Bu sabah bir tek kahve yerinde değildi."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "at_tasi",
+     "x": 300,
+     "y": -2,
+     "w": 6,
+     "h": 5
+    },
+    {
+     "type": "door",
+     "to": "bakkal",
+     "x": 312,
+     "spawn_x": 290,
+     "w": 24,
+     "h": 58,
+     "y": 0,
+     "label": "Depo",
+     "lock_flag": "depo_acik",
+     "locked_lines": [
+      [
+       "Oscar",
+       "Kilitli. İçeriden bir şey duyuluyor mu?"
+      ],
+      [
+       "Maya",
+       "Bir şey duymuyorum, Penn. Ama bir şey de duymamam gerekmiyor."
+      ]
+     ]
+    }
+   ]
+  },
+  "okul": {
+   "name": "Satranç Kulübü",
+   "place": "Ravenport Lisesi",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#1e1e22",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Gece yarısı bir okul. Koridorda hâlâ tebeşir kokusu var."
+    ],
+    [
+     "Maya",
+     "Öğretmen burada. Aramayı okuldan yönetiyormuş."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 22,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "hale",
+     "art": "hale",
+     "x": 150
+    },
+    {
+     "type": "look",
+     "name": "Satranç masaları",
+     "x": 210,
+     "y": 20,
+     "w": 40,
+     "h": 10,
+     "lines": [
+      [
+       "Oscar",
+       "On iki masa. Bir tanesinde oyun yarım kalmış. Beyaz kazanıyor."
+      ],
+      [
+       "Oscar",
+       "Benny'nin odasındaki tahtayla aynı dizilim. Çocuk aynı oyunu evde de oynuyormuş."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kara tahta",
+     "x": 100,
+     "y": 60,
+     "w": 40,
+     "h": 24,
+     "lines": [
+      [
+       "",
+       "Tebeşirle: 'Eyalet finali: 14 gün. Kimse kaybetmeyecek.'"
+      ],
+      [
+       "Oscar",
+       "Altında küçük harflerle: 'Ama herkes deneyecek. -B.'"
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "canta",
+     "x": 318,
+     "y": -2,
+     "w": 14,
+     "h": 10
+    }
+   ]
+  },
+  "pist": {
+   "name": "Köpek Pisti",
+   "place": "Ravenport Greyhound Park",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#141a14",
+   "rain": true,
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Gece koşuları. Projektörler, ıslak kum, bir de bozuk para sesleri."
+    ],
+    [
+     "Maya",
+     "Tahsildar tribünde. Kırmızı ceketli."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 22,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "frankie",
+     "art": "frankie",
+     "x": 170
+    },
+    {
+     "type": "look",
+     "name": "Duman",
+     "x": 240,
+     "y": 0,
+     "w": 16,
+     "h": 14,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Gri bir tazı. Tasması sırılsıklam ama sakin."
+      ],
+      [
+       "",
+       "Bakıcısı: 'Duman yağmuru sever. Çamurda uçar.'"
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Gece Yağmuru",
+     "x": 268,
+     "y": 0,
+     "w": 16,
+     "h": 14,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Siyah bir tazı. Sol arka ayağını yere tam basmıyor."
+      ],
+      [
+       "Oscar",
+       "Frankie'nin bugün parasını yediren köpek bu galiba."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Şans",
+     "x": 296,
+     "y": 0,
+     "w": 16,
+     "h": 14,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Sarı bir tazı. Bakıcısı Frankie'ye göz kırptı."
+      ],
+      [
+       "Oscar",
+       "Bu köpeğin kazanması ya da kaybetmesi Frankie'nin keyfine bağlı. Ona bahis yapılmaz."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Sonuç tabelası",
+     "x": 100,
+     "y": 70,
+     "w": 50,
+     "h": 26,
+     "lines": [
+      [
+       "",
+       "Bugünkü 5. koşu, 15:40: Gece Yağmuru sonuncu."
+      ],
+      [
+       "Oscar",
+       "Ad listesinde 'Gece Yağmuru'nu görünce aklıma Benny'nin defteri geldi."
+      ]
+     ]
+    }
+   ]
+  },
+  "pansiyon": {
+   "name": "Harbor Pansiyonu, Oda 6",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#1c1814",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Sigara, ucuz viski ve ıslak halı. Ravenport'un en dürüst kokusu."
+    ],
+    [
+     "Maya",
+     "Kapıyı aralık açtı. Sarhoş."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 22,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "stan",
+     "art": "stan",
+     "x": 160
+    },
+    {
+     "type": "look",
+     "name": "Masadaki şişeler",
+     "x": 230,
+     "y": 22,
+     "w": 20,
+     "h": 12,
+     "lines": [
+      [
+       "Oscar",
+       "Üç şişe. Biri yarım, ikisi boş. Sekizden beri burada olduğuna inanıyorum."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "İlan",
+     "x": 270,
+     "y": 50,
+     "w": 20,
+     "h": 20,
+     "lines": [
+      [
+       "",
+       "Boston gazetesinden kesilmiş: 'Forklift operatörü aranıyor. Deneyimli.'"
+      ],
+      [
+       "Oscar",
+       "Üstüne kırmızıyla bir çarpı atılmış."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "clues": {
+  "fidye_notu": {
+   "name": "Fidye notu",
+   "desc": "Kowalski'nin kapısının altından atılmış. '12.000 dolar. Sabah 8, İskele 14. Polis yok.' Harfler eğri, sol elle yazılmış gibi.",
+   "short": "Fidye",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "'12.000 DOLAR. SABAH 8. İSKELE 14. POLİS YOK.' Harfler sağa değil sola yatıyor."
+     },
+     {
+      "x": 0.15,
+      "y": 0.5,
+      "text": "Kenarı delikli. Bir rulodan yırtılmış."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.2,
+      "text": "Arkada mavi çizgiler ve köşede çok soluk bir baskı: 'TOPLAM'."
+     }
+    ]
+   },
+   "comment": "Kağıt bir kasa fişi. Fidyeyi bir hesap makinesi yazmış gibi."
+  },
+  "benny_not": {
+   "name": "Benny'nin defteri",
+   "desc": "Satranç defteri. Hamlelerin arasında köpek isimleri ve bir satır: 'F'ye 300. Cuma.'",
+   "short": "Defter",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.35,
+      "text": "Hamleler, hamleler... ve aralarında: 'Gece Yağmuru, 4. koşu, 3'e 1.'"
+     },
+     {
+      "x": 0.5,
+      "y": 0.7,
+      "text": "En altta kırmızıyla: 'F'ye 300. Cuma.'"
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Arka kapakta olasılık hesapları. Hepsinin altı çizilmiş, hepsi yanlış."
+     }
+    ]
+   },
+   "comment": "Satranççının defterinde köpek isimleri. F kim?"
+  },
+  "canta": {
+   "name": "Benny'nin çantası",
+   "desc": "Okulun arka kapısındaki çöpte. İçinde bahis fişleri ve bir not: 'Cuma, evlat. Faiz bekleyemez. -F'",
+   "short": "Çanta",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "Okul kitapları, bir satranç saati, altı bahis fişi."
+     },
+     {
+      "x": 0.6,
+      "y": 0.7,
+      "text": "Katlanmış bir not: 'Cuma, evlat. Faiz bekleyemez. -F'"
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Çantada satranç taşı yok. Benny taşlarını cebinde taşıyormuş."
+     }
+    ]
+   },
+   "comment": "Kaçan bir çocuk çantasını çöpe atmaz. Biri ona attırmış ya da onun yerine atmış."
+  },
+  "hale_ifadesi": {
+   "name": "Hale'nin ifadesi",
+   "desc": "Bay Hale: 'Benny 15:30'da çıktı. Borcum kapanacak, önce bakkala uğrayıp para kazanacağım, dedi.'",
+   "short": "İfade",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "15:30. 'Önce bakkala uğrayıp para kazanacağım.'"
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Hale bunu ilk sorduğumuzda söylemedi."
+     }
+    ]
+   },
+   "comment": "Para kazanmaya gitti. Kime?"
+  },
+  "bilet": {
+   "name": "Frankie'nin bileti",
+   "desc": "Pist bahis bileti. 5. koşu, Gece Yağmuru. Saat damgası 15:35.",
+   "short": "Bilet",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "5. KOŞU - GECE YAĞMURU - 20$"
+     },
+     {
+      "x": 0.5,
+      "y": 0.75,
+      "text": "Damga: 15:35."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Arkasına kurşun kalemle 'B.K. 300' yazılmış."
+     }
+    ]
+   },
+   "comment": "Benny okuldan çıkarken Frankie burada para yatırıyormuş."
+  },
+  "tahsilat_listesi": {
+   "name": "Tahsilat listesi",
+   "desc": "Moretti'nin borçluları, Frankie'nin defterinden yırtılmış. Benny K. 300. W. Abbott 11.000, vade: yarın. Birkaç isim daha.",
+   "short": "Liste",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.3,
+      "text": "B. KOWALSKI - 300 - CUMA"
+     },
+     {
+      "x": 0.5,
+      "y": 0.55,
+      "text": "W. ABBOTT - 11.000 - VADE: YARIN"
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Altta küçük bir not: 'Bakkal ödeyemezse dükkan.'"
+     }
+    ]
+   },
+   "comment": "Bu mahallede herkes borçlu. Ben de dahil."
+  },
+  "stan_bilet": {
+   "name": "Otobüs bileti",
+   "desc": "Boston - Ravenport otobüsü. Dün 13:00 kalkış, 20:00 varış.",
+   "short": "Bilet",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.45,
+      "text": "BOSTON 13:00 → RAVENPORT 20:00"
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Arkasında bir telefon numarası, üstü çizilmiş."
+     }
+    ]
+   },
+   "comment": "Not 19:10'da atılmış. Stan o saatte yoldaymış."
+  },
+  "telefon": {
+   "name": "Telefon kulübesi",
+   "desc": "Bakkalın tam karşısındaki kulübe. Ahizede un ve tarçın tozu.",
+   "short": "Kulübe",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "Ahizenin üstü beyaz bir tozla kaplı. Kokusu tarçın."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Kulübenin camından Walter'ın vitrini tam görünüyor."
+     }
+    ]
+   },
+   "comment": "Arayan elinde hamurla aramış."
+  },
+  "corek": {
+   "name": "Tarçınlı çörek",
+   "desc": "Walter'ın arama ekibine dağıttığı çörek. Her gece dört buçukta yoğurur.",
+   "short": "Çörek",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Tarçınlı, unlu, hâlâ ılık."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Kağıt peçetede un ve tarçın izleri."
+     }
+    ]
+   },
+   "comment": "Ahizedeki tozla aynı koku."
+  },
+  "kahve_yok": {
+   "name": "Bu sabahki kahve",
+   "desc": "Walter'ın makinesi yirmi iki yılda ilk kez bu sabah 'bozuktu'. Gece termostan kahve dağıtıyor.",
+   "short": "Kahve",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "'Makine bozuk, Oscar Bey. Yarın.' Bu sabah 07:30."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Fark etmedim. Kahve içmediğim sabahları hatırlamam."
+     }
+    ]
+   },
+   "comment": "Yirmi iki yılda bir kere. Neden bugün?"
+  },
+  "fis_rulosu": {
+   "name": "Kasa rulosu",
+   "desc": "Walter'ın kasasındaki rulo. Mavi çizgili, kenarı delikli. Bir parça yırtılmış.",
+   "short": "Rulo",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.4,
+      "text": "Mavi çizgiler, delikli kenar. Fidye notuyla aynı."
+     },
+     {
+      "x": 0.5,
+      "y": 0.75,
+      "text": "Rulonun ucu düzgün kesilmemiş, yırtılmış."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Her fişin altında 'TOPLAM' basılı."
+     }
+    ]
+   },
+   "comment": "Fidye notu bu rulodan."
+  },
+  "makine": {
+   "name": "Kahve makinesi",
+   "desc": "Walter'ın makinesine bu sabah yeni bir kablo takılmış. Etiketi hâlâ üstünde. Eski kablo yok.",
+   "short": "Makine",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Yepyeni bir uzatma kablosu. Fiyat etiketi: 3,99$. Walter'ın kendi rafından."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Makinenin kendisi sapasağlam."
+     }
+    ]
+   },
+   "comment": "Bozuk olan makine değilmiş. Kablosu başka bir işe gitmiş."
+  },
+  "at_tasi": {
+   "name": "Satranç atı",
+   "desc": "Depo kapısının eşiğinde. Beyaz, aşınmış bir satranç atı. Benny'nin tahtasındaki eksik taş.",
+   "short": "At",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.45,
+      "text": "Beyaz at. Yelesi parmak izinden aşınmış."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Altında kazınmış harfler: 'J.K.' Kowalski'nin kocasının adı Jan'dı."
+     }
+    ]
+   },
+   "comment": "Satrançta engelin üstünden atlayan tek taş at."
+  }
+ },
+ "deductions": [
+  {
+   "id": "d_kumar",
+   "pair": [
+    "benny_not",
+    "canta"
+   ],
+   "text": "Benny kumar borçlusu. 300 dolar, cumaya kadar. Alacaklının adı F.",
+   "where": "Benny'nin defterine ve okulun arkasındaki çantaya bak."
+  },
+  {
+   "id": "d_frankie_degil",
+   "pair": [
+    "bilet",
+    "hale_ifadesi"
+   ],
+   "text": "Benny 15:30'da okuldan çıkarken Frankie pistte bahis yatırıyordu. Kaçıran o değil.",
+   "where": "Frankie'nin biletine ve Hale'nin ifadesine bak."
+  },
+  {
+   "id": "d_stan_degil",
+   "pair": [
+    "stan_bilet",
+    "fidye_notu"
+   ],
+   "text": "Not 19:10'da atıldı. Stan 20:00'ye kadar otobüsteydi.",
+   "where": "Stan'in otobüs biletine ve fidye notuna bak."
+  },
+  {
+   "id": "d_kagit",
+   "pair": [
+    "fidye_notu",
+    "fis_rulosu"
+   ],
+   "text": "Fidye notu Walter'ın kasa rulosundan yırtılmış.",
+   "where": "Fidye notunu bakkalın kasa rulosuyla karşılaştır."
+  },
+  {
+   "id": "d_kulube",
+   "pair": [
+    "telefon",
+    "corek"
+   ],
+   "text": "Arayan un ve tarçınla çalışan biri. Bakkalın karşısındaki kulübeden aradı.",
+   "where": "Kulübedeki ahizeye ve Walter'ın çöreğine bak."
+  },
+  {
+   "id": "d_borc",
+   "pair": [
+    "tahsilat_listesi",
+    "fidye_notu"
+   ],
+   "text": "Fidye neredeyse tam Walter'ın borcu kadar. Vadesi bugün.",
+   "where": "Frankie'nin listesine ve fidye notuna bak."
+  },
+  {
+   "id": "d_depo",
+   "pair": [
+    "at_tasi",
+    "hale_ifadesi"
+   ],
+   "text": "Benny bakkala para kazanmaya gitti ve depodan hiç çıkmadı.",
+   "where": "Depo kapısındaki ata ve Hale'nin ifadesine bak."
+  },
+  {
+   "id": "d_kahve",
+   "pair": [
+    "kahve_yok",
+    "makine"
+   ],
+   "text": "Makine bozuk değildi. Kablosu dün sabah başka bir işe söküldü. Her şey sabahtan planlıymış.",
+   "where": "Bu sabahki kahveyi ve makinenin yeni kablosunu düşün."
+  }
+ ],
+ "speakers": {
+  "Oscar": "oscar",
+  "Maya": "maya",
+  "Şef Calloway": "memur1",
+  "Memur Park": "memur2",
+  "Kowalski": "kowalski",
+  "Walter": "abbott",
+  "Benny": "benny",
+  "Frankie": "frankie",
+  "Stan": "stan",
+  "Hale": "hale"
+ },
+ "dialogues": {
+  "sef": {
+   "name": "Şef Calloway",
+   "intro": [
+    [
+     "Şef Calloway",
+     "Penn. Kowalski işi. Duydum."
+    ],
+    [
+     "Şef Calloway",
+     "Telefon ekibi kadının evinde. Sen çocuğu bul, ben de Moretti'nin adamlarını yoklarım.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Şef Calloway",
+     "Cole bugün izinli diye biliyordum. Seninle ne işi var?",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Maya",
+     "Kahve içmeye geldim, Şef.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Şef Calloway",
+     "Kahve. Tabii.",
+     "if:flag:polis_gizli"
+    ]
+   ],
+   "claim": "Çocuğu sabaha kadar bul, Penn.",
+   "topics": [
+    {
+     "q": "Moretti'den haber var mı?",
+     "lines": [
+      [
+       "Şef Calloway",
+       "Moretti çocuk kaçırmaz. Kaçırtır. Onu da yapmaz, masraflı."
+      ]
+     ]
+    }
+   ]
+  },
+  "park": {
+   "name": "Memur Park",
+   "intro": [
+    [
+     "Memur Park",
+     "Danışman Penn. Kowalski'yi duydum. Tavşanını tutan kadın değil mi?"
+    ],
+    [
+     "Memur Park",
+     "...Kusura bakmayın. Bulun çocuğu."
+    ]
+   ],
+   "claim": "Kahve makinesi hâlâ bozuk. Sizin bakkalınki gibi.",
+   "topics": []
+  },
+  "kowalski": {
+   "name": "Bayan Kowalski",
+   "intro": [
+    [
+     "Kowalski",
+     "Ayakkabılarını sil. Acil durum var diye halımı çamur etme."
+    ],
+    [
+     "Kowalski",
+     "Benny saat dörtte gelir. Her gün. Dört buçukta çayını içer, beşte tavşana havuç verir. Bugün tavşan aç."
+    ]
+   ],
+   "claim": "Bul onu, Penn. Kiranı sileyim mi diye sorma. Silmeyeceğim.",
+   "topics": [
+    {
+     "q": "Benny'yi en son ne zaman gördünüz?",
+     "lines": [
+      [
+       "Kowalski",
+       "Sabah. Kahvaltısını yarım bıraktı. 'Kulüp var, nine.' Hep kulüp var."
+      ],
+      [
+       "Kowalski",
+       "Satranç kulübü. Bay Hale. Çok düzgün adam. Fazla düzgün."
+      ]
+     ]
+    },
+    {
+     "q": "Kimden şüpheleniyorsunuz?",
+     "lines": [
+      [
+       "Kowalski",
+       "Babasından. Stan. Geçen ay kapımda bağırdı: 'Oğlumu bu evden alacağım.'"
+      ],
+      [
+       "Kowalski",
+       "Alamaz. O çocuğa ben baktım. O bir gün babalık etmedi. Telefonu da açmıyor."
+      ],
+      [
+       "Maya",
+       "Adresi var mı?"
+      ],
+      [
+       "Kowalski",
+       "Limanın orada bir pansiyon. Harbor. Altıncı oda. Bilmek istemezdim ama biliyorum."
+      ]
+     ]
+    },
+    {
+     "q": "12.000 dolarınız var mı?",
+     "lines": [
+      [
+       "Kowalski",
+       "Kurabiye kutusunda üç bin. Otuz yılın kirası."
+      ],
+      [
+       "Oscar",
+       "Kalanını bulmaya çalışmayın."
+      ],
+      [
+       "Kowalski",
+       "Bulamam zaten. Senden mi alacağım? Sen bana üç ay borçlusun."
+      ]
+     ]
+    }
+   ]
+  },
+  "hale": {
+   "name": "Bay Hale",
+   "intro": [
+    [
+     "Hale",
+     "FCD mi? Arama ekibini buradan koordine ediyorum. Okulun kapıları açık kalsın diye."
+    ],
+    [
+     "Hale",
+     "Benny en iyi öğrencim. Oyunu üç hamle önceden görür."
+    ]
+   ],
+   "claim": "Benny'nin bir derdi yoktu. Hiçbir derdi.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Bugün nasıldı?",
+     "lines": [
+      [
+       "Hale",
+       "Aceleciydi. Bir oyunu yarım bıraktı. Kazanıyordu ama."
+      ],
+      [
+       "Hale",
+       "Benny kazanırken oyunu bırakmaz."
+      ]
+     ]
+    },
+    {
+     "q": "Kaçta çıktı?",
+     "lines": [
+      [
+       "Hale",
+       "15:30. Zil çaldı, kimseye veda etmeden çıktı."
+      ]
+     ]
+    },
+    {
+     "q": "Arkadaşları var mı?",
+     "lines": [
+      [
+       "Hale",
+       "Satranççıların arkadaşı olmaz, Penn. Rakipleri olur. Şaka."
+      ],
+      [
+       "Hale",
+       "Pek yok. Bir tek bakkal Bay Abbott'la sohbet eder. Sabahları ona çörek taşırmış."
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "hale_tik",
+    "needs": "canta",
+    "gives": "hale_ifadesi",
+    "press_lines": [
+     [
+      "Oscar",
+      "Çantası arka kapının çöpündeydi. İçinde bahis fişleri vardı. Derdi yoktu, öyle mi?"
+     ],
+     [
+      "Hale",
+      "...Biliyordum. Bir ay oldu. Teneffüste pist sonuçlarını dinliyordu."
+     ],
+     [
+      "Oscar",
+      "Kimseye söylemediniz."
+     ],
+     [
+      "Hale",
+      "Takım eyalet finalinde. 'Kumarbaz öğrenci' manşeti... Kendi kendine çözeceğini düşündüm. Akıllı çocuk."
+     ],
+     [
+      "Hale",
+      "Bugün çıkarken bana döndü. 'Borcum kapanacak, hocam. Önce bakkala uğrayıp para kazanacağım.'"
+     ],
+     [
+      "Hale",
+      "Sevindim. Sevindim, Penn."
+     ],
+     [
+      "Maya",
+      "Not aldım. Hepsini."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Derdi yoktu derken gözlüğünü düzelttiniz."
+     ],
+     [
+      "Hale",
+      "Gözlüğüm kayıyor, Penn. Saat gece yarısı."
+     ]
+    ]
+   },
+   "angry_lines": [
+    [
+     "Hale",
+     "Bir öğretmeni çocuğunu kaybetmiş bir aile gibi sorguluyorsunuz. Yazık."
+    ]
+   ],
+   "angry_claim": "Söyleyeceğimi söyledim.",
+   "angry_lock": 2
+  },
+  "frankie": {
+   "name": "Frankie \"Dime\" Russo",
+   "intro": [
+    [
+     "Frankie",
+     "Penn. Büyük Valentino. Babam sizi izlemişti. Cebinden cüzdanını çıkardınız, hiç geri vermediniz."
+    ],
+    [
+     "Oscar",
+     "Gösterinin bir parçasıydı."
+    ],
+    [
+     "Frankie",
+     "Babam için değildi."
+    ]
+   ],
+   "claim": "Ben çocuk kaçırmam, Penn. Faiz alırım. Çocuk faiz ödemez.",
+   "topics": [
+    {
+     "q": "Benny Kowalski.",
+     "lines": [
+      [
+       "Frankie",
+       "Akıllı çocuk. Fazla akıllı. Matematik biliyor, köpek bilmiyor."
+      ],
+      [
+       "Frankie",
+       "300 borçlu. Cuma son gün. Bugün perşembe, değil mi?"
+      ]
+     ]
+    },
+    {
+     "q": "Bugün 15:30'da neredeydin?",
+     "gives_clue": "bilet",
+     "lines": [
+      [
+       "Frankie",
+       "Burada. 5. koşu. Gece Yağmuru'na yatırdım, sonuncu geldi."
+      ],
+      [
+       "Frankie",
+       "Bilet saat damgalı. Pist yalan söylemez. Köpekler söyler."
+      ]
+     ]
+    },
+    {
+     "q": "Moretti'ye borcu olan başka kim var?",
+     "gives_clue": "tahsilat_listesi",
+     "lines": [
+      [
+       "Frankie",
+       "Mahallenin yarısı. Alın, kopyası bende."
+      ],
+      [
+       "",
+       "Frankie defterinden bir sayfa yırtıp uzattı."
+      ],
+      [
+       "Frankie",
+       "Bu mahallede borcu olmayan bir sizsiniz. Ah, pardon. Siz de varmışsınız. Ev sahibinize."
+      ]
+     ]
+    },
+    {
+     "q": "Benny'nin borcu ne olacak?",
+     "hide_if_flag": "frankie_karar",
+     "requires_flag": "asked:frankie:Benny Kowalski.",
+     "lines": [
+      [
+       "Frankie",
+       "Çocuğu bulursanız ona söyleyin. Cuma. Yoksa ninesine söylerim."
+      ],
+      [
+       "Frankie",
+       "Ben çocuk kaçırmam. Ama ninelerle konuşurum."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"300 mü? Al. Benim borcum olsun.\"",
+       "set_flag": [
+        "frankie_karar",
+        "frankie_odendi"
+       ],
+       "debt": 300,
+       "lines": [
+        [
+         "Frankie",
+         "Kira borçlusu bir adamın başkasının borcunu ödemesi. Bunu babama anlatsam inanmaz."
+        ],
+        [
+         "Maya",
+         "O parayla kiranın yarısını öderdin, Penn."
+        ],
+        [
+         "Oscar",
+         "Kowalski'ye söyleme."
+        ]
+       ]
+      },
+      {
+       "text": "\"Cole, rozetini göster.\"",
+       "set_flag": [
+        "frankie_karar",
+        "frankie_tehdit",
+        "maya_guven_eksi"
+       ],
+       "lines": [
+        [
+         "",
+         "Maya rozetini çıkardı. Yavaşça. Gözlerini benden ayırmadan."
+        ],
+        [
+         "Frankie",
+         "Tamam, tamam. Cumayı unuttum. Faizi unutmadım."
+        ],
+        [
+         "Maya",
+         "Bir daha rozetimi senin adına sallamam, Penn. Ben senin tavşanın değilim."
+        ]
+       ]
+      },
+      {
+       "text": "\"Bir sonraki koşu. Ben kazanırsam borç kapanır.\"",
+       "set_flag": [
+        "frankie_karar",
+        "frankie_bahis"
+       ],
+       "lines": [
+        [
+         "Frankie",
+         "Kaybederseniz çocuğun borcu sizin. Seçin bakalım, Valentino. Duman, Gece Yağmuru, Şans."
+        ]
+       ],
+       "choices": [
+        {
+         "text": "Duman",
+         "set_flag": "benny_borc_kapandi",
+         "lines": [
+          [
+           "",
+           "Duman çamurda uçtu. Diğerleri arkasında kaldı."
+          ],
+          [
+           "Frankie",
+           "Valentino. Hâlâ cebimden çıkarıyorsunuz."
+          ],
+          [
+           "Frankie",
+           "Borç kapandı. Çocuğa söyleyin, bir daha buraya gelmesin. Yeteneği yok."
+          ]
+         ]
+        },
+        {
+         "text": "Gece Yağmuru",
+         "debt": 300,
+         "lines": [
+          [
+           "",
+           "Gece Yağmuru topallayarak sonuncu geldi. Yine."
+          ],
+          [
+           "Frankie",
+           "Bugün bu köpeğe iki kişi para yatırdı. İkimiz de aynı derse çalışmamışız."
+          ],
+          [
+           "Oscar",
+           "Çocuğun borcu artık benim."
+          ]
+         ]
+        },
+        {
+         "text": "Şans",
+         "debt": 300,
+         "lines": [
+          [
+           "",
+           "Şans son düzlükte yavaşladı. Frankie hiç şaşırmadı."
+          ],
+          [
+           "Frankie",
+           "Şans'a ben karar veririm, Valentino. Bunu herkes bilir."
+          ],
+          [
+           "Oscar",
+           "Çocuğun borcu artık benim."
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "stan": {
+   "name": "Stan Kowalski",
+   "intro": [
+    [
+     "Stan",
+     "Annem mi yolladı? Söyle ona, kira yok. Ben onun kiracısı değilim artık."
+    ],
+    [
+     "Maya",
+     "Bay Kowalski, oğlunuz kayıp."
+    ],
+    [
+     "Stan",
+     "...Ne?"
+    ]
+   ],
+   "claim": "Oğlum beni aramaz. Bir yıldır sesini duymadım.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Bugün neredeydiniz?",
+     "gives_clue": "stan_bilet",
+     "lines": [
+      [
+       "Stan",
+       "Boston. İş görüşmesi. Forklift. Almadılar."
+      ],
+      [
+       "",
+       "Stan cebinden bir otobüs biletini masaya fırlattı."
+      ],
+      [
+       "Stan",
+       "Sekizde geldim, dokuzda bardaydım."
+      ]
+     ]
+    },
+    {
+     "q": "Annenize 'oğlumu alacağım' demişsiniz.",
+     "lines": [
+      [
+       "Stan",
+       "Dedim. Boston'da iş bulursam. Bulamadım. Alınacak bir baba yok ortada."
+      ]
+     ]
+    },
+    {
+     "q": "Benny nasıl bir çocuk?",
+     "lines": [
+      [
+       "Stan",
+       "Benden akıllı. Annemden yumuşak."
+      ],
+      [
+       "Stan",
+       "Bilmiyorum. Bilmem gerekirdi."
+      ]
+     ]
+    },
+    {
+     "q": "Ne yapacağız, Stan?",
+     "requires_flag": "pressed:stan",
+     "hide_if_flag": "stan_karar",
+     "lines": [
+      [
+       "Stan",
+       "Bir şey söyle bana, Penn. Ne oldu oğluma?"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Fidye istiyorlar. Sabaha kadar bulacağız.\"",
+       "set_flag": [
+        "stan_karar",
+        "stan_soyledi"
+       ],
+       "lines": [
+        [
+         "Stan",
+         "Ben de geliyorum."
+        ],
+        [
+         "Oscar",
+         "Sarhoşsun."
+        ],
+        [
+         "Stan",
+         "Ayılırım. Bir çocuğun babasıyım, ayılırım."
+        ]
+       ]
+      },
+      {
+       "text": "\"Muhtemelen bir arkadaşındadır. Uyu, Stan.\"",
+       "set_flag": [
+        "stan_karar",
+        "stan_saklandi"
+       ],
+       "lines": [
+        [
+         "Stan",
+         "Uyurum. Uyumak iyi gelir."
+        ],
+        [
+         "Maya",
+         "Yalan söyledin."
+        ],
+        [
+         "Oscar",
+         "Sarhoş bir babayı karanlıkta bir depo kapısına sokmak istemiyorum, Cole."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "stan_tik",
+    "needs": "benny_not",
+    "press_lines": [
+     [
+      "Oscar",
+      "Benny'nin defterinde 'F'ye 300' yazıyor. Biri ona 300 dolar vermemiş."
+     ],
+     [
+      "Stan",
+      "..."
+     ],
+     [
+      "Stan",
+      "Aradı. Geçen hafta. 300 istedi. Ne için diye sormadım bile."
+     ],
+     [
+      "Stan",
+      "'Kendi işini kendin çöz' dedim. Babam da bana böyle derdi."
+     ],
+     [
+      "Stan",
+      "Benim yüzümden mi?"
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "'Aramaz' derken şişeye uzandın."
+     ],
+     [
+      "Stan",
+      "Şişeye her zaman uzanırım, Penn."
+     ]
+    ]
+   }
+  },
+  "abbott": {
+   "name": "Walter Abbott",
+   "intro": [
+    [
+     "Walter",
+     "Oscar Bey! Siz de mi? Al, oğlum, çörek. Gece uzun."
+    ],
+    [
+     "Walter",
+     "Benny... Allah korusun. Üç saattir mahalleyi doyuruyorum. Başka ne yapayım bilmiyorum."
+    ]
+   ],
+   "claim": "Benny bu hafta hiç uğramadı. Okul, kulüp... O çocuğun vakti mi var?",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Makine hâlâ bozuk mu?",
+     "gives_clue": "kahve_yok",
+     "lines": [
+      [
+       "Walter",
+       "Yarın, yarın. Bu termos evden."
+      ],
+      [
+       "",
+       "Walter termostan bir bardak doldurdu. Sıcak. Her sabahki tadı yok."
+      ],
+      [
+       "Oscar",
+       "Bu sabah makine bozuktu. Yirmi iki yılda ilk kez. Hiç fark etmemişim."
+      ]
+     ]
+    },
+    {
+     "q": "Kulübeyi bu gece kullanan oldu mu?",
+     "lines": [
+      [
+       "Walter",
+       "Ben dükkandaydım, oğlum. Hamur yoğuruyordum."
+      ],
+      [
+       "Walter",
+       "Kulübeye bakan bir pencerem yok ki."
+      ]
+     ]
+    },
+    {
+     "q": "Dükkan nasıl gidiyor?",
+     "lines": [
+      [
+       "",
+       "Walter çörek tepsisini uzattı."
+      ],
+      [
+       "Walter",
+       "Bir tane daha al."
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "abbott_tik",
+    "needs": "at_tasi",
+    "press_lines": [
+     [
+      "Oscar",
+      "Walter."
+     ],
+     [
+      "Walter",
+      "Oğlum?"
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Benny'den bahsederken elini önlüğüne sildin."
+     ],
+     [
+      "Walter",
+      "Unlu el, Oscar Bey. Hep silerim. Hamurdan."
+     ]
+    ]
+   }
+  },
+  "abbott2": {
+   "name": "Walter Abbott",
+   "intro": [
+    [
+     "Walter",
+     "Bir çörek? Sıcak. Sabah sabah aç durulmaz."
+    ]
+   ],
+   "claim": "Benny bu hafta hiç uğramadı. Geçen salı sakız aldı, o kadar.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Makineye ne oldu?",
+     "lines": [
+      [
+       "Walter",
+       "Kablosu yanmış. Yenisini taktım. Kabloyu kim düşünür, oğlum?"
+      ]
+     ]
+    },
+    {
+     "q": "Depoda ne var?",
+     "lines": [
+      [
+       "Walter",
+       "Un, şeker, eski kasalar. Sandviçlerin malzemesi."
+      ],
+      [
+       "Walter",
+       "Anahtar evde kaldı. Öğlen getiririm."
+      ]
+     ]
+    },
+    {
+     "q": "Moretti.",
+     "lines": [
+      [
+       "",
+       "Walter'ın eli önlüğünün üstünde durdu."
+      ],
+      [
+       "Walter",
+       "Kim?"
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "abbott_tik",
+    "needs": "at_tasi",
+    "press_lines": [
+     [
+      "Oscar",
+      "Bu at depo kapısının eşiğindeydi. Benny'nin cebinden hiç çıkmaz."
+     ],
+     [
+      "Walter",
+      "Geçen salı sakız aldı. O kadar. O taşı... rüzgar getirmiştir."
+     ],
+     [
+      "Oscar",
+      "Rüzgar kilitli bir kapının altından mı esiyor, Walter?"
+     ],
+     [
+      "",
+      "Walter çörek tepsisini tezgaha bıraktı."
+     ],
+     [
+      "Walter",
+      "Bir kahve daha koyayım mı?"
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Benny'nin adını duyunca kahveyi taşırdın."
+     ],
+     [
+      "Walter",
+      "Yaşlandım, Oscar Bey. Eller eskisi gibi değil."
+     ]
+    ]
+   }
+  }
+ },
+ "scenes": {
+  "ofis": [
+   [
+    "Maya",
+    "Notu gördüm. Kowalski aşağıda, telefonun başında."
+   ],
+   [
+    "Oscar",
+    "Polis yok diyor, Cole."
+   ],
+   [
+    "Maya",
+    "Ben polisim, Penn."
+   ],
+   [
+    "Oscar",
+    "Biliyorum. O yüzden seni aradım. Galiba."
+   ]
+  ],
+  "ofis_after": [],
+  "koridor": [
+   [
+    "Maya",
+    "Kowalski'nin kapısı burada mıydı hep?"
+   ],
+   [
+    "Oscar",
+    "Otuz yıldır. Her ay önünden parmak uçlarımda geçerim."
+   ]
+  ],
+  "asansor": [
+   [
+    "Oscar",
+    "Bu asansör bu gece daha da yavaş."
+   ],
+   [
+    "Maya",
+    "Her gece aynı hızda, Penn. Sen hızlısın."
+   ]
+  ],
+  "drive": []
+ },
+ "interjections": [
+  {
+   "id": "abbott_rulo",
+   "room": "bakkal",
+   "npc": "abbott",
+   "clue": "fis_rulosu",
+   "lines": [
+    [
+     "Walter",
+     "O rulo bitti, Oscar Bey. Yenisini takacaktım."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Bir parçası yırtılmış.",
+     "lines": [
+      [
+       "Walter",
+       "Fiş kesmeyi beceremiyorum. Kırk yıl oldu, beceremiyorum."
+      ],
+      [
+       "Oscar",
+       "Sağ elinle mi kesiyorsun?"
+      ],
+      [
+       "Walter",
+       "Solla. Sağ elim hep hamurda."
+      ]
+     ]
+    },
+    {
+     "text": "Fark etmez. Kahve güzel.",
+     "lines": [
+      [
+       "Walter",
+       "Her zamanki gibi."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hale_canta",
+   "room": "okul",
+   "npc": "hale",
+   "clue": "canta",
+   "lines": [
+    [
+     "Hale",
+     "O çanta... Benny'nin mi? Çöpte mi buldunuz?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "İçinde bahis fişleri var.",
+     "lines": [
+      [
+       "Hale",
+       "...Önce bir oturayım."
+      ]
+     ]
+    },
+    {
+     "text": "Okul kitapları da içinde.",
+     "lines": [
+      [
+       "Hale",
+       "Kitaplarını çöpe atmaz o. Atmaz."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "maya_chats": [
+  {
+   "id": "cay",
+   "room": "kowalski_ev",
+   "lines": [
+    [
+     "Maya",
+     "Kadın çay koymadı. Kowalski çay koymuyorsa korkuyordur."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Bana hiç çay koymadı.",
+     "reply": [
+      [
+       "Maya",
+       "Sen de hiç korkutmadın onu, Penn."
+      ]
+     ]
+    },
+    {
+     "text": "Ben de korkuyorum.",
+     "reply": [
+      [
+       "Maya",
+       "Belli. Kartları cebinde çeviriyorsun."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pist",
+   "room": "pist",
+   "lines": [
+    [
+     "Maya",
+     "Babam beni buraya getirirdi. Pazar günleri. Köpeklerin isimlerini ezberlerdim."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Kazanır mıydınız?",
+     "reply": [
+      [
+       "Maya",
+       "Babam hiç kazanmadı. Ben de hiç sormadım."
+      ]
+     ]
+    },
+    {
+     "text": "Telefonun çalıyor.",
+     "reply": [
+      [
+       "Maya",
+       "Evet. Yanımda. Temiz. ...Annem."
+      ],
+      [
+       "Oscar",
+       "Bu saatte?"
+      ],
+      [
+       "Maya",
+       "Annem uyumaz."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bakkal",
+   "room": "bakkal_onu",
+   "lines": [
+    [
+     "Maya",
+     "Bu adamı tanıyor musun?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Walter. Yirmi iki yıldır.",
+     "reply": [
+      [
+       "Maya",
+       "Adını biliyorsun. Soyadını?"
+      ],
+      [
+       "Oscar",
+       "...Abbott. Galiba."
+      ]
+     ]
+    },
+    {
+     "text": "Kahvemi o verir.",
+     "reply": [
+      [
+       "Maya",
+       "Bedava mı?"
+      ],
+      [
+       "Oscar",
+       "Hiç sormadım."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "okul",
+   "room": "okul",
+   "lines": [
+    [
+     "Maya",
+     "Satranç bilir misin?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Bilirim.",
+     "reply": [
+      [
+       "Oscar",
+       "Kaybederken tahtayı deviririm. Seyirci bunu numara sanır."
+      ]
+     ]
+    },
+    {
+     "text": "Kartlarla daha iyiyim.",
+     "reply": [
+      [
+       "Maya",
+       "Kartlar da yalan söyler, Penn."
+      ],
+      [
+       "Oscar",
+       "Ben söyletirim."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "map": {
+  "art": "ui/harita",
+  "pins": [
+   {
+    "id": "fcd",
+    "name": "FCD Bürosu",
+    "room": "sokak",
+    "x": 200,
+    "mx": 164,
+    "my": 128,
+    "requires": [],
+    "hint": "Büro ve Kowalski'nin binası.",
+    "emoji": "🚨"
+   },
+   {
+    "id": "bakkal",
+    "name": "Abbott Bakkaliyesi",
+    "room": "bakkal_onu",
+    "x": 130,
+    "mx": 186,
+    "my": 112,
+    "requires": [
+     "flag:gece"
+    ],
+    "hint": "Telefon kulübesi. Fidye araması buradan.",
+    "emoji": "☎"
+   },
+   {
+    "id": "okul",
+    "name": "Ravenport Lisesi",
+    "room": "okul",
+    "x": 60,
+    "mx": 90,
+    "my": 60,
+    "requires": [
+     "flag:gece"
+    ],
+    "hint": "Satranç kulübü. Bay Hale.",
+    "emoji": "♞"
+   },
+   {
+    "id": "pist",
+    "name": "Köpek Pisti",
+    "room": "pist",
+    "x": 60,
+    "mx": 250,
+    "my": 50,
+    "requires": [
+     "flag:gece"
+    ],
+    "hint": "Gece koşuları. 'F' burada olabilir.",
+    "emoji": "🐕"
+   },
+   {
+    "id": "pansiyon",
+    "name": "Harbor Pansiyonu",
+    "room": "pansiyon",
+    "x": 60,
+    "mx": 60,
+    "my": 140,
+    "requires": [
+     "flag:gece"
+    ],
+    "hint": "Stan Kowalski. Altıncı oda.",
+    "emoji": "🍺"
+   }
+  ]
+ },
+ "phases": [
+  {
+   "flag": "karar_polis",
+   "rooms": [
+    "oscar_ofis"
+   ],
+   "requires": [
+    "flag:ofis_done"
+   ],
+   "lines": [
+    [
+     "Maya",
+     "Penn. Not 'polis yok' diyor. Şef'e haber verirsem dinleme ekibi gelir, telefonu izleriz."
+    ],
+    [
+     "Maya",
+     "Vermezsem bu iş sadece ikimizin. Ben de izinli sayılırım."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "\"Calloway'e haber ver, Cole. Resmî olsun.\"",
+     "set_flag": "polis_resmi",
+     "lines": [
+      [
+       "Maya",
+       "Doğru olan bu."
+      ],
+      [
+       "Oscar",
+       "Kowalski bana kızacak."
+      ],
+      [
+       "Maya",
+       "Kowalski sana zaten kızgın."
+      ]
+     ]
+    },
+    {
+     "text": "\"Resmî değil, Cole. Sadece sen ve ben.\"",
+     "set_flag": [
+      "polis_gizli",
+      "maya_guven_arti"
+     ],
+     "lines": [
+      [
+       "Maya",
+       "Bu işin sonunda rozetimi çekmecede bulabilirim, Penn."
+      ],
+      [
+       "Oscar",
+       "Bulursan çekmeceyi ben açarım."
+      ],
+      [
+       "Maya",
+       "Aşağıda bekliyorum."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "gece",
+   "rooms": [
+    "kowalski_ev",
+    "benny_oda"
+   ],
+   "requires": [
+    "clue:fidye_notu",
+    "clue:benny_not",
+    "flag:seen_kowalski"
+   ],
+   "day_time": "gece",
+   "lines": [
+    [
+     "Maya",
+     "Ya babası aldı, ya bu 'F'. İkisini de bulacağız."
+    ]
+   ],
+   "cards": [
+    {
+     "style": "note",
+     "text": "Saat 21:00. Kowalski'nin telefonu çaldı."
+    },
+    {
+     "art": "cutscene/fidye_aramasi",
+     "art_alt": "cutscene/kowalski",
+     "text": "Boğuk bir ses. Biri eliyle ahizeyi örtüyordu. \"Para hazır mı? Polis görürsem çocuk üşür.\""
+    },
+    {
+     "art": "cutscene/fidye_aramasi",
+     "art_alt": "cutscene/kowalski",
+     "text": "\"Sesini duyayım! Benny'nin sesini!\" Hat kapandı."
+    }
+   ],
+   "goto": [
+    "kowalski_ev",
+    150
+   ],
+   "after_lines": [
+    [
+     "Kowalski",
+     "Sesini duyamadım. Benny'nin sesini duyamadım."
+    ],
+    [
+     "Kowalski",
+     "Penn. Bulursan... kiranı konuşuruz. Bulursan."
+    ],
+    [
+     "Maya",
+     "Telsiz. İz bulundu: bir kulübe, Delancey ile 4. Cadde köşesi.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Kowalski",
+     "Arkada bir zil vardı. Kapı zili gibi. Ding.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Maya",
+     "Santralde eski bir arkadaşım var. ...Delancey ile 4. Cadde. Bir kulübe.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Maya",
+     "Bunu bana borçlusun, Penn. Kiradan önce.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Oscar",
+     "Delancey. Walter'ın dükkanının oradası."
+    ],
+    [
+     "",
+     "Arabaya binince harita açılır. Okul, pist, pansiyon ve kulübe. Her yolculuk saati ilerletir."
+    ]
+   ],
+   "hint": "Fidye notunu ve Benny'nin odasındaki defteri bul, Kowalski ile konuş."
+  },
+  {
+   "flag": "safak",
+   "rooms": [],
+   "requires": [
+    "ded:d_kumar",
+    "ded:d_frankie_degil",
+    "ded:d_stan_degil",
+    "clue:telefon",
+    "clue:kahve_yok",
+    "clue:corek"
+   ],
+   "day_time": "sabah",
+   "lines": [
+    [
+     "Maya",
+     "Babası değil. Frankie değil. Elimizde bir kasa fişi, biraz un ve dört saat var."
+    ],
+    [
+     "Oscar",
+     "Ofise gidelim. Tavşanı görmek istiyorum."
+    ]
+   ],
+   "cards": [
+    {
+     "art": "cutscene/pencere",
+     "text": "04:30. Ofisimde Bay Fındık'ın kafesini masaya koydum. Kowalski 'gece burada kalsın' demişti. Ilk defa bir şeyi bana emanet etti."
+    },
+    {
+     "art": "cutscene/pencere",
+     "text": "Karşıda Walter'ın deposunun penceresinde ışık yandı, söndü. Walter dört buçukta hamur yoğurur. Yirmi iki yıldır."
+    },
+    {
+     "style": "note",
+     "text": "06:00. Bakkal açıldı."
+    }
+   ],
+   "goto": [
+    "bakkal_onu",
+    150
+   ],
+   "after_lines": [
+    [
+     "Maya",
+     "Kahve içelim bari. Senin bakkal açmış."
+    ],
+    [
+     "Oscar",
+     "Bedava."
+    ]
+   ],
+   "hint": "Benny'nin borcunu, Frankie'yi ve Stan'i tahtada çöz. Kulübeye ve Walter'ın çöreğine bak."
+  }
+ ],
+ "final": {
+  "required": [
+   "d_kagit",
+   "d_kulube",
+   "d_borc",
+   "d_depo"
+  ],
+  "culprit": "abbott",
+  "reward": 0,
+  "fixed_pay": 450,
+  "pay_text": "Bu vakanın ücreti yok. Oscar bedava çalıştı.\nBayan Kowalski bir aylık kirayı sildi: -$450",
+  "stay_label": "Mahallede dolaş",
+  "stay_room": [
+   "bakkal",
+   150
+  ],
+  "wrong_flag": "gec_kaldi",
+  "carry_flags": [
+   "polis_resmi",
+   "polis_gizli",
+   "benny_anlatti",
+   "benny_sakladi",
+   "maya_guven_arti",
+   "maya_guven_eksi",
+   "stan_soyledi",
+   "stan_saklandi",
+   "frankie_odendi",
+   "frankie_tehdit",
+   "benny_borc_kapandi",
+   "gec_kaldi"
+  ],
+  "suspects": [
+   [
+    "abbott",
+    "Walter Abbott"
+   ],
+   [
+    "frankie",
+    "Frankie Russo"
+   ],
+   [
+    "stan",
+    "Stan Kowalski"
+   ],
+   [
+    "hale",
+    "Bay Hale"
+   ]
+  ],
+  "interrogation_intro": [
+   [
+    "",
+    "FCD sorgu odası. Tek ampul, metal bir masa."
+   ],
+   [
+    "Maya",
+    "Kayıt başladı."
+   ]
+  ],
+  "summon": {
+   "abbott": [
+    [
+     "Oscar",
+     "Depoyu aç, Walter."
+    ],
+    [
+     "Walter",
+     "Anahtar evde kaldı, oğlum. Öğlen getiririm."
+    ],
+    [
+     "",
+     "Maya'nın telsizi cızırdadı: 'İzin çıktı.' Memur Park bir levyeyle içeri girdi.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Şef Calloway",
+     "İyi iş, Penn. İlk defa söylüyorum, alışma.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Maya",
+     "Bekleyemem. Çocuğun hayatı tehlikede.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "",
+     "Maya omzuyla kapıya yüklendi. İkinci seferde kilit dayanamadı.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "",
+     "Depo buz gibiydi. Bozuk bir ısıtıcı, bir uzatma kablosu, iki battaniye. Köşede Benny."
+    ],
+    [
+     "Benny",
+     "Atı gördünüz mü? Fil olsaydı kapının altından sığmazdı."
+    ],
+    [
+     "Oscar",
+     "Gördük. Güzel hamle."
+    ],
+    [
+     "Benny",
+     "Isıtıcı gece bozuldu. Bay Abbott geldi, battaniye attı. Ağlıyordu. Kaçıran adam ağlar mı?"
+    ],
+    [
+     "Maya",
+     "Bazen."
+    ],
+    [
+     "Benny",
+     "Dudaklarımı hissetmiyorum. Saat kaç?",
+     "if:flag:gec_kaldi"
+    ],
+    [
+     "Maya",
+     "Ambulans geliyor, Benny. Konuşma.",
+     "if:flag:gec_kaldi"
+    ],
+    [
+     "",
+     "Kapıda biri bağırdı. Stan. Ayılmıştı, ya da ayılmaya çalışmıştı.",
+     "if:flag:stan_soyledi"
+    ],
+    [
+     "Stan",
+     "Walter! Seni...",
+     "if:flag:stan_soyledi"
+    ],
+    [
+     "Maya",
+     "Stan, geri çekil! Oğluna bak, ona değil.",
+     "if:flag:stan_soyledi"
+    ],
+    [
+     "",
+     "Benny babasını görünce ağlamaya başladı. Stan da.",
+     "if:flag:stan_soyledi"
+    ],
+    [
+     "Walter",
+     "Ona bir şey olmayacaktı. Yemin ederim."
+    ],
+    [
+     "Maya",
+     "FCD'de anlatırsın, Walter."
+    ]
+   ],
+   "frankie": [
+    [
+     "Frankie",
+     "Beni mi? Peki. Köpekleri sonra kim yenecek?"
+    ]
+   ],
+   "stan": [
+    [
+     "Stan",
+     "Oğlum kayıp ve beni mi götürüyorsunuz? ...Götürün. Fark etmez."
+    ]
+   ],
+   "hale": [
+    [
+     "Hale",
+     "Okulun adı... Peki. Paltomu alayım."
+    ]
+   ]
+  },
+  "lines": [
+   [
+    "Maya",
+    "Kayıt başladı. Bay Abbott, dün 15:45'te Benny Kowalski'yi deponuza kilitlediniz."
+   ],
+   [
+    "Walter",
+    "Avukat istemiyorum. Kahve istiyorum. Burada kahve var mı?"
+   ],
+   [
+    "Oscar",
+    "Not senin kasa rulondan, Walter. Mavi çizgi, delikli kenar. 'TOPLAM' yazısı bile duruyor."
+   ],
+   [
+    "Walter",
+    "Mahallede kasası olan bir ben miyim?"
+   ],
+   [
+    "Oscar",
+    "Kulübenin ahizesinde un ve tarçın vardı. Bu gece bana uzattığın çörekte de."
+   ],
+   [
+    "Walter",
+    "..."
+   ],
+   [
+    "Oscar",
+    "Moretti'ye 11.000 borçlusun. Vadesi bugün. Fidye 12.000. Bin doları ne için istedin? Faiz mi?"
+   ],
+   [
+    "Walter",
+    "Yeni ısıtıcı. Bin dolar. Benny'yi üşütmemek için."
+   ],
+   [
+    "Oscar",
+    "Makineyi dün sabah bozdun. Kablosunu ısıtıcıya taktın. Benny okuldan çıkmadan sekiz saat önce.",
+    "if:ded:d_kahve"
+   ],
+   [
+    "Oscar",
+    "Ben o sabah kahvemi istedim, sen 'yarın' dedin. Yirmi iki yılda ilk defa. Ve ben fark etmedim.",
+    "if:ded:d_kahve"
+   ],
+   [
+    "Walter",
+    "Fark etmeni istedim galiba. Biri beni durdursun diye. Sen kahveni almadan gittin, Oscar Bey. Arkana bile bakmadın.",
+    "if:ded:d_kahve"
+   ],
+   [
+    "Walter",
+    "Ona bir şey olmayacaktı. Moretti'ye ödeyecektim, kapıyı açacaktım. Isıtıcı bile koydum. Battaniye. Su."
+   ],
+   [
+    "Walter",
+    "Isıtıcı gece bozuldu. Depoya girdim, o çocuk bana baktı. 'Bay Abbott, ninem merak eder' dedi."
+   ],
+   [
+    "Walter",
+    "O ninesini düşünüyordu. Ben dükkanımı düşünüyordum."
+   ],
+   [
+    "Walter",
+    "Otuz yıl, Oscar Bey. Karım o dükkanda öldü. Tezgahın arkasında. Moretti oraya bir çamaşırhane açacaktı."
+   ],
+   [
+    "Oscar",
+    "Yirmi iki yıl, Walter. Bana kahveyi bedava verdin. Ben de seni hiç okumadım."
+   ],
+   [
+    "Walter",
+    "Okunacak bir şey yoktu ki. Bakkalım ben."
+   ],
+   [
+    "Maya",
+    "Walter Abbott, Benny Kowalski'yi alıkoymaktan tutuklusunuz. Susma hakkınız var."
+   ],
+   [
+    "Walter",
+    "Makineyi sabah kim açacak? Kablosu sağ tarafta. Hafif oynatırsınız."
+   ]
+  ],
+  "choice": {
+   "lines": [
+    [
+     "",
+     "Ambulansın kapısında. Benny battaniyeye sarılı."
+    ],
+    [
+     "Benny",
+     "Penn. Ninem kumarı duymasın. Dedem de böyle batmış. O fotoğrafı duvara çevirmesinin sebebi bu."
+    ],
+    [
+     "Benny",
+     "Duyarsa beni Boston'a yollar. Ya da daha kötüsü, bana hiçbir şey demez."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "\"Ninen bilmeyi hak ediyor, Benny.\"",
+     "set_flag": "benny_anlatti",
+     "lines": [
+      [
+       "Benny",
+       "...Biliyordum öyle diyeceğinizi. Siz de onun tarafındasınız."
+      ],
+      [
+       "Oscar",
+       "Ben senin tarafındayım. O yüzden."
+      ]
+     ]
+    },
+    {
+     "text": "\"Aramızda. Ama bir daha köpek yok.\"",
+     "set_flag": "benny_sakladi",
+     "requires": [
+      "!flag:frankie_odendi",
+      "!flag:benny_borc_kapandi",
+      "!flag:frankie_bahis"
+     ],
+     "debt": 300,
+     "lines": [
+      [
+       "Oscar",
+       "Frankie'nin parasını ben öderim. Sen de bana ayak işi yaparsın. Faizsiz."
+      ],
+      [
+       "Benny",
+       "Faizsiz mi? Frankie bunu duysa bayılır."
+      ]
+     ]
+    },
+    {
+     "text": "\"Aramızda. Ama bir daha köpek yok.\"",
+     "set_flag": "benny_sakladi",
+     "requires": [
+      "flag:frankie_odendi|flag:benny_borc_kapandi|flag:frankie_bahis"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Borcun zaten kapandı. Artık bana borçlusun."
+      ],
+      [
+       "Benny",
+       "Ne zaman? Nasıl?"
+      ],
+      [
+       "Oscar",
+       "Sihir."
+      ]
+     ]
+    }
+   ]
+  },
+  "wrong": {
+   "frankie": [
+    [
+     "Frankie",
+     "Bilet saat damgalı, Penn. Pistte yüz kişi beni gördü. Köpekler de."
+    ],
+    [
+     "Maya",
+     "Bu adam pislik ama pistteydi."
+    ]
+   ],
+   "stan": [
+    [
+     "Stan",
+     "Otobüsteydim! Biletim sizde!"
+    ],
+    [
+     "Maya",
+     "Penn, adamı ağlatıyorsun ve oğlu hâlâ kayıp."
+    ]
+   ],
+   "hale": [
+    [
+     "Hale",
+     "Ben bir çocuğun sırrını sakladım. Kendisini değil."
+    ],
+    [
+     "Maya",
+     "Suçlu ama bu suçtan değil."
+    ]
+   ]
+  },
+  "wrong_after": {
+   "frankie": [
+    {
+     "art": "rooms/sokak",
+     "actors": [
+      [
+       "frankie",
+       190,
+       157,
+       true
+      ]
+     ],
+     "text": "Frankie çıkarken cebime bir bozuk para attı. \"İade, Valentino.\""
+    }
+   ],
+   "stan": [
+    {
+     "art": "rooms/sokak",
+     "actors": [
+      [
+       "stan",
+       190,
+       157,
+       true
+      ]
+     ],
+     "text": "Stan koridorda duvara bir yumruk attı. Duvar kazandı."
+    }
+   ],
+   "hale": [
+    {
+     "art": "rooms/sokak",
+     "actors": [
+      [
+       "hale",
+       190,
+       157,
+       true
+      ]
+     ],
+     "text": "Hale çıktı. Elinde bir piyonu evirip çeviriyordu."
+    }
+   ]
+  },
+  "wrong_return": [
+   {
+    "art": "drive/sky",
+    "sfx": "engine",
+    "text": "Saat ilerliyordu. Benny hâlâ bir yerde bekliyordu, üşüyerek."
+   },
+   {
+    "text": "Baştan bakmam lazım. Bu sefer elimdeki kahveye de."
+   }
+  ],
+  "solution": {
+   "sentences": [
+    [
+     "Benny ___ kaçırıldı.",
+     [
+      "bakkalda"
+     ]
+    ],
+    [
+     "Fidye notu ___ yırtıldı.",
+     [
+      "kasa rulosundan"
+     ]
+    ],
+    [
+     "Arayan ___ aradı.",
+     [
+      "bakkalın karşısından"
+     ]
+    ],
+    [
+     "Fidye ___ borcunu kapatmak içindi.",
+     [
+      "Walter'ın"
+     ]
+    ],
+    [
+     "Benny şu an ___.",
+     [
+      "depoda"
+     ]
+    ]
+   ],
+   "words": [
+    [
+     "bakkalda",
+     "clue:at_tasi"
+    ],
+    [
+     "pistte",
+     ""
+    ],
+    [
+     "okulda",
+     ""
+    ],
+    [
+     "kasa rulosundan",
+     "clue:fis_rulosu"
+    ],
+    [
+     "Benny'nin defterinden",
+     "clue:benny_not"
+    ],
+    [
+     "bakkalın karşısından",
+     "clue:telefon"
+    ],
+    [
+     "pistten",
+     ""
+    ],
+    [
+     "Walter'ın",
+     "clue:tahsilat_listesi"
+    ],
+    [
+     "Benny'nin",
+     "clue:benny_not"
+    ],
+    [
+     "Stan'in",
+     "flag:seen_stan"
+    ],
+    [
+     "depoda",
+     "clue:at_tasi"
+    ],
+    [
+     "pansiyonda",
+     "flag:seen_stan"
+    ],
+    [
+     "İskele 14'te",
+     ""
+    ]
+   ],
+   "wrong_quips": [
+    [
+     "Maya",
+     "Bir yerde yanılıyoruz, Penn. Saat ilerliyor."
+    ],
+    [
+     "Maya",
+     "Hikaye güzel ama Benny onun içinde değil."
+    ],
+    [
+     "Oscar",
+     "Bir kart yanlış yerde. Ve bu sefer seyirci üşüyor."
+    ]
+   ],
+   "solved_lines": [
+    [
+     "Oscar",
+     "Galiba buldum, Cole."
+    ],
+    [
+     "Maya",
+     "Galiba mı?"
+    ],
+    [
+     "Oscar",
+     "Kahvem soğumadan."
+    ]
+   ]
+  },
+  "epilogue": {
+   "art": "cutscene/kowalski",
+   "lines": [
+    [
+     "",
+     "Kowalski'nin evi, sabah. Benny mutfakta, ninesi ona çorba içiriyor.",
+     "if:!flag:gec_kaldi"
+    ],
+    [
+     "",
+     "Hastane koridoru, sabah. Kowalski bir sandalyede oturuyor, elinde Benny'nin atı. Doktor 'iyi olacak' dedi. İki kere.",
+     "if:flag:gec_kaldi"
+    ],
+    [
+     "",
+     "Kowalski kalktı ve bana sarıldı. Bir saniye. Sonra hemen geri çekildi."
+    ],
+    [
+     "Kowalski",
+     "Kiranı yine de istiyorum."
+    ],
+    [
+     "Kowalski",
+     "Polis yok demiştim. Sen yine de getirdin. Haklıydın. Bunu sana bir daha söylemeyeceğim.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Kowalski",
+     "Bir aylık kiranı sildim. Bir ay, Penn. Üç değil."
+    ],
+    [
+     "",
+     "Bay Fındık'ın kafesini kucağıma bıraktı."
+    ],
+    [
+     "Kowalski",
+     "Havuç yiyor. Merak etme."
+    ],
+    [
+     "Kowalski",
+     "Benny yazı Boston'da geçirecek. Babasının yanında. Bunu bana söylediğin için teşekkür ederim, Penn.",
+     "if:flag:benny_anlatti"
+    ],
+    [
+     "Stan",
+     "Ben bakarım. Bu sefer bakarım.",
+     "if:flag:benny_anlatti,flag:stan_soyledi"
+    ],
+    [
+     "Kowalski",
+     "Benny okuldan sonra senin ofisine uğrayacakmış. Ne iş yaptırıyorsan yaptır. Kira gibi düşün.",
+     "if:flag:benny_sakladi"
+    ],
+    [
+     "",
+     "FCD. Calloway raporu imzaladı.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Şef Calloway",
+     "İyi iş, Penn. Rapora adını yazdım. Küçük harfle.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "",
+     "FCD. Calloway Maya'yı odasına çağırdı. Kapı kapandı ama sesler duyuluyordu.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Maya",
+     "Benim fikrimdi, Şef. Penn'in haberi yoktu.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "Oscar",
+     "Haberim vardı. Kimse bana sormadı.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "",
+     "Telefonum çaldı.",
+     "if:flag:stan_saklandi"
+    ],
+    [
+     "Stan",
+     "Gazeteden öğrendim. Bana söylemeliydin, Penn.",
+     "if:flag:stan_saklandi"
+    ],
+    [
+     "",
+     "Kapattı.",
+     "if:flag:stan_saklandi"
+    ],
+    [
+     "",
+     "Ofisim. Masada tavşan. Maya bir dosya ve bir kahveyle girdi. Kahveyi masaya koydu ama 'Kahve benden' demedi."
+    ],
+    [
+     "Oscar",
+     "Walter'ın dükkanı kapalı."
+    ],
+    [
+     "Maya",
+     "Başka yerden aldım. Kötü. Özrümü şimdiden diliyorum."
+    ],
+    [
+     "Oscar",
+     "Sıcak mı?"
+    ],
+    [
+     "Maya",
+     "Abartma."
+    ],
+    [
+     "Maya",
+     "Yeni dava. Adında Vesper geçiyor."
+    ],
+    [
+     "",
+     "Fincan elimde dondu. Sonra kendimi sırıtırken buldum."
+    ],
+    [
+     "Oscar",
+     "Ceketimi alıyorum."
+    ]
+   ]
+  }
+ }
+}
