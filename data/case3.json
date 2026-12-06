@@ -441,10 +441,10 @@
     {
      "type": "door",
      "to": "koridor",
-     "x": 30,
+     "x": 32,
      "spawn_x": 300,
-     "w": 30,
-     "h": 60,
+     "w": 40,
+     "h": 80,
      "y": 0,
      "label": "Koridor"
     },
@@ -457,18 +457,18 @@
     {
      "type": "clue",
      "id": "fidye_notu",
-     "x": 196,
-     "y": 24,
+     "x": 195,
+     "y": 28,
      "w": 12,
      "h": 8
     },
     {
      "type": "look",
      "name": "Duvardaki fotoğraf",
-     "x": 230,
-     "y": 50,
-     "w": 16,
-     "h": 18,
+     "x": 185,
+     "y": 67,
+     "w": 14,
+     "h": 14,
      "lines": [
       [
        "Oscar",
@@ -491,10 +491,10 @@
     {
      "type": "look",
      "name": "Satranç kupası",
-     "x": 250,
-     "y": 40,
+     "x": 202,
+     "y": 67,
      "w": 10,
-     "h": 14,
+     "h": 18,
      "lines": [
       [
        "Oscar",
@@ -509,10 +509,10 @@
     {
      "type": "look",
      "name": "Tavşan kafesi",
-     "x": 80,
-     "y": 0,
-     "w": 22,
-     "h": 16,
+     "x": 85,
+     "y": 24,
+     "w": 30,
+     "h": 23,
      "lines": [
       [
        "Oscar",
@@ -531,10 +531,10 @@
     {
      "type": "look",
      "name": "Kurabiye kutusu",
-     "x": 170,
-     "y": 26,
-     "w": 10,
-     "h": 8,
+     "x": 173,
+     "y": 27,
+     "w": 16,
+     "h": 11,
      "lines": [
       [
        "Kowalski",
@@ -549,10 +549,10 @@
     {
      "type": "look",
      "name": "Telefon",
-     "x": 210,
-     "y": 26,
-     "w": 10,
-     "h": 8,
+     "x": 218,
+     "y": 27,
+     "w": 26,
+     "h": 17,
      "keep": true,
      "lines": [
       [
@@ -564,10 +564,10 @@
     {
      "type": "door",
      "to": "benny_oda",
-     "x": 312,
+     "x": 309,
      "spawn_x": 50,
-     "w": 26,
-     "h": 58,
+     "w": 42,
+     "h": 80,
      "y": 0,
      "label": "Benny'nin odası"
     }
