@@ -787,22 +787,22 @@
    "objects": [
     {
      "type": "car",
-     "x": 60,
+     "x": 62,
      "y": -24
     },
     {
      "type": "clue",
      "id": "telefon",
-     "x": 120,
-     "y": 20,
-     "w": 16,
-     "h": 40
+     "x": 128,
+     "y": 8,
+     "w": 18,
+     "h": 44
     },
     {
      "type": "npc",
      "dialogue": "abbott",
      "art": "abbott",
-     "x": 200,
+     "x": 170,
      "hide_if_flag": [
       "safak"
      ]
@@ -810,9 +810,9 @@
     {
      "type": "clue",
      "id": "corek",
-     "x": 226,
+     "x": 214,
      "y": 18,
-     "w": 12,
+     "w": 10,
      "h": 6,
      "hide_if_flag": [
       "safak"
@@ -821,10 +821,10 @@
     {
      "type": "look",
      "name": "Arama ekibi",
-     "x": 290,
-     "y": 0,
-     "w": 30,
-     "h": 40,
+     "x": 200,
+     "y": 2,
+     "w": 40,
+     "h": 30,
      "hide_if_flag": [
       "safak"
      ],
@@ -842,10 +842,10 @@
     {
      "type": "look",
      "name": "Vitrin",
-     "x": 250,
-     "y": 30,
+     "x": 305,
+     "y": 12,
      "w": 40,
-     "h": 30,
+     "h": 36,
      "lines": [
       [
        "Oscar",
@@ -860,11 +860,11 @@
     {
      "type": "door",
      "to": "bakkal",
-     "x": 236,
+     "x": 256,
      "spawn_x": 60,
-     "y": 2,
-     "w": 22,
-     "h": 58,
+     "y": 8,
+     "w": 24,
+     "h": 44,
      "label": "Bakkal",
      "lock_flag": "safak",
      "locked_lines": [
