@@ -587,19 +587,19 @@
     {
      "type": "door",
      "to": "kowalski_ev",
-     "x": 30,
+     "x": 31,
      "spawn_x": 300,
-     "w": 26,
-     "h": 58,
+     "w": 28,
+     "h": 57,
      "y": 0,
      "label": "Oturma odası"
     },
     {
      "type": "look",
      "name": "Satranç tahtası",
-     "x": 150,
-     "y": 24,
-     "w": 20,
+     "x": 175,
+     "y": 22,
+     "w": 26,
      "h": 8,
      "lines": [
       [
@@ -623,18 +623,18 @@
     {
      "type": "clue",
      "id": "benny_not",
-     "x": 200,
-     "y": 24,
-     "w": 10,
+     "x": 201,
+     "y": 22,
+     "w": 12,
      "h": 6
     },
     {
      "type": "look",
      "name": "Pencere",
-     "x": 260,
-     "y": 50,
-     "w": 30,
-     "h": 36,
+     "x": 272,
+     "y": 44,
+     "w": 54,
+     "h": 64,
      "lines": [
       [
        "Oscar",
@@ -649,10 +649,10 @@
     {
      "type": "look",
      "name": "Kitaplık",
-     "x": 90,
-     "y": 30,
-     "w": 24,
-     "h": 40,
+     "x": 91,
+     "y": 0,
+     "w": 26,
+     "h": 80,
      "lines": [
       [
        "Oscar",
