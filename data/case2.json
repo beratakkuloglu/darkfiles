@@ -42,7 +42,8 @@
   },
   {
    "text": "Hemen ardından bir kadın sesi: \"Sid!\" Acı dolu bir çığlık. Biraz fazla temiz.",
-   "radio": true
+   "radio": true,
+   "voice": "sid_cigligi"
   },
   {
    "text": "Sonra cızırtı. Sonra hiçbir şey.",
