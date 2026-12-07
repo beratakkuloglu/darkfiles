@@ -882,7 +882,7 @@
       ],
       [
        "Oscar",
-       "Walter dükkanı altıda açar. O saate kadar tahtadaki boşlukları doldurmam lazım: Benny'nin borcu, Frankie, Stan."
+       "Walter dükkanı altıda açar. O saate kadar Benny'nin borcunu çözmem, Frankie ve babasıyla konuşmam lazım."
       ]
      ]
     }
@@ -934,12 +934,18 @@
      "h": 8
     },
     {
-     "type": "clue",
-     "id": "makine",
+     "type": "look",
+     "name": "Kahve makinesi",
      "x": 180,
      "y": 22,
      "w": 10,
-     "h": 12
+     "h": 12,
+     "lines": [
+      [
+       "Oscar",
+       "Walter'ın kahve makinesi. Yirmi iki yıldır her sabah aynı kahve."
+      ]
+     ]
     },
     {
      "type": "look",
@@ -955,7 +961,7 @@
       ],
       [
        "Oscar",
-       "Walter'ın dükkanında her şey hep yerindedir. Bu sabah bir tek kahve yerinde değildi."
+       "Walter'ın dükkanında her şey hep yerindedir. Bir tek depo kapısı kilitli."
       ]
      ]
     },
@@ -1365,33 +1371,6 @@
    },
    "comment": "Para kazanmaya gitti. Kime?"
   },
-  "bilet": {
-   "name": "Frankie'nin bileti",
-   "desc": "Pist bahis bileti. 5. koşu, Gece Yağmuru. Saat damgası 15:35.",
-   "short": "Bilet",
-   "inspect": {
-    "front": [
-     {
-      "x": 0.5,
-      "y": 0.4,
-      "text": "5. KOŞU - GECE YAĞMURU - 20$"
-     },
-     {
-      "x": 0.5,
-      "y": 0.75,
-      "text": "Damga: 15:35."
-     }
-    ],
-    "back": [
-     {
-      "x": 0.5,
-      "y": 0.5,
-      "text": "Arkasına kurşun kalemle 'B.K. 300' yazılmış."
-     }
-    ]
-   },
-   "comment": "Benny okuldan çıkarken Frankie burada para yatırıyormuş."
-  },
   "tahsilat_listesi": {
    "name": "Tahsilat listesi",
    "desc": "Moretti'nin borçluları, Frankie'nin defterinden yırtılmış. Benny K. 300. W. Abbott 11.000, vade: yarın. Birkaç isim daha.",
@@ -1418,28 +1397,6 @@
     ]
    },
    "comment": "Bu mahallede herkes borçlu. Ben de dahil."
-  },
-  "stan_bilet": {
-   "name": "Otobüs bileti",
-   "desc": "Boston - Ravenport otobüsü. Dün 13:00 kalkış, 20:00 varış.",
-   "short": "Bilet",
-   "inspect": {
-    "front": [
-     {
-      "x": 0.5,
-      "y": 0.45,
-      "text": "BOSTON 13:00 → RAVENPORT 20:00"
-     }
-    ],
-    "back": [
-     {
-      "x": 0.5,
-      "y": 0.5,
-      "text": "Arkasında bir telefon numarası, üstü çizilmiş."
-     }
-    ]
-   },
-   "comment": "Not 19:10'da atılmış. Stan o saatte yoldaymış."
   },
   "telefon": {
    "name": "Telefon kulübesi",
@@ -1485,28 +1442,6 @@
    },
    "comment": "Ahizedeki tozla aynı koku."
   },
-  "kahve_yok": {
-   "name": "Bu sabahki kahve",
-   "desc": "Walter'ın makinesi yirmi iki yılda ilk kez bu sabah 'bozuktu'. Gece termostan kahve dağıtıyor.",
-   "short": "Kahve",
-   "inspect": {
-    "front": [
-     {
-      "x": 0.5,
-      "y": 0.5,
-      "text": "'Makine bozuk, Oscar Bey. Yarın.' Bu sabah 07:30."
-     }
-    ],
-    "back": [
-     {
-      "x": 0.5,
-      "y": 0.5,
-      "text": "Fark etmedim. Kahve içmediğim sabahları hatırlamam."
-     }
-    ]
-   },
-   "comment": "Yirmi iki yılda bir kere. Neden bugün?"
-  },
   "fis_rulosu": {
    "name": "Kasa rulosu",
    "desc": "Walter'ın kasasındaki rulo. Mavi çizgili, kenarı delikli. Bir parça yırtılmış.",
@@ -1533,28 +1468,6 @@
     ]
    },
    "comment": "Fidye notu bu rulodan."
-  },
-  "makine": {
-   "name": "Kahve makinesi",
-   "desc": "Walter'ın makinesine bu sabah yeni bir kablo takılmış. Etiketi hâlâ üstünde. Eski kablo yok.",
-   "short": "Makine",
-   "inspect": {
-    "front": [
-     {
-      "x": 0.5,
-      "y": 0.5,
-      "text": "Yepyeni bir uzatma kablosu. Fiyat etiketi: 3,99$. Walter'ın kendi rafından."
-     }
-    ],
-    "back": [
-     {
-      "x": 0.5,
-      "y": 0.5,
-      "text": "Makinenin kendisi sapasağlam."
-     }
-    ]
-   },
-   "comment": "Bozuk olan makine değilmiş. Kablosu başka bir işe gitmiş."
   },
   "at_tasi": {
    "name": "Satranç atı",
@@ -1588,24 +1501,6 @@
    ],
    "text": "Benny kumar borçlusu. 300 dolar, cumaya kadar. Alacaklının adı F.",
    "where": "Benny'nin defterine ve okulun arkasındaki çantaya bak."
-  },
-  {
-   "id": "d_frankie_degil",
-   "pair": [
-    "bilet",
-    "hale_ifadesi"
-   ],
-   "text": "Benny 15:30'da okuldan çıkarken Frankie pistte bahis yatırıyordu. Kaçıran o değil.",
-   "where": "Frankie'nin biletine ve Hale'nin ifadesine bak."
-  },
-  {
-   "id": "d_stan_degil",
-   "pair": [
-    "stan_bilet",
-    "fidye_notu"
-   ],
-   "text": "Not 19:10'da atıldı. Stan 20:00'ye kadar otobüsteydi.",
-   "where": "Stan'in otobüs biletine ve fidye notuna bak."
   },
   {
    "id": "d_kagit",
@@ -1642,15 +1537,6 @@
    ],
    "text": "Benny bakkala para kazanmaya gitti ve depodan hiç çıkmadı.",
    "where": "Depo kapısındaki ata ve Hale'nin ifadesine bak."
-  },
-  {
-   "id": "d_kahve",
-   "pair": [
-    "kahve_yok",
-    "makine"
-   ],
-   "text": "Makine bozuk değildi. Kablosu dün sabah başka bir işe söküldü. Her şey sabahtan planlıymış.",
-   "where": "Bu sabahki kahveyi ve makinenin yeni kablosunu düşün."
   }
  ],
  "speakers": {
@@ -1769,23 +1655,6 @@
        "Limanın orada bir pansiyon. Harbor. Altıncı oda. Bilmek istemezdim ama biliyorum."
       ]
      ]
-    },
-    {
-     "q": "12.000 dolarınız var mı?",
-     "lines": [
-      [
-       "Kowalski",
-       "Kurabiye kutusunda üç bin. Otuz yılın kirası."
-      ],
-      [
-       "Oscar",
-       "Kalanını bulmaya çalışmayın."
-      ],
-      [
-       "Kowalski",
-       "Bulamam zaten. Senden mi alacağım? Sen bana üç ay borçlusun."
-      ]
-     ]
     }
    ]
   },
@@ -1814,15 +1683,6 @@
       [
        "Hale",
        "Benny kazanırken oyunu bırakmaz."
-      ]
-     ]
-    },
-    {
-     "q": "Kaçta çıktı?",
-     "lines": [
-      [
-       "Hale",
-       "15:30. Zil çaldı, kimseye veda etmeden çıktı."
       ]
      ]
     },
@@ -1923,20 +1783,18 @@
       [
        "Frankie",
        "300 borçlu. Cuma son gün. Bugün perşembe, değil mi?"
-      ]
-     ]
-    },
-    {
-     "q": "Bugün 15:30'da neredeydin?",
-     "gives_clue": "bilet",
-     "lines": [
+      ],
       [
-       "Frankie",
-       "Burada. 5. koşu. Gece Yağmuru'na yatırdım, sonuncu geldi."
+       "Oscar",
+       "Bugün neredeydin?"
       ],
       [
        "Frankie",
-       "Bilet saat damgalı. Pist yalan söylemez. Köpekler söyler."
+       "Burada. Bütün gün. Pistte yüz kişi gördü beni."
+      ],
+      [
+       "Frankie",
+       "Gece Yağmuru'na yatırdım, sonuncu geldi. Çocuk kaçırmaya vaktim mi vardı?"
       ]
      ]
     },
@@ -2114,19 +1972,14 @@
    "topics": [
     {
      "q": "Bugün neredeydiniz?",
-     "gives_clue": "stan_bilet",
      "lines": [
       [
        "Stan",
        "Boston. İş görüşmesi. Forklift. Almadılar."
       ],
       [
-       "",
-       "Stan cebinden bir otobüs biletini masaya fırlattı."
-      ],
-      [
        "Stan",
-       "Sekizde geldim, dokuzda bardaydım."
+       "Otobüsten indim, doğru bara. Barmene sor, bütün akşam önündeydim."
       ]
      ]
     },
@@ -2136,19 +1989,6 @@
       [
        "Stan",
        "Dedim. Boston'da iş bulursam. Bulamadım. Alınacak bir baba yok ortada."
-      ]
-     ]
-    },
-    {
-     "q": "Benny nasıl bir çocuk?",
-     "lines": [
-      [
-       "Stan",
-       "Benden akıllı. Annemden yumuşak."
-      ],
-      [
-       "Stan",
-       "Bilmiyorum. Bilmem gerekirdi."
       ]
      ]
     },
@@ -2262,24 +2102,6 @@
    "can_press": true,
    "topics": [
     {
-     "q": "Makine hâlâ bozuk mu?",
-     "gives_clue": "kahve_yok",
-     "lines": [
-      [
-       "Walter",
-       "Yarın, yarın. Bu termos evden."
-      ],
-      [
-       "",
-       "Walter termostan bir bardak doldurdu. Sıcak. Her sabahki tadı yok."
-      ],
-      [
-       "Oscar",
-       "Bu sabah makine bozuktu. Yirmi iki yılda ilk kez. Hiç fark etmemişim."
-      ]
-     ]
-    },
-    {
      "q": "Kulübeyi bu gece kullanan oldu mu?",
      "lines": [
       [
@@ -2343,15 +2165,6 @@
    "claim": "Benny bu hafta hiç uğramadı. Geçen salı sakız aldı, o kadar.",
    "can_press": true,
    "topics": [
-    {
-     "q": "Makineye ne oldu?",
-     "lines": [
-      [
-       "Walter",
-       "Kablosu yanmış. Yenisini taktım. Kabloyu kim düşünür, oğlum?"
-      ]
-     ]
-    },
     {
      "q": "Depoda ne var?",
      "lines": [
@@ -2888,10 +2701,9 @@
    "rooms": [],
    "requires": [
     "ded:d_kumar",
-    "ded:d_frankie_degil",
-    "ded:d_stan_degil",
+    "flag:seen_frankie",
+    "flag:seen_stan",
     "clue:telefon",
-    "clue:kahve_yok",
     "clue:corek"
    ],
    "day_time": "sabah",
@@ -2933,7 +2745,7 @@
      "Bedava."
     ]
    ],
-   "hint": "Benny'nin borcunu, Frankie'yi ve Stan'i tahtada çöz. Kulübeye ve Walter'ın çöreğine bak."
+   "hint": "Benny'nin borcunu tahtada çöz, Frankie ve Stan ile konuş. Kulübeye ve Walter'ın çöreğine bak."
   }
  ],
  "final": {
@@ -3135,21 +2947,6 @@
    [
     "Walter",
     "Yeni ısıtıcı. Bin dolar. Benny'yi üşütmemek için."
-   ],
-   [
-    "Oscar",
-    "Makineyi dün sabah bozdun. Kablosunu ısıtıcıya taktın. Benny okuldan çıkmadan sekiz saat önce.",
-    "if:ded:d_kahve"
-   ],
-   [
-    "Oscar",
-    "Ben o sabah kahvemi istedim, sen 'yarın' dedin. Yirmi iki yılda ilk defa. Ve ben fark etmedim.",
-    "if:ded:d_kahve"
-   ],
-   [
-    "Walter",
-    "Fark etmeni istedim galiba. Biri beni durdursun diye. Sen kahveni almadan gittin, Oscar Bey. Arkana bile bakmadın.",
-    "if:ded:d_kahve"
    ],
    [
     "Walter",
