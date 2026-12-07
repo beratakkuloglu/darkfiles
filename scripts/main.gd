@@ -237,6 +237,7 @@ var inspect_flip: Button
 var inspect_id: String = ""
 var inspect_side: String = "front"
 var inspect_done: Callable = Callable()
+var card_img: TextureRect
 var interjection_check := false  # yeni kanıt alındı: odadaki şüpheli hemen tepki versin
 var found_details: Dictionary = {}
 var notebook_selected: String = ""
@@ -3113,6 +3114,12 @@ func _interact(o: Dictionary) -> void:
 			if bool(o.get("final_reveal", false)):
 				_open_final_chest(o)
 				return
+			if o.has("show"):
+				looked[_look_key(o)] = true
+				_show_card(str(o["show"]), _fill_lines(o.get("lines", [])), int(o.get("show_flip", -1)), func():
+					_close_dialog()
+					_refresh_visibility())
+				return
 			if o.has("fullscreen"):
 				var again: bool = looked.has(_look_key(o))
 				looked[_look_key(o)] = true
@@ -3315,13 +3322,20 @@ func _offer_choices(chs: Array, done: Callable) -> void:
 			if c.has("debt"):
 				debt += int(c["debt"])
 				_update_debt()
-			play_lines(_fill_lines(c.get("lines", [])), func():
-				if c.has("choices"):
-					_offer_choices(c["choices"], done)
-				elif done.is_valid():
-					done.call()
-				else:
-					_close_dialog()))
+			var go := func():
+				play_lines(_fill_lines(c.get("lines", [])), func():
+					if c.has("choices"):
+						_offer_choices(c["choices"], done)
+					elif done.is_valid():
+						done.call()
+					else:
+						_close_dialog())
+			if c.has("race"):
+				_clear_choices()
+				dialog_panel.visible = false
+				_show_race(str(c["race"]), go)
+			else:
+				go.call())
 	_layout_dialog()
 
 
@@ -4521,6 +4535,146 @@ func _show_fullscreen(art: String, lines: Array, done: Callable) -> void:
 				busy = false
 				if done.is_valid():
 					done.call())))
+
+
+## Bakılan şeyin resmi ekranın ortasında, konuşma kutusunun üstünde durur (satranç pozisyonu, fotoğraf).
+## flip_at >= 0 ise o satıra gelince resim yatay dönüp kaybolur (ör. fotoğraf duvara çevrilir).
+func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void:
+	var tex := _art(art)
+	if tex == null:
+		play_lines(lines, done)
+		return
+	if card_img == null:
+		card_img = TextureRect.new()
+		card_img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		card_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui_root.add_child(card_img)
+		ui_root.move_child(card_img, dialog_panel.get_index())
+	var tw_size := Vector2(tex.get_width(), tex.get_height())
+	var k := maxf(1.0, floorf(minf(VIEW_W * 0.5 / tw_size.x, VIEW_H * 0.55 / tw_size.y)))
+	card_img.texture = tex
+	card_img.size = tw_size
+	card_img.pivot_offset = tw_size / 2.0
+	card_img.scale = Vector2(k, k)
+	card_img.position = Vector2(VIEW_W / 2.0, VIEW_H * 0.36) - tw_size / 2.0
+	card_img.visible = true
+	card_img.modulate.a = 0.0
+	busy = true
+	var first: Array = lines if flip_at < 0 else lines.slice(0, flip_at)
+	var rest: Array = [] if flip_at < 0 else lines.slice(flip_at)
+	var tw := create_tween()
+	tw.tween_property(card_img, "modulate:a", 1.0, 0.3)
+	tw.tween_callback(func():
+		play_lines(first, func():
+			if not rest.is_empty():
+				_show_line(str(rest[0][0]), str(rest[0][1]), true)
+				line_queue = _filter_lines(rest.slice(1))
+				after_lines = done
+			var t2 := create_tween()
+			if flip_at >= 0:
+				t2.tween_property(card_img, "scale:x", 0.0, 0.35)
+			else:
+				t2.tween_property(card_img, "modulate:a", 0.0, 0.3)
+			t2.tween_callback(func():
+				card_img.visible = false
+				if rest.is_empty() and done.is_valid():
+					done.call())))
+
+
+## Küçük köpek yarışı: data "race" = {title, dogs:[{id, name, stats:{Hız,Güç,Dayanıklılık}, pace:[4 hız]}]}.
+## Sonuç pace değerlerinden çıkar (hikayede sabit); oyuncunun seçtiği köpeğin adı sarı yazılır.
+func _show_race(pick: String, done: Callable) -> void:
+	var rd: Dictionary = data.get("race", {})
+	var dogs: Array = rd.get("dogs", [])
+	if dogs.is_empty():
+		done.call()
+		return
+	busy = true
+	var layer := Control.new()
+	layer.size = Vector2(VIEW_W, VIEW_H)
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	ui_root.add_child(layer)
+	_child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0, 0, 0, 0.7))
+	var pw := 460.0
+	var lane_h := 44.0
+	var ph := 70.0 + lane_h * dogs.size()
+	var p0 := Vector2((VIEW_W - pw) / 2.0, (VIEW_H - ph) / 2.0)
+	_child_rect(layer, p0 - Vector2(2, 2), Vector2(pw + 4, ph + 4), C_YELLOW)
+	var panel := _child_rect(layer, p0, Vector2(pw, ph), C_DARK)
+	var mk_label := func(parent: Node, pos: Vector2, text: String, size: int, col: Color) -> Label:
+		var lb := Label.new()
+		lb.text = text
+		lb.position = pos
+		lb.add_theme_font_size_override("font_size", size)
+		lb.add_theme_color_override("font_color", col)
+		var f := _ui_font()
+		if f:
+			lb.add_theme_font_override("font", f)
+		lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		parent.add_child(lb)
+		return lb
+	mk_label.call(panel, Vector2(12, 8), str(rd.get("title", "Koşu")), 14, C_YELLOW)
+	var track_x := 170.0
+	var track_w := pw - track_x - 30.0
+	var icons: Array = []
+	var base_y: Array = []
+	var totals: Array = []
+	for i in dogs.size():
+		var dg: Dictionary = dogs[i]
+		var y := 36.0 + i * lane_h
+		var name_col := C_YELLOW if str(dg["id"]) == pick else C_PALE
+		mk_label.call(panel, Vector2(12, y), str(dg["name"]), 12, name_col)
+		var st: Dictionary = dg.get("stats", {})
+		var sy := y + 17.0
+		for key in st.keys():
+			mk_label.call(panel, Vector2(12, sy - 3), str(key), 8, C_LIGHT)
+			for b in 5:
+				_child_rect(panel, Vector2(86 + b * 9, sy), Vector2(7, 5), C_YELLOW if b < int(st[key]) else C_BROWN)
+			sy += 8.0
+		_child_rect(panel, Vector2(track_x, y), Vector2(track_w + 20, lane_h - 4), Color("#b88f5a"))
+		_child_rect(panel, Vector2(track_x, y + lane_h - 5), Vector2(track_w + 20, 1), C_PALE)
+		var tex := _art("ui/dog_" + str(dg["id"]))
+		var icon: Control
+		if tex:
+			icon = _child_tex(panel, Vector2(track_x, y + lane_h - 8 - tex.get_height()), tex)
+		else:
+			icon = _child_rect(panel, Vector2(track_x, y + 14), Vector2(20, 12), C_PALE)
+		icons.append(icon)
+		base_y.append(icon.position.y)
+		var pace: Array = dg.get("pace", [1, 1, 1, 1])
+		var tot := 0.0
+		for v in pace:
+			tot += float(v)
+		totals.append(tot)
+	_child_rect(panel, Vector2(track_x + track_w + 6, 36), Vector2(2, lane_h * dogs.size() - 4), C_PALE)
+	var best: float = totals.max()
+	var status: Label = mk_label.call(panel, Vector2(12, ph - 22), "Koşu başlıyor...", 11, C_PALE)
+	var step := func(t: float) -> void:
+		for i in dogs.size():
+			var pace: Array = (dogs[i] as Dictionary).get("pace", [1, 1, 1, 1])
+			var seg := t * pace.size()
+			var dist := 0.0
+			for k in pace.size():
+				dist += float(pace[k]) * clampf(seg - k, 0.0, 1.0)
+			var ic: Control = icons[i]
+			ic.position.x = track_x + track_w * dist / best
+			ic.position.y = float(base_y[i]) - absf(sin(t * 60.0 + i * 1.3)) * 2.0
+	var tw := create_tween()
+	tw.tween_interval(1.6)
+	tw.tween_callback(func(): status.text = "")
+	tw.tween_method(step, 0.0, 1.0, 6.0)
+	tw.tween_callback(func():
+		var order: Array = range(dogs.size())
+		order.sort_custom(func(a, b): return totals[a] > totals[b])
+		var txt := ""
+		for r in order.size():
+			txt += str(r + 1) + ". " + str((dogs[order[r]] as Dictionary)["name"]) + "   "
+		status.text = txt)
+	tw.tween_interval(2.2)
+	tw.tween_property(layer, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(func():
+		layer.queue_free()
+		done.call())
 
 
 func _win() -> void:
