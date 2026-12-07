@@ -796,7 +796,7 @@
     },
     {
      "type": "clue",
-     "id": "telefon",
+     "id": "kulube_ahize",
      "x": 128,
      "y": 13,
      "w": 18,
@@ -1398,7 +1398,7 @@
    },
    "comment": "Bu mahallede herkes borçlu. Ben de dahil."
   },
-  "telefon": {
+  "kulube_ahize": {
    "name": "Telefon kulübesi",
    "desc": "Bakkalın tam karşısındaki kulübe. Ahizede un ve tarçın tozu.",
    "short": "Kulübe",
@@ -1514,7 +1514,7 @@
   {
    "id": "d_kulube",
    "pair": [
-    "telefon",
+    "kulube_ahize",
     "corek"
    ],
    "text": "Arayan un ve tarçınla çalışan biri. Bakkalın karşısındaki kulübeden aradı.",
@@ -1764,11 +1764,11 @@
     ],
     [
      "Oscar",
-     "Gösterinin bir parçasıydı."
+     "Gösterinin parçasıydı. Hem baban bilet parası da vermemişti, arka kapıdan girmişti. Ödeştik."
     ],
     [
      "Frankie",
-     "Babam için değildi."
+     "Ha. Bunu bana hiç anlatmadı."
     ]
    ],
    "claim": "Ben çocuk kaçırmam, Penn. Faiz alırım. Çocuk faiz ödemez.",
@@ -2703,7 +2703,7 @@
     "ded:d_kumar",
     "flag:seen_frankie",
     "flag:seen_stan",
-    "clue:telefon",
+    "clue:kulube_ahize",
     "clue:corek"
    ],
    "day_time": "sabah",
@@ -3196,7 +3196,7 @@
     ],
     [
      "bakkalın karşısından",
-     "clue:telefon"
+     "clue:kulube_ahize"
     ],
     [
      "pistten",
