@@ -350,12 +350,13 @@
     {
      "type": "door",
      "to": "kowalski_ev",
-     "x": 300,
+     "x": 375,
      "spawn_x": 50,
-     "w": 26,
-     "h": 58,
-     "y": 0,
-     "label": "Kowalski"
+     "w": 37,
+     "h": 76,
+     "y": 3,
+     "label": "Kowalski",
+     "art": "kowalski_kapi"
     },
     {
      "type": "look",
@@ -442,7 +443,7 @@
      "type": "door",
      "to": "koridor",
      "x": 32,
-     "spawn_x": 300,
+     "spawn_x": 375,
      "w": 40,
      "h": 80,
      "y": 0,
@@ -763,7 +764,7 @@
    "name": "Abbott Bakkaliyesi",
    "place": "Delancey · Ravenport",
    "width": 344,
-   "floor_y": 160,
+   "floor_y": 165,
    "bg": "#121018",
    "rain": true,
    "walk": [
@@ -788,13 +789,13 @@
     {
      "type": "car",
      "x": 62,
-     "y": -24
+     "y": -19
     },
     {
      "type": "clue",
      "id": "telefon",
      "x": 128,
-     "y": 8,
+     "y": 13,
      "w": 18,
      "h": 44
     },
@@ -811,7 +812,7 @@
      "type": "clue",
      "id": "corek",
      "x": 214,
-     "y": 18,
+     "y": 23,
      "w": 10,
      "h": 6,
      "hide_if_flag": [
@@ -820,10 +821,10 @@
     },
     {
      "type": "look",
-     "name": "Arama ekibi",
-     "x": 200,
-     "y": 2,
-     "w": 40,
+     "name": "Kasalar",
+     "x": 211,
+     "y": 7,
+     "w": 44,
      "h": 30,
      "hide_if_flag": [
       "safak"
@@ -831,11 +832,11 @@
      "lines": [
       [
        "",
-       "Mahalleden altı yedi kişi. Fenerler, termoslar, Benny'nin okul fotoğrafının fotokopileri."
+       "Elma kasaları yarı yarıya boş. Gerisi termoslarla birlikte arama ekibine gitmiş."
       ],
       [
        "Oscar",
-       "Kimse kimseye 'bulamayacağız' demiyor. Herkes birbirine çörek uzatıyor."
+       "Ekip sokak sokak geziyor. Fenerlerini köşeden görebiliyorum. Kimse kimseye 'bulamayacağız' demiyor."
       ]
      ]
     },
@@ -843,7 +844,7 @@
      "type": "look",
      "name": "Vitrin",
      "x": 305,
-     "y": 12,
+     "y": 17,
      "w": 40,
      "h": 36,
      "lines": [
@@ -862,7 +863,7 @@
      "to": "bakkal",
      "x": 256,
      "spawn_x": 60,
-     "y": 8,
+     "y": 13,
      "w": 24,
      "h": 44,
      "label": "Bakkal",
@@ -990,7 +991,7 @@
    "name": "Satranç Kulübü",
    "place": "Ravenport Lisesi",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 182,
    "bg": "#1e1e22",
    "walk": [
     14,
@@ -1014,7 +1015,7 @@
      "x": 24,
      "w": 34,
      "h": 66,
-     "y": 0,
+     "y": 10,
      "label": "Araba"
     },
     {
@@ -1027,7 +1028,7 @@
      "type": "look",
      "name": "Satranç masaları",
      "x": 241,
-     "y": 18,
+     "y": 28,
      "w": 90,
      "h": 12,
      "lines": [
@@ -1045,7 +1046,7 @@
      "type": "look",
      "name": "Kara tahta",
      "x": 119,
-     "y": 57,
+     "y": 67,
      "w": 58,
      "h": 36,
      "lines": [
@@ -1063,7 +1064,7 @@
      "type": "clue",
      "id": "canta",
      "x": 318,
-     "y": -2,
+     "y": 8,
      "w": 14,
      "h": 10
     }
@@ -1188,7 +1189,7 @@
    "name": "Harbor Pansiyonu, Oda 6",
    "place": "Ravenport",
    "width": 344,
-   "floor_y": 172,
+   "floor_y": 182,
    "bg": "#1c1814",
    "walk": [
     14,
@@ -1212,7 +1213,7 @@
      "x": 22,
      "w": 32,
      "h": 68,
-     "y": -8,
+     "y": 2,
      "label": "Araba"
     },
     {
@@ -1225,7 +1226,7 @@
      "type": "look",
      "name": "Masadaki şişeler",
      "x": 252,
-     "y": 30,
+     "y": 40,
      "w": 26,
      "h": 16,
      "lines": [
@@ -1239,7 +1240,7 @@
      "type": "look",
      "name": "İlan",
      "x": 275,
-     "y": 47,
+     "y": 57,
      "w": 32,
      "h": 34,
      "lines": [
