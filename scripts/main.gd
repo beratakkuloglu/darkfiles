@@ -237,6 +237,7 @@ var inspect_flip: Button
 var inspect_id: String = ""
 var inspect_side: String = "front"
 var inspect_done: Callable = Callable()
+var interjection_check := false  # yeni kanıt alındı: odadaki şüpheli hemen tepki versin
 var found_details: Dictionary = {}
 var notebook_selected: String = ""
 var notebook_inspect_btn: Button
@@ -2791,6 +2792,11 @@ func _process(delta: float) -> void:
 		return
 	if not phase_running and not in_car and _check_phases():
 		return
+	if interjection_check and not phase_running and not in_car and not inspect_panel.visible and not notebook_panel.visible and not board_content.is_visible_in_tree() and map_panel == null:
+		interjection_check = false
+		_try_interjection()
+		if busy:
+			return
 	var dir := 0.0
 	if Input.is_action_pressed("ui_left") or Input.is_key_pressed(_key("left")):
 		dir -= 1.0
@@ -3167,6 +3173,7 @@ func give_clue(id: String, done: Callable) -> void:
 			done.call()
 		return
 	clues[id] = true
+	interjection_check = true
 	_save_game()
 	_sfx("pickup")
 	var c: Dictionary = data["clues"][id]
