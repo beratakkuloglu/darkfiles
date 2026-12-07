@@ -1274,7 +1274,7 @@
      {
       "x": 0.5,
       "y": 0.2,
-      "text": "Arkada mavi çizgiler ve köşede çok soluk bir baskı: 'TOPLAM'."
+      "text": "Arkada mavi çizgiler ve köşede çok soluk bir baskı: 'TOTAL'."
      }
     ]
    },
@@ -1519,7 +1519,7 @@
      {
       "x": 0.5,
       "y": 0.5,
-      "text": "Her fişin altında 'TOPLAM' basılı."
+      "text": "Her fişin altında 'TOTAL' basılı."
      }
     ]
    },
@@ -3102,7 +3102,7 @@
    ],
    [
     "Oscar",
-    "Not senin kasa rulondan, Walter. Mavi çizgi, delikli kenar. 'TOPLAM' yazısı bile duruyor."
+    "Not senin kasa rulondan, Walter. Mavi çizgi, delikli kenar. 'TOTAL' yazısı bile duruyor."
    ],
    [
     "Walter",
