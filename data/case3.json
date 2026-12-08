@@ -3433,5 +3433,115 @@
     ]
    }
   ]
- }
+ },
+ "goals": [
+  {
+   "text": "Koridora çık, Kowalski'nin kapısına git",
+   "requires": [
+    "flag:ofis_done"
+   ],
+   "until": [
+    "visited:kowalski_ev"
+   ]
+  },
+  {
+   "text": "Bayan Kowalski ile konuş, fidye notuna bak",
+   "until": [
+    "flag:seen_kowalski",
+    "clue:fidye_notu"
+   ]
+  },
+  {
+   "text": "Benny'nin odasına gir, defterini bul",
+   "until": [
+    "clue:benny_not"
+   ]
+  },
+  {
+   "text": "Aşağı in, arabaya bin",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "visited:sokak"
+   ]
+  },
+  {
+   "text": "Haritadan okula git, Bay Hale ile konuş",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:seen_hale"
+   ]
+  },
+  {
+   "text": "Okuldaki çantayı bul, Benny'nin defteriyle tahtada bağla",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "ded:d_kumar"
+   ]
+  },
+  {
+   "text": "Köpek pistinde Frankie ile konuş",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:seen_frankie"
+   ]
+  },
+  {
+   "text": "Pansiyonda Stan ile konuş",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:seen_stan"
+   ]
+  },
+  {
+   "text": "Bakkalın önünde telefon kulübesine ve Walter'ın çöreğine bak",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "clue:kulube_ahize",
+    "clue:corek"
+   ]
+  },
+  {
+   "text": "Bakkala gir, kasaya ve kapının eşiğine bak",
+   "requires": [
+    "flag:safak"
+   ],
+   "until": [
+    "clue:fis_rulosu",
+    "clue:at_tasi"
+   ]
+  },
+  {
+   "text": "Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
+   "requires": [
+    "flag:safak"
+   ],
+   "until": [
+    "ded:d_kagit",
+    "ded:d_kulube",
+    "ded:d_borc",
+    "ded:d_depo"
+   ]
+  },
+  {
+   "text": "Walter ile konuş, onu FCD'ye çağır",
+   "requires": [
+    "flag:safak"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  }
+ ]
 }

@@ -2680,5 +2680,121 @@
    120
   ]
  },
- "music": "vaka2"
+ "music": "vaka2",
+ "goals": [
+  {
+   "text": "Koridora çık",
+   "requires": [
+    "here:oscar_ofis",
+    "flag:ofis_done"
+   ],
+   "until": [
+    "visited:koridor"
+   ]
+  },
+  {
+   "text": "Koridorun sonundaki asansörle aşağı in",
+   "until": [
+    "visited:fcd"
+   ]
+  },
+  {
+   "text": "Şef Calloway ile konuş",
+   "until": [
+    "flag:briefed"
+   ]
+  },
+  {
+   "text": "Binadan çık, arabaya bin",
+   "until": [
+    "visited:radyo_onu"
+   ]
+  },
+  {
+   "text": "Radyo binasına gir, lobide Ray ile konuş",
+   "until": [
+    "flag:seen_ray"
+   ]
+  },
+  {
+   "text": "Lobideki giriş defterine bak",
+   "until": [
+    "clue:giris_defteri"
+   ]
+  },
+  {
+   "text": "Stüdyoyu ara: kahve, mektuplar, çöp kutusu, kapıdaki not",
+   "until": [
+    "clue:kahve",
+    "clue:mektup",
+    "clue:bant_kutusu",
+    "clue:tehdit_notu"
+   ]
+  },
+  {
+   "text": "Kontrol odasında Nina ile konuş, bant makinesine bak",
+   "until": [
+    "flag:seen_nina",
+    "clue:bant_makinesi"
+   ]
+  },
+  {
+   "text": "Arabaya bin, haritadan Lorraine'in kafesine git",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "flag:seen_lorraine"
+   ]
+  },
+  {
+   "text": "Radyoya dön, stüdyoda Teddy ile konuş",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "flag:seen_teddy"
+   ]
+  },
+  {
+   "text": "Kapıdaki notu Gece Kuşu mektuplarıyla tahtada bağla",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "ded:d_tuzak"
+   ]
+  },
+  {
+   "text": "Nina'nın ofisine gir, içeriye bak",
+   "requires": [
+    "ded:d_tuzak"
+   ],
+   "until": [
+    "visited:nina_ofis"
+   ]
+  },
+  {
+   "text": "Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
+   "requires": [
+    "visited:nina_ofis"
+   ],
+   "until": [
+    "ded:d_erken",
+    "ded:d_bant",
+    "ded:d_tuzak",
+    "ded:d_perde",
+    "ded:d_motif"
+   ]
+  },
+  {
+   "text": "Nina ile konuş, onu FCD'ye çağır",
+   "requires": [
+    "visited:nina_ofis"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  }
+ ]
 }

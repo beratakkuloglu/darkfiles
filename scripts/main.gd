@@ -242,6 +242,7 @@ var inspect_side: String = "front"
 var inspect_done: Callable = Callable()
 var card_img: TextureRect
 var goals_label: Label
+var goals_box: PanelContainer
 var goals_acc := 0.0
 var interjection_check := false  # yeni kanıt alındı: odadaki şüpheli hemen tepki versin
 var held_item := ""              # eşya kullan: defterden seçilip dünyada bir şeye uygulanacak kanıt/eşya
@@ -2047,7 +2048,7 @@ func _cond_ok(reqs: Array) -> bool:
 			var kv := part.split(":")
 			var k := kv[0]
 			var v := kv[1] if kv.size() > 1 else ""
-			var hit: bool = (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)) or (k == "bag" and maya_bag >= int(v))
+			var hit: bool = (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)) or (k == "bag" and maya_bag >= int(v)) or (k == "visited" and flags.has("visited:" + v)) or (k == "here" and room_id == v)
 			if hit != neg:
 				any = true
 		if not any:
@@ -2415,9 +2416,23 @@ func _npc_open(did: String) -> bool:
 
 ## Sol üstte "yapılacaklar": odadaki konuşulmamış kişiler, incelenmemiş şeyler, sıradaki adım.
 func _build_goals() -> void:
+	goals_box = PanelContainer.new()
+	goals_box.position = Vector2(8, BAR_H + 4)
+	var gs := StyleBoxFlat.new()
+	gs.bg_color = Color(0.03, 0.02, 0.015, 0.62)
+	gs.content_margin_left = 7
+	gs.content_margin_right = 8
+	gs.content_margin_top = 4
+	gs.content_margin_bottom = 5
+	gs.corner_radius_top_left = 2
+	gs.corner_radius_top_right = 2
+	gs.corner_radius_bottom_left = 2
+	gs.corner_radius_bottom_right = 2
+	goals_box.add_theme_stylebox_override("panel", gs)
+	goals_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.add_child(goals_box)
 	goals_label = Label.new()
-	goals_label.position = Vector2(10, BAR_H + 6)
-	goals_label.size = Vector2(240, 60)
+	goals_label.custom_minimum_size = Vector2(230, 0)
 	goals_label.add_theme_font_size_override("font_size", 9)
 	goals_label.add_theme_color_override("font_color", C_PALE)
 	goals_label.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.02))
@@ -2427,7 +2442,7 @@ func _build_goals() -> void:
 	if f:
 		goals_label.add_theme_font_override("font", f)
 	goals_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui_root.add_child(goals_label)
+	goals_box.add_child(goals_label)
 
 
 func _update_goals() -> void:
@@ -2435,9 +2450,21 @@ func _update_goals() -> void:
 		return
 	var vis := not busy and not paused and not in_car and not _no_player() and room_id != "sorgu"
 	if not vis:
-		goals_label.visible = false
+		goals_box.visible = false
 		return
 	var items: Array = []
+	# Vakanın adım adım hedefi (data "goals": [{text, requires, until}]): ilk bitmemiş adım en üstte.
+	var step := ""
+	for g in data.get("goals", []):
+		var gd: Dictionary = g
+		if not _cond_ok(gd.get("requires", [])):
+			continue
+		if _cond_ok(gd.get("until", [])) and not (gd.get("until", []) as Array).is_empty():
+			continue
+		step = str(gd["text"])
+		break
+	if step != "":
+		items.append(step)
 	for e in room_objects:
 		var o: Dictionary = e["data"]
 		if str(o["type"]) != "npc" or not (e["node"] as Control).visible:
@@ -2445,6 +2472,8 @@ func _update_goals() -> void:
 		var did := str(o["dialogue"])
 		if _npc_open(did):
 			var nm := _npc_label(did)
+			if nm != "???" and step.find(nm.split(" ")[0]) >= 0:
+				continue
 			items.append("Buradaki biriyle konuş" if nm == "???" else nm.split(" ")[0] + " ile konuş")
 	var left := 0
 	for e in room_objects:
@@ -2454,12 +2483,13 @@ func _update_goals() -> void:
 		items.append("Burada incelenecek bir şey daha var")
 	elif left > 1:
 		items.append("Burada incelenecek " + str(left) + " şey var")
-	for ph in data.get("phases", []):
-		if not flags.has(str(ph["flag"])) and ph.has("hint"):
-			items.append(str(ph["hint"]))
-			break
+	if not data.has("goals"):
+		for ph in data.get("phases", []):
+			if not flags.has(str(ph["flag"])) and ph.has("hint"):
+				items.append(str(ph["hint"]))
+				break
 	var req: Array = data.get("final", {}).get("required", [])
-	if not req.is_empty():
+	if not req.is_empty() and not data.has("goals"):
 		var all_done := true
 		for r in req:
 			if not deductions.has(r):
@@ -2469,8 +2499,11 @@ func _update_goals() -> void:
 	var txt := ""
 	for it in items:
 		txt += "• " + str(it) + "\n"
-	goals_label.text = txt.strip_edges()
-	goals_label.visible = txt != ""
+	var new_txt := txt.strip_edges()
+	if new_txt != goals_label.text:
+		goals_label.text = new_txt
+		goals_box.reset_size()
+	goals_box.visible = new_txt != ""
 
 
 ## Bir diyaloğun portre çizimi: speakers tablosu, yoksa id'nin rakamsız hali (vivian2 -> vivian).
@@ -2577,6 +2610,7 @@ func _room_tex(id: String) -> Texture2D:
 
 
 func load_room(id: String, spawn_x: float) -> void:
+	flags["visited:" + id] = true
 	room_id = id
 	for c in room_layer.get_children():
 		room_layer.remove_child(c)

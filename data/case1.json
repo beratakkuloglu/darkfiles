@@ -4309,5 +4309,147 @@
    "h1": "Makbuzda 'L.' yazıyor, bir de dükkan damgası var.",
    "h2": "Haritada Leo'nun dükkanı açıldı. Leo'ya makbuzu göster."
   }
+ ],
+ "goals": [
+  {
+   "text": "Koridora çık",
+   "requires": [
+    "here:oscar_ofis",
+    "flag:ofis_done"
+   ],
+   "until": [
+    "visited:koridor"
+   ]
+  },
+  {
+   "text": "Koridorun sonundaki asansörle aşağı in",
+   "until": [
+    "visited:fcd"
+   ]
+  },
+  {
+   "text": "Şef Calloway ile konuş",
+   "until": [
+    "flag:briefed"
+   ]
+  },
+  {
+   "text": "Binadan çık, arabaya bin",
+   "until": [
+    "visited:muze_onu"
+   ]
+  },
+  {
+   "text": "Müzeye gir",
+   "until": [
+    "visited:hol"
+   ]
+  },
+  {
+   "text": "Holde Harold ve Toby ile konuş",
+   "until": [
+    "flag:seen_harold",
+    "flag:seen_toby"
+   ]
+  },
+  {
+   "text": "Salona geç, boş vitrine bak",
+   "until": [
+    "flag:vitrin_bakildi"
+   ]
+  },
+  {
+   "text": "Salonda Vivian ve Felix ile konuş",
+   "until": [
+    "flag:seen_vivian",
+    "flag:seen_felix"
+   ]
+  },
+  {
+   "text": "Güvenlik odasında uyuyan Gus'ı uyandır",
+   "until": [
+    "flag:gus_uyandi"
+   ]
+  },
+  {
+   "text": "Kamera bilgisayarının şifresini bul",
+   "until": [
+    "clue:kamera"
+   ]
+  },
+  {
+   "text": "Harold'ın anahtarlığını al (Maya'ya tıkla, dikkatini dağıtsın)",
+   "until": [
+    "clue:anahtar"
+   ]
+  },
+  {
+   "text": "Harold'ın odasından bodruma in, sandığı aç",
+   "until": [
+    "clue:cam_yakut"
+   ]
+  },
+  {
+   "text": "Bodrumdaki taşı Felix'e göster",
+   "until": [
+    "flag:sahte_yakut"
+   ]
+  },
+  {
+   "text": "Arabaya bin, haritadan Harold'ın evine git",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "visited:ev_calisma"
+   ]
+  },
+  {
+   "text": "Harold'ın kasasını aç (Maya onu odadan çıkarabilir)",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "clue:makbuz"
+   ]
+  },
+  {
+   "text": "Felix'in atölyesine git, ona sigorta poliçesini göster",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "flag:felix_anlatti"
+   ]
+  },
+  {
+   "text": "Leo'nun dükkanına git, ona makbuzu göster",
+   "requires": [
+    "clue:makbuz"
+   ],
+   "until": [
+    "clue:yakut"
+   ]
+  },
+  {
+   "text": "Kanıt tahtasında üç bağlantıyı kur",
+   "requires": [
+    "clue:yakut"
+   ],
+   "until": [
+    "ded:d_uyutma",
+    "ded:d_satildi",
+    "ded:d_sigorta"
+   ]
+  },
+  {
+   "text": "Harold'ın evine dön, onu FCD'ye çağır",
+   "requires": [
+    "clue:yakut"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  }
  ]
 }
