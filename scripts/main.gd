@@ -3980,6 +3980,11 @@ func _set_portrait_frame(p: Dictionary, tex: Texture2D, x: int, w: int) -> void:
 
 
 func _npc_menu() -> void:
+	# Konuşma arada kapandıysa (ipucu, araya giren şüpheli, panel...) menüyü açma.
+	if current_npc == "" or not data["dialogues"].has(current_npc):
+		_close_dialog()
+		_refresh_visibility()
+		return
 	_clear_choices()
 	busy = true
 	dialog_panel.visible = true
@@ -4043,6 +4048,9 @@ func _npc_present(did: String) -> bool:
 
 
 func _show_clue(id: String) -> void:
+	if not data["dialogues"].has(current_npc):
+		_close_notebook()
+		return
 	var d: Dictionary = data["dialogues"][current_npc]
 	var shows: Dictionary = d.get("show", {})
 	if shows.has(id):
