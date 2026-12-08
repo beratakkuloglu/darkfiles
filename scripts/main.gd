@@ -2813,8 +2813,8 @@ func _spawn_object(o: Dictionary, has_bg: bool) -> void:
 			st.tween_interval(randf_range(0.2, 1.6))
 			st.tween_property(star, "modulate:a", 1.0, 0.25)
 			st.tween_property(star, "modulate:a", 0.0, 0.5)
-		else:
-			# ipucu parıltısı
+		elif not bool(o.get("static", false)):
+			# ipucu parıltısı ("static": true olan çizimli nesneler parlamaz: kapı, uyuyan bekçi)
 			var tw := n.create_tween().set_loops()
 			tw.tween_property(n, "self_modulate:a", 0.45, 0.7)
 			tw.tween_property(n, "self_modulate:a", 1.0, 0.7)

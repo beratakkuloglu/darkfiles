@@ -388,6 +388,33 @@
     },
     {
      "type": "look",
+     "name": "Kowalski'nin kapısı",
+     "x": 375,
+     "y": 3,
+     "w": 37,
+     "h": 76,
+     "art": "kowalski_kapi",
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Kowalski'nin kapısı. İçeriden radyo sesi geliyor. Sid'in programını dinliyormuş."
+      ],
+      [
+       "Oscar",
+       "Kirayı ödemeden o kapıya yaklaşmam. Bana 'Gece Kuşu' diye bir mektup yazar, hepsi kira hakkında olur."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Parmak uçlarımda geçiyorum. Kira günü de bir gün geçer. Umarım."
+      ]
+     ],
+     "static": true
+    },
+    {
+     "type": "look",
      "name": "İlan panosu",
      "x": 460,
      "y": 37,

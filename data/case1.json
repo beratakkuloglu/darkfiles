@@ -528,7 +528,8 @@
        ]
       }
      },
-     "set_flag": "gus_gorundu"
+     "set_flag": "gus_gorundu",
+     "static": true
     },
     {
      "type": "npc",
@@ -1040,6 +1041,37 @@
       ]
      ],
      "y": 4
+    },
+    {
+     "type": "look",
+     "name": "Kowalski'nin kapısı",
+     "x": 375,
+     "y": 3,
+     "w": 37,
+     "h": 76,
+     "art": "kowalski_kapi",
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Bayan Kowalski'nin kapısı. Kira gününe kadar bu kapının önünden parmak uçlarımda geçiyorum."
+      ],
+      [
+       "Maya",
+       "Kaç aylık borcun var?"
+      ],
+      [
+       "Oscar",
+       "Üç. Kapı da biliyor. Bak, bana bakıyor."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Kirayı vermeden o kapıyı çalmam. Çalarsam açılır, sorun da orada başlar."
+      ]
+     ],
+     "static": true
     },
     {
      "type": "look",
