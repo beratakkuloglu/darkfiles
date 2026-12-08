@@ -102,7 +102,62 @@
     {
      "type": "npc",
      "dialogue": "toby",
-     "x": 140,
+     "x": 130,
+     "hide_if_flag": [
+      "gun2"
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kurucu portresi",
+     "x": 170,
+     "y": 62,
+     "w": 30,
+     "h": 40,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Ambrose Finch-Moore, müzenin kurucusu. Bıyığı tek başına bir sergi."
+      ],
+      [
+       "",
+       "Altındaki pirinç plakette: 'Finch-Moore Müzesi · Kuruluş 1890'."
+      ]
+     ],
+     "lines_after": [
+      [
+       "",
+       "Plakette: 'Kuruluş 1890'. Bıyık hâlâ etkileyici."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Misafir defteri",
+     "x": 240,
+     "y": 27,
+     "w": 14,
+     "h": 6,
+     "lines": [
+      [
+       "Oscar",
+       "Galanın misafir defteri. Toby'nin adının yanına biri küçük harflerle 'bela' yazmış."
+      ],
+      [
+       "Maya",
+       "El yazısı Harold'ın."
+      ],
+      [
+       "Oscar",
+       "Aile sevgisi. Ne güzel."
+      ]
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "harold",
+     "x": 268,
      "hide_if_flag": [
       "gun2"
      ]
@@ -121,19 +176,19 @@
    "enter_lines": [
     [
      "Maya",
-     "Bekçi, eksper, kuyumcu, bir de müdürün yeğeni. Müdür dışında kimse çıkmamış."
+     "Bekçi, eksper, restoratör, müdür ve müdürün yeğeni. Kimse çıkmamış."
     ],
     [
      "Oscar",
-     "Sorgu nasıl oluyor? Lambayı suratlarına mı tutuyoruz?"
+     "Seyirci tamam. Perdeyi kim açıyor?"
     ],
     [
      "Maya",
-     "Konuşuyoruz, Penn. Ben sorarım, sen ellerine bakarsın."
+     "Ben soruyorum, sen ellere bakıyorsun."
     ],
     [
      "",
-     "Parlayan yerleri incele, insanlarla konuş. Birinin yalan söylediğini düşünüyorsan konuşurken \"Üzerine git\"i seç. Ama masum birinin üzerine gidersen kırılır. Defter: {key:notebook}. Oscar'ın Gözü: {key:eye}."
+     "İnsanlarla konuş, parlayan yerlere bak. Defterdeki ({key:notebook}) bir eşyayı seçip \"Bunu kullan\" dersen onu bir şeye uygulayabilirsin. Takılırsan Maya'ya tıkla. Oscar'ın Gözü: {key:eye}."
     ]
    ],
    "place": "Finch-Moore Museum",
@@ -157,14 +212,33 @@
      "y": 1
     },
     {
-     "type": "clue",
-     "id": "taban",
-     "x": 168,
-     "y": 27,
-     "w": 16,
-     "h": 3,
-     "hidden": true,
-     "requires_flag": "guruldar"
+     "type": "look",
+     "name": "Şampanya kovası",
+     "x": 122,
+     "y": 24,
+     "w": 10,
+     "h": 10,
+     "hide_if_flag": [
+      "gun2"
+     ],
+     "action": {
+      "set_flag": "kova_alindi",
+      "gives": "buz_kovasi",
+      "lines": [
+       [
+        "Oscar",
+        "Buz gibi su, iki erimiş buz, bir de mantar. Galanın kalan son misafiri."
+       ],
+       [
+        "Maya",
+        "Ne yapacaksın onu?"
+       ],
+       [
+        "Oscar",
+        "Henüz bilmiyorum. Ama sihirbaz eli boş gezmez."
+       ]
+      ]
+     }
     },
     {
      "type": "clue",
@@ -177,7 +251,7 @@
     {
      "type": "npc",
      "dialogue": "vivian",
-     "x": 110,
+     "x": 96,
      "hide_if_flag": [
       "gun2"
      ],
@@ -185,13 +259,97 @@
      "idle_pause": 5.5
     },
     {
-     "type": "door",
-     "to": "guvenlik",
-     "x": 318,
-     "spawn_x": 55,
-     "w": 24,
-     "h": 52,
-     "y": 1
+     "type": "look",
+     "name": "Vitrin",
+     "x": 180,
+     "y": 21,
+     "w": 30,
+     "h": 30,
+     "keep": true,
+     "hide_if_flag": [
+      "kus_kuruldu"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Camda tek parmak izi yok. Kilit sağlam. Alarm hiç ötmemiş."
+      ],
+      [
+       "Oscar",
+       "Bunu ben yaptım."
+      ],
+      [
+       "Maya",
+       "Ne?"
+      ],
+      [
+       "Oscar",
+       "Yani... ben de yapardım. 1996'da. Kaybolan Kuş. Kuşun yerine yakut koymuşlar, o kadar."
+      ],
+      [
+       "Maya",
+       "Nasıl yapıldığını biliyorsun yani."
+      ],
+      [
+       "Oscar",
+       "Biliyorum. Hatırlamıyorum. İkisi farklı şeyler."
+      ]
+     ],
+     "set_flag": "vitrin_bakildi",
+     "lines_after": [
+      [
+       "Oscar",
+       "Numaranın parçaları bu binada bir yerde. Işık neden söndü, bir de vitrin neden boş, ikisini bulmam lazım."
+      ]
+     ],
+     "action": {
+      "requires": [
+       "flag:vitrin_bakildi",
+       "clue:kamera",
+       "flag:panel_bakildi",
+       "flag:guruldar"
+      ],
+      "trick": "kaybolan_kus",
+      "set_flag": "kus_kuruldu",
+      "gives": "taban",
+      "lines": [
+       [
+        "",
+        "Oscar vitrinin tabanının köşesine parmağıyla bastırıyor. Klik. Taban bir parmak aşağı iniyor."
+       ],
+       [
+        "Oscar",
+        "Kuş kutuya girer, taban döner, kuş aşağı düşer. Yedi yıl her akşam."
+       ],
+       [
+        "Maya",
+        "Aşağısı neresi?"
+       ],
+       [
+        "Oscar",
+        "Bodrum. Seyirci hep yukarı bakar."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "look",
+     "name": "Vitrin",
+     "x": 180,
+     "y": 21,
+     "w": 30,
+     "h": 30,
+     "keep": true,
+     "requires_flag": "kus_kuruldu",
+     "hide_if_flag": [
+      "vaka_kapandi"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Taban hâlâ aralık. Kuş çoktan uçtu. Hem de aşağı doğru."
+      ]
+     ]
     },
     {
      "type": "look",
@@ -215,6 +373,15 @@
      "hide_if_flag": [
       "gun2"
      ]
+    },
+    {
+     "type": "door",
+     "to": "guvenlik",
+     "x": 318,
+     "spawn_x": 55,
+     "w": 24,
+     "h": 52,
+     "y": 1
     }
    ],
    "floor_y": 184,
@@ -239,17 +406,41 @@
      "y": 0
     },
     {
-     "type": "clue",
-     "id": "kamera",
+     "type": "look",
+     "name": "Kamera bilgisayarı",
      "x": 180,
      "y": 34,
      "w": 70,
-     "h": 50
+     "h": 50,
+     "keep": true,
+     "hide_if_flag": [
+      "kamera_acik"
+     ],
+     "action": {
+      "code": {
+       "answer": "PAŞA",
+       "title": "Kamera sistemi",
+       "sub": "Dört harfli şifre. Ekranın kenarına biri 'aklımdaki tek isim' yazıp yapıştırmış.",
+       "wrong": "Yanlış şifre. Ekran sana acıyarak bakıyor."
+      },
+      "set_flag": "kamera_acik",
+      "gives": "kamera",
+      "lines": [
+       [
+        "",
+        "Ekran açılıyor. Salon kamerası, gala gecesi."
+       ],
+       [
+        "Oscar",
+        "Gus'ın aklındaki tek isim bir kedi. Bunu bilmek bana bir şey hissettirdi ama ne olduğunu söylemem."
+       ]
+      ]
+     }
     },
     {
      "type": "clue",
      "id": "kart",
-     "x": 180,
+     "x": 170,
      "y": 27,
      "w": 6,
      "h": 3
@@ -263,9 +454,87 @@
      "h": 6
     },
     {
+     "type": "clue",
+     "id": "kedi_foto",
+     "x": 265,
+     "y": 48,
+     "w": 10,
+     "h": 10,
+     "hidden": true
+    },
+    {
+     "type": "look",
+     "name": "Uyuyan bekçi",
+     "x": 210,
+     "y": 0,
+     "w": 24,
+     "h": 40,
+     "art": "gus_sit",
+     "keep": true,
+     "hide_if_flag": [
+      "gus_uyandi"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Gus. Gus? ...Horluyor. Yirmi iki yıllık bir horlama bu."
+      ],
+      [
+       "Maya",
+       "Sarstım. Elimi itip 'beş dakika' dedi."
+      ],
+      [
+       "Oscar",
+       "Galada soğuk bir şeyler vardı. Belki o yardımcı olur."
+      ]
+     ],
+     "lines_after": [
+      [
+       "",
+       "Gus horluyor. Ekranlar da onunla birlikte uyukluyor."
+      ]
+     ],
+     "use_wrong": [
+      [
+       "Oscar",
+       "Gus bunu umursamadı. Gus hiçbir şeyi umursamıyor şu an."
+      ]
+     ],
+     "use": {
+      "buz_kovasi": {
+       "set_flag": "gus_uyandi",
+       "consume": true,
+       "lines": [
+        [
+         "",
+         "Oscar kovayı Gus'ın ensesinden aşağı boşaltıyor. Şlap."
+        ],
+        [
+         "Gus",
+         "HAH! Hırsız! Yangın! ...Ne oluyor?"
+        ],
+        [
+         "Oscar",
+         "Günaydın, Gus. Yakut çalındı."
+        ],
+        [
+         "Gus",
+         "Yine mi?"
+        ],
+        [
+         "Maya",
+         "İlk defa, Gus."
+        ]
+       ]
+      }
+     },
+     "set_flag": "gus_gorundu"
+    },
+    {
      "type": "npc",
      "dialogue": "gus",
      "x": 255,
+     "requires_flag": "gus_uyandi",
      "idle": "gus_nervous",
      "idle_pause": 2.5
     },
@@ -274,10 +543,24 @@
      "to": "ofis",
      "x": 312,
      "spawn_x": 58,
-     "locked_text": "Kilitli. Anahtar Gus'ta. Önce onu biraz konuşturmam lazım.",
      "w": 30,
      "h": 68,
-     "y": 0
+     "y": 0,
+     "lock_flag": "anahtar_var",
+     "locked_lines": [
+      [
+       "Maya",
+       "Müdürün odası. Kilitli. Anahtar Harold'ın cebinde."
+      ],
+      [
+       "Oscar",
+       "Ceplerle aram iyidir."
+      ],
+      [
+       "Maya",
+       "Biliyorum. O yüzden ben de bir şey yapacağım. Bana söyle."
+      ]
+     ]
     }
    ],
    "floor_y": 179,
@@ -306,25 +589,10 @@
      "to": "depo",
      "x": 250,
      "spawn_x": 60,
-     "locked_text": "Bodrum kapısı kilitli. Gus'a göre anahtar Harold Bey'de.",
      "w": 38,
      "h": 67,
      "y": 1,
-     "lock_flag": "depo_acik",
-     "locked_lines": [
-      [
-       "Maya",
-       "Bodrum kilitli. Anahtar müdürde."
-      ],
-      [
-       "Oscar",
-       "Kilidi açabilirim. Galiba. Bir keresinde kelepçeden çıkmıştım."
-      ],
-      [
-       "Maya",
-       "Hayır, Penn."
-      ]
-     ]
+     "lock_flag": "anahtar_var"
     },
     {
      "type": "clue",
@@ -341,14 +609,19 @@
      "y": 30,
      "w": 14,
      "h": 18,
+     "set_flag": "panel_bakildi",
      "lines": [
       [
        "Oscar",
-       "Salonun bütün ışıkları bu panelden açılıp kapanıyor. Hem de müdürün odasında."
+       "Salonun bütün ışıkları bu panelden. Hem de müdürün odasında."
       ],
       [
        "Maya",
        "Yani ışığı söndüren bu odaya girmiş."
+      ],
+      [
+       "Oscar",
+       "Ya da bu odada zaten oturuyordu."
       ]
      ]
     }
@@ -375,54 +648,79 @@
      "y": -3
     },
     {
-     "type": "npc",
-     "dialogue": "toby_depo",
-     "art": "toby",
-     "x": 228,
-     "requires_flag": "sandik_bekliyor"
-    },
-    {
      "type": "look",
-     "name": "Pirinç kilitli sandık",
+     "name": "Kilitli sandık",
      "x": 186,
      "y": -1,
      "w": 16,
      "h": 17,
-     "requires_flag": "sandik_bekliyor",
-     "final_reveal": true,
-     "sfx": "trunk_open",
+     "keep": true,
+     "hide_if_flag": [
+      "sandik_acik"
+     ],
      "lines": [
       [
-       "Toby",
-       "Dur! O sandığa dokunamazsınız. Amcam öyle dedi."
+       "Oscar",
+       "Pirinç kilitli bir sandık. Oluğun tam altında."
       ],
       [
        "Maya",
-       "Toby. Sandığı açma iznimiz var. Amcan da şu an benim arabamın arka koltuğunda."
-      ],
-      [
-       "Toby",
-       "...Ama yine de dedi."
-      ],
+       "Anahtarı olmadan açmıyoruz."
+      ]
+     ],
+     "use_wrong": [
       [
        "Oscar",
-       "Söz, sandığa dokunmayacağım. Sadece anahtar dokunacak."
-      ],
-      [
-       "Toby",
-       "Bu... aslında doğru. Peki."
-      ],
-      [
-       "",
-       "Küçük pirinç anahtar kilide cuk diye oturuyor. Klik."
-      ],
+       "Kilit pirinç. Pirinç anahtar ister. Bende sadece iyi niyet var."
+      ]
+     ],
+     "use": {
+      "anahtar": {
+       "set_flag": "sandik_acik",
+       "gives": "cam_yakut",
+       "sfx": "trunk_open",
+       "lines": [
+        [
+         "",
+         "Küçük pirinç anahtar kilide oturuyor. Klik."
+        ],
+        [
+         "",
+         "Kadife bir kesenin içinde kırmızı, yumruk büyüklüğünde bir taş."
+        ],
+        [
+         "Maya",
+         "Bulduk. Şef bu gece ilk defa uyuyacak."
+        ],
+        [
+         "Oscar",
+         "Bir saniye. Bu taş fazla hafif. Gerçek bir yakut avuca oturur. Bu sadece duruyor."
+        ],
+        [
+         "Maya",
+         "Yakut tartmayı da mı biliyorsun?"
+        ],
+        [
+         "Oscar",
+         "Sahnede hep sahtesini kullanırdım. Farkı oradan biliyorum. Felix'e gösterelim."
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "type": "look",
+     "name": "Açık sandık",
+     "x": 186,
+     "y": -1,
+     "w": 16,
+     "h": 17,
+     "requires_flag": "sandik_acik",
+     "keep": true,
+     "lines": [
       [
        "Oscar",
-       "Hanımlar beyler... Kızıl Göz."
-      ],
-      [
-       "Toby",
-       "Amcam bunu bilse çok kızardı. Gerçi... biliyormuş zaten."
+       "Boş. Oluk tam üstüne iniyor. Sandığı bu iş için buraya koymuşlar."
       ]
      ]
     },
@@ -441,31 +739,10 @@
       [
        "Maya",
        "Ve tam sandığın üstüne iniyor."
-      ]
-     ]
-    },
-    {
-     "type": "look",
-     "name": "Kilitli sandık",
-     "x": 186,
-     "y": -1,
-     "w": 16,
-     "h": 17,
-     "hide_if_flag": [
-      "sandik_bekliyor"
-     ],
-     "lines": [
-      [
-       "Maya",
-       "Kilidi pirinç. İzin olmadan açmıyoruz, Penn."
       ],
       [
        "Oscar",
-       "Ama içinde ne olduğunu ikimiz de biliyoruz."
-      ],
-      [
-       "Maya",
-       "Bilmek yetmez. Kanıtlayacağız."
+       "Kusura bakma. Numaranın sonunu söyledim."
       ]
      ]
     },
@@ -1035,12 +1312,13 @@
     },
     {
      "type": "npc",
-     "dialogue": "harold",
+     "dialogue": "harold2",
      "x": 252,
      "requires_flag": "gun2",
      "hide_if_flag": [
-      "vaka_kapandi"
-     ]
+      "harold_disari"
+     ],
+     "art": "harold"
     },
     {
      "type": "clue",
@@ -1057,12 +1335,59 @@
      "y": 62,
      "w": 42,
      "h": 54,
+     "keep": true,
+     "hide_if_flag": [
+      "kasa_acik"
+     ],
+     "set_flag": "portre_bakildi",
      "lines": [
       [
        "Oscar",
-       "Dedesi. Kızıl Göz'ü Burma'dan getiren adam. Bakışı torununa benziyor. Ya da tam tersi."
+       "Dedesi. Kızıl Göz'ü Burma'dan getiren adam. Çerçeve biraz yamuk."
+      ],
+      [
+       "Oscar",
+       "Arkasından soğuk bir metal kokusu geliyor. Kasa kokusu. Bilirim, borçluyum."
       ]
-     ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Portrenin arkasında kasa var. Ama Harold bakarken dedesini duvardan indiremem.",
+       "if:!flag:harold_disari"
+      ]
+     ],
+     "action": {
+      "requires": [
+       "flag:portre_bakildi",
+       "flag:harold_disari"
+      ],
+      "code": {
+       "answer": "1890",
+       "title": "Duvar kasası",
+       "sub": "Dört rakam. Harold her şeyi dedesine ve müzesine bağlıyor.",
+       "wrong": "Kasa kımıldamadı. Dede de kımıldamadı."
+      },
+      "set_flag": "kasa_acik",
+      "gives": [
+       "makbuz",
+       "fatura"
+      ],
+      "lines": [
+       [
+        "",
+        "Tık. Kasa açılıyor."
+       ],
+       [
+        "Oscar",
+        "Para yok. Bir makbuz, bir de fatura."
+       ],
+       [
+        "Maya",
+        "Çabuk. Harold dönüyor."
+       ]
+      ]
+     }
     },
     {
      "type": "look",
@@ -1093,13 +1418,29 @@
      ]
     },
     {
-     "type": "clue",
-     "id": "fatura",
-     "x": 278,
-     "y": 22,
-     "w": 14,
-     "h": 8,
-     "hidden": true
+     "type": "npc",
+     "dialogue": "harold3",
+     "art": "harold",
+     "x": 252,
+     "requires_flag": "kasa_acik",
+     "hide_if_flag": [
+      "vaka_kapandi"
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Portre",
+     "x": 121,
+     "y": 62,
+     "w": 42,
+     "h": 54,
+     "requires_flag": "kasa_acik",
+     "lines": [
+      [
+       "Oscar",
+       "Dede yine yerinde. Biraz daha yamuk. Kimse fark etmez."
+      ]
+     ]
     }
    ]
   },
@@ -1221,6 +1562,14 @@
      "label": "Araba"
     },
     {
+     "type": "npc",
+     "dialogue": "leo",
+     "x": 150,
+     "hide_if_flag": [
+      "leo_yakalandi"
+     ]
+    },
+    {
      "type": "look",
      "name": "Karanlık oda",
      "x": 252,
@@ -1230,7 +1579,15 @@
      "lines": [
       [
        "Oscar",
-       "Kırmızı ışık, ipte kuruyan fotoğraflar. Leo'nun bütün hayatı mandallara asılı."
+       "Kırmızı ışık, ipte kuruyan fotoğraflar. Hepsi mücevher. Vesikalık yok."
+      ],
+      [
+       "Maya",
+       "Fotoğrafçı mı, kuyumcu mu bu adam?"
+      ],
+      [
+       "Oscar",
+       "İkisi de. Biri vitrinde, biri arka odada."
       ]
      ]
     }
@@ -1398,18 +1755,18 @@
  "clues": {
   "kamera": {
    "name": "Kamera kaydı",
-   "desc": "21:30'da salonun ışıkları dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
+   "desc": "Işıklar dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
    "inspect": {
     "front": [
      {
       "x": 0.28,
       "y": 0.16,
-      "text": "21:30:02. Işıklar sönüyor."
+      "text": "Işıklar sönüyor."
      },
      {
       "x": 0.72,
       "y": 0.16,
-      "text": "21:30:06. Işık geliyor. Vitrin kapalı, içi boş."
+      "text": "Dört saniye sonra ışık geliyor. Vitrin kapalı, içi boş."
      }
     ]
    },
@@ -1436,22 +1793,22 @@
     ]
    },
    "short": "Fincan",
-   "comment": "Kahveye bir şey katılmış olabilir. Emin değilim. Ben kahveye sadece şeker katarım."
+   "comment": "Kahveye bir şey katılmış. Ben kahveye sadece şeker katarım, o da borç gibi birikir."
   },
   "kart": {
    "name": "Kart kaydı",
-   "desc": "21:28'de müdürün kartıyla ofis kapısı açılmış. Işık paneli o odada.",
+   "desc": "Işıklar sönmeden hemen önce müdürün kartıyla ofis kapısı açılmış. Işık paneli o odada.",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.35,
-      "text": "21:28 - OFİS - H. FINCH-MOORE"
+      "text": "OFİS - H. FINCH-MOORE - giriş"
      },
      {
       "x": 0.5,
       "y": 0.6,
-      "text": "21:31 - OFİS - çıkış"
+      "text": "Üç dakika sonra: OFİS - çıkış"
      }
     ]
    },
@@ -1495,7 +1852,7 @@
      {
       "x": 0.65,
       "y": 0.82,
-      "text": "Tarih iki hafta önce. İmza 'H.' ile başlıyor, gerisi aceleyle karalanmış."
+      "text": "Tarih üç ay önce. İmza 'H.' ile başlıyor, gerisi aceleyle karalanmış."
      }
     ]
    },
@@ -1504,7 +1861,7 @@
   },
   "taban": {
    "name": "Sahte taban",
-   "desc": "Vitrinin tabanı dönen bir kapak. Altından bodruma bir oluk iniyor.",
+   "desc": "Vitrinin tabanı aşağı dönen bir kapak. Altından bodruma bir oluk iniyor.",
    "comment": "Kaybolan Kuş. Bu numarayı yedi yıl yaptım.",
    "inspect": {
     "front": [
@@ -1533,14 +1890,16 @@
   "anahtar": {
    "name": "Harold'ın anahtarlığı",
    "short": "Anahtarlık",
-   "desc": "El sıkışırken Harold'ın cebinden aldım. Bodrum kapısının anahtarı, bir de küçük pirinç bir anahtar.",
-   "comment": "Elini sıktım. Anahtarlarını da. Eski alışkanlık. Maya görmedi. Yani görmemiş gibi yaptı.",
+   "item": true,
+   "desc": "Harold'ın cebinden. Ofisin ve bodrumun anahtarı, bir de küçük pirinç bir anahtar.",
+   "comment": "Eski alışkanlık. Maya görmedi. Yani görmemiş gibi yaptı.",
+   "sets_flag": "anahtar_var",
    "inspect": {
     "front": [
      {
       "x": 0.4,
       "y": 0.45,
-      "text": "Bodrum kapısının anahtarı."
+      "text": "Ofis ve bodrum anahtarı."
      }
     ],
     "back": [
@@ -1550,13 +1909,12 @@
       "text": "Küçük pirinç bir anahtar. Sandık anahtarına benziyor."
      }
     ]
-   },
-   "sets_flag": "depo_acik"
+   }
   },
   "yakut": {
    "name": "Kızıl Göz",
    "short": "Kızıl Göz",
-   "desc": "41 karat Burma yakutu. Sandığın dibinde, kadife bir keseye sarılı.",
+   "desc": "Leo'nun kesesinden çıktı. 41 karat Burma yakutu. Ağır, avuca oturuyor.",
    "inspect": {
     "front": [
      {
@@ -1572,7 +1930,8 @@
       "text": "Kesenin içinde katlanmış bir not: 'Cuma, İskele 14.' Alıcı artık boşuna bekler."
      }
     ]
-   }
+   },
+   "comment": "İşte bu avuca oturuyor."
   },
   "sise": {
    "name": "Viski şişesi",
@@ -1618,7 +1977,7 @@
   },
   "fatura": {
    "name": "Vesper & Co. faturası",
-   "desc": "Harold'ın masasının çekmecesinde. 'Özel vitrin ve oluk sistemi', üç ay önce, Harold adına. Satıcı: Vesper & Co.",
+   "desc": "Harold'ın kasasında. 'Özel vitrin ve oluk sistemi', üç ay önce, Harold adına. Satıcı: Vesper & Co.",
    "inspect": {
     "front": [
      {
@@ -1637,6 +1996,61 @@
    },
    "short": "Vesper faturası",
    "comment": "Vesper & Co. Bu ismi bir yerden hatırlıyorum."
+  },
+  "kedi_foto": {
+   "name": "Kedi fotoğrafı",
+   "short": "Kedi",
+   "item": true,
+   "desc": "Gus'ın masasının yanına iğnelenmiş. Tombul bir tekir. Tasmasında büyük harflerle: PAŞA.",
+   "comment": "Yirmi iki yıllık bekçinin aklındaki tek isim. Ne romantik."
+  },
+  "buz_kovasi": {
+   "name": "Şampanya kovası",
+   "short": "Kova",
+   "item": true,
+   "desc": "Buz gibi su ve iki erimiş buz. Galadan kalma.",
+   "comment": "Uyuyan birine yararım dokunur gibi duruyor."
+  },
+  "cam_yakut": {
+   "name": "Bodrumdaki yakut",
+   "short": "Sahte yakut",
+   "desc": "Sandıktaki kadife kesenin içinden çıktı. Kırmızı, parlak ve fazla hafif.",
+   "comment": "Gerçek yakut avuca oturur. Bu sadece duruyor.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.45,
+      "text": "Kenarında çentik yok. Katalogdaki fotoğrafta çentik vardı."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.6,
+      "text": "Altında, ışığa tutunca zor seçilen bir harf: F."
+     }
+    ]
+   }
+  },
+  "vivian_foto": {
+   "name": "Vivian'ın fotoğrafları",
+   "short": "Fotoğraflar",
+   "desc": "Harold'ın masası. Ödenmemiş senetler, bir de kenara iliştirilmiş not: 'Kasa = dedemin müzeyi açtığı yıl.'",
+   "comment": "Vivian'ın kötü huyu bize iyi geldi."
+  },
+  "mihenk": {
+   "name": "Mihenk büyüteci",
+   "short": "Büyüteç",
+   "item": true,
+   "desc": "Felix'in büyüteci. Gerçek yakutun içinde ipek gibi ince iğneler olur, camda baloncuk.",
+   "comment": "Bununla bakınca herkes uzman gibi görünüyor. Ben dahil."
+  },
+  "makbuz": {
+   "name": "Satış makbuzu",
+   "short": "Makbuz",
+   "desc": "Harold'ın kasasından. 'Kırmızı taş, peşin. L.' Köşede bir damga: Brandt Fotoğraf.",
+   "comment": "Fotoğrafçı makbuzunda 'kırmızı taş' yazmaz. Yazmamalı en azından."
   }
  },
  "deductions": [
@@ -1647,7 +2061,25 @@
     "kart"
    ],
    "text": "Bekçiyi uyutan da ışığı söndüren de Harold.",
-   "where": "Güvenlik odasındaki fincana ve kapı kayıtlarına bak."
+   "where": "Gus'ın fincanına ve kapı kayıtlarına bak."
+  },
+  {
+   "id": "d_satildi",
+   "pair": [
+    "makbuz",
+    "yakut"
+   ],
+   "text": "Harold gerçek yakutu üç ay önce Leo'ya satmıştı.",
+   "where": "Gerçek yakut bir yerde. Harold'ın kasasına bak."
+  },
+  {
+   "id": "d_sigorta",
+   "pair": [
+    "sigorta",
+    "cam_yakut"
+   ],
+   "text": "Galada çalınan sahteydi. Sigorta ise gerçeğin parasını ödeyecekti.",
+   "where": "Bodrumdaki taş ve Harold'ın sigortası."
   },
   {
    "id": "d_numara",
@@ -1656,16 +2088,7 @@
     "taban"
    ],
    "text": "Yakut vitrinden çıkmadı. Aşağı düştü.",
-   "where": "Felix'in vitrin hakkında söylediğini dinle, sonra vitrine Oscar'ın Gözü ile bak."
-  },
-  {
-   "id": "d_motif",
-   "pair": [
-    "sigorta",
-    "taban"
-   ],
-   "text": "Harold taşı kendi bodrumunda saklayıp sigortadan parayı alacaktı.",
-   "where": "Harold'ın evinde bir şey olmalı."
+   "where": "Kamera kaydı ve vitrinin tabanı."
   }
  ],
  "dialogues": {
@@ -1682,11 +2105,11 @@
     ],
     [
      "Şef Calloway",
-     "Dört saniyede kaybolan taş numaradır. Numaradan da sen anlarsın. Cole işini bilir, sen ona yardım et."
+     "Cole işini bilir. Sen de ona yardım et ve hiçbir şeyi cebine koyma."
     ],
     [
      "Maya",
-     "Hiçbir şeye elini sürme. Bir şey görürsen önce bana söyle."
+     "Koyacak. Ben çıkarırım."
     ]
    ],
    "intro_flag": "briefed",
@@ -1697,7 +2120,11 @@
      "lines": [
       [
        "Şef Calloway",
-       "Polisi aramış, sonra migreni tutmuş, evine gitmiş."
+       "Müzede. Gitmiyormuş. Yakutu çalınan adam vitrinin başında nöbet tutar, normal."
+      ],
+      [
+       "Oscar",
+       "Ben olsam evde yorganın altında ağlardım."
       ]
      ]
     },
@@ -1706,7 +2133,11 @@
      "lines": [
       [
        "Şef Calloway",
-       "Çünkü seyirciye bakıp kimin yalan söylediğini anlarmışsın. Kendin söylemiştin. Göster bakalım."
+       "Dört saniyede kaybolan taş numaradır, Penn. Numaradan sen anlarsın."
+      ],
+      [
+       "Şef Calloway",
+       "Ayrıca maaşın çok düşük. Kaybedersek az kaybederiz."
       ]
      ]
     }
@@ -1773,20 +2204,20 @@
      "lines": [
       [
        "Toby",
-       "Müzeyi benden çok sever. Aslında her şeyi benden çok sever."
+       "Müzeyi benden çok sever. Aslında her şeyi benden çok sever. Viskisini de."
       ]
      ]
     },
     {
-     "q": "Niye boyuna kapıya bakıyorsun?",
+     "q": "Niye boyuna o kapıya bakıyorsun?",
      "lines": [
-      [
-       "Oscar",
-       "Gözün hep o kapıya kayıyor. Müdürün odasına."
-      ],
       [
        "Toby",
        "Bakmıyorum. Burası sıcak, o kadar."
+      ],
+      [
+       "Oscar",
+       "Sıcak olan oda kapının arkası galiba."
       ]
      ]
     }
@@ -1798,15 +2229,15 @@
     "press_lines": [
      [
       "Oscar",
-      "Salondaydın da şu viski şişesinin amcanın odasında, bodrum kapısının dibinde ne işi var? Ceketinde örümcek ağı da var."
+      "Salondaydın da amcanın odasındaki viski şişesi nasıl yarıya indi? Ceketinde de örümcek ağı var."
      ],
      [
       "Toby",
-      "Tamam! Amcamın viskisini içiyordum. Bodrum kapısının önünde. Kapı kilitliydi, girmedim. Yemin ederim."
+      "Tamam! Amcamın viskisini içiyordum, bodrum kapısının önünde. Kilitliydi, girmedim. Anahtarı hep cebinde taşır zaten."
      ],
      [
       "Maya",
-      "Bir sarhoş, bir kilitli kapı. Not aldım."
+      "Bir sarhoş, bir kilitli kapı, bir cep. Not aldım."
      ]
     ],
     "nofact_lines": [
@@ -1836,6 +2267,14 @@
        "O benim değil... Tamam, benim. Amcam dolabı kilitlemeyi unutmuş."
       ]
      ]
+    },
+    "cam_yakut": {
+     "lines": [
+      [
+       "Toby",
+       "Vay. Yakut! Bulmuşsunuz! ...Neden kimse sevinmiyor?"
+      ]
+     ]
     }
    }
   },
@@ -1852,27 +2291,35 @@
     ],
     [
      "Gus",
-     "Bu gece hariç."
+     "Bu gece hariç. Ve ensem ıslak. Neden ensem ıslak?"
     ]
    ],
    "claim": "Bütün gece ekranların başındaydım. Gözümü bile kırpmadım.",
    "can_press": true,
    "topics": [
     {
-     "q": "Işıklar niye söndü?",
-     "lines": [
-      [
-       "Gus",
-       "Bilmiyorum. Işık paneli müdürün odasında, ben elimi süremem."
-      ]
-     ]
-    },
-    {
      "q": "Bu kahveyi kim getirdi?",
      "lines": [
       [
        "Gus",
-       "Müdür Bey. Dokuz gibi. Her gala gecesi getirir, iyi adamdır."
+       "Harold Bey. Kendi fincanında, BOSS yazan. Her gala gecesi getirir, iyi adamdır."
+      ],
+      [
+       "Oscar",
+       "Çok iyi adam. Kahvesi de çok etkili."
+      ]
+     ]
+    },
+    {
+     "q": "Kedin mi o fotoğraftaki?",
+     "lines": [
+      [
+       "Gus",
+       "Paşa. On dört yaşında. Benden çok uyur."
+      ],
+      [
+       "Maya",
+       "Zor."
       ]
      ]
     }
@@ -1884,25 +2331,25 @@
     "press_lines": [
      [
       "Oscar",
-      "Yanağınızda masanın izi var, Gus. Kahvenin dibinde de beyaz bir tortu."
+      "Gus, seni beş dakika önce bir kova buz suyuyla uyandırdım."
+     ],
+     [
+      "Oscar",
+      "Bir de kahvenin dibinde beyaz bir tortu var."
      ],
      [
       "Gus",
       "...Uyuyakaldım. Kahveden sonra başım döndü. Kimseye söylemeyin, işimden olurum."
      ],
      [
-      "Oscar",
-      "İşten olmak kötü. Bilirim. Söylemem."
-     ],
-     [
       "Maya",
-      "Ben söylerim. Ama rapora 'ilaçlandı' diye yazarım."
+      "Rapora 'ilaçlandı' yazarım, Gus. 'Uyudu' yazmam."
      ]
     ],
     "nofact_lines": [
      [
       "Oscar",
-      "Gözlerinizde bir şey var. Ama ne, bilmiyorum."
+      "Gözlerinde bir şey var. Ama ne, bilmiyorum."
      ],
      [
       "Gus",
@@ -1916,14 +2363,14 @@
      "Ben yirmi iki yıldır buradayım, sihirbaz bey. Siz dün geldiniz."
     ]
    ],
-   "angry_claim": "Ekranlara bakıyorum. İsterseniz siz de bakın, ama sessizce.",
+   "angry_claim": "Ekranlara bakıyorum. Siz de bakın, ama sessizce.",
    "angry_lock": 0,
    "show": {
     "fincan": {
      "lines": [
       [
        "Gus",
-       "Müdür getirdi. 'Uzun bir gece olacak' dedi."
+       "Harold Bey getirdi. 'Uzun bir gece olacak' dedi."
       ],
       [
        "Oscar",
@@ -1946,71 +2393,96 @@
     ],
     [
      "Vivian",
-     "Ben mücevher eksperiyim. Harold galadan önce taşa yakından bakmama izin vermedi."
+     "Ben mücevher eksperiyim. Harold taşa yakından bakmama izin vermedi. Ne tuhaf, değil mi?"
     ]
    ],
-   "claim": "21:15'te çıktım. Çok sıkıcı bir partiydi.",
-   "can_press": true,
+   "claim": "Işıklar söndüğünde vitrinden çok uzaktaydım.",
+   "can_press": false,
    "topics": [
     {
-     "q": "Harold neden izin vermedi?",
+     "q": "Yakından baksaydınız ne görürdünüz?",
      "lines": [
       [
        "Vivian",
-       "Bana sorarsanız bir şey saklıyordu."
+       "Bilmiyorum. Harold da bilmemi istemedi. Benim işim bu, Penn: insanların göstermek istemediğini görmek."
+      ],
+      [
+       "Oscar",
+       "Benim işim de buydu. Sonra kira çıktı."
       ]
      ]
     },
     {
-     "q": "Yakut gerçek miydi?",
+     "q": "Neden hâlâ buradasınız?",
      "lines": [
       [
        "Vivian",
-       "Uzaktan gerçekti. Yakından baksaydım söylerdim."
+       "Memurlar bırakmadı. Ayrıca bedava şampanya bitmedi."
       ]
      ]
     }
    ],
-   "lie": {
-    "on": "claim",
-    "tik": "vivian_tik",
-    "needs": "kupe",
-    "press_lines": [
-     [
-      "Oscar",
-      "Boyuna kulağınızı elliyorsunuz. Küpenizin teki yok. Ben de vitrinin dibinde buldum."
-     ],
-     [
-      "Vivian",
-      "Peki. Vitrinin önündeydim. Işıklar gitti, geldiğinde taş yoktu. Elimi bile sürmedim. Ve evet, korktum."
-     ]
-    ],
-    "nofact_lines": [
-     [
-      "Oscar",
-      "Boyuna kulağınızı elliyorsunuz. Neden, bilmiyorum."
-     ],
-     [
-      "Vivian",
-      "Kaşınıyor, Penn. Sihir değil."
-     ]
-    ]
-   },
-   "angry_lines": [
-    [
-     "Vivian",
-     "Bir sihirbaz beni sorguya çekiyor. Galanın en eğlenceli yeri burasıymış."
-    ]
-   ],
-   "angry_claim": "Avukatımı mı arayayım, yoksa kendiniz mi gidersiniz?",
-   "angry_lock": 1,
    "show": {
     "kupe": {
      "lines": [
       [
        "Vivian",
-       "Düşürdüğümü fark etmemiştim."
+       "...Benim. Vitrinin önündeydim. Fotoğraf çekiyordum."
+      ],
+      [
+       "Oscar",
+       "Yakutun mu?"
+      ],
+      [
+       "Vivian",
+       "Harold'ın masasının. Ödenmemiş senetler, Penn. Adam batık. Bu fotoğraflar bir servet eder."
+      ],
+      [
+       "Vivian",
+       "Siz beni görmediniz, ben de sizi görmedim. Karşılığında... diyelim ki üç yüz dolar."
       ]
+     ],
+     "choices": [
+      {
+       "text": "Parayı al.",
+       "debt": -300,
+       "maya": -1,
+       "set_flag": "rusvet_alindi",
+       "lines": [
+        [
+         "Vivian",
+         "Akıllı adam."
+        ],
+        [
+         "Maya",
+         "..."
+        ],
+        [
+         "Maya",
+         "Bunu rapora yazmayacağım, Penn. Ama unutmayacağım da."
+        ]
+       ]
+      },
+      {
+       "text": "Fotoğrafları ver, Vivian.",
+       "maya": 1,
+       "set_flag": "rusvet_red",
+       "gives": "vivian_foto",
+       "lines": [
+        [
+         "Vivian",
+         "Sihirbazdan dürüst adam çıktı. Bu da numara mı?"
+        ],
+        [
+         "Oscar",
+         "Değil. Ben de şaşırdım."
+        ],
+        [
+         "",
+         "Maya bir an gülümsüyor. Sonra hemen vazgeçiyor."
+        ]
+       ]
+      }
      ]
     }
    }
@@ -2021,26 +2493,39 @@
     [
      "Felix",
      "Felix Moreau. O taşı otuz yıl önce ben temizledim. Kırk bir karat."
+    ],
+    [
+     "Oscar",
+     "Otuz yıl. Benim en uzun ilişkim bir iskambil destesiyle."
     ]
    ],
-   "claim": "Işıklar söndüğünde vitrinden on adım uzaktaydım.",
-   "can_press": true,
+   "claim": "O taşı ben korurum evladım. Çalmam.",
+   "can_press": false,
    "topics": [
     {
-     "q": "Vitrinde bir tuhaflık gördünüz mü?",
+     "q": "Vitrinde bir tuhaflık var mıydı?",
+     "set_flag": "guruldar",
      "lines": [
       [
        "Felix",
-       "Gözüme bir şey çarpmadı. Yaşlandım, gözlerim eskisi gibi değil."
+       "Galadan önce cama tıklattım, alışkanlık. Çınlamadı, guruldadı. Altı boş bir kutu gibi."
+      ],
+      [
+       "Oscar",
+       "Altı boş bir kutu. Ben öyle bir kutuyla yedi yıl ekmek yedim."
       ]
      ]
     },
     {
-     "q": "Atölyeniz nerede?",
+     "q": "Taşı en son ne zaman yakından gördünüz?",
      "lines": [
       [
        "Felix",
-       "Liman Caddesi'nde. Yarın uğrayın, bu gece ellerim titriyor."
+       "Üç ay önce. Harold bir iş için çağırdı."
+      ],
+      [
+       "Felix",
+       "Ne iş olduğunu soracaksanız... burada değil. Harold'ın yeğeni kulak kabartıyor."
       ]
      ]
     }
@@ -2052,7 +2537,30 @@
     ]
    ],
    "angry_claim": "Söyleyeceğimi söyledim.",
-   "angry_lock": 0
+   "angry_lock": 0,
+   "show": {
+    "cam_yakut": {
+     "set_flag": "sahte_yakut",
+     "lines": [
+      [
+       "Felix",
+       "..."
+      ],
+      [
+       "Felix",
+       "Bu cam, Penn. Güzel cam ama. Ben yaptım."
+      ],
+      [
+       "Maya",
+       "Siz mi?"
+      ],
+      [
+       "Felix",
+       "Burada değil. Yarın atölyeme gelin. Bu gece ellerim titriyor."
+      ]
+     ]
+    }
+   }
   },
   "felix2": {
    "name": "Felix Moreau",
@@ -2060,42 +2568,66 @@
    "intro": [
     [
      "Felix",
-     "Bütün gece düşündüm. Galadan önce vitrine tıklatmıştım, alışkanlık. Çınlamadı, guruldadı. Altı boş bir kutu gibi."
-    ],
-    [
-     "Oscar",
-     "Altı boş bir kutu. Ben öyle bir kutuyla yedi yıl ekmek yedim."
+     "Gelin. Kapıyı kapatın, cam soğuyor."
     ],
     [
      "Felix",
-     "Nasıl yani?"
+     "Üç ay önce Harold geldi. Kızıl Göz'ün kopyası lazım dedi. Gerçeği kasada dururmuş, sergide kopya."
     ],
     [
      "Oscar",
-     "Kuş kutuya girer, taban döner, kuş aşağı düşer. Seyirci de uçup gitti sanır."
+     "Ve siz yaptınız."
     ],
     [
-     "Maya",
-     "Yani yakut müzeden hiç çıkmadı."
-    ],
-    [
-     "Oscar",
-     "Olabilir. Emin değilim. Ama o vitrine bir daha bakmak istiyorum."
+     "Felix",
+     "Müze sahibi isteyince yapılır. Yanlış mı yaptım?"
     ]
    ],
-   "intro_flag": "guruldar",
-   "claim": "O taşı ben korurum evladım. Çalmam.",
+   "claim": "Kopyayı ben yaptım. Gerçeğini üç aydır görmedim.",
+   "can_press": false,
    "topics": [
     {
-     "q": "Harold'la aranız nasıl?",
+     "q": "Harold'ın etrafında başka kim vardı?",
      "lines": [
       [
        "Felix",
-       "Bir yıl önce taşı satmak istedi. Karşı çıktım. Bir daha da açmadı."
+       "Bir fotoğrafçı. Leo diye biri. Mücevher müzesinin müdürü neden bu kadar sık fotoğrafçıya gider, hep merak ettim."
       ]
      ]
     }
-   ]
+   ],
+   "show": {
+    "sigorta": {
+     "set_flag": "felix_anlatti",
+     "gives_clue": "mihenk",
+     "lines": [
+      [
+       "Felix",
+       "İki katına mı? Kopyayı istediği hafta mı?"
+      ],
+      [
+       "Felix",
+       "O zaman 'güvenlik' değilmiş."
+      ],
+      [
+       "Felix",
+       "Şunu alın. Gerçek yakutu bulursanız bununla bakın. Gerçeğin içinde ipek gibi iğneler olur. Camda baloncuk."
+      ],
+      [
+       "Oscar",
+       "Size bir gün gerçek bir taş getireceğim, Felix. Söz."
+      ]
+     ]
+    },
+    "cam_yakut": {
+     "lines": [
+      [
+       "Felix",
+       "Kendi işimi ezbere bilirim, Penn. Altına bakın, bir F var."
+      ]
+     ]
+    }
+   }
   },
   "harold": {
    "name": "Harold Finch-Moore",
@@ -2107,41 +2639,44 @@
     [
      "Oscar",
      "Ben de aynısını sordum, Harold Bey."
+    ],
+    [
+     "Harold",
+     "Bulun da kim bulursa bulsun. Başım çatlıyor."
     ]
    ],
    "claim": "Işıklar söndüğünde salondaydım, misafirlerimin yanında.",
    "can_press": true,
    "topics": [
     {
-     "q": "Neden müzede kalmadınız?",
+     "q": "Neden eve gitmediniz?",
      "lines": [
       [
        "Harold",
-       "Migren. Kırk bir karatlık bir migren."
+       "Müzemi bu hâlde bırakıp gidemem. Ayrıca sigorta şirketi sabah gelecek."
+      ],
+      [
+       "Maya",
+       "Sigorta şirketi. Erkenciymiş."
       ]
      ]
     },
     {
-     "q": "El sıkışalım",
+     "q": "Yakutu en son kim yakından gördü?",
      "lines": [
       [
+       "Harold",
+       "Kimse. Vivian Hanım bakmak istedi, izin vermedim. Taş yorgundu."
+      ],
+      [
        "Oscar",
-       "Size yardım edeceğiz, söz. Elinizi sıkayım."
+       "Taş yorgundu."
       ],
       [
        "Harold",
-       "...Tabii."
-      ],
-      [
-       "",
-       "Anahtarlık cebinden avucuma geçti. Eski alışkanlık."
-      ],
-      [
-       "Maya",
-       "Bunu görmedim. Bir daha yaparsan görürüm."
+       "Kırk bir karat, Penn. Siz de yorulurdunuz."
       ]
-     ],
-     "gives_clue": "anahtar"
+     ]
     }
    ],
    "lie": {
@@ -2151,7 +2686,7 @@
     "press_lines": [
      [
       "Oscar",
-      "Salonda değildiniz. Kartınız 21:28'de odanızın kapısını açmış. Işık paneli de orada."
+      "Salonda değildiniz. Kartınız ışıklar sönmeden hemen önce odanızın kapısını açmış. Işık paneli de orada."
      ],
      [
       "Harold",
@@ -2172,6 +2707,103 @@
    "angry_lines": [
     [
      "Harold",
+     "Müzemdesiniz, Penn. Kapı arkanızda."
+    ]
+   ],
+   "angry_claim": "Avukatım olmadan konuşmam.",
+   "show": {
+    "cam_yakut": {
+     "lines": [
+      [
+       "Harold",
+       "Yakutum! Neredeydi?"
+      ],
+      [
+       "Maya",
+       "Kendi bodrumunuzda. Kendi sandığınızda."
+      ],
+      [
+       "Harold",
+       "...Avukatımı arayacağım."
+      ]
+     ]
+    }
+   }
+  },
+  "harold2": {
+   "name": "Harold Finch-Moore",
+   "art": "harold",
+   "intro": [
+    [
+     "Harold",
+     "Yine siz. Migrenim var, Penn. Kısa tutun."
+    ],
+    [
+     "Oscar",
+     "Bizim de. Yakutunuz camdan çıktı."
+    ],
+    [
+     "Harold",
+     "...Ne?"
+    ]
+   ],
+   "claim": "Galadaki taş gerçekti. Sigorta şirketi de öyle diyor.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Felix'e neden kopya yaptırdınız?",
+     "lines": [
+      [
+       "Harold",
+       "Güvenlik. Her müze yapar. Gerçeğini kasada tutarsın, sahtesini sergilersin."
+      ],
+      [
+       "Oscar",
+       "Sizin kasada ne var peki?"
+      ],
+      [
+       "Harold",
+       "Size ne?"
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "harold_tik",
+    "needs": "cam_yakut",
+    "press_lines": [
+     [
+      "Oscar",
+      "Taş gerçekti diyorsunuz ama bodrumunuzdaki sandıktan cam çıktı. Felix'in camı."
+     ],
+     [
+      "Harold",
+      "Biri değiştirmiş demek! Felix! Ya da o eksper kadın!"
+     ],
+     [
+      "Maya",
+      "Sigortayı kopya yapıldığı hafta iki katına çıkarmışsınız ama."
+     ],
+     [
+      "Harold",
+      "Avukatım bilir."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Gözünüz duvardaki dedenize kayıyor."
+     ],
+     [
+      "Harold",
+      "Dedemi severim, Penn."
+     ]
+    ]
+   },
+   "angry_lines": [
+    [
+     "Harold",
      "Evimdesiniz, Penn. Kapı arkanızda."
     ]
    ],
@@ -2185,45 +2817,136 @@
       ],
       [
        "Maya",
-       "Sigortayı iki katına çıkarmak suç değil. Üç ay önce çıkarmak ilginç ama."
+       "İki katına çıkarmak suç değil. Kopyanın yapıldığı hafta çıkarmak ilginç ama."
       ]
      ]
     }
    }
   },
-  "toby_depo": {
-   "name": "Toby",
+  "harold3": {
+   "name": "Harold Finch-Moore",
+   "art": "harold",
    "intro": [
     [
-     "Toby",
-     "Amcam giderken 'kimse o sandığa dokunmasın' dedi."
+     "Harold",
+     "Arabamın yanında kimse yoktu, Memur Cole. ...Neden portrem yamuk?"
     ],
     [
      "Oscar",
-     "Tutuklanmadan önce mi dedi, sonra mı?"
-    ],
-    [
-     "Toby",
-     "Kelepçeyi takarlarken. Bence son arzusu sayılır."
-    ],
-    [
-     "Maya",
-     "Amcan ölmedi, Toby. Arabamın arka koltuğunda oturuyor."
-    ],
-    [
-     "Toby",
-     "Olsun. Ben buradan ayrılmıyorum."
+     "Sanat eleştirmeni değilim ama bence sola kaymış."
     ]
    ],
-   "claim": "Sandığı bekliyorum. Amcam öyle dedi.",
-   "topics": []
+   "claim": "Avukatımı aradım. Yolda.",
+   "can_press": false,
+   "topics": [],
+   "show": {
+    "makbuz": {
+     "lines": [
+      [
+       "Harold",
+       "Fotoğraf makbuzu. Aile fotoğrafları."
+      ],
+      [
+       "Maya",
+       "Kırmızı taşın aile fotoğrafı mı?"
+      ],
+      [
+       "Harold",
+       "Avukatım yolda dedim."
+      ]
+     ]
+    }
+   }
+  },
+  "leo": {
+   "name": "Leo Brandt",
+   "art": "leo",
+   "intro": [
+    [
+     "Leo",
+     "Brandt Fotoğraf. Vesikalık mı, düğün mü?"
+    ],
+    [
+     "Oscar",
+     "Yakut."
+    ],
+    [
+     "Leo",
+     "...Yakut fotoğrafı mı? Çekeriz. Işığı iyi ayarlarsak kırmızı çok güzel çıkar."
+    ]
+   ],
+   "claim": "Ben fotoğrafçıyım. Taşla taşçı ilgilenir.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Arka oda ne?",
+     "lines": [
+      [
+       "Leo",
+       "Karanlık oda. Işık girerse fotoğraflar yanar. Sizin kariyeriniz gibi."
+      ],
+      [
+       "Oscar",
+       "Ah. Acıttı."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "makbuz": {
+     "lines": [
+      [
+       "Leo",
+       "'L.' herkes olabilir. Lucy, Larry, Lassie..."
+      ],
+      [
+       "Oscar",
+       "Damga senin dükkanının, Leo."
+      ],
+      [
+       "",
+       "Leo bir an bakıyor. Sonra tezgâhın altına uzanıyor."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "(Leo arka kapıya fırlıyor!)",
+       "danger": "leo_kacis",
+       "set_flag": "leo_yakalandi",
+       "gives": "yakut",
+       "lines": [
+        [
+         "Maya",
+         "Kımıldama, Leo. Ellerin görünsün."
+        ],
+        [
+         "Leo",
+         "Gözlerim! Ne yaktın sen?"
+        ],
+        [
+         "Oscar",
+         "Flaş kağıdı. Sahne açılışlarında kullanırdım. Seyirci 'ah' derdi, sen 'ay' dedin."
+        ],
+        [
+         "Leo",
+         "Harold sattı, ben aldım! Üç ay önce! Peşin ödedim!"
+        ],
+        [
+         "Maya",
+         "Bunu FCD'de anlatırsın. Riley yolda."
+        ]
+       ]
+      }
+     ]
+    }
+   }
   }
  },
  "final": {
   "required": [
    "d_uyutma",
-   "d_numara",
-   "d_motif"
+   "d_satildi",
+   "d_sigorta"
   ],
   "culprit": "harold",
   "reward": 900,
@@ -2252,19 +2975,23 @@
   "lines": [
    [
     "Maya",
-    "Harold Bey, Gus'a kahveyi siz götürdünüz. Kendi fincanınızla."
+    "Harold Bey, galadan önce Gus'a kendi fincanınızla ilaçlı kahve verdiniz."
    ],
    [
     "Oscar",
-    "Sonra 21:28'de odanıza girip ışığı söndürdünüz. Dört saniye. Taban döndü, yakut bodruma düştü."
+    "Sonra odanıza girip ışığı söndürdünüz. Dört saniye. Taban döndü, taş bodruma düştü."
    ],
    [
     "Maya",
-    "Üç ay önce de sigortayı iki katına çıkardınız. Çünkü Felix taşı satmanıza izin vermedi."
+    "Ama o taş camdı. Gerçeğini üç ay önce Leo'ya satmıştınız."
+   ],
+   [
+    "Oscar",
+    "Vivian taşa yakından bakmak istiyordu. Er geç biri bakacaktı. Siz de sahteyi 'kaybettirip' sigortadan gerçeğin parasını alacaktınız."
    ],
    [
     "Harold",
-    "Müze batıyordu. Dedemin müzesi. Sigorta parasıyla iki yıl daha kapıyı açık tutacaktım."
+    "Müze batıyordu. Dedemin müzesi. Bir taş, iki yıl açık kapı demekti."
    ],
    [
     "Oscar",
@@ -2272,11 +2999,7 @@
    ],
    [
     "Maya",
-    "Harold Finch-Moore, tutuklusunuz. Susma hakkınız var. Söyleyeceğiniz her şey aleyhinize kullanılabilir."
-   ],
-   [
-    "Maya",
-    "Sandık için artık izin var. Hadi Penn, aç bakalım."
+    "Harold Finch-Moore, tutuklusunuz. Susma hakkınız var. Söylediğiniz her şey aleyhinize kullanılabilir."
    ]
   ],
   "wrong": {
@@ -2339,11 +3062,16 @@
    ],
    [
     "Oscar",
-    "Bu iltifat mıydı şimdi?"
+    "İltifat mıydı bu?"
    ],
    [
     "Maya",
     "Hayır."
+   ],
+   [
+    "Maya",
+    "Ama Vivian'ın parasını almadığın için... biraz.",
+    "if:flag:rusvet_red"
    ]
   ],
   "summon": {
@@ -2534,128 +3262,14 @@
     ]
    ]
   },
-  "solution": {
-   "sentences": [
-    [
-     "___ bekçiye ___ verdi.",
-     [
-      "Harold",
-      "ilaçlı kahve"
-     ]
-    ],
-    [
-     "Işığı ___ söndürdü.",
-     [
-      "kendi ofisinden"
-     ]
-    ],
-    [
-     "Yakut ___ ___ düştü.",
-     [
-      "sahte tabandan",
-      "bodruma"
-     ]
-    ],
-    [
-     "Sigortayı ___ çıkarmıştı.",
-     [
-      "iki katına"
-     ]
-    ]
-   ],
-   "words": [
-    [
-     "Harold",
-     ""
-    ],
-    [
-     "Toby",
-     "flag:seen_toby"
-    ],
-    [
-     "Vivian",
-     "flag:seen_vivian"
-    ],
-    [
-     "Gus",
-     "flag:seen_gus"
-    ],
-    [
-     "ilaçlı kahve",
-     "clue:fincan"
-    ],
-    [
-     "viski",
-     "clue:sise"
-    ],
-    [
-     "kendi ofisinden",
-     "clue:kart"
-    ],
-    [
-     "sigorta kutusundan",
-     ""
-    ],
-    [
-     "sahte tabandan",
-     "clue:taban"
-    ],
-    [
-     "kırık camdan",
-     ""
-    ],
-    [
-     "bodruma",
-     "clue:taban"
-    ],
-    [
-     "Vivian'ın çantasına",
-     "clue:kupe"
-    ],
-    [
-     "iki katına",
-     "clue:sigorta"
-    ],
-    [
-     "yarıya",
-     ""
-    ]
-   ],
-   "wrong_quips": [
-    [
-     "Maya",
-     "Hikaye güzel ama olmamış, Penn."
-    ],
-    [
-     "Maya",
-     "Sahneye bununla çıksan yuhalanırsın."
-    ],
-    [
-     "Oscar",
-     "Bir kart yanlış yerde. Belki iki."
-    ]
-   ],
-   "solved_lines": [
-    [
-     "Oscar",
-     "Galiba... galiba buldum, Cole."
-    ],
-    [
-     "Maya",
-     "Galiba mı?"
-    ],
-    [
-     "Oscar",
-     "Eminim. Yani yüzde seksen."
-    ]
-   ]
-  },
-  "chest_room": "depo",
-  "chest_spawn_x": 60,
   "stay_label": "Müzede dolaş",
   "stay_room": [
    "salon",
    140
+  ],
+  "carry_flags": [
+   "rusvet_alindi",
+   "rusvet_red"
   ]
  },
  "speakers": {
@@ -2671,7 +3285,8 @@
   "Memur Riley": "polis1",
   "Memur Alvarez": "polis2",
   "Riley": "polis1",
-  "Alvarez": "polis2"
+  "Alvarez": "polis2",
+  "Leo": "leo"
  },
  "scenes": {
   "ofis": [
@@ -2789,46 +3404,6 @@
  ],
  "interjections": [
   {
-   "id": "vivian_kupe",
-   "room": "salon",
-   "npc": "vivian",
-   "clue": "kupe",
-   "lines": [
-    [
-     "Vivian",
-     "Hâlâ o küpeyle mi uğraşıyorsunuz? Galada yüz kişi vardı."
-    ]
-   ],
-   "choices": [
-    {
-     "text": "Küpe senin, Vivian.",
-     "lines": [
-      [
-       "Vivian",
-       "Benim olabilir. Vitrinin yanında durmak suç değil."
-      ],
-      [
-       "Maya",
-       "Değil. Ama yalan söylediğini gösteriyor."
-      ]
-     ]
-    },
-    {
-     "text": "Kimseyi suçlamıyoruz.",
-     "lines": [
-      [
-       "Vivian",
-       "Daha."
-      ],
-      [
-       "Oscar",
-       "Daha."
-      ]
-     ]
-    }
-   ]
-  },
-  {
    "id": "gus_fincan",
    "room": "guvenlik",
    "npc": "gus",
@@ -2867,7 +3442,7 @@
   {
    "id": "harold_sigorta",
    "room": "ev_calisma",
-   "npc": "harold",
+   "npc": "harold2",
    "clue": "sigorta",
    "lines": [
     [
@@ -2906,6 +3481,53 @@
   }
  ],
  "maya_chats": [
+  {
+   "id": "kalem",
+   "room": "hol",
+   "requires_flag": "seen_harold",
+   "lines": [
+    [
+     "Maya",
+     "Penn. Kalemim nerede?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Hangi kalem?",
+     "reply": [
+      [
+       "Maya",
+       "Sol cebindeki. Ucu çiğnenmiş olan."
+      ],
+      [
+       "Oscar",
+       "...Eski alışkanlık. Al."
+      ],
+      [
+       "Maya",
+       "Bir daha olursa cebini dikerim."
+      ]
+     ]
+    },
+    {
+     "text": "Kulağının arkasında.",
+     "reply": [
+      [
+       "",
+       "Oscar kalemi Maya'nın kulağının arkasından çıkarıyor."
+      ],
+      [
+       "Maya",
+       "Bunu bir daha yaparsan o kalemi yutarsın."
+      ],
+      [
+       "Oscar",
+       "Yarın bozuk parayla denerim."
+      ]
+     ]
+    }
+   ]
+  },
   {
    "id": "kahve",
    "room": "koridor",
@@ -3207,6 +3829,19 @@
     ],
     "hint": "Felix'in atölyesi. Yarın uğrayın demişti.",
     "emoji": "🔧"
+   },
+   {
+    "id": "leo",
+    "name": "Brandt Fotoğraf",
+    "room": "leo_dukkan",
+    "x": 60,
+    "mx": 180,
+    "my": 101,
+    "requires": [
+     "clue:makbuz"
+    ],
+    "hint": "Leo'nun dükkanı. Makbuzdaki damga buradan.",
+    "emoji": "📷"
    }
   ]
  },
@@ -3218,32 +3853,27 @@
     "hol",
     "salon",
     "guvenlik",
-    "ofis"
+    "ofis",
+    "depo"
    ],
    "requires": [
-    "clue:kamera",
-    "clue:kart",
-    "clue:fincan",
-    "flag:seen_toby",
-    "flag:seen_gus",
-    "flag:seen_vivian",
-    "flag:seen_felix"
+    "flag:sahte_yakut"
    ],
    "lines": [
     [
      "Maya",
-     "Bu gecelik bu kadar. Müdürle yarın evinde konuşuruz."
+     "Gerçek yakut kayıp, sahtesi bodrumda, Felix de yarına kadar konuşmuyor. Bu gece bu kadar."
     ],
     [
      "Oscar",
-     "Yakutu çalınan adam evine gidip yatar mı? Ben olsam vitrinin önünde ağlardım."
+     "Kafam sahte taban gibi. Bir şey dönüyor ama aşağı ne düştüğünü bilmiyorum."
     ]
    ],
    "cards": [
     {
      "art": "drive/sky",
      "sfx": "engine",
-     "text": "FCD'ye döndük. Kanıt tahtasına baktım, bir şey anlamadım. Kahve soğudu. Üç saat uyudum."
+     "text": "FCD'ye döndük. Kanıt tahtasına baktım. Tahta da bana baktı. Üç saat uyudum."
     },
     {
      "style": "note",
@@ -3257,14 +3887,22 @@
    "after_lines": [
     [
      "Maya",
-     "Günaydın Penn. Harold'ın adresi bende. Felix de atölyesine çağırmıştı."
+     "Günaydın. Felix atölyesinde bekliyor. Harold da evinde, migreni varmış."
+    ],
+    [
+     "Oscar",
+     "Migreni olan adamla kasası olan adam aynı kişi olabilir mi?"
+    ],
+    [
+     "Maya",
+     "Bin arabaya, Penn."
     ],
     [
      "",
-     "Arabaya binince harita açılır. Gitmediğin yerler yanıp söner."
+     "Arabaya binince harita açılır."
     ]
    ],
-   "hint": "Bu gece dört kişiyle konuş: Toby, Gus, Vivian, Felix. Güvenlik odasında kamera, kart kaydı ve fincan var.",
+   "hint": "Gerçek yakut nerede? Takılırsan Maya'ya tıkla.",
    "day_time": "sabah"
   }
  ],
@@ -3323,5 +3961,353 @@
    "Afişim ve Harold'ın vitrini. İkisinin de altında aynı isim. Bu iş benimle ilgili."
   ]
  },
- "music": "vaka1"
+ "music": "vaka1",
+ "combine": [
+  {
+   "pair": [
+    "mihenk",
+    "yakut"
+   ],
+   "set_flag": "yakut_gercek",
+   "lines": [
+    [
+     "",
+     "Oscar taşı büyüteçle ışığa tutuyor."
+    ],
+    [
+     "Oscar",
+     "İçinde ipek gibi ince iğneler. Felix ne demişti? Gerçek."
+    ],
+    [
+     "Maya",
+     "Sonunda bir şeyden emin oldun."
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "mihenk",
+    "cam_yakut"
+   ],
+   "set_flag": "cam_test",
+   "lines": [
+    [
+     "Oscar",
+     "Baloncuk. Minicik, ama orada. Cam bu."
+    ],
+    [
+     "Oscar",
+     "Felix iyi iş çıkarmış. Ben de kandım, yani çok iyi iş."
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "cam_yakut",
+    "yakut"
+   ],
+   "set_flag": "iki_yakut",
+   "lines": [
+    [
+     "Oscar",
+     "Yan yana koyunca anlaşılıyor. Biri ağır, biri değil. Biri gerçek, biri Harold."
+    ]
+   ]
+  }
+ ],
+ "use_wrong_quips": [
+  "Bunu buna sürtersem bir şey olacağını sanmıyorum. Denedim ama.",
+  "Sahnede olsaydık seyirci şu an gülerdi. Burada sadece Maya bakıyor.",
+  "{item} burada işe yaramaz. Ama cebimde güzel duruyor.",
+  "Hayır. Kendime bile inandıramadım."
+ ],
+ "maya_use": {
+  "buz_kovasi": {
+   "lines": [
+    [
+     "Maya",
+     "Penn. O kovayı bana doğrultursan sabaha kadar Park'la nöbet tutarsın."
+    ]
+   ]
+  },
+  "cam_yakut": {
+   "lines": [
+    [
+     "Maya",
+     "Bunu bana takmaya kalkarsan rozetimi takarım."
+    ],
+    [
+     "Oscar",
+     "Hiç düşünmedim bile. Biraz düşündüm."
+    ]
+   ]
+  },
+  "yakut": {
+   "lines": [
+    [
+     "Maya",
+     "Dokunmuyorum. Kanıt torbasına koy."
+    ]
+   ]
+  }
+ },
+ "tricks": {
+  "kaybolan_kus": {
+   "title": "Kaybolan Kuş",
+   "sub": "Kartları olduğu sırayla seç. Sonra Canlandır.",
+   "cards": [
+    "Müdürün odasından salonun ışığı söner",
+    "Vitrinin tabanı aşağı döner",
+    "Yakut oluktan bodruma kayar",
+    "Taban yerine oturur, ışık yanar"
+   ],
+   "ok_line": "Dört saniye. Seyirci 'vay' der, kuş çoktan bodrumdadır.",
+   "wrong": "Oscar: Bu sırayla yapsaydım seyirci yakutu cebime girerken görürdü. Baştan."
+  }
+ },
+ "dangers": {
+  "leo_kacis": {
+   "title": "Leo kaçıyor!",
+   "time": 25,
+   "intro": "Leo tezgâhın altından bir kese kapıp arka kapıya koşuyor!",
+   "steps": [
+    {
+     "text": "Leo üç adım önünde. Ne yapıyorsun?",
+     "options": [
+      "Ceketten flaş kağıdı çıkar, yak",
+      "'Dur, polis!' diye bağır",
+      "Şapkadan tavşan çıkarmayı dene"
+     ],
+     "answer": 0,
+     "wrong": "Leo bir saniye bile yavaşlamadı. Baştan!"
+    },
+    {
+     "text": "Flaş! Leo gözlerini ovuşturuyor, kapıyı el yordamıyla arıyor.",
+     "options": [
+      "Leo'nun üstüne atla",
+      "Maya'ya bağır: 'Arka kapı!'",
+      "Karanlık odanın ışığını aç"
+     ],
+     "answer": 1,
+     "wrong": "Leo kenara kaydı, sen tezgâha gömüldün. Baştan!"
+    },
+    {
+     "text": "Maya kapıyı kesti. Leo'nun elinden kadife kese kayıp masanın altına yuvarlanıyor.",
+     "options": [
+      "Keseyi kap",
+      "Leo'nun ayağına bas"
+     ],
+     "answer": 0,
+     "wrong": "Leo keseyi tekmeledi, kese ızgaraya doğru gidiyor. Baştan!"
+    }
+   ],
+   "win": "Kese avucunda. Ağır. Gerçek bir yakut avuca oturur.",
+   "fail": "Leo kapıdan çıktı. Neyse ki bu sadece kafandaki provaydı. Bir daha."
+  }
+ },
+ "maya_actions": [
+  {
+   "text": "Harold'ın dikkatini dağıt",
+   "room": "hol",
+   "requires": [
+    "flag:seen_harold",
+    "!clue:anahtar"
+   ],
+   "set_flag": "maya_dagitti",
+   "pre_lines": [
+    [
+     "Oscar",
+     "Cole, Harold'la biraz sigortadan konuşur musun? Uzun uzun."
+    ],
+    [
+     "Maya",
+     "Ne yapacağını biliyorum, Penn. Ve bilmiyorum. Anlaştık mı?"
+    ],
+    [
+     "Maya",
+     "Harold Bey, yakutun sigortası ne kadardı?"
+    ],
+    [
+     "Harold",
+     "Sigorta mı? Şey... standart. Neden soruyorsunuz?"
+    ]
+   ],
+   "sleight": {
+    "title": "El çabukluğu: Harold'ın ceket cebi",
+    "fail_lines": [
+     [
+      "Harold",
+      "Elinizi niye cebime sokuyorsunuz?"
+     ],
+     [
+      "Oscar",
+      "Ceketinizde tüy vardı. Aldım. Yok artık. Rica ederim."
+     ],
+     [
+      "Maya",
+      "Harold Bey, sigortanın tarihine dönelim..."
+     ]
+    ]
+   },
+   "gives": "anahtar",
+   "lines": [
+    [
+     "",
+     "Anahtarlık Harold'ın cebinden Oscar'ın avucuna geçiyor. Harold hâlâ terliyor."
+    ],
+    [
+     "Maya",
+     "Teşekkürler, Harold Bey. Çok yardımcı oldunuz."
+    ],
+    [
+     "Harold",
+     "Ben bir şey demedim ki?"
+    ],
+    [
+     "Maya",
+     "İşte o yüzden."
+    ]
+   ]
+  },
+  {
+   "text": "Harold'ı odadan çıkar",
+   "room": "ev_calisma",
+   "requires": [
+    "flag:seen_harold2",
+    "!flag:kasa_acik"
+   ],
+   "set_flag": "harold_disari",
+   "lines": [
+    [
+     "Maya",
+     "Harold Bey, bahçede arabanızın yanında biri vardı galiba."
+    ],
+    [
+     "Harold",
+     "Ne? Kim? Bugün herkes eşyalarımın peşinde!"
+    ],
+    [
+     "",
+     "Harold koşarak çıkıyor."
+    ],
+    [
+     "Maya",
+     "Beş dakikan var, Penn. Ben hiçbir şey görmüyorum."
+    ],
+    [
+     "Oscar",
+     "Gözlerini kapatman romantik bir hareket mi, yoksa yasal bir hareket mi?"
+    ],
+    [
+     "Maya",
+     "Dört dakika."
+    ]
+   ]
+  }
+ ],
+ "maya_greets": [
+  "Ne var, Penn?",
+  "Dinliyorum.",
+  "Kısa olsun.",
+  "Yine mi sen?"
+ ],
+ "hints": [
+  {
+   "until": [
+    "flag:vitrin_bakildi"
+   ],
+   "h1": "Önce olay yerine bakalım. Vitrin salonda.",
+   "h2": "Holün sağındaki kapıdan salona geç, vitrine bak."
+  },
+  {
+   "until": [
+    "clue:kamera"
+   ],
+   "requires": [
+    "flag:seen_gus|flag:gus_uyandi|flag:vitrin_bakildi"
+   ],
+   "h1": "Güvenlik odasındaki bilgisayar şifre istiyor. Gus'ın kişisel bir şeyi var mı, bakalım.",
+   "h2": "Oscar'ın Gözü'nü aç ({key:eye}), güvenlik odasında duvardaki kedi fotoğrafını al. Tasmadaki isim şifre."
+  },
+  {
+   "until": [
+    "flag:gus_uyandi"
+   ],
+   "requires": [
+    "flag:gus_gorundu|clue:kamera"
+   ],
+   "h1": "Gus'ı uyandırmamız lazım. Galada soğuk bir şeyler vardı.",
+   "h2": "Salondaki şampanya kovasını al. Defterden seç, 'Bunu kullan' de, sonra Gus'a tıkla."
+  },
+  {
+   "until": [
+    "clue:anahtar"
+   ],
+   "requires": [
+    "flag:seen_harold"
+   ],
+   "h1": "Harold'ın odası kilitli, anahtar onun cebinde. Bana bir iş ver.",
+   "h2": "Bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Çubuk sarıdayken bas."
+  },
+  {
+   "until": [
+    "clue:taban|clue:cam_yakut"
+   ],
+   "requires": [
+    "clue:kamera"
+   ],
+   "h1": "Kamerada kimse vitrine dokunmuyor. Işık nereden söndü, vitrin neden boş?",
+   "h2": "Felix'e vitrini sor, Harold'ın odasındaki ışık paneline bak, sonra vitrine dön."
+  },
+  {
+   "until": [
+    "clue:cam_yakut"
+   ],
+   "requires": [
+    "clue:taban"
+   ],
+   "h1": "Oluk bodruma iniyorsa yakut da bodrumdadır.",
+   "h2": "Bodrumdaki sandığa Harold'ın anahtarlığını kullan."
+  },
+  {
+   "until": [
+    "flag:sahte_yakut"
+   ],
+   "requires": [
+    "clue:cam_yakut"
+   ],
+   "h1": "Bu taşı gerçekten tanıyan biri lazım.",
+   "h2": "Taşı salondaki Felix'e göster."
+  },
+  {
+   "until": [
+    "flag:felix_anlatti"
+   ],
+   "requires": [
+    "flag:gun2"
+   ],
+   "h1": "Felix'in anlatacakları vardı. Bir de Harold'ın evine bakalım.",
+   "h2": "Harold'ın çalışma odasındaki sigorta poliçesini al, atölyede Felix'e göster."
+  },
+  {
+   "until": [
+    "clue:makbuz"
+   ],
+   "requires": [
+    "flag:gun2"
+   ],
+   "h1": "Harold'ın dedesinin portresi biraz yamuk asılı.",
+   "h2": "Harold'ı odadan çıkarmamı iste, sonra portreye bak. Şifre müzenin kuruluş yılı, holdeki portrenin plaketinde yazıyor."
+  },
+  {
+   "until": [
+    "clue:yakut"
+   ],
+   "requires": [
+    "clue:makbuz"
+   ],
+   "h1": "Makbuzda 'L.' yazıyor, bir de dükkan damgası var.",
+   "h2": "Haritada Leo'nun dükkanı açıldı. Leo'ya makbuzu göster."
+  }
+ ]
 }

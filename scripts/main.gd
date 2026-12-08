@@ -3889,9 +3889,19 @@ func _run_result(r: Dictionary) -> void:
 
 func _after_result(gives: String) -> void:
 	if gives != "" and not clues.has(gives):
-		give_clue(gives, _npc_menu)
+		give_clue(gives, _after_result.bind(""))
+	elif not _npc_present(current_npc):
+		_close_dialog()   # kişi sahneden çıktı (kaçtı, tutuklandı...): menü açılmaz
 	else:
 		_npc_menu()
+
+
+func _npc_present(did: String) -> bool:
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		if str(od["type"]) == "npc" and str(od.get("dialogue", "")) == did:
+			return (e["node"] as Control).visible
+	return true
 
 
 func _show_clue(id: String) -> void:
