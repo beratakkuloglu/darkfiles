@@ -1191,6 +1191,7 @@ func _start_game() -> void:
 	_sfx("click")
 	in_menu = false
 	_delete_save()   # vakaya baştan başlamak eski kaydı siler
+	_set_world_visible(false)   # menü sönerken arkadaki ofis (oturan Oscar) görünmesin; ofis açılış sahnesinde belirir
 	_load_story()
 	maya_bag_base = maya_bag
 	var tw := create_tween()
@@ -1201,6 +1202,16 @@ func _start_game() -> void:
 
 
 # ================================================================ açılış sahnesi
+
+func _set_world_visible(v: bool) -> void:
+	room_layer.visible = v
+	fx_layer.visible = v
+	front_layer.visible = v
+	player.visible = v
+	if maya and not v:
+		maya.visible = false
+	RenderingServer.set_default_clear_color(Color(0, 0, 0))
+
 
 ## Siyah ekranda resimli, daktiloyla yazılan kartlar. Tıkla/Boşluk devam, Esc atla.
 func _play_cutscene(cards: Array, done: Callable) -> void:
@@ -1631,6 +1642,8 @@ func _room_event() -> void:
 ## Oyun başı: hikaye kartlarından sonra Oscar'ın odası yavaşça aydınlanır, Maya gelir.
 func _office_intro() -> void:
 	busy = true
+	fade_rect.color.a = 1.0
+	_set_world_visible(true)
 	var door := float(data["rooms"]["oscar_ofis"].get("door_x", room_w - 30.0))
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "color:a", 0.0, 3.0).set_trans(Tween.TRANS_SINE)
