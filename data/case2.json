@@ -2711,7 +2711,7 @@
    ]
   },
   {
-   "text": "Radyo binasına gir, lobideki bekçiyle konuş",
+   "text": "Radyo binasına gir, lobideki bekçinin ifadesini al",
    "until": [
     "flag:seen_ray"
    ]
@@ -2732,7 +2732,7 @@
    ]
   },
   {
-   "text": "Kontrol odasındaki kadınla konuş, bant makinesine bak",
+   "text": "Kontrol odasındaki yapımcının ifadesini al, bant makinesine bak",
    "until": [
     "flag:seen_nina",
     "clue:bant_makinesi"
@@ -2748,7 +2748,7 @@
    ]
   },
   {
-   "text": "Radyoya dön, stüdyoda Teddy ile konuş",
+   "text": "Radyoya dön, stüdyoda Teddy'nin ifadesini al",
    "requires": [
     "flag:gun2"
    ],

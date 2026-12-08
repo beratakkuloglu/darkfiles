@@ -3445,7 +3445,7 @@
    ]
   },
   {
-   "text": "Bayan Kowalski ile konuş, fidye notuna bak",
+   "text": "Bayan Kowalski'yi dinle, fidye notuna bak",
    "until": [
     "flag:seen_kowalski",
     "clue:fidye_notu"
@@ -3467,7 +3467,7 @@
    ]
   },
   {
-   "text": "Haritadan okula git, satranç hocasıyla konuş",
+   "text": "Haritadan okula git, satranç hocasının ifadesini al",
    "requires": [
     "flag:gece"
    ],
@@ -3494,7 +3494,7 @@
    ]
   },
   {
-   "text": "Pansiyonda Benny'nin babasıyla konuş",
+   "text": "Pansiyonda Benny'nin babasının ifadesini al",
    "requires": [
     "flag:gece"
    ],

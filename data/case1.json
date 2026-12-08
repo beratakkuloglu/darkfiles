@@ -4346,7 +4346,7 @@
    ]
   },
   {
-   "text": "Holdeki iki kişiyle konuş",
+   "text": "Holdeki şüphelilerin ifadesini al",
    "until": [
     "flag:seen_harold",
     "flag:seen_toby"
@@ -4359,7 +4359,7 @@
    ]
   },
   {
-   "text": "Salondaki iki kişiyle konuş",
+   "text": "Salondaki şüphelilerin ifadesini dinle",
    "until": [
     "flag:seen_vivian",
     "flag:seen_felix"

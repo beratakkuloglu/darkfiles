@@ -2472,7 +2472,7 @@ func _update_goals() -> void:
 		var did := str(o["dialogue"])
 		if _npc_open(did):
 			var nm := _npc_label(did)
-			if step.find("konuş") >= 0 or (nm != "???" and step.find(nm.split(" ")[0]) >= 0):
+			if step.find("konuş") >= 0 or step.find("ifade") >= 0 or step.find("dinle") >= 0 or (nm != "???" and step.find(nm.split(" ")[0]) >= 0):
 				continue   # adım zaten kiminle konuşulacağını söylüyor
 			items.append("Buradaki biriyle konuş" if nm == "???" else nm.split(" ")[0] + " ile konuş")
 	var left := 0
