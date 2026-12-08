@@ -1345,6 +1345,9 @@ func _show_cut_card() -> void:
 func _cut_type_sound() -> void:
 	if not in_cutscene or cut_text == null:
 		return
+	# Seslendirmeli kartta daktilo susar, ses net duyulsun.
+	if cut_i < cut_cards.size() and (cut_cards[cut_i] as Dictionary).has("voice"):
+		return
 	var t := cut_text.text
 	var shown := int(cut_text.visible_ratio * t.length())
 	if shown > cut_chars_shown:
