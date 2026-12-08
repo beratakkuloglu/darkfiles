@@ -2711,7 +2711,7 @@
    ]
   },
   {
-   "text": "Radyo binasına gir, lobide Ray ile konuş",
+   "text": "Radyo binasına gir, lobideki bekçiyle konuş",
    "until": [
     "flag:seen_ray"
    ]
@@ -2732,7 +2732,7 @@
    ]
   },
   {
-   "text": "Kontrol odasında Nina ile konuş, bant makinesine bak",
+   "text": "Kontrol odasındaki kadınla konuş, bant makinesine bak",
    "until": [
     "flag:seen_nina",
     "clue:bant_makinesi"

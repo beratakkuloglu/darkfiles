@@ -4346,7 +4346,7 @@
    ]
   },
   {
-   "text": "Holde Harold ve Toby ile konuş",
+   "text": "Holdeki iki kişiyle konuş",
    "until": [
     "flag:seen_harold",
     "flag:seen_toby"
@@ -4359,14 +4359,14 @@
    ]
   },
   {
-   "text": "Salonda Vivian ve Felix ile konuş",
+   "text": "Salondaki iki kişiyle konuş",
    "until": [
     "flag:seen_vivian",
     "flag:seen_felix"
    ]
   },
   {
-   "text": "Güvenlik odasında uyuyan Gus'ı uyandır",
+   "text": "Güvenlik odasında uyuyan bekçiyi uyandır",
    "until": [
     "flag:gus_uyandi"
    ]

@@ -3467,7 +3467,7 @@
    ]
   },
   {
-   "text": "Haritadan okula git, Bay Hale ile konuş",
+   "text": "Haritadan okula git, satranç hocasıyla konuş",
    "requires": [
     "flag:gece"
    ],
@@ -3485,7 +3485,7 @@
    ]
   },
   {
-   "text": "Köpek pistinde Frankie ile konuş",
+   "text": "Köpek pistinde Benny'nin borçlu olduğu adamı bul",
    "requires": [
     "flag:gece"
    ],
@@ -3494,7 +3494,7 @@
    ]
   },
   {
-   "text": "Pansiyonda Stan ile konuş",
+   "text": "Pansiyonda Benny'nin babasıyla konuş",
    "requires": [
     "flag:gece"
    ],
