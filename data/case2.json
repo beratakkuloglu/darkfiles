@@ -966,7 +966,7 @@
      "lines": [
       [
        "",
-       "Sabah gazetesi: 'RADYO GECESİ KANLI BİTTİ'. Altta hava durumu: 'Yağmur dün 21:40'ta başladı.'"
+       "Sabah gazetesi: 'RADYO GECESİ KANLI BİTTİ'. Altta hava durumu: 'Yağmur dün akşam erkenden başladı.'"
       ],
       [
        "Oscar",
@@ -1070,14 +1070,14 @@
   },
   "otopsi": {
    "name": "Otopsi raporu",
-   "desc": "Şef Calloway'den. Ölüm saati 21:45 ile 22:15 arası. Tek kurşun, yakın mesafe.",
+   "desc": "Şef Calloway'den. Ölüm saati 22:00 civarı, yayından bir saat önce. Tek kurşun, yakın mesafe.",
    "short": "Otopsi",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.3,
-      "text": "Ölüm saati: 21:45 ile 22:15 arası."
+      "text": "Ölüm saati: 22:00 civarı."
      }
     ],
     "back": [
@@ -1091,14 +1091,14 @@
   },
   "bant_kutusu": {
    "name": "Boş makara kutusu",
-   "desc": "Stüdyonun çöp kutusunda. Etiket: 'SH-1123, yedek, 21:15'.",
+   "desc": "Stüdyonun çöp kutusunda. Etiket: 'SH-1123, yedek'.",
    "short": "Makara kutusu",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.45,
-      "text": "El yazısıyla: 'SH-1123, 21:15'. Yedek bant."
+      "text": "El yazısıyla: 'SH-1123'. Yedek bant."
      }
     ],
     "back": [
@@ -1139,19 +1139,19 @@
   },
   "giris_defteri": {
    "name": "Giriş defteri",
-   "desc": "Lobide. Nina Voss 20:00 giriş, çıkış yok. Lorraine Harlow 21:50-22:00. Teddy Marsh 22:15-22:20. Ray Dunn: 'vardiya'.",
+   "desc": "Lobide. Nina Voss girmiş, çıkmamış. Lorraine Harlow 22:00. Teddy Marsh 22:30. Ray Dunn: 'vardiya'.",
    "short": "Giriş defteri",
    "inspect": {
     "front": [
      {
       "x": 0.3,
       "y": 0.4,
-      "text": "Nina Voss 21:40. Çıkış yazılmamış."
+      "text": "Nina Voss girmiş. Çıkış yazılmamış."
      },
      {
       "x": 0.72,
       "y": 0.4,
-      "text": "Lorraine Harlow 21:50. Teddy Marsh 22:15."
+      "text": "Lorraine Harlow 22:00. Teddy Marsh 22:30."
      }
     ],
     "back": [
@@ -1274,7 +1274,7 @@
   },
   "ajanda": {
    "name": "Sid'in ajandası",
-   "desc": "Stüdyo masasının çekmecesinde. Dün geceki satır: '21:50 L. - zarfı ver (N için)'.",
+   "desc": "Stüdyo masasının çekmecesinde. Dün geceki satır: 'L. - zarfı ver (N için)'.",
    "short": "Ajanda",
    "inspect": {
     "front": [
@@ -1288,7 +1288,7 @@
      {
       "x": 0.5,
       "y": 0.45,
-      "text": "'21:50 L. - zarf'. Yanında yuvarlak içinde bir 'N'."
+      "text": "'L. - zarf'. Yanında yuvarlak içinde bir 'N'."
      }
     ]
    },
@@ -1346,7 +1346,7 @@
     "kahve",
     "otopsi"
    ],
-   "text": "Sid 23:00'ten bir saat önce ölmüş. O zaman 23:00'te kim konuştu?",
+   "text": "Sid yayından bir saat önce ölmüş. O zaman 23:00'te kim konuştu?",
    "where": "Stüdyodaki kahveye ve Şef'in otopsi raporuna bak."
   },
   {
@@ -1355,7 +1355,7 @@
     "bant_kutusu",
     "bant_makinesi"
    ],
-   "text": "Herkesin duyduğu ölüm bir banttı. 21:15'te kaydedilmiş. Sid 'kupkuru' derken hava gerçekten kuruymuş.",
+   "text": "Herkesin duyduğu ölüm bir banttı. Önceden kaydedilmiş. Sid 'kupkuru' derken hava gerçekten kuruymuş.",
    "where": "Çöpteki makara kutusuna ve kontrol odasındaki bant makinesine bak."
   },
   {
@@ -1455,7 +1455,7 @@
      "lines": [
       [
        "Şef Calloway",
-       "Geldi. Sid 21:45 ile 22:15 arasında ölmüş."
+       "Geldi. Sid 22:00 civarı ölmüş."
       ],
       [
        "Oscar",
@@ -1525,15 +1525,6 @@
      ]
     },
     {
-     "q": "Sid nasıl biriydi?",
-     "lines": [
-      [
-       "Ray",
-       "Sesi altın gibiydi. Çay taşıyan çocuğun adını sekiz yılda öğrenemedi. Çocuk bendim."
-      ]
-     ]
-    },
-    {
      "q": "Stüdyo neden kimseyi duymuyor?",
      "lines": [
       [
@@ -1575,15 +1566,6 @@
    "claim": "Camdan izliyordum. Yayındaydık. Vurulduğunu gördüm.",
    "can_press": true,
    "topics": [
-    {
-     "q": "Sid'le aranız nasıldı?",
-     "lines": [
-      [
-       "Nina",
-       "Sekiz yıl. Karı koca gibiydik. Küsüp barışırdık. Daha çok küserdik."
-      ]
-     ]
-    },
     {
      "q": "Gece Kuşu kim?",
      "lines": [
@@ -1682,7 +1664,7 @@
     "press_lines": [
      [
       "Oscar",
-      "Giriş defterinde adınız var. Dün gece 21:50."
+      "Giriş defterinde adınız var. Dün gece 22:00."
      ],
      [
       "Lorraine",
@@ -1690,7 +1672,7 @@
      ],
      [
       "Maya",
-      "Ölüm saati 21:45 ile 22:15 arası."
+      "Ölüm saati 22:00 civarı."
      ],
      [
       "Lorraine",
@@ -1774,7 +1756,7 @@
     "press_lines": [
      [
       "Oscar",
-      "Defterde 22:15."
+      "Defterde 22:30."
      ],
      [
       "Teddy",
@@ -1786,7 +1768,7 @@
      ],
      [
       "Oscar",
-      "22:15'te mi? Program 23:00'te başlar."
+      "22:30'da mı? Program 23:00'te başlar."
      ],
      [
       "Teddy",
@@ -1810,15 +1792,6 @@
    "intro": [],
    "claim": "Sid'siz bir program yok ki. Kutuları topluyorum, o kadar.",
    "topics": [
-    {
-     "q": "Nereye taşınıyorsunuz?",
-     "lines": [
-      [
-       "Nina",
-       "Bilmiyorum. Belki annemin yanına. Belki hiçbir yere."
-      ]
-     ]
-    },
     {
      "q": "Bu fotoğrafları kim çekti?",
      "lines": [
@@ -1948,7 +1921,7 @@
     "press_lines": [
      [
       "Oscar",
-      "Sid'in ajandası: '21:50 L. Zarfı ver.'"
+      "Sid'in ajandası: 'L. Zarfı ver.'"
      ],
      [
       "Lorraine",
@@ -2380,7 +2353,7 @@
    ],
    [
     "Oscar",
-    "Siz 21:15'te Sid'e yedek bir bölüm kaydettirdiniz. Sonuna Ray'in seksen yedideki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
+    "Siz akşam Sid'e yedek bir bölüm kaydettirdiniz. Sonuna Ray'in seksen yedideki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
    ],
    [
     "Nina",
