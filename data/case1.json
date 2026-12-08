@@ -3583,7 +3583,8 @@
        "Oscar",
        "Her gece. Sonra uyanıyorum, aklıma kira geliyor."
       ]
-     ]
+     ],
+     "maya": 1
     },
     {
      "text": "Bence sadece akustik.",
@@ -3626,7 +3627,8 @@
        "Oscar",
        "O yüzden biliyorum."
       ]
-     ]
+     ],
+     "maya": 1
     }
    ]
   },
@@ -3681,7 +3683,8 @@
        "Maya",
        "Hayır. Sinirlendim. Sinir korkudan daha çok işe yarar."
       ]
-     ]
+     ],
+     "maya": 1
     },
     {
      "text": "Işıklar sönerse elimi tutabilirsin.",
@@ -3720,7 +3723,8 @@
        "Oscar",
        "Sahneye. Eskiden."
       ]
-     ]
+     ],
+     "maya": 1
     },
     {
      "text": "Üç yıl mı? Kim taşındı, sen mi o mu?",
@@ -3732,6 +3736,58 @@
       [
        "Oscar",
        "Her şey soruşturmadır, Cole."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "isim",
+   "room": "ofis",
+   "requires_flag": "anahtar_var",
+   "lines": [
+    [
+     "Maya",
+     "Penn. Neden 'Valentino'? Gerçek adın Oscar."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Oscar Penn afişe sığmıyordu.",
+     "reply": [
+      [
+       "Maya",
+       "Bence güzel isim. Oscar."
+      ],
+      [
+       "Oscar",
+       "...Bunu bir daha söyle."
+      ],
+      [
+       "Maya",
+       "Hayır."
+      ]
+     ]
+    },
+    {
+     "text": "Annem seçti. Sahne adını da o buldu.",
+     "maya": 1,
+     "reply": [
+      [
+       "Maya",
+       "Seni izlemeye gelir miydi?"
+      ],
+      [
+       "Oscar",
+       "Her gece ön sıraya otururdu. Son geceye kadar."
+      ],
+      [
+       "Maya",
+       "..."
+      ],
+      [
+       "Maya",
+       "Ön sıra iyi yer."
       ]
      ]
     }

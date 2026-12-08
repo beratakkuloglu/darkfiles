@@ -2105,7 +2105,8 @@
        "Maya",
        "Seninle aynı programı dinlemişim. Kimseye söyleme."
       ]
-     ]
+     ],
+     "maya": 1
     }
    ]
   },
@@ -2135,6 +2136,54 @@
       [
        "Maya",
        "Bant kurgulamak dışında."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jamie",
+   "room": "radyo_onu",
+   "lines": [
+    [
+     "Maya",
+     "Arabadaki radyo bozuk. Kardeşim takmıştı. Jamie."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Tamir ederim.",
+     "maya": 1,
+     "set_flag": "radyo_tamir_sozu",
+     "reply": [
+      [
+       "Maya",
+       "Sen mi?"
+      ],
+      [
+       "Oscar",
+       "Sahnede kendi ışığımı kendim bağlardım. Bir radyo nedir ki."
+      ],
+      [
+       "Maya",
+       "Peki. Bozarsan sorumlusu sensin."
+      ]
+     ]
+    },
+    {
+     "text": "Kardeşin nerede şimdi?",
+     "reply": [
+      [
+       "Maya",
+       "Bilmiyorum. Bazen arar. Bazen aramaz."
+      ],
+      [
+       "Oscar",
+       "Arayınca ne diyor?"
+      ],
+      [
+       "Maya",
+       "Yanlış numara diyor, Penn. Konuyu kapat."
       ]
      ]
     }

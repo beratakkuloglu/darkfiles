@@ -2374,7 +2374,8 @@
        "Maya",
        "Belli. Kartları cebinde çeviriyorsun."
       ]
-     ]
+     ],
+     "maya": 1
     }
    ]
   },
@@ -2395,7 +2396,8 @@
        "Maya",
        "Babam hiç kazanmadı. Ben de hiç sormadım."
       ]
-     ]
+     ],
+     "maya": 1
     },
     {
      "text": "Telefonun çalıyor.",
@@ -2483,6 +2485,49 @@
       [
        "Oscar",
        "Ben söyletirim."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uyku",
+   "room": "bakkal_onu",
+   "lines": [
+    [
+     "Maya",
+     "Saat kaç oldu, bilmiyorum bile. Gözlerim kumlu."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Arabada biraz uyu, ben beklerim.",
+     "maya": 1,
+     "reply": [
+      [
+       "Maya",
+       "Sen mi bekleyeceksin?"
+      ],
+      [
+       "Oscar",
+       "Gözlerimi dinlendirmeden. Söz."
+      ],
+      [
+       "Maya",
+       "...On dakika. Sonra uyandır."
+      ]
+     ]
+    },
+    {
+     "text": "Kahve?",
+     "reply": [
+      [
+       "Maya",
+       "Walter'ın makinesi bozukmuş."
+      ],
+      [
+       "Oscar",
+       "Bu mahallede hiçbir şey çalışmıyor. Ben dahil."
       ]
      ]
     }

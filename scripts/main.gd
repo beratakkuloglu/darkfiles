@@ -3563,6 +3563,10 @@ func _clue_text(id: String) -> String:
 
 func play_lines(lines: Array, done: Callable) -> void:
 	line_queue = _filter_lines(lines)
+	for l in line_queue:
+		if str((l as Array)[0]) == "Maya":
+			_ensure_maya()
+			break
 	after_lines = done
 	busy = true
 	dialog_panel.visible = true
@@ -5659,6 +5663,28 @@ func _update_maya(delta: float) -> void:
 	maya.texture = frames[int(anim_clock / ft) % frames.size()]
 
 
+## Maya'nın konuştuğu bir satır gelir ama Maya odada yoksa (ofisten çıkmış, asansörde kalmış),
+## önce gelir: kapıdan/ekran kenarından girip Oscar'ın yanına yürür.
+func _ensure_maya() -> void:
+	if maya == null or in_car or _no_player() or in_cutscene or in_menu or room_id == "" or room_id == "sorgu":
+		return
+	if not player.visible:
+		return
+	if maya.visible and (maya_script or absf(maya_x - player.position.x) < 140.0):
+		return   # yakında ya da senaryolu yürüyüşte (kapıya/asansöre gidiyor)
+	if room_id == "oscar_ofis" and not flags.has("ofis_done"):
+		return   # açılış sahnesi Maya'yı kendisi getirir
+	var from_x := player.position.x - 120.0
+	if room_id == "oscar_ofis":
+		from_x = float(data["rooms"]["oscar_ofis"].get("door_x", room_w - 30.0))
+		_sfx("door")
+	maya_x = clampf(from_x, walk_min, walk_max)
+	maya.visible = true
+	maya.modulate.a = 0.0
+	maya.create_tween().tween_property(maya, "modulate:a", 1.0, 0.3)
+	maya_follow()
+
+
 func _maya_rect() -> Rect2:
 	# Çizimin tamamı değil, gövdenin ortası: yürürken yanlışlıkla tıklanmasın.
 	var sz := maya.size * maya.scale
@@ -5673,7 +5699,8 @@ func _player_moving() -> bool:
 ## Maya ara ara kendiliğinden sohbet açar (data maya_chats). Her sohbet bir kez, cevabı oyuncu seçer.
 func _update_maya_chat(delta: float) -> void:
 	maya_chat_cool = maxf(0.0, maya_chat_cool - delta)
-	if busy or paused or in_menu or eye_on or maya == null or not maya.visible or _player_moving():
+	# Maya yanında değilse (asansörde bekliyor, ekran dışında) kendiliğinden konuşmaz.
+	if busy or paused or in_menu or eye_on or maya == null or not maya.visible or _player_moving() or maya_script or absf(maya_x - player.position.x) > 90.0:
 		maya_chat_idle = 0.0
 		return
 	maya_chat_idle += delta
@@ -5702,7 +5729,15 @@ func _update_maya_chat(delta: float) -> void:
 				_add_choice(str(choice["text"]), func():
 					var reply: Array = [["Oscar", str(choice["text"])]]
 					reply.append_array(choice.get("reply", []))
-					play_lines(reply, Callable()))
+					var fx := {}
+					if choice.has("maya"):
+						fx["maya"] = choice["maya"]
+					if choice.has("set_flag"):
+						fx["set_flag"] = choice["set_flag"]
+					play_lines(reply, func():
+						_close_dialog()
+						if not fx.is_empty():
+							_apply_effects(fx)))
 			_layout_dialog())
 		return
 
