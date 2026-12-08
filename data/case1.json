@@ -4310,7 +4310,8 @@
     "flag:vitrin_bakildi"
    ],
    "h1": "Önce olay yerine bakalım. Vitrin salonda.",
-   "h2": "Holün sağındaki kapıdan salona geç, vitrine bak."
+   "h2": "Holün sağındaki kapıdan salona geç, vitrine bak.",
+   "room": "salon"
   },
   {
    "until": [
@@ -4320,7 +4321,8 @@
     "flag:seen_gus|flag:gus_uyandi|flag:vitrin_bakildi"
    ],
    "h1": "Güvenlik odasındaki bilgisayar şifre istiyor. Gus'ın kişisel bir şeyi var mı, bakalım.",
-   "h2": "Oscar'ın Gözü'nü aç ({key:eye}), güvenlik odasında duvardaki kedi fotoğrafını al. Tasmadaki isim şifre."
+   "h2": "Oscar'ın Gözü'nü aç ({key:eye}), güvenlik odasında duvardaki kedi fotoğrafını al. Tasmadaki isim şifre.",
+   "room": "guvenlik"
   },
   {
    "until": [
@@ -4330,7 +4332,8 @@
     "flag:gus_gorundu|clue:kamera"
    ],
    "h1": "Gus'ı uyandırmamız lazım. Galada soğuk bir şeyler vardı.",
-   "h2": "Salondaki şampanya kovasını al. Defterden seç, 'Bunu kullan' de, sonra Gus'a tıkla."
+   "h2": "Salondaki şampanya kovasını al. Defterden seç, 'Bunu kullan' de, sonra Gus'a tıkla.",
+   "room": "salon"
   },
   {
    "until": [
@@ -4340,7 +4343,8 @@
     "flag:seen_harold"
    ],
    "h1": "Harold'ın odası kilitli, anahtar onun cebinde. Bana bir iş ver.",
-   "h2": "Bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Çubuk sarıdayken bas."
+   "h2": "Bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Çubuk sarıdayken bas.",
+   "room": "hol"
   },
   {
    "until": [
@@ -4360,7 +4364,8 @@
     "clue:taban"
    ],
    "h1": "Oluk bodruma iniyorsa yakut da bodrumdadır.",
-   "h2": "Bodrumdaki sandığa Harold'ın anahtarlığını kullan."
+   "h2": "Bodrumdaki sandığa Harold'ın anahtarlığını kullan.",
+   "room": "depo"
   },
   {
    "until": [
@@ -4390,7 +4395,8 @@
     "flag:gun2"
    ],
    "h1": "Harold'ın dedesinin portresi biraz yamuk asılı.",
-   "h2": "Harold'ı odadan çıkarmamı iste, sonra portreye bak. Şifre müzenin kuruluş yılı, holdeki portrenin plaketinde yazıyor."
+   "h2": "Harold'ı odadan çıkarmamı iste, sonra portreye bak. Şifre müzenin kuruluş yılı, holdeki portrenin plaketinde yazıyor.",
+   "room": "ev_calisma"
   },
   {
    "until": [
@@ -4401,16 +4407,6 @@
    ],
    "h1": "Makbuzda 'L.' yazıyor, bir de dükkan damgası var.",
    "h2": "Haritada Leo'nun dükkanı açıldı. Leo'ya makbuzu göster."
-  },
-  {
-   "until": [
-    "flag:kasa_acik"
-   ],
-   "requires": [
-    "flag:seen_harold2"
-   ],
-   "h1": "Harold'ın dedesinin portresi yamuk duruyor. Arkasında bir şey var ama Harold'ın önünde bakamayız.",
-   "h2": "Bana tıkla, 'Harold'ı odadan çıkar' de. Sonra portreye tıkla. Şifre müzenin holündeki kurucu portresinin plaketinde: kuruluş yılı."
   }
  ],
  "goals": [

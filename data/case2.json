@@ -3355,7 +3355,8 @@
     "clue:teddy_sise"
    ],
    "h1": "Binaya girerken kapının önünde bir şey vardı.",
-   "h2": "Radyo binasının kapısının önündeki viski şişesini al."
+   "h2": "Radyo binasının kapısının önündeki viski şişesini al.",
+   "room": "radyo_onu"
   },
   {
    "until": [
@@ -3365,14 +3366,16 @@
     "flag:seen_ray"
    ],
    "h1": "Ray'in kemerinde arşiv anahtarı var. Ray'in de bir zaafı var.",
-   "h2": "Kapıdaki viskiyi Ray'e göster ya da defterden seçip Ray'e kullan. Çubuk sarıdayken bas."
+   "h2": "Kapıdaki viskiyi Ray'e göster ya da defterden seçip Ray'e kullan. Çubuk sarıdayken bas.",
+   "room": "radyo_lobi"
   },
   {
    "until": [
     "clue:bant_makinesi"
    ],
    "h1": "Kontrol odasındaki makine boş dönüyor. Bandı nereye atmışlar?",
-   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan."
+   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan.",
+   "room": "kontrol"
   },
   {
    "until": [
@@ -3382,14 +3385,16 @@
     "clue:arsiv_anahtari"
    ],
    "h1": "Ray'in anahtarı bu binada bir dolabı açıyor.",
-   "h2": "Kontrol odasındaki arşiv dolabına arşiv anahtarını kullan."
+   "h2": "Kontrol odasındaki arşiv dolabına arşiv anahtarını kullan.",
+   "room": "kontrol"
   },
   {
    "until": [
     "clue:kahve"
    ],
    "h1": "Stüdyo masasında Sid'in son içtiği bir şey olmalı.",
-   "h2": "Stüdyoda Oscar'ın Gözü'nü aç ({key:eye}), masadaki kahveyi al."
+   "h2": "Stüdyoda Oscar'ın Gözü'nü aç ({key:eye}), masadaki kahveyi al.",
+   "room": "studyo"
   },
   {
    "until": [
@@ -3429,7 +3434,8 @@
     "flag:izin_nina"
    ],
    "h1": "Nina'nın çekmecesi dört rakamla açılıyor. Nina her şeyi numaralandırır.",
-   "h2": "Gece Kuşu mektuplarının köşesindeki numara: 2847."
+   "h2": "Gece Kuşu mektuplarının köşesindeki numara: 2847.",
+   "room": "nina_ofis"
   }
  ]
 }

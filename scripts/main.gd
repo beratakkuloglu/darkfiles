@@ -7068,16 +7068,22 @@ func _maya_hint() -> String:
 	var h1 := ""
 	var h2 := ""
 	var hkey := ""
-	for h in data.get("hints", []):
-		var hd: Dictionary = h
-		if not _cond_ok(hd.get("requires", [])):
-			continue
-		if hd.has("until") and _cond_ok(hd["until"]):
-			continue
-		h1 = str(hd.get("h1", ""))
-		h2 = str(hd.get("h2", h1))
-		hkey = "h:" + h1
-		break
+	# Önce bulunduğumuz odanın ipuçları ("room"), sonra genel sıra.
+	for pass_i in 2:
+		for h in data.get("hints", []):
+			var hd: Dictionary = h
+			if pass_i == 0 and str(hd.get("room", "")) != room_id:
+				continue
+			if not _cond_ok(hd.get("requires", [])):
+				continue
+			if hd.has("until") and _cond_ok(hd["until"]):
+				continue
+			h1 = str(hd.get("h1", ""))
+			h2 = str(hd.get("h2", h1))
+			hkey = "h:" + h1
+			break
+		if hkey != "":
+			break
 	if hkey == "":
 		for ph in data.get("phases", []):
 			if not flags.has(str(ph["flag"])) and ph.has("hint") and _cond_ok(ph.get("hint_if", [])):

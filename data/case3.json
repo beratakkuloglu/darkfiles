@@ -4089,7 +4089,8 @@
     "flag:defter_bakildi"
    ],
    "h1": "Defterdeki harf-rakam çiftleri satranç kareleri. Tahtaya bak.",
-   "h2": "Satranç tahtasına tıkla, kareleri sırayla seç: c6, a1, e5, e5, h2, d4, b7, g3. Harf soldan sağa, rakam aşağıdan yukarı."
+   "h2": "Satranç tahtasına tıkla, kareleri sırayla seç: c6, a1, e5, e5, h2, d4, b7, g3. Harf soldan sağa, rakam aşağıdan yukarı.",
+   "room": "benny_oda"
   },
   {
    "until": [
@@ -4099,7 +4100,8 @@
     "flag:seen_hale"
    ],
    "h1": "Hale bir şey saklıyor. Arka kapı kilitli ama benim rozetim var.",
-   "h2": "Bana tıkla, 'Rozetini göster' de. Sonra arka kapıdaki çantayı al."
+   "h2": "Bana tıkla, 'Rozetini göster' de. Sonra arka kapıdaki çantayı al.",
+   "room": "okul"
   },
   {
    "until": [
@@ -4109,7 +4111,8 @@
     "clue:canta"
    ],
    "h1": "'Derdi yoktu' diyen hocaya çantayı hatırlat.",
-   "h2": "Hale ile konuş, 'Üzerine git' de, çantayı göster."
+   "h2": "Hale ile konuş, 'Üzerine git' de, çantayı göster.",
+   "room": "okul"
   },
   {
    "until": [
@@ -4119,7 +4122,8 @@
     "flag:seen_frankie"
    ],
    "h1": "Frankie borcu unutmaz. Öde, korkut ya da köpekleri oku.",
-   "h2": "Yağmur yağıyor. Duman'ın bakıcısı 'çamurda uçar' diyor, Gece Yağmuru topallıyor, Şans'a Frankie karar veriyor."
+   "h2": "Yağmur yağıyor. Duman'ın bakıcısı 'çamurda uçar' diyor, Gece Yağmuru topallıyor, Şans'a Frankie karar veriyor.",
+   "room": "pist"
   },
   {
    "until": [
@@ -4130,7 +4134,8 @@
     "clue:benny_not"
    ],
    "h1": "Stan 'oğlum beni aramaz' diyor. Benny'nin defteri başka şey söylüyor.",
-   "h2": "Stan ile konuş, 'Üzerine git' de, Benny'nin defterini göster."
+   "h2": "Stan ile konuş, 'Üzerine git' de, Benny'nin defterini göster.",
+   "room": "pansiyon"
   },
   {
    "until": [
@@ -4140,7 +4145,8 @@
     "flag:kulube_bakildi"
    ],
    "h1": "Kulübe jeton istiyor. Senin cebin boş ama sen sihirbazsın, değil mi?",
-   "h2": "Bana tıkla, 'Kulağından jeton çıkar' de. Çubuk sarıdayken bas."
+   "h2": "Bana tıkla, 'Kulağından jeton çıkar' de. Çubuk sarıdayken bas.",
+   "room": "bakkal_onu"
   },
   {
    "until": [
@@ -4150,7 +4156,8 @@
     "clue:jeton"
    ],
    "h1": "Jeton cebinde, kulübe karşında.",
-   "h2": "Defterde jetonu seç, 'Bunu kullan', sonra kulübeye tıkla."
+   "h2": "Defterde jetonu seç, 'Bunu kullan', sonra kulübeye tıkla.",
+   "room": "bakkal_onu"
   },
   {
    "until": [
@@ -4160,7 +4167,8 @@
     "visited:bakkal_onu"
    ],
    "h1": "Walter herkese çörek dağıtıyor. Bir tane al, aç kalma.",
-   "h2": "Bakkalın önündeki çörek tepsisine tıkla."
+   "h2": "Bakkalın önündeki çörek tepsisine tıkla.",
+   "room": "bakkal_onu"
   },
   {
    "until": [
@@ -4181,7 +4189,8 @@
     "flag:safak"
    ],
    "h1": "Depo kapısının önüne bak.",
-   "h2": "Depo kapısının eşiğindeki beyaz atı al."
+   "h2": "Depo kapısının eşiğindeki beyaz atı al.",
+   "room": "bakkal"
   },
   {
    "until": [
@@ -4191,7 +4200,8 @@
     "clue:at_tasi"
    ],
    "h1": "At kapının altından gelmiş. Kapıyı açma vakti.",
-   "h2": "Depo kapısına tıkla. Dumanda Walter'ın kahve makinesini hatırla."
+   "h2": "Depo kapısına tıkla. Dumanda Walter'ın kahve makinesini hatırla.",
+   "room": "bakkal"
   },
   {
    "until": [
