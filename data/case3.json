@@ -3046,12 +3046,14 @@
     {
      "art": "cutscene/fidye_aramasi",
      "art_alt": "cutscene/kowalski",
-     "text": "Boğuk bir ses. Biri eliyle ahizeyi örtüyordu. \"Para hazır mı? Polis görürsem çocuk üşür.\""
+     "text": "Boğuk bir ses. Biri eliyle ahizeyi örtüyordu. \"Para hazır mı? Polis görürsem çocuk üşür.\"",
+     "voice": "fidye1"
     },
     {
      "art": "cutscene/fidye_aramasi",
      "art_alt": "cutscene/kowalski",
-     "text": "\"Sesini duyayım! Benny'nin sesini!\" Hat kapandı."
+     "text": "\"Sesini duyayım! Benny'nin sesini!\" Bir sessizlik. \"...Tekrar ararım.\" Hat kapandı.",
+     "voice": "fidye2"
     }
    ],
    "goto": [
