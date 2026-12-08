@@ -1212,7 +1212,8 @@
    "walk": [
     20,
     330
-   ]
+   ],
+   "talk_text": "Kapıdaki memurlarla konuş"
   },
   "sorgu": {
    "name": "Interrogation Room",
@@ -4429,7 +4430,7 @@
    ]
   },
   {
-   "text": "Müzeye gir",
+   "text": "Kapıdaki memurlarla konuş, müzeye gir",
    "until": [
     "visited:hol"
    ]
