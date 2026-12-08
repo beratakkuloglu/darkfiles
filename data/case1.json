@@ -33,7 +33,8 @@
   },
   {
    "art": "rooms/muze_onu",
-   "text": "O gece büroda buz gibi olmuş kahvemi içiyordum. Şehrin öbür ucunda da bir yakut, kilitli vitrinden buhar olup uçmuştu."
+   "text": "O gece büroda buz gibi olmuş kahvemi içiyordum. Şehrin öbür ucunda da bir yakut, kilitli vitrinden buhar olup uçmuştu.",
+   "sfx": "alarm"
   }
  ],
  "wrong_quips": [

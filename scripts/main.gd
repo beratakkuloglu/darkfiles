@@ -1410,7 +1410,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
