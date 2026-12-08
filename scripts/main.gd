@@ -4428,6 +4428,17 @@ func _reveal_lines() -> Array:
 
 ## Suçlamadan önce: çözüm bir kez doğru yazılmalı. Sonra doğrudan sorguya.
 func _summon_gate(id: String) -> void:
+	var fin: Dictionary = data["final"]
+	if fin.has("trick") and not flags.has("numara_kuruldu"):
+		# Önce suçlunun numarası sahnede yeniden kurulur; doğru sıra sorguyu açar.
+		_clear_choices()
+		dialog_panel.visible = false
+		_hide_big_portraits()
+		var on_ok := func() -> void:
+			flags["numara_kuruldu"] = true
+			play_lines(fin.get("trick_lines", []), func(): _summon(id))
+		_open_trick(str(fin["trick"]), on_ok, _close_dialog)
+		return
 	if flags.has("cozum_tamam") or not data["final"].has("solution"):
 		_summon(id)
 		return
@@ -6279,10 +6290,21 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 			_show_race(str(a["race"]), finish)
 		else:
 			finish.call()
+	var leave_then_start := func() -> void:
+		if bool(a.get("maya_leave", false)) and maya and maya.visible:
+			# Maya kısa süreliğine sahneden çıkar (arabaya iner); sonraki Maya satırında geri gelir.
+			var mt := maya.create_tween()
+			mt.tween_property(maya, "modulate:a", 0.0, 0.4)
+			mt.tween_callback(func():
+				maya.visible = false
+				maya.modulate.a = 1.0
+				start.call())
+		else:
+			start.call()
 	if a.has("pre_lines"):
-		play_lines(_fill_lines(a["pre_lines"]), start)
+		play_lines(_fill_lines(a["pre_lines"]), leave_then_start)
 	else:
-		start.call()
+		leave_then_start.call()
 
 
 func _give_all(ids: Array, done: Callable) -> void:
