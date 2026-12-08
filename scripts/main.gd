@@ -146,6 +146,8 @@ var return_room: String = ""
 var return_x: float = 0.0
 var drive_street: Control
 var drive_road: Control
+var drive_road_car: Control
+var drive_dir := 1.0   # 1 = sağa, -1 = sola (haritada hedef soldaysa)
 var drive_street_car: Control
 
 # Arayüz
@@ -238,6 +240,8 @@ var inspect_id: String = ""
 var inspect_side: String = "front"
 var inspect_done: Callable = Callable()
 var card_img: TextureRect
+var goals_label: Label
+var goals_acc := 0.0
 var interjection_check := false  # yeni kanıt alındı: odadaki şüpheli hemen tepki versin
 var found_details: Dictionary = {}
 var notebook_selected: String = ""
@@ -824,6 +828,7 @@ func _build_ui() -> void:
 	ui_root.add_child(menu_button)
 
 	_build_inspect()
+	_build_goals()
 
 	# Sahne geçişi için kararma (her şeyin üstünde)
 	var fade_layer := CanvasLayer.new()
@@ -1690,6 +1695,7 @@ func _board_car() -> void:
 func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 	busy = true
 	_build_drive()   # tween'ler düğümlere şimdiden bağlanabilsin diye önce kur
+	var car_off_left := -drive_street_car.size.x * drive_street_car.scale.x - 20.0
 	drive_panel.visible = false
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.5)
@@ -1699,10 +1705,12 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 		drive_street.visible = true
 		drive_road.visible = false
 		drive_street.scale = Vector2.ONE
-		drive_street_car.position.x = -drive_street_car.size.x * drive_street_car.scale.x - 20.0)
+		_set_car_dir(drive_street_car, drive_dir)
+		_set_car_dir(drive_road_car, drive_dir)
+		drive_street_car.position.x = car_off_left if drive_dir > 0.0 else VIEW_W + 40.0)
 	tw.tween_property(fade_rect, "color:a", 0.0, 0.8)
-	# 1) Sokak: araba durmadan soldan girip sağdan çıkar (kamera hafif yakınlaşır).
-	tw.tween_property(drive_street_car, "position:x", VIEW_W + 40.0, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	# 1) Sokak: araba durmadan bir yandan girip öbür yandan çıkar (kamera hafif yakınlaşır).
+	tw.tween_property(drive_street_car, "position:x", VIEW_W + 40.0 if drive_dir > 0.0 else car_off_left, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.parallel().tween_property(drive_street, "scale", Vector2(1.1, 1.1), 3.4).set_trans(Tween.TRANS_SINE)
 	tw.parallel().tween_property(fade_rect, "color:a", 1.0, 0.7).set_delay(2.7)
 	# 2) Yolculuk: araba ortada, yol ve direkler altından kayar.
@@ -1770,7 +1778,7 @@ func _spin_wheels(delta: float) -> void:
 		var x := car.global_position.x
 		var spin := (x - float(e["last_x"])) / (5.0 * sc)
 		if bool(e["road"]) and driving:
-			spin += 220.0 / (5.0 * sc) * delta
+			spin += 220.0 / (5.0 * sc) * delta * drive_dir
 		e["last_x"] = x
 		(w as Control).rotation += spin
 	wheels = keep
@@ -1784,6 +1792,20 @@ func _car_w() -> float:
 ## Arabanın tekerlek hizası (ekran pikseli). Çizim gelince yola göre ayarlanır.
 const DRIVE_CAR_BOTTOM := 306.0
 const DRIVE_CAR_SCALE := 3.0     # yol sahnelerinde araba (dünyada 1x, burada daha yakın çekim)
+
+
+## Arabayı sağa (1) ya da sola (-1) baktırır: çizim aynalanır, tekerler de yer değiştirir.
+func _set_car_dir(car: Control, dir: float) -> void:
+	if car == null or not (car is TextureRect):
+		return
+	var flip := dir < 0.0
+	if (car as TextureRect).flip_h == flip:
+		return
+	(car as TextureRect).flip_h = flip
+	for w in car.get_children():
+		var c := w as Control
+		if c:
+			c.position.x = car.size.x - c.position.x - c.size.x
 
 
 func _make_drive_car(parent: Control, x: float) -> Control:
@@ -1874,6 +1896,7 @@ func _build_drive() -> void:
 		_build_drive_placeholder(drive_road, true)
 	var car := _make_drive_car(drive_road, VIEW_W / 2.0 - _car_w() / 2.0)
 	_add_wheels(car, true)
+	drive_road_car = car
 	var bob := car.create_tween().set_loops()
 	bob.tween_property(car, "position:y", car.position.y - 2.0, 0.18)
 	bob.tween_property(car, "position:y", car.position.y, 0.18)
@@ -1938,7 +1961,11 @@ func _update_drive(delta: float) -> void:
 		var sp: float = l["speed"]
 		if sp <= 0.0:
 			continue
-		(l["node"] as Control).position.x = -fmod(drive_offset * sp, float(l["wrap"]))
+		var wrap: float = l["wrap"]
+		if drive_dir > 0.0:
+			(l["node"] as Control).position.x = -fmod(drive_offset * sp, wrap)
+		else:
+			(l["node"] as Control).position.x = -wrap + fmod(drive_offset * sp, wrap)
 
 
 # ================================================================ koşullar ve gün geçişleri
@@ -2187,6 +2214,15 @@ func _close_map(cancel: bool) -> void:
 
 func _travel(pin: Dictionary) -> void:
 	var dest := str(pin["room"])
+	# Haritada hedef bulunduğumuz yerin solundaysa araba sola gider; bilinmiyorsa her yolculukta yön değişir.
+	var here_mx := -1.0
+	for p in data.get("map", {}).get("pins", []):
+		if str(p["room"]) == room_id:
+			here_mx = float(p.get("mx", -1))
+	if here_mx >= 0.0 and pin.has("mx"):
+		drive_dir = -1.0 if float(pin["mx"]) < here_mx else 1.0
+	else:
+		drive_dir = -drive_dir
 	flags["visited:" + dest] = true
 	var from_car := map_from_car
 	_close_map(false)
@@ -2295,16 +2331,81 @@ func _npc_label(did: String) -> String:
 ## Kafadaki ünlem: tanışılmadıysa ya da sorulmamış soru varsa görünür.
 func _refresh_npc_marks() -> void:
 	for m in npc_marks:
-		var did := str(m["data"]["dialogue"])
-		var open := _npc_label(did) == "???"
-		for t in data["dialogues"][did].get("topics", []):
-			if t.has("requires_clue") and not clues.has(t["requires_clue"]):
-				continue
-			if t.has("requires_flag") and not flags.has(t["requires_flag"]):
-				continue
-			if not flags.has("asked:" + did + ":" + str(t["q"])):
-				open = true
-		(m["mark"] as Control).visible = open
+		(m["mark"] as Control).visible = _npc_open(str(m["data"]["dialogue"]))
+
+
+## Tanışılmadıysa ya da sorulmamış bir soru kaldıysa true.
+func _npc_open(did: String) -> bool:
+	if _npc_label(did) == "???":
+		return true
+	for t in data["dialogues"][did].get("topics", []):
+		if t.has("requires_clue") and not clues.has(t["requires_clue"]):
+			continue
+		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
+			continue
+		if not flags.has("asked:" + did + ":" + str(t["q"])):
+			return true
+	return false
+
+
+## Sol üstte "yapılacaklar": odadaki konuşulmamış kişiler, incelenmemiş şeyler, sıradaki adım.
+func _build_goals() -> void:
+	goals_label = Label.new()
+	goals_label.position = Vector2(10, BAR_H + 6)
+	goals_label.size = Vector2(240, 60)
+	goals_label.add_theme_font_size_override("font_size", 9)
+	goals_label.add_theme_color_override("font_color", C_PALE)
+	goals_label.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.02))
+	goals_label.add_theme_constant_override("outline_size", 3)
+	goals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var f := _ui_font()
+	if f:
+		goals_label.add_theme_font_override("font", f)
+	goals_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.add_child(goals_label)
+
+
+func _update_goals() -> void:
+	if goals_label == null:
+		return
+	var vis := not busy and not paused and not in_car and not _no_player() and room_id != "sorgu"
+	if not vis:
+		goals_label.visible = false
+		return
+	var items: Array = []
+	for e in room_objects:
+		var o: Dictionary = e["data"]
+		if str(o["type"]) != "npc" or not (e["node"] as Control).visible:
+			continue
+		var did := str(o["dialogue"])
+		if _npc_open(did):
+			var nm := _npc_label(did)
+			items.append("Buradaki biriyle konuş" if nm == "???" else nm.split(" ")[0] + " ile konuş")
+	var left := 0
+	for e in room_objects:
+		if str(e["data"]["type"]) == "clue" and (e["node"] as Control).visible:
+			left += 1
+	if left == 1:
+		items.append("Burada incelenecek bir şey daha var")
+	elif left > 1:
+		items.append("Burada incelenecek " + str(left) + " şey var")
+	for ph in data.get("phases", []):
+		if not flags.has(str(ph["flag"])) and ph.has("hint"):
+			items.append(str(ph["hint"]))
+			break
+	var req: Array = data.get("final", {}).get("required", [])
+	if not req.is_empty():
+		var all_done := true
+		for r in req:
+			if not deductions.has(r):
+				all_done = false
+		if all_done:
+			items.append("Suçluyla konuş ve onu FCD'ye çağır")
+	var txt := ""
+	for it in items:
+		txt += "• " + str(it) + "\n"
+	goals_label.text = txt.strip_edges()
+	goals_label.visible = txt != ""
 
 
 ## Bir diyaloğun portre çizimi: speakers tablosu, yoksa id'nin rakamsız hali (vivian2 -> vivian).
@@ -2789,6 +2890,10 @@ func _process(delta: float) -> void:
 	_animate(delta)
 	_type_step(delta)
 	_update_hover()
+	goals_acc += delta
+	if goals_acc > 0.3:
+		goals_acc = 0.0
+		_update_goals()
 	if busy or paused:
 		return
 	if not phase_running and not in_car and _check_phases():
@@ -3837,12 +3942,18 @@ func _add_board_card(id: String, relevant: bool) -> void:
 	lb.custom_minimum_size = Vector2(CARD_W - 4, 12)
 	lb.position = Vector2(2, CARD_H - 14)
 	lb.size = Vector2(CARD_W - 4, 12)
-	var pin := ColorRect.new()
-	pin.size = Vector2(5, 5)
-	pin.position = Vector2(CARD_W / 2.0 - 2.0, -2)
-	pin.color = Color("#b3261e")
-	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(pin)
+	# Raptiye: art/ui/raptiye.png (9x10), yoksa eski kırmızı nokta.
+	var pin_tex := _art("ui/raptiye")
+	if pin_tex:
+		var pin_img := _child_tex(b, Vector2(CARD_W / 2.0 - 4.0, -5), pin_tex)
+		pin_img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	else:
+		var pin := ColorRect.new()
+		pin.size = Vector2(5, 5)
+		pin.position = Vector2(CARD_W / 2.0 - 2.0, -2)
+		pin.color = Color("#b3261e")
+		pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(pin)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(id)
 	b.pivot_offset = Vector2(CARD_W / 2.0, CARD_H / 2.0)
