@@ -6838,7 +6838,9 @@ func _open_sleight(cfg: Dictionary, ok: Callable) -> void:
 				_close_puzzle(layer)
 				var fl: Array = cfg.get("fail_lines", [["Oscar", "Ha ha. Elim kaydı. Ceketinizde tüy vardı, onu alıyordum."]])
 				play_lines(fl, func():
+					var keep_npc := current_npc   # kaçırınca konuşma bitmesin; başarınca menü aynı kişiyle döner
 					_close_dialog()
+					current_npc = keep_npc
 					busy = true
 					_open_sleight(cfg, ok)))
 	layer.gui_input.connect(func(ev: InputEvent):
