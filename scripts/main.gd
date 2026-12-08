@@ -2474,7 +2474,10 @@ func _update_goals() -> void:
 			var nm := _npc_label(did)
 			if step.find("konuş") >= 0 or step.find("ifade") >= 0 or step.find("dinle") >= 0 or (nm != "???" and step.find(nm.split(" ")[0]) >= 0):
 				continue   # adım zaten kiminle konuşulacağını söylüyor
-			items.append("Buradaki biriyle konuş" if nm == "???" else nm.split(" ")[0] + " ile konuş")
+			var talk := str(data["rooms"][room_id].get("talk_text", "Buradakilerle konuş"))
+			var line := talk if nm == "???" else nm.split(" ")[0] + " ile konuş"
+			if not items.has(line):
+				items.append(line)
 	var left := 0
 	for e in room_objects:
 		if str(e["data"]["type"]) == "clue" and (e["node"] as Control).visible:
