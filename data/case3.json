@@ -607,30 +607,101 @@
      "lines": [
       [
        "Oscar",
-       "Yarım kalmış bir oyun. Beyaz kazanıyor."
+       "Yarım kalmış bir oyun. Bir taş eksik: beyaz at."
       ],
       [
        "Oscar",
-       "Bir taş eksik. Beyaz at."
+       "Karelerin köşelerinde kurşun kalemle minicik harfler var. Benny tahtasına not yazıyor."
       ],
       [
        "Maya",
-       "Belki düşmüştür."
-      ],
-      [
-       "Oscar",
-       "Bu çocuk tahtasından taş düşürmez, Cole. Bak, piyonlar bile hizada."
+       "Ben çocukken masama yazardım. Ceza alırdım."
       ]
      ],
-     "show": "items/satranc_pozisyon"
+     "show": "items/satranc_pozisyon",
+     "keep": true,
+     "action": {
+      "requires": [
+       "flag:defter_bakildi"
+      ],
+      "set_flag": "tahta_cozuldu",
+      "chess": {
+       "title": "Benny'nin tahtası",
+       "sub": "Defterdeki kareleri sırayla seç. Harf soldan sağa (a-h), rakam aşağıdan yukarı (1-8).",
+       "marks": {
+        "c6": "F",
+        "a1": "3",
+        "e5": "0",
+        "h2": "C",
+        "d4": "U",
+        "b7": "M",
+        "g3": "A",
+        "f8": "K",
+        "a4": "Ş",
+        "g6": "7",
+        "b2": "L"
+       },
+       "order": [
+        "c6",
+        "a1",
+        "e5",
+        "e5",
+        "h2",
+        "d4",
+        "b7",
+        "g3"
+       ],
+       "wrong": "O kare defterde yok. Baştan, sırayla."
+      },
+      "gives": "benny_not",
+      "lines": [
+       [
+        "Oscar",
+        "F, üç yüz, cuma."
+       ],
+       [
+        "Maya",
+        "On iki yaşında bir çocuk şifreli borç defteri tutuyor."
+       ],
+       [
+        "Oscar",
+        "Ben on iki yaşımda borçlarımı hiç yazmazdım. Benny benden ileride."
+       ]
+      ]
+     }
     },
     {
-     "type": "clue",
-     "id": "benny_not",
+     "type": "look",
+     "name": "Benny'nin defteri",
      "x": 201,
      "y": 22,
      "w": 12,
-     "h": 6
+     "h": 6,
+     "keep": true,
+     "hide_if_flag": [
+      "tahta_cozuldu"
+     ],
+     "set_flag": "defter_bakildi",
+     "lines": [
+      [
+       "Oscar",
+       "Satranç defteri. Son sayfada hamle yok, sadece şu: 'c6 a1 e5 e5 h2 d4 b7 g3.'"
+      ],
+      [
+       "Maya",
+       "Satranç notası mı?"
+      ],
+      [
+       "Oscar",
+       "Nota olsa taşın harfi de yazardı. Bunlar sadece kare. Kareler bir şey söylüyor, Cole."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "c6 a1 e5 e5 h2 d4 b7 g3. Tahtaya bakmam lazım."
+      ]
+     ]
     },
     {
      "type": "look",
@@ -796,12 +867,81 @@
      "y": -19
     },
     {
-     "type": "clue",
-     "id": "kulube_ahize",
+     "type": "look",
+     "name": "Telefon kulübesi",
      "x": 128,
      "y": 13,
      "w": 18,
-     "h": 44
+     "h": 44,
+     "keep": true,
+     "hide_if_flag": [
+      "kulube_arandi"
+     ],
+     "set_flag": "kulube_bakildi",
+     "lines": [
+      [
+       "Oscar",
+       "Delancey ile 4. Cadde. Fidye araması bu kulübeden yapılmış."
+      ],
+      [
+       "Oscar",
+       "Telefonun 'tekrar ara' tuşu var. Son aranan numarayı çevirir. Ama önce jeton ister."
+      ],
+      [
+       "Oscar",
+       "Ceplerim: bir deste kart, bir tavşan tüyü, borç. Jeton yok."
+      ],
+      [
+       "Maya",
+       "Bana bakma."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Tekrar ara tuşu jeton istiyor. Bende jeton yok. Maya'da... belki."
+      ]
+     ],
+     "use_wrong": [
+      [
+       "Oscar",
+       "Kulübe bunu yutmuyor. Jeton ister."
+      ]
+     ],
+     "use": {
+      "jeton": {
+       "consume": true,
+       "set_flag": "kulube_arandi",
+       "gives": "kulube_ahize",
+       "sfx": "click",
+       "lines": [
+        [
+         "",
+         "Jeton düştü. Oscar 'tekrar ara'ya basıyor."
+        ],
+        [
+         "",
+         "Hatta bir zil. İki. Sonra tanıdık bir ses."
+        ],
+        [
+         "Kowalski",
+         "Benny? Benny, sen misin?"
+        ],
+        [
+         "Oscar",
+         "Benim, Bayan Kowalski. Penn. Kapatıyorum."
+        ],
+        [
+         "Maya",
+         "Arayan buradan seni değil, Kowalski'yi aramış. Kesinleşti."
+        ],
+        [
+         "Oscar",
+         "Ahize bembeyaz. Un. Bir de tarçın kokuyor."
+        ]
+       ]
+      }
+     }
     },
     {
      "type": "npc",
@@ -945,6 +1085,18 @@
       [
        "Oscar",
        "Walter'ın kahve makinesi. Yirmi iki yıldır her sabah aynı kahve."
+      ],
+      [
+       "Oscar",
+       "Bugün üstünde 'BOZUK' yazıyor. Fişi yok. Kablosunu sökmüşler."
+      ],
+      [
+       "Maya",
+       "Kahvesiz mi kaldın?"
+      ],
+      [
+       "Oscar",
+       "Yirmi iki yılda ilk defa. Bir şey oluyor, Cole."
       ]
      ]
     },
@@ -975,16 +1127,17 @@
      "h": 5
     },
     {
-     "type": "door",
-     "to": "bakkal",
+     "type": "look",
+     "name": "Depo kapısı",
      "x": 312,
-     "spawn_x": 290,
+     "y": 0,
      "w": 24,
      "h": 58,
-     "y": 0,
-     "label": "Depo",
-     "lock_flag": "depo_acik",
-     "locked_lines": [
+     "keep": true,
+     "hide_if_flag": [
+      "benny_kurtuldu"
+     ],
+     "lines": [
       [
        "Oscar",
        "Kilitli. İçeriden bir şey duyuluyor mu?"
@@ -993,7 +1146,116 @@
        "Maya",
        "Bir şey duymuyorum, Penn. Ama bir şey de duymamam gerekmiyor."
       ]
-     ]
+     ],
+     "action": {
+      "requires": [
+       "clue:at_tasi"
+      ],
+      "set_flag": [
+       "benny_kurtuldu",
+       "depo_acik"
+      ],
+      "pre_lines": [
+       [
+        "Walter",
+        "Oscar Bey, orası depo. Un çuvalları. Anahtar evde kaldı."
+       ],
+       [
+        "Oscar",
+        "Benny'nin atı eşikte duruyor, Walter. Fil olsaydı kapının altından sığmazdı."
+       ],
+       [
+        "Maya",
+        "Park, levyeyi getir. Abbott Bakkaliyesi, depo kapısı. Hemen.",
+        "if:flag:polis_resmi"
+       ],
+       [
+        "",
+        "Memur Park iki dakikada geldi. Bir levye, bir hamle. Kilit yerde.",
+        "if:flag:polis_resmi"
+       ],
+       [
+        "Maya",
+        "İzin bekleyemem.",
+        "if:flag:polis_gizli"
+       ],
+       [
+        "",
+        "Maya omzuyla kapıya yüklendi. İkinci seferde kilit dayanamadı.",
+        "if:flag:polis_gizli"
+       ],
+       [
+        "",
+        "İçerisi dumanla dolu. Köşede bir ısıtıcı kıvılcım saçıyor. Bir battaniye yığını öksürüyor."
+       ]
+      ],
+      "danger": "depo_duman",
+      "lines": [
+       [
+        "Benny",
+        "Atı gördünüz mü? Fil olsaydı kapının altından sığmazdı."
+       ],
+       [
+        "Oscar",
+        "Gördük. Güzel hamle."
+       ],
+       [
+        "Benny",
+        "Isıtıcı gece bozuldu. Bay Abbott geldi, battaniye attı. Ağlıyordu. Kaçıran adam ağlar mı?"
+       ],
+       [
+        "Maya",
+        "Bazen."
+       ],
+       [
+        "Oscar",
+        "Kahve makinesinin kablosunu ısıtıcıya takmış. Bu sabah kahvemi o yüzden alamadım."
+       ],
+       [
+        "Maya",
+        "Penn. Şu an mı?"
+       ],
+       [
+        "Oscar",
+        "Şu an anladım."
+       ],
+       [
+        "",
+        "Kapıda biri bağırdı. Stan. Ayılmıştı, ya da ayılmaya çalışmıştı.",
+        "if:flag:stan_soyledi"
+       ],
+       [
+        "Stan",
+        "Walter! Seni...",
+        "if:flag:stan_soyledi"
+       ],
+       [
+        "Maya",
+        "Stan, geri çekil! Oğluna bak, ona değil.",
+        "if:flag:stan_soyledi"
+       ],
+       [
+        "",
+        "Benny babasını görünce ağlamaya başladı. Stan da.",
+        "if:flag:stan_soyledi"
+       ],
+       [
+        "",
+        "Walter tezgahın arkasında, önlüğünü iki eliyle sıkıyor. Kaçmıyor."
+       ],
+       [
+        "Maya",
+        "Ambulans yolda. Kanıtları tahtada topla, Penn. Walter'ı sonra FCD'ye çağırırız."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "npc",
+     "dialogue": "benny",
+     "art": "benny",
+     "x": 262,
+     "requires_flag": "benny_kurtuldu"
     }
    ]
   },
@@ -1072,12 +1334,39 @@
      ]
     },
     {
+     "type": "look",
+     "name": "Arka kapı",
+     "x": 312,
+     "y": 0,
+     "w": 26,
+     "h": 76,
+     "keep": true,
+     "hide_if_flag": [
+      "okul_arka"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Arka bahçeye açılan kapı. Kilitli. Hale'nin kemerinde bir anahtar demeti var."
+      ],
+      [
+       "Oscar",
+       "Bir öğretmen gece yarısı arka kapıyı neden kilitler?"
+      ],
+      [
+       "Maya",
+       "Rozetim cebimde, Penn. Söylemen yeter."
+      ]
+     ]
+    },
+    {
      "type": "clue",
      "id": "canta",
      "x": 318,
      "y": 8,
      "w": 14,
-     "h": 10
+     "h": 10,
+     "requires_flag": "okul_arka"
     }
    ]
   },
@@ -1298,7 +1587,7 @@
   },
   "benny_not": {
    "name": "Benny'nin defteri",
-   "desc": "Satranç defteri. Hamlelerin arasında köpek isimleri ve bir satır: 'F'ye 300. Cuma.'",
+   "desc": "Satranç defteri. Son sayfadaki kareler tahtada şifre çıkardı: 'F 300 CUMA.' Aralarda köpek isimleri.",
    "short": "Defter",
    "inspect": {
     "front": [
@@ -1310,7 +1599,7 @@
      {
       "x": 0.5,
       "y": 0.7,
-      "text": "En altta kırmızıyla: 'F'ye 300. Cuma.'"
+      "text": "Tahtayla çözülen şifre: 'F 300 CUMA.'"
      }
     ],
     "back": [
@@ -1491,6 +1780,29 @@
     ]
    },
    "comment": "Satrançta engelin üstünden atlayan tek taş at."
+  },
+  "jeton": {
+   "name": "Jeton",
+   "item": true,
+   "desc": "Maya'nın kulağından çıktı. Daha doğrusu benim avucumdan. Maya'ya söyleme.",
+   "short": "Jeton",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Pirinç bir telefon jetonu. Ortası delik. Hâlâ biraz sıcak."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Arkası çizik. Bu jetonu yıllardır cebimde taşıyorum. Kulaklar sadece sahne."
+     }
+    ]
+   },
+   "comment": "Kulübenin tekrar ara tuşu bunu istiyor."
   }
  },
  "deductions": [
@@ -2230,6 +2542,47 @@
      ]
     ]
    }
+  },
+  "benny": {
+   "name": "Benny Kowalski",
+   "intro": [
+    [
+     "Benny",
+     "Bay Penn. Ninem kirayı hiç ödemediğinizi söylüyor."
+    ],
+    [
+     "Oscar",
+     "Ninen abartıyor. Bazen ödemiyorum."
+    ],
+    [
+     "Benny",
+     "Bu sefer ben de borçluyum. Sizin gibi."
+    ]
+   ],
+   "claim": "Ninem kızacak. Çok kızacak.",
+   "topics": [
+    {
+     "q": "Neden bakkala geldin?",
+     "lines": [
+      [
+       "Benny",
+       "Bay Abbott 'depodaki kasaları taşı, 300 veririm' dedi. Tam borcum kadar."
+      ],
+      [
+       "Benny",
+       "İçeri girdim, kapı kapandı. Kilit sesi. Sonra kapının arkasından özür diledi."
+      ],
+      [
+       "Oscar",
+       "Atı da o zaman ittin."
+      ],
+      [
+       "Benny",
+       "Ninem atı görürse anlar diye. Siz gördünüz. O da olur."
+      ]
+     ]
+    }
+   ]
   }
  },
  "scenes": {
@@ -2857,89 +3210,24 @@
    "abbott": [
     [
      "Oscar",
-     "Depoyu aç, Walter."
+     "Walter. Önlüğünü çıkar. FCD'ye gidiyoruz."
     ],
     [
      "Walter",
-     "Anahtar evde kaldı, oğlum. Öğlen getiririm."
+     "Dükkanı kim kapatacak?"
+    ],
+    [
+     "Maya",
+     "Ben kapatırım. Anahtar evde değilmiş, cebindeymiş."
     ],
     [
      "",
-     "Maya'nın telsizi cızırdadı: 'İzin çıktı.' Memur Park bir levyeyle içeri girdi.",
-     "if:flag:polis_resmi"
+     "Walter anahtarı tezgaha bıraktı. Yanına da çörek tepsisini."
     ],
     [
      "Şef Calloway",
      "İyi iş, Penn. İlk defa söylüyorum, alışma.",
      "if:flag:polis_resmi"
-    ],
-    [
-     "Maya",
-     "Bekleyemem. Çocuğun hayatı tehlikede.",
-     "if:flag:polis_gizli"
-    ],
-    [
-     "",
-     "Maya omzuyla kapıya yüklendi. İkinci seferde kilit dayanamadı.",
-     "if:flag:polis_gizli"
-    ],
-    [
-     "",
-     "Depo buz gibiydi. Bozuk bir ısıtıcı, bir uzatma kablosu, iki battaniye. Köşede Benny."
-    ],
-    [
-     "Benny",
-     "Atı gördünüz mü? Fil olsaydı kapının altından sığmazdı."
-    ],
-    [
-     "Oscar",
-     "Gördük. Güzel hamle."
-    ],
-    [
-     "Benny",
-     "Isıtıcı gece bozuldu. Bay Abbott geldi, battaniye attı. Ağlıyordu. Kaçıran adam ağlar mı?"
-    ],
-    [
-     "Maya",
-     "Bazen."
-    ],
-    [
-     "Benny",
-     "Dudaklarımı hissetmiyorum. Saat kaç?",
-     "if:flag:gec_kaldi"
-    ],
-    [
-     "Maya",
-     "Ambulans geliyor, Benny. Konuşma.",
-     "if:flag:gec_kaldi"
-    ],
-    [
-     "",
-     "Kapıda biri bağırdı. Stan. Ayılmıştı, ya da ayılmaya çalışmıştı.",
-     "if:flag:stan_soyledi"
-    ],
-    [
-     "Stan",
-     "Walter! Seni...",
-     "if:flag:stan_soyledi"
-    ],
-    [
-     "Maya",
-     "Stan, geri çekil! Oğluna bak, ona değil.",
-     "if:flag:stan_soyledi"
-    ],
-    [
-     "",
-     "Benny babasını görünce ağlamaya başladı. Stan da.",
-     "if:flag:stan_soyledi"
-    ],
-    [
-     "Walter",
-     "Ona bir şey olmayacaktı. Yemin ederim."
-    ],
-    [
-     "Maya",
-     "FCD'de anlatırsın, Walter."
     ]
    ],
    "frankie": [
@@ -2964,7 +3252,7 @@
   "lines": [
    [
     "Maya",
-    "Kayıt başladı. Bay Abbott, dün 15:45'te Benny Kowalski'yi deponuza kilitlediniz."
+    "Kayıt başladı. Bay Abbott, dün okuldan sonra Benny Kowalski'yi deponuza kilitlediniz."
    ],
    [
     "Walter",
@@ -3031,7 +3319,7 @@
    "lines": [
     [
      "",
-     "Ambulansın kapısında. Benny battaniyeye sarılı."
+     "FCD'nin önünde. Benny battaniyeye sarılı, ninesini bekliyor."
     ],
     [
      "Benny",
@@ -3186,122 +3474,6 @@
     "text": "Baştan bakmam lazım. Bu sefer elimdeki kahveye de."
    }
   ],
-  "solution": {
-   "sentences": [
-    [
-     "Benny ___ kaçırıldı.",
-     [
-      "bakkalda"
-     ]
-    ],
-    [
-     "Fidye notu ___ yırtıldı.",
-     [
-      "kasa rulosundan"
-     ]
-    ],
-    [
-     "Arayan ___ aradı.",
-     [
-      "bakkalın karşısından"
-     ]
-    ],
-    [
-     "Fidye ___ borcunu kapatmak içindi.",
-     [
-      "Walter'ın"
-     ]
-    ],
-    [
-     "Benny şu an ___.",
-     [
-      "depoda"
-     ]
-    ]
-   ],
-   "words": [
-    [
-     "bakkalda",
-     "clue:at_tasi"
-    ],
-    [
-     "pistte",
-     ""
-    ],
-    [
-     "okulda",
-     ""
-    ],
-    [
-     "kasa rulosundan",
-     "clue:fis_rulosu"
-    ],
-    [
-     "Benny'nin defterinden",
-     "clue:benny_not"
-    ],
-    [
-     "bakkalın karşısından",
-     "clue:kulube_ahize"
-    ],
-    [
-     "pistten",
-     ""
-    ],
-    [
-     "Walter'ın",
-     "clue:tahsilat_listesi"
-    ],
-    [
-     "Benny'nin",
-     "clue:benny_not"
-    ],
-    [
-     "Stan'in",
-     "flag:seen_stan"
-    ],
-    [
-     "depoda",
-     "clue:at_tasi"
-    ],
-    [
-     "pansiyonda",
-     "flag:seen_stan"
-    ],
-    [
-     "İskele 14'te",
-     ""
-    ]
-   ],
-   "wrong_quips": [
-    [
-     "Maya",
-     "Bir yerde yanılıyoruz, Penn. Saat ilerliyor."
-    ],
-    [
-     "Maya",
-     "Hikaye güzel ama Benny onun içinde değil."
-    ],
-    [
-     "Oscar",
-     "Bir kart yanlış yerde. Ve bu sefer seyirci üşüyor."
-    ]
-   ],
-   "solved_lines": [
-    [
-     "Oscar",
-     "Galiba buldum, Cole."
-    ],
-    [
-     "Maya",
-     "Galiba mı?"
-    ],
-    [
-     "Oscar",
-     "Kahvem soğumadan."
-    ]
-   ]
-  },
   "epilogue": {
    "art": "cutscene/kowalski",
    "lines": [
@@ -3428,7 +3600,18 @@
      "Ceketimi alıyorum."
     ]
    ]
-  }
+  },
+  "trick": "walter_plan",
+  "trick_lines": [
+   [
+    "Oscar",
+    "Kaybolan çocuk. Herkes arıyor, kimse bakmıyor. Bu numarayı biliyorum."
+   ],
+   [
+    "Maya",
+    "O zaman Walter'ı getirelim."
+   ]
+  ]
  },
  "race": {
   "title": "6. koşu · Çamurlu pist",
@@ -3482,7 +3665,7 @@
  },
  "goals": [
   {
-   "text": "Koridora çık, Kowalski'nin kapısına git",
+   "text": "Koridora çık, ev sahibinin kapısına git",
    "requires": [
     "flag:ofis_done"
    ],
@@ -3491,14 +3674,20 @@
    ]
   },
   {
-   "text": "Bayan Kowalski'yi dinle, fidye notuna bak",
+   "text": "Ev sahibini dinle, fidye notunu al",
    "until": [
     "flag:seen_kowalski",
     "clue:fidye_notu"
    ]
   },
   {
-   "text": "Benny'nin odasına gir, defterini bul",
+   "text": "Benny'nin odasına gir, masadaki defteri oku",
+   "until": [
+    "flag:defter_bakildi"
+   ]
+  },
+  {
+   "text": "Defterdeki şifreyi satranç tahtasında çöz",
    "until": [
     "clue:benny_not"
    ]
@@ -3522,12 +3711,21 @@
    ]
   },
   {
-   "text": "Okuldaki çantayı bul, Benny'nin defteriyle tahtada bağla",
+   "text": "Okulun arka kapısını açtır, oraya bak",
    "requires": [
-    "flag:gece"
+    "flag:seen_hale"
    ],
    "until": [
-    "ded:d_kumar"
+    "clue:canta"
+   ]
+  },
+  {
+   "text": "Hocaya çantayı göster, gerçeği söylet",
+   "requires": [
+    "clue:canta"
+   ],
+   "until": [
+    "clue:hale_ifadesi"
    ]
   },
   {
@@ -3540,6 +3738,15 @@
    ]
   },
   {
+   "text": "Benny'nin borcunu hallet",
+   "requires": [
+    "flag:seen_frankie"
+   ],
+   "until": [
+    "flag:frankie_karar"
+   ]
+  },
+  {
    "text": "Pansiyonda Benny'nin babasının ifadesini al",
    "requires": [
     "flag:gece"
@@ -3549,17 +3756,34 @@
    ]
   },
   {
-   "text": "Bakkalın önünde telefon kulübesine ve Walter'ın çöreğine bak",
+   "text": "Bakkalın önündeki kulübeden son aranan numarayı tekrar ara",
    "requires": [
     "flag:gece"
    ],
    "until": [
-    "clue:kulube_ahize",
+    "clue:kulube_ahize"
+   ]
+  },
+  {
+   "text": "Dağıtılan çöreklerden bir tane al",
+   "requires": [
+    "visited:bakkal_onu"
+   ],
+   "until": [
     "clue:corek"
    ]
   },
   {
-   "text": "Bakkala gir, kasaya ve kapının eşiğine bak",
+   "text": "Benny'nin defterini okuldaki çantayla tahtada bağla",
+   "requires": [
+    "clue:canta"
+   ],
+   "until": [
+    "ded:d_kumar"
+   ]
+  },
+  {
+   "text": "Bakkala gir, kasaya ve depo kapısının eşiğine bak",
    "requires": [
     "flag:safak"
    ],
@@ -3569,9 +3793,18 @@
    ]
   },
   {
+   "text": "Depo kapısını aç",
+   "requires": [
+    "clue:at_tasi"
+   ],
+   "until": [
+    "flag:benny_kurtuldu"
+   ]
+  },
+  {
    "text": "Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
    "requires": [
-    "flag:safak"
+    "flag:benny_kurtuldu"
    ],
    "until": [
     "ded:d_kagit",
@@ -3581,13 +3814,414 @@
    ]
   },
   {
-   "text": "Walter ile konuş, onu FCD'ye çağır",
+   "text": "Bakkalla konuş, onu FCD'ye çağır",
    "requires": [
-    "flag:safak"
+    "flag:benny_kurtuldu"
    ],
    "until": [
     "flag:vaka_kapandi"
    ]
+  }
+ ],
+ "maya_actions": [
+  {
+   "text": "Rozetini göster",
+   "room": "okul",
+   "requires": [
+    "flag:seen_hale",
+    "!flag:okul_arka"
+   ],
+   "set_flag": "okul_arka",
+   "lines": [
+    [
+     "Maya",
+     "Bay Hale. FCD. Arka kapının anahtarı lütfen."
+    ],
+    [
+     "Hale",
+     "Arka kapı mı? Orada sadece çöp konteyneri var."
+    ],
+    [
+     "Maya",
+     "Çöpü severim.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "Maya",
+     "Rozet gerçek. İzinli olmam bunu değiştirmiyor.",
+     "if:flag:polis_gizli"
+    ],
+    [
+     "",
+     "Hale anahtarı uzattı. Eli hafifçe titriyordu."
+    ],
+    [
+     "Oscar",
+     "Konteynerin üstünde bir okul çantası var."
+    ]
+   ]
+  },
+  {
+   "text": "Kulağından jeton çıkar",
+   "room": "bakkal_onu",
+   "requires": [
+    "flag:kulube_bakildi",
+    "!clue:jeton",
+    "!flag:kulube_arandi"
+   ],
+   "pre_lines": [
+    [
+     "Oscar",
+     "Cole, kıpırdama. Kulağında bir şey var."
+    ],
+    [
+     "Maya",
+     "Penn. Sakın."
+    ]
+   ],
+   "sleight": {
+    "title": "El çabukluğu: Maya'nın kulağı",
+    "fail_lines": [
+     [
+      "Maya",
+      "Elini kulağımdan çek."
+     ],
+     [
+      "Oscar",
+      "Saçında bir yaprak vardı."
+     ],
+     [
+      "Maya",
+      "Yağmur yağıyor, Penn. Yaprak yok."
+     ]
+    ]
+   },
+   "maya": 1,
+   "gives": "jeton",
+   "lines": [
+    [
+     "",
+     "Oscar Maya'nın kulağının arkasından pirinç bir jeton çıkarıyor."
+    ],
+    [
+     "Maya",
+     "Bir daha yaparsan o parayı yutarsın."
+    ],
+    [
+     "Oscar",
+     "Kulakların çok zengin, Cole."
+    ],
+    [
+     "Maya",
+     "Sadece sen yanımdayken."
+    ]
+   ]
+  }
+ ],
+ "maya_use": {
+  "jeton": {
+   "lines": [
+    [
+     "Maya",
+     "Geri mi veriyorsun? Kulağıma koyma, Penn. Kulübeye koy."
+    ]
+   ]
+  },
+  "corek": {
+   "lines": [
+    [
+     "Maya",
+     "Yarısını ver. ...Tarçın. Ahizedeki koku bu."
+    ]
+   ]
+  }
+ },
+ "combine": [
+  {
+   "pair": [
+    "fidye_notu",
+    "fis_rulosu"
+   ],
+   "set_flag": "rulo_tuttu",
+   "lines": [
+    [
+     "",
+     "Oscar fidye notunun yırtık kenarını rulonun ucuna yaslıyor."
+    ],
+    [
+     "Oscar",
+     "Diş diş oturdu. Not bu rulodan yırtılmış, Cole."
+    ],
+    [
+     "Maya",
+     "Tahtaya as."
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "kulube_ahize",
+    "corek"
+   ],
+   "lines": [
+    [
+     "Oscar",
+     "Ahizedeki toz, çörekteki un. Kokusu da aynı. Tarçın."
+    ],
+    [
+     "Oscar",
+     "Bunu tahtaya assam Walter'a haksızlık mı olur?"
+    ],
+    [
+     "Maya",
+     "Tahtaya as, Penn."
+    ]
+   ]
+  }
+ ],
+ "use_wrong_quips": [
+  "Bunu buna sürtersem bir şey olacağını sanmıyorum.",
+  "{item} burada işe yaramaz. Benny olsa bir yolunu bulurdu.",
+  "Hayır. Maya bile güldü."
+ ],
+ "dangers": {
+  "depo_duman": {
+   "title": "Dumanlı depo",
+   "time": 40,
+   "intro": "Duman gözlerini yakıyor. Köşede Benny öksürüyor. Isıtıcının uzatma kablosu yanıyor.",
+   "steps": [
+    {
+     "text": "Duman tavana birikmiş. Benny battaniyenin altında. Önce ne yaparsın?",
+     "options": [
+      "Benny'ye koş",
+      "Ceketinle ağzını kapat, yere eğil",
+      "Bağır: 'Walter!'"
+     ],
+     "answer": 1,
+     "wrong": "Dumanı yuttun, dizlerin çözüldü. Baştan."
+    },
+    {
+     "text": "Yerden bakınca görüyorsun: prizde üç kablo var, birbirine dolanmış. Isıtıcıya giden hangisi?",
+     "options": [
+      "Kalın gri kablo, tavana çıkıyor",
+      "Kısa kahverengi kablo, üstünde kahve lekeleri",
+      "Siyah, yepyeni bir kablo"
+     ],
+     "answer": 1,
+     "wrong": "Işıklar söndü. Karanlıkta duman daha kötü. Baştan."
+    },
+    {
+     "text": "Kıvılcım kesildi ama battaniyenin ucu tutuşmuş. Benny kalkamıyor, donmuş.",
+     "options": [
+      "Masa örtüsü numarası: battaniyeyi tek hamlede çek, ayağınla söndür",
+      "Kova ara",
+      "Benny'yi battaniyeyle birlikte kucakla"
+     ],
+     "answer": 0,
+     "wrong": "Alev büyüdü. Baştan."
+    }
+   ],
+   "win": "Duman kapıdan sokağa akıyor. Benny kucağında, öksürüyor ve atını soruyor.",
+   "fail": "Göğsün yandı. Neyse ki bu kafandaki ilk provaydı. Bir daha."
+  }
+ },
+ "tricks": {
+  "walter_plan": {
+   "title": "Kaybolan Çocuk (Walter'ın numarası)",
+   "cards": [
+    "Benny'ye 'depodaki kasaları taşı, 300 veririm' der",
+    "Benny'yi depoya kilitler, ısıtıcı ve battaniye koyar",
+    "Fidye notunu kasa rulosuna sol eliyle yazar, kapının altından atar",
+    "Kulübeden unlu elleriyle arar, sonra bütün gece arama ekibine çörek dağıtır"
+   ],
+   "ok_line": "Seyirci kayıp çocuğu arar. Kimse çörek dağıtan adama bakmaz.",
+   "wrong": "Oscar: Bu sırayla olsaydı Walter fidyeyi Benny gelmeden isterdi. Baştan."
+  }
+ },
+ "hints": [
+  {
+   "until": [
+    "clue:fidye_notu"
+   ],
+   "h1": "Kowalski'nin evinde bir kağıt var, herkes ona bakıyor.",
+   "h2": "Kowalski'nin evindeki masadan fidye notunu al."
+  },
+  {
+   "until": [
+    "flag:defter_bakildi"
+   ],
+   "requires": [
+    "clue:fidye_notu"
+   ],
+   "h1": "Benny'nin odasına bakalım. Çocukların sırları masalarında olur.",
+   "h2": "Benny'nin odasında masadaki defteri oku."
+  },
+  {
+   "until": [
+    "clue:benny_not"
+   ],
+   "requires": [
+    "flag:defter_bakildi"
+   ],
+   "h1": "Defterdeki harf-rakam çiftleri satranç kareleri. Tahtaya bak.",
+   "h2": "Satranç tahtasına tıkla, kareleri sırayla seç: c6, a1, e5, e5, h2, d4, b7, g3. Harf soldan sağa, rakam aşağıdan yukarı."
+  },
+  {
+   "until": [
+    "clue:canta"
+   ],
+   "requires": [
+    "flag:seen_hale"
+   ],
+   "h1": "Hale bir şey saklıyor. Arka kapı kilitli ama benim rozetim var.",
+   "h2": "Bana tıkla, 'Rozetini göster' de. Sonra arka kapıdaki çantayı al."
+  },
+  {
+   "until": [
+    "clue:hale_ifadesi"
+   ],
+   "requires": [
+    "clue:canta"
+   ],
+   "h1": "'Derdi yoktu' diyen hocaya çantayı hatırlat.",
+   "h2": "Hale ile konuş, 'Üzerine git' de, çantayı göster."
+  },
+  {
+   "until": [
+    "flag:frankie_karar"
+   ],
+   "requires": [
+    "flag:seen_frankie"
+   ],
+   "h1": "Frankie borcu unutmaz. Öde, korkut ya da köpekleri oku.",
+   "h2": "Yağmur yağıyor. Duman'ın bakıcısı 'çamurda uçar' diyor, Gece Yağmuru topallıyor, Şans'a Frankie karar veriyor."
+  },
+  {
+   "until": [
+    "flag:pressed:stan"
+   ],
+   "requires": [
+    "flag:seen_stan",
+    "clue:benny_not"
+   ],
+   "h1": "Stan 'oğlum beni aramaz' diyor. Benny'nin defteri başka şey söylüyor.",
+   "h2": "Stan ile konuş, 'Üzerine git' de, Benny'nin defterini göster."
+  },
+  {
+   "until": [
+    "clue:jeton|flag:kulube_arandi"
+   ],
+   "requires": [
+    "flag:kulube_bakildi"
+   ],
+   "h1": "Kulübe jeton istiyor. Senin cebin boş ama sen sihirbazsın, değil mi?",
+   "h2": "Bana tıkla, 'Kulağından jeton çıkar' de. Çubuk sarıdayken bas."
+  },
+  {
+   "until": [
+    "clue:kulube_ahize"
+   ],
+   "requires": [
+    "clue:jeton"
+   ],
+   "h1": "Jeton cebinde, kulübe karşında.",
+   "h2": "Defterde jetonu seç, 'Bunu kullan', sonra kulübeye tıkla."
+  },
+  {
+   "until": [
+    "clue:corek"
+   ],
+   "requires": [
+    "visited:bakkal_onu"
+   ],
+   "h1": "Walter herkese çörek dağıtıyor. Bir tane al, aç kalma.",
+   "h2": "Bakkalın önündeki çörek tepsisine tıkla."
+  },
+  {
+   "until": [
+    "ded:d_kumar"
+   ],
+   "requires": [
+    "clue:canta",
+    "clue:benny_not"
+   ],
+   "h1": "Defter ve çanta aynı şeyi söylüyor.",
+   "h2": "Tahtada Benny'nin defterini çantayla bağla."
+  },
+  {
+   "until": [
+    "clue:at_tasi"
+   ],
+   "requires": [
+    "flag:safak"
+   ],
+   "h1": "Depo kapısının önüne bak.",
+   "h2": "Depo kapısının eşiğindeki beyaz atı al."
+  },
+  {
+   "until": [
+    "flag:benny_kurtuldu"
+   ],
+   "requires": [
+    "clue:at_tasi"
+   ],
+   "h1": "At kapının altından gelmiş. Kapıyı açma vakti.",
+   "h2": "Depo kapısına tıkla. Dumanda Walter'ın kahve makinesini hatırla."
+  },
+  {
+   "until": [
+    "ded:d_kagit"
+   ],
+   "requires": [
+    "clue:fis_rulosu"
+   ],
+   "h1": "Fidye notunun yırtık kenarı tanıdık.",
+   "h2": "Tahtada fidye notunu kasa rulosuyla bağla."
+  },
+  {
+   "until": [
+    "ded:d_kulube"
+   ],
+   "requires": [
+    "clue:kulube_ahize",
+    "clue:corek"
+   ],
+   "h1": "Ahizedeki toz bir yerden tanıdık.",
+   "h2": "Tahtada kulübeyi çörekle bağla."
+  },
+  {
+   "until": [
+    "ded:d_borc"
+   ],
+   "requires": [
+    "clue:tahsilat_listesi"
+   ],
+   "h1": "12.000 dolar. Listede buna yakın bir rakam var.",
+   "h2": "Tahtada tahsilat listesini fidye notuyla bağla."
+  },
+  {
+   "until": [
+    "ded:d_depo"
+   ],
+   "requires": [
+    "clue:at_tasi",
+    "clue:hale_ifadesi"
+   ],
+   "h1": "Benny okuldan çıkıp nereye gitti, at nerede kaldı?",
+   "h2": "Tahtada satranç atını Hale'nin ifadesiyle bağla."
+  },
+  {
+   "until": [
+    "flag:vaka_kapandi"
+   ],
+   "requires": [
+    "ded:d_kagit",
+    "ded:d_kulube",
+    "ded:d_borc",
+    "ded:d_depo"
+   ],
+   "h1": "Walter'ı getirme zamanı.",
+   "h2": "Walter ile konuş, FCD'ye çağır, sonra numarayı sırayla kur."
   }
  ]
 }

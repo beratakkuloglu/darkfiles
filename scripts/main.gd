@@ -6288,6 +6288,9 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 		elif a.has("race"):
 			hide_dialog.call()
 			_show_race(str(a["race"]), finish)
+		elif a.has("chess"):
+			hide_dialog.call()
+			_open_chess(a["chess"], finish, cancel)
 		else:
 			finish.call()
 	var leave_then_start := func() -> void:
@@ -6602,6 +6605,88 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 			var ch := _tr_upper(String.chr(key.unicode))
 			if digits == ch.is_valid_int():
 				press.call(ch)
+
+
+# ---------------------------------------------------------------- satranç şifresi
+
+## Satranç tahtası şifresi: bazı karelere kurşun kalemle harf yazılmış.
+## cfg: {title, sub, marks: {"c6": "F", ...}, order: ["c6", "a1", ...], wrong}.
+## Oyuncu defterdeki kareleri sırayla tıklar; her doğru karede harf aşağıdaki şeride düşer.
+func _open_chess(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
+	busy = true
+	var marks: Dictionary = cfg.get("marks", {})
+	var order: Array = cfg.get("order", [])
+	var layer := _puzzle_layer()
+	var pw := 380.0
+	var ph := 318.0
+	var cell := 24.0
+	var box := _puzzle_box(layer, pw, ph)
+	_puzzle_label(box, Vector2(0, 6), str(cfg.get("title", "Satranç tahtası")), 13, C_YELLOW, pw)
+	var sub := _puzzle_label(box, Vector2(10, 24), str(cfg.get("sub", "")), 9, C_LIGHT, pw - 20)
+	var board := Vector2(28, 52)
+	var files := "abcdefgh"
+	var idx := [0]
+	var out := [""]
+	# Sağda defter: kareler sırayla, bulunan harf altında.
+	var note := _child_rect(box, Vector2(board.x + cell * 8 + 18, board.y), Vector2(pw - (board.x + cell * 8 + 18) - 14, cell * 8), C_PAPER)
+	_puzzle_label(note, Vector2(0, 4), "Benny'nin defteri", 9, C_DARK, note.size.x)
+	var note_lines: Array = []
+	for i in order.size():
+		var lb := _puzzle_label(note, Vector2(10 + (i % 2) * 58, 22 + (i / 2) * 18), str(order[i]) + "  ?", 10, C_DARK)
+		note_lines.append(lb)
+	var screen := _child_rect(box, Vector2(20, board.y + cell * 8 + 18), Vector2(pw - 40, 24), Color("#141a12"))
+	var shown := _puzzle_label(screen, Vector2(0, 3), "", 14, Color("#9fe870"), pw - 40)
+	var refresh := func() -> void:
+		var t := ""
+		for i in order.size():
+			t += (str(marks.get(str(order[i]), "?")) if i < idx[0] else "_") + " "
+			(note_lines[i] as Label).text = str(order[i]) + "  " + (str(marks.get(str(order[i]), "?")) if i < idx[0] else "?")
+		shown.text = t.strip_edges()
+	var click := func(sq: String) -> void:
+		if idx[0] >= order.size():
+			return
+		if sq == str(order[idx[0]]):
+			idx[0] += 1
+			_sfx("click")
+			refresh.call()
+			if idx[0] == order.size():
+				_sfx("solve")
+				shown.add_theme_color_override("font_color", C_YELLOW)
+				var tw := layer.create_tween()
+				tw.tween_interval(0.9)
+				tw.tween_callback(func():
+					_close_puzzle(layer)
+					ok.call())
+		else:
+			_sfx("wrong")
+			_shake(screen)
+			sub.text = str(cfg.get("wrong", "Olmadı. Defterdeki sırayla, baştan."))
+			idx[0] = 0
+			refresh.call()
+	for r in 8:
+		for f in 8:
+			var sq: String = files[f] + str(8 - r)
+			var light := (f + r) % 2 == 0
+			var c := _child_rect(box, board + Vector2(f * cell, r * cell), Vector2(cell, cell), Color("#d9c7a0") if light else Color("#8a6845"))
+			c.mouse_filter = Control.MOUSE_FILTER_STOP
+			c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			if marks.has(sq):
+				_puzzle_label(c, Vector2(3, 1), str(marks[sq]), 10, Color("#3a3a3a"))
+			c.gui_input.connect(func(ev: InputEvent) -> void:
+				if ev is InputEventMouseButton and ev.is_pressed() and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+					click.call(sq))
+	for f in 8:
+		_puzzle_label(box, board + Vector2(f * cell + 8, cell * 8 + 1), files[f], 9, C_LIGHT)
+	for r in 8:
+		_puzzle_label(box, board + Vector2(-12, r * cell + 6), str(8 - r), 9, C_LIGHT)
+	_puzzle_button(box, Vector2(pw - 92, ph - 30), Vector2(80, 24), "Vazgeç", func():
+		_close_puzzle(layer)
+		cancel.call())
+	refresh.call()
+	puzzle_key = func(key: InputEventKey) -> void:
+		if key.keycode == KEY_ESCAPE:
+			_close_puzzle(layer)
+			cancel.call()
 
 
 # ---------------------------------------------------------------- el çabukluğu
