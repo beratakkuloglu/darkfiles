@@ -251,6 +251,12 @@ var maya_bag := 0                # Maya ile bağ (gizli sayaç, vakadan vakaya t
 var maya_bag_base := 0           # vaka başında önceki vakalardan gelen bağ
 var maya_hint_asked: Dictionary = {}  # ipucu anahtarı -> kaç kez soruldu (1: belirsiz, 2+: net)
 var puzzle_tick: Callable = Callable()   # açık bulmaca panelinin kare güncellemesi
+var ambient_player: AudioStreamPlayer
+var ambient_key := ""
+var step_acc := 0.0                # ayak sesi için yürünen mesafe
+var key_click_t := 0.0             # son daktilo tuşu sesinden beri geçen süre
+var cut_chars_shown := 0
+var next_door_sfx := ""
 var puzzle_key: Callable = Callable()    # açık bulmaca paneli klavyeyi kendisi alır
 var held_label: Label
 var notice_label: Label
@@ -1332,12 +1338,19 @@ func _show_cut_card() -> void:
 		cut_tween.parallel().tween_property(cut_img_prev, "modulate:a", 0.0, 1.6)
 	cut_tween.parallel().tween_property(cut_actors, "modulate:a", 1.0, 0.6)
 	cut_tween.parallel().tween_property(cut_text, "visible_ratio", 1.0, 0.035 * cut_text.text.length())
-	# Yazı akarken daktilo sesi (sfx/daktilo varsa), yazı bitince susar.
-	if sfx.has("daktilo") and cut_text.text.length() > 4:
-		_sfx("daktilo")
-		var tt := create_tween()
-		tt.tween_interval(0.035 * cut_text.text.length())
-		tt.tween_callback(_stop_sfx.bind("daktilo"))
+	# Yazı akarken her harfte daktilo tuşu (_process -> _cut_type_sound).
+	cut_chars_shown = 0
+
+
+func _cut_type_sound() -> void:
+	if not in_cutscene or cut_text == null:
+		return
+	var t := cut_text.text
+	var shown := int(cut_text.visible_ratio * t.length())
+	if shown > cut_chars_shown:
+		cut_chars_shown = shown
+		if shown < t.length():
+			_key_click(t[shown - 1])
 
 
 func _cut_advance() -> void:
@@ -1397,7 +1410,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "ahize", "asansor", "kagit", "kilitli"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1405,8 +1418,11 @@ func _build_sfx() -> void:
 		if ResourceLoader.exists(p):
 			var a := AudioStreamPlayer.new()
 			a.stream = load(p)
-			a.volume_db = -8.0 if n == "blip" else -4.0
+			# Ses dosyaları 2026-12-08'de kulağı yormayacak seviyeye indirildi; burada ek kısma yok.
+			a.volume_db = 0.0
 			a.bus = "SFX"
+			if n.begins_with("step_") or n.begins_with("daktilo"):
+				a.max_polyphony = 3
 			add_child(a)
 			sfx[n] = a
 	# Müzik: music/<anahtar>.mp3. Menü "menu", vaka verisinde "music" (ör. vaka2), sorguda "music_tense" (varsayılan sorgu).
@@ -1415,6 +1431,12 @@ func _build_sfx() -> void:
 	music_player.bus = "Music"
 	add_child(music_player)
 	music_player.finished.connect(music_player.play)
+	# Oda ortam sesi: oda verisinde "ambient": "amb_kafe" -> sfx/amb_kafe.wav, çok kısık döngü.
+	ambient_player = AudioStreamPlayer.new()
+	ambient_player.bus = "SFX"
+	ambient_player.volume_db = -80.0
+	add_child(ambient_player)
+	ambient_player.finished.connect(ambient_player.play)
 	# Radyo cızırtısı: ara sahne kartında "radio": true iken döngüde çalar.
 	if ResourceLoader.exists("res://sfx/radio_static.wav"):
 		static_player = AudioStreamPlayer.new()
@@ -1492,11 +1514,57 @@ func _sfx(n: String) -> void:
 		a.play()
 
 
+## Yazı akarken daktilo tuşu: boşluk olmayan her yeni harfte, en sık 0.07 sn'de bir, iki tuş sesinden biri.
+func _key_click(ch: String) -> void:
+	if ch == " " or ch == "\n" or key_click_t < 0.07:
+		return
+	var n := "daktilo2" if (sfx.has("daktilo2") and randf() < 0.5) else "daktilo"
+	if not sfx.has(n):
+		return
+	key_click_t = 0.0
+	var a: AudioStreamPlayer = sfx[n]
+	a.pitch_scale = randf_range(0.92, 1.08)
+	a.play()
+
+
+## Ayak sesi: oda verisinde "floor_sfx": "ahsap" / "beton"; yoksa ahşap odalar listesi, gerisi beton.
+const WOOD_ROOMS := ["oscar_ofis", "koridor", "kowalski_ev", "benny_oda", "bakkal", "diner", "pansiyon", "ev_calisma", "nina_ofis", "leo_dukkan", "felix_atolye", "ofis", "sigorta_ofis", "okul"]
+func _footstep(dist: float) -> void:
+	step_acc += dist
+	if step_acc < 21.0:
+		return
+	step_acc = 0.0
+	var room: Dictionary = data["rooms"].get(room_id, {})
+	var kind := str(room.get("floor_sfx", "ahsap" if room_id in WOOD_ROOMS else "beton"))
+	var n := "step_" + kind
+	if not sfx.has(n):
+		return
+	var a: AudioStreamPlayer = sfx[n]
+	a.pitch_scale = randf_range(0.9, 1.1)
+	a.play()
+
+
+func _set_ambient(key: String) -> void:
+	if key == ambient_key or ambient_player == null:
+		return
+	ambient_key = key
+	var tw := create_tween()
+	if key == "" or not ResourceLoader.exists("res://sfx/" + key + ".wav"):
+		tw.tween_property(ambient_player, "volume_db", -80.0, 0.8)
+		tw.tween_callback(ambient_player.stop)
+		return
+	ambient_player.stream = load("res://sfx/" + key + ".wav")
+	ambient_player.volume_db = -80.0
+	ambient_player.play()
+	tw.tween_property(ambient_player, "volume_db", 0.0, 1.2)
+
+
 # ================================================================ mekan
 
 func go_room(id: String, spawn_x: float) -> void:
 	busy = true
-	_sfx("door")
+	_sfx(next_door_sfx if next_door_sfx != "" and sfx.has(next_door_sfx) else "door")
+	next_door_sfx = ""
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.25)
 	tw.tween_callback(load_room.bind(id, spawn_x))
@@ -2615,6 +2683,7 @@ func _room_tex(id: String) -> Texture2D:
 func load_room(id: String, spawn_x: float) -> void:
 	flags["visited:" + id] = true
 	room_id = id
+	_set_ambient(str(data["rooms"].get(id, {}).get("ambient", "")))
 	for c in room_layer.get_children():
 		room_layer.remove_child(c)
 		c.queue_free()
@@ -2991,6 +3060,8 @@ func _process(delta: float) -> void:
 	_spin_wheels(delta)
 	_animate(delta)
 	_type_step(delta)
+	key_click_t += delta
+	_cut_type_sound()
 	_update_hover()
 	if puzzle_tick.is_valid():
 		puzzle_tick.call(delta)
@@ -3015,12 +3086,15 @@ func _process(delta: float) -> void:
 	if dir != 0.0:
 		target_x = -1.0
 		pending_action = Callable()
+		var px0 := player.position.x
 		player.position.x = clampf(player.position.x + dir * SPEED * delta, walk_min, walk_max)
+		_footstep(absf(player.position.x - px0))
 		_face(dir)
 		return
 	if target_x >= 0.0:
 		var dx: float = target_x - player.position.x
 		var step: float = SPEED * delta
+		_footstep(minf(absf(dx), step))
 		if absf(dx) <= step:
 			player.position.x = target_x
 			target_x = -1.0
@@ -3361,7 +3435,10 @@ func _interact(o: Dictionary) -> void:
 				_open_map(false)
 				return
 			var lock := str(o.get("lock_flag", o.get("requires_flag", "")))
+			next_door_sfx = str(o.get("sfx", ""))
 			if lock != "" and not flags.has(lock):
+				next_door_sfx = ""
+				_sfx("kilitli")
 				if o.has("locked_lines"):
 					play_lines(o["locked_lines"], Callable())
 				else:
@@ -3665,9 +3742,9 @@ func _type_step(delta: float) -> void:
 		return
 	if n != dialog_text.visible_characters:
 		dialog_text.visible_characters = n
-		blip_count += 1
-		if blip_count % 3 == 0:
-			_sfx("blip")
+		var txt := dialog_text.get_parsed_text()
+		if n > 0 and n <= txt.length():
+			_key_click(txt[n - 1])
 
 
 func _advance() -> void:
@@ -3979,7 +4056,7 @@ func open_notebook(mode: String) -> void:
 	if mode == "" and busy:
 		return
 	busy = true
-	_sfx("book")
+	_sfx("kagit" if sfx.has("kagit") else "book")
 	select_mode = mode
 	link_first = ""
 	dialog_panel.visible = false

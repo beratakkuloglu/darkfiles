@@ -778,7 +778,8 @@
      "w": 30,
      "h": 46,
      "label": "Elevator",
-     "y": -2
+     "y": -2,
+     "sfx": "asansor"
     },
     {
      "type": "npc",
@@ -1098,7 +1099,8 @@
      "label": "Elevator",
      "y": 0,
      "scene": "asansor",
-     "scene_art": "cutscene/asansor"
+     "scene_art": "cutscene/asansor",
+     "sfx": "asansor"
     }
    ],
    "walk": [
