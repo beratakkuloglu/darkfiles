@@ -3040,7 +3040,8 @@
    "cards": [
     {
      "style": "note",
-     "text": "Saat 21:00. Kowalski'nin telefonu çaldı."
+     "text": "Saat 21:00. Kowalski'nin telefonu çaldı.",
+     "sfx": "telefon_zil"
     },
     {
      "art": "cutscene/fidye_aramasi",

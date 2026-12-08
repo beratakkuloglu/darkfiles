@@ -1410,7 +1410,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "ahize", "asansor", "kagit", "kilitli"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1528,6 +1528,7 @@ func _key_click(ch: String) -> void:
 
 
 ## Ayak sesi: oda verisinde "floor_sfx": "ahsap" / "beton"; yoksa ahşap odalar listesi, gerisi beton.
+const RAIN_ROOMS := ["sokak", "muze_onu", "radyo_onu", "diner_onu", "bakkal_onu", "ev_dis", "iskele", "pist"]
 const WOOD_ROOMS := ["oscar_ofis", "koridor", "kowalski_ev", "benny_oda", "bakkal", "diner", "pansiyon", "ev_calisma", "nina_ofis", "leo_dukkan", "felix_atolye", "ofis", "sigorta_ofis", "okul"]
 func _footstep(dist: float) -> void:
 	step_acc += dist
@@ -2683,7 +2684,9 @@ func _room_tex(id: String) -> Texture2D:
 func load_room(id: String, spawn_x: float) -> void:
 	flags["visited:" + id] = true
 	room_id = id
-	_set_ambient(str(data["rooms"].get(id, {}).get("ambient", "")))
+	# Ortam sesi: odada "ambient" yoksa dış mekanlarda yağmur (Ravenport'ta hep yağar).
+	var rdat: Dictionary = data["rooms"].get(id, {})
+	_set_ambient(str(rdat.get("ambient", "amb_yagmur" if id in RAIN_ROOMS else "")))
 	for c in room_layer.get_children():
 		room_layer.remove_child(c)
 		c.queue_free()
@@ -3899,6 +3902,7 @@ func _press_lie(did: String, resume: Callable) -> void:
 			play_lines(lie.get("nofact_lines", [["Oscar", "Bir şey saklıyorsunuz. Ama ne olduğunu bilmiyorum."], [nm, "O zaman ben de söylemem."]]), resume)
 			return
 		flags["pressed:" + did] = true
+		_sfx("raptiye")
 		_sfx("deduce")
 		var lines: Array = (lie.get("press_lines", []) as Array).duplicate()
 		if lie.has("hint"):
@@ -4039,6 +4043,7 @@ func _show_clue(id: String) -> void:
 	var d: Dictionary = data["dialogues"][current_npc]
 	var shows: Dictionary = d.get("show", {})
 	if shows.has(id):
+		_sfx("raptiye")
 		_sfx("deduce")
 		_run_result(shows[id])
 	else:
@@ -4360,6 +4365,7 @@ func _try_link(a: String, b: String) -> String:
 				return "Bu bağlantıyı zaten kurdun."
 			deductions[d["id"]] = true
 			_save_game()
+			_sfx("raptiye")
 			_sfx("deduce")
 			var t := "YENİ SONUÇ:\n" + str(d["text"])
 			if _final_ready() and not final_hint_shown:
@@ -4977,6 +4983,7 @@ func _show_race(pick: String, done: Callable) -> void:
 		done.call()
 		return
 	busy = true
+	_sfx("yaris")
 	var layer := Control.new()
 	layer.size = Vector2(VIEW_W, VIEW_H)
 	layer.mouse_filter = Control.MOUSE_FILTER_STOP
