@@ -4401,6 +4401,16 @@
    ],
    "h1": "Makbuzda 'L.' yazıyor, bir de dükkan damgası var.",
    "h2": "Haritada Leo'nun dükkanı açıldı. Leo'ya makbuzu göster."
+  },
+  {
+   "until": [
+    "flag:kasa_acik"
+   ],
+   "requires": [
+    "flag:seen_harold2"
+   ],
+   "h1": "Harold'ın dedesinin portresi yamuk duruyor. Arkasında bir şey var ama Harold'ın önünde bakamayız.",
+   "h2": "Bana tıkla, 'Harold'ı odadan çıkar' de. Sonra portreye tıkla. Şifre müzenin holündeki kurucu portresinin plaketinde: kuruluş yılı."
   }
  ],
  "goals": [
