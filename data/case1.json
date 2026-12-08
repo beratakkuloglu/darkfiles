@@ -418,7 +418,7 @@
      ],
      "action": {
       "code": {
-       "answer": "PAŞA",
+       "answer": "PEANUT",
        "title": "Kamera sistemi",
        "sub": "Dört harfli şifre. Ekranın kenarına biri 'aklımdaki tek isim' yazıp yapıştırmış.",
        "wrong": "Yanlış şifre. Ekran sana acıyarak bakıyor."
@@ -2035,7 +2035,7 @@
    "name": "Kedi fotoğrafı",
    "short": "Kedi",
    "item": true,
-   "desc": "Gus'ın masasının yanına iğnelenmiş. Tombul bir tekir. Tasmasında büyük harflerle: PAŞA.",
+   "desc": "Gus'ın masasının yanına iğnelenmiş. Tombul bir tekir. Tasmasında büyük harflerle: PEANUT.",
    "comment": "Yirmi iki yıllık bekçinin aklındaki tek isim. Ne romantik."
   },
   "buz_kovasi": {
@@ -2349,7 +2349,7 @@
      "lines": [
       [
        "Gus",
-       "Paşa. On dört yaşında. Benden çok uyur."
+       "Peanut. Fıstık yani. On dört yaşında. Benden çok uyur."
       ],
       [
        "Maya",
