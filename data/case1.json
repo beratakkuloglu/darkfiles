@@ -420,7 +420,7 @@
       "code": {
        "answer": "PEANUT",
        "title": "Kamera sistemi",
-       "sub": "Dört harfli şifre. Ekranın kenarına biri 'aklımdaki tek isim' yazıp yapıştırmış.",
+       "sub": "Altı harfli şifre. Ekranın kenarına biri 'aklımdaki tek isim' yazıp yapıştırmış.",
        "wrong": "Yanlış şifre. Ekran sana acıyarak bakıyor."
       },
       "set_flag": "kamera_acik",
