@@ -1432,11 +1432,22 @@
       "lines": [
        [
         "",
-        "Tık. Kasa açılıyor."
+        "Oscar dedeyi duvardan indirip yere yaslıyor. Dört rakam. Tık. Kasa açılıyor."
        ],
        [
         "Oscar",
         "Para yok. Bir makbuz, bir de fatura."
+       ]
+      ],
+      "scene_art": "cutscene/kasa_acik",
+      "after_lines": [
+       [
+        "",
+        "Oscar portreyi yerine asıyor."
+       ],
+       [
+        "Oscar",
+        "Biraz yamuk oldu. Zaten yamuktu."
        ],
        [
         "Maya",

@@ -6487,7 +6487,7 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 		var lines: Array = a.get("lines", [])
 		if bool(a.get("hint", false)):
 			lines = [["Oscar", "Cole, ne yapsak?"], ["Maya", _maya_hint()]]
-		var after := func() -> void:
+		var after0 := func() -> void:
 			if a.has("choices"):
 				_offer_choices(a["choices"], done)
 			elif done.is_valid():
@@ -6495,10 +6495,20 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 			else:
 				_close_dialog()
 				_refresh_visibility()
+		# "after_lines": eşyalar verildikten sonra oynar (ör. portre yerine asılır, Harold döner).
+		var after := func() -> void:
+			if a.has("after_lines"):
+				play_lines(_fill_lines(a["after_lines"]), after0)
+			else:
+				after0.call()
 		var g = a.get("gives", [])
 		var give_list: Array = g if typeof(g) == TYPE_ARRAY else [g]
 		if lines.is_empty():
 			_give_all(give_list, after)
+		elif a.has("scene_art") and _art(str(a["scene_art"])) != null:
+			# "scene_art": satırlar tam ekran resmin üstünde (oyuncunun göremediği yakın plan, ör. açık kasa).
+			_close_dialog()
+			_show_fullscreen(str(a["scene_art"]), _fill_lines(lines), func(): _give_all(give_list, after))
 		else:
 			play_lines(_fill_lines(lines), func(): _give_all(give_list, after))
 	var cancel := func() -> void:
