@@ -373,7 +373,8 @@
      "x": 284,
      "hide_if_flag": [
       "gun2"
-     ]
+     ],
+     "y": -1
     },
     {
      "type": "door",
@@ -1698,7 +1699,8 @@
      "type": "npc",
      "dialogue": "felix2",
      "art": "felix",
-     "x": 140
+     "x": 140,
+     "y": -1
     },
     {
      "type": "look",
@@ -2672,8 +2674,13 @@
       [
        "Felix",
        "Bir fotoğrafçı. Leo diye biri. Mücevher müzesinin müdürü neden bu kadar sık fotoğrafçıya gider, hep merak ettim."
+      ],
+      [
+       "Maya",
+       "Fotoğrafçı Leo. Not aldım. Gerekirse dükkanını buluruz."
       ]
-     ]
+     ],
+     "set_flag": "leo_duyuldu"
     }
    ],
    "show": {
@@ -4000,7 +4007,8 @@
     "mx": 180,
     "my": 101,
     "requires": [
-     "clue:makbuz"
+     "clue:makbuz",
+     "flag:leo_duyuldu"
     ],
     "hint": "Leo'nun dükkanı. Makbuzdaki damga buradan.",
     "emoji": "📷"
@@ -4537,11 +4545,22 @@
    "h2": "Çalışma odasındaki sigorta poliçesini al. Haritadan Felix'in atölyesine git, Felix'e 'Kanıt göster', poliçe."
   },
   {
+   "requires": [
+    "clue:makbuz"
+   ],
+   "until": [
+    "flag:leo_duyuldu"
+   ],
+   "h1": "Makbuzda sadece 'L.' yazıyor. Felix Harold'ı yıllardır tanır, ona Harold'ın etrafında kim olduğunu sor.",
+   "h2": "Haritadan Felix'in atölyesine git. Felix ile konuş, 'Harold'ın etrafında başka kim vardı?' diye sor."
+  },
+  {
    "until": [
     "clue:yakut"
    ],
    "requires": [
-    "clue:makbuz"
+    "clue:makbuz",
+    "flag:leo_duyuldu"
    ],
    "h1": "Makbuzda 'L.' ve Brandt Fotoğraf damgası var. Haritada Leo'nun dükkanı açıldı, oraya gidelim.",
    "h2": "Arabaya bin, haritada Brandt Fotoğraf. Leo ile konuş, 'Kanıt göster', makbuz."
@@ -4702,9 +4721,19 @@
    ]
   },
   {
-   "text": "Leo'nun dükkanına git, ona makbuzu göster",
+   "text": "Makbuzdaki 'L.' kim? Felix'e Harold'ın çevresini sor",
    "requires": [
     "clue:makbuz"
+   ],
+   "until": [
+    "flag:leo_duyuldu"
+   ]
+  },
+  {
+   "text": "Leo'nun dükkanına git, ona makbuzu göster",
+   "requires": [
+    "clue:makbuz",
+    "flag:leo_duyuldu"
    ],
    "until": [
     "clue:yakut"
