@@ -6925,6 +6925,13 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	var answer := str(cfg.get("answer", "")).to_upper().replace(" ", "")   # şifreler Türkçe harfsiz (A-Z, 0-9)
 	var digits := answer.is_valid_int()
 	var style := str(cfg.get("style", "kasa" if digits else "pc"))
+	# Çizimler geldiyse: bilgisayarda gerçek monitör ekranı, kasada çevrilen kadran.
+	if style == "pc" and _art("ui/monitor") != null:
+		_open_monitor(cfg, answer, ok, cancel)
+		return
+	if style == "kasa" and digits and _art("ui/kasa_kapak") != null and _art("ui/kasa_kadran") != null:
+		_open_dial(cfg, answer, ok, cancel)
+		return
 	var layer := _puzzle_layer()
 	var pw := 250.0 if digits else 384.0
 	var ph := 270.0 if digits else 276.0
@@ -7035,6 +7042,236 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 			var ok_ch := ch.is_valid_int() if digits else (ch.length() == 1 and ch >= "A" and ch <= "Z")
 			if ok_ch:
 				press.call(ch)
+
+
+## Monitör: art/ui/monitor.png (Gemini, boş siyah ekranlı eski CRT). Ekranın içine yeşil yazı:
+## "PASSWORD:" ve yazılan şifre, yanıp sönen imleç, tarama çizgileri. Klavyeden yazılır.
+## Ekranın resimdeki yeri MONITOR_SCREEN (resim boyuna oranla).
+const MONITOR_SCREEN := Rect2(0.2, 0.14, 0.6, 0.46)
+
+func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable) -> void:
+	busy = true
+	var tex := _art("ui/monitor")
+	var layer := _puzzle_layer(0.8)
+	var k := minf(420.0 / tex.get_width(), 300.0 / tex.get_height())
+	var sz := Vector2(tex.get_width(), tex.get_height()) * k
+	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 14.0)
+	var img := TextureRect.new()
+	img.texture = tex
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_SCALE
+	img.position = p0
+	img.size = sz
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(img)
+	var sr := Rect2(p0 + MONITOR_SCREEN.position * sz, MONITOR_SCREEN.size * sz)
+	var screen := Control.new()
+	screen.position = sr.position
+	screen.size = sr.size
+	screen.clip_contents = true
+	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(screen)
+	var green := Color("#9fe870")
+	var title := _puzzle_label(screen, Vector2(0, 8), str(cfg.get("title", "SECURITY SYSTEM")).to_upper(), 11, Color(green, 0.85), sr.size.x)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var prompt_lb := _puzzle_label(screen, Vector2(12, sr.size.y * 0.42), "PASSWORD:", 13, green)
+	var typed_lb := _puzzle_label(screen, Vector2(12, sr.size.y * 0.42 + 18), "", 15, green)
+	var msg := _puzzle_label(screen, Vector2(12, sr.size.y - 22), "", 10, Color(green, 0.8))
+	# Tarama çizgileri: her 3 pikselde bir koyu ince çizgi.
+	var yy := 0.0
+	while yy < sr.size.y:
+		_child_rect(screen, Vector2(0, yy), Vector2(sr.size.x, 1), Color(0, 0, 0, 0.22))
+		yy += 3.0
+	var hint := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 6), str(cfg.get("sub", "")), 9, C_LIGHT, VIEW_W)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var keys_lb := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 22), "Klavyeden yaz  ·  Enter: gir  ·  Esc: vazgeç", 9, Color(C_LIGHT, 0.7), VIEW_W)
+	keys_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var typed := [""]
+	var blink := [0.0]
+	var locked := [false]
+	var refresh := func() -> void:
+		var cur := "_" if fmod(blink[0], 1.0) < 0.5 else " "
+		typed_lb.text = "> " + str(typed[0]) + cur
+	puzzle_tick = func(delta: float) -> void:
+		blink[0] += delta
+		refresh.call()
+	var quit := func() -> void:
+		_close_puzzle(layer)
+		cancel.call()
+	var submit := func() -> void:
+		if locked[0] or str(typed[0]) == "":
+			return
+		if str(typed[0]) == answer:
+			locked[0] = true
+			_sfx("solve")
+			msg.text = "ACCESS GRANTED"
+			var tw := layer.create_tween()
+			tw.tween_interval(0.8)
+			tw.tween_callback(func():
+				_close_puzzle(layer)
+				ok.call())
+		else:
+			_sfx("wrong")
+			_shake(screen)
+			msg.text = "ACCESS DENIED"
+			_set_label_text(hint, str(cfg.get("wrong", "Olmadı.")))
+			typed[0] = ""
+	puzzle_key = func(key: InputEventKey) -> void:
+		if locked[0]:
+			return
+		if key.keycode == KEY_ESCAPE:
+			quit.call()
+		elif key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
+			submit.call()
+		elif key.keycode == KEY_BACKSPACE:
+			if str(typed[0]).length() > 0:
+				typed[0] = str(typed[0]).substr(0, str(typed[0]).length() - 1)
+				_code_key_sfx("pc")
+		elif key.unicode > 32 and str(typed[0]).length() < 12:
+			var ch := String.chr(key.unicode).to_upper()
+			if ch.length() == 1 and ((ch >= "A" and ch <= "Z") or ch.is_valid_int()):
+				typed[0] = str(typed[0]) + ch
+				msg.text = ""
+				_code_key_sfx("pc")
+	refresh.call()
+
+
+## Kadranlı kasa: art/ui/kasa_kapak.png (kasa kapısı) + art/ui/kasa_kadran.png (rakamsız düğme, şeffaf).
+## Rakamlar 0-9 düğmeyle birlikte döner; üstteki işaretin altındaki rakam seçilir.
+## Sağ/sol ok, A/D ya da fare tekerleği: bir rakam çevirir. Enter / boşluk / düğmeye tık: rakamı kilitler.
+const DIAL_CENTER := Vector2(0.5, 0.5)   # düğmenin kapak resmindeki yeri (orana göre)
+const DIAL_SIZE := 0.42                  # düğme çapı / kapak genişliği
+
+func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable) -> void:
+	busy = true
+	var door := _art("ui/kasa_kapak")
+	var knob := _art("ui/kasa_kadran")
+	var layer := _puzzle_layer(0.8)
+	var k := minf(300.0 / door.get_width(), 270.0 / door.get_height())
+	var sz := Vector2(door.get_width(), door.get_height()) * k
+	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 12.0)
+	var dimg := TextureRect.new()
+	dimg.texture = door
+	dimg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	dimg.stretch_mode = TextureRect.STRETCH_SCALE
+	dimg.position = p0
+	dimg.size = sz
+	dimg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(dimg)
+	var d := sz.x * DIAL_SIZE
+	var center := p0 + DIAL_CENTER * sz
+	var rot := Control.new()
+	rot.size = Vector2(d, d)
+	rot.position = center - Vector2(d, d) / 2.0
+	rot.pivot_offset = Vector2(d, d) / 2.0
+	rot.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(rot)
+	var kimg := TextureRect.new()
+	kimg.texture = knob
+	kimg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	kimg.stretch_mode = TextureRect.STRETCH_SCALE
+	kimg.size = Vector2(d, d)
+	kimg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rot.add_child(kimg)
+	# Rakamlar düğmenin dış halkasında, düğmeyle birlikte döner.
+	for i in 10:
+		var a := deg_to_rad(i * 36.0 - 90.0)
+		var r := d * 0.39
+		var lb := _puzzle_label(rot, Vector2.ZERO, str(i), 11, Color("#f1e3b8"))
+		lb.add_theme_color_override("font_outline_color", Color.BLACK)
+		lb.add_theme_constant_override("outline_size", 3)
+		lb.size = Vector2(16, 14)
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb.position = Vector2(d, d) / 2.0 + Vector2(cos(a), sin(a)) * r - Vector2(8, 7)
+		lb.pivot_offset = Vector2(8, 7)
+		lb.rotation = deg_to_rad(i * 36.0)
+	# Sabit işaret: düğmenin tepesinde küçük kırmızı üçgen.
+	var mark := Polygon2D.new()
+	mark.polygon = PackedVector2Array([Vector2(-5, -7), Vector2(5, -7), Vector2(0, 1)])
+	mark.color = Color("#c8402e")
+	mark.position = center - Vector2(0, d / 2.0 + 1.0)
+	layer.add_child(mark)
+	var shown := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 4), "", 15, C_YELLOW, VIEW_W)
+	shown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var hint := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 24), str(cfg.get("sub", "")), 9, C_LIGHT, VIEW_W)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var keys_lb := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 40), "Ok tuşları / tekerlek: çevir  ·  Enter ya da düğmeye tıkla: rakamı seç  ·  Esc: vazgeç", 8, Color(C_LIGHT, 0.7), VIEW_W)
+	keys_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var digit := [0]
+	var typed := [""]
+	var locked := [false]
+	var refresh := func() -> void:
+		var t: String = typed[0]
+		var s2 := ""
+		for i in answer.length():
+			s2 += (t[i] if i < t.length() else "_") + " "
+		shown.text = s2.strip_edges()
+	var turn := func(step: int) -> void:
+		if locked[0]:
+			return
+		digit[0] = (int(digit[0]) + step + 10) % 10
+		_sfx("kasa_tus" if sfx.has("kasa_tus") else "click")
+		var tw := rot.create_tween()
+		# Rakam i tepeye gelsin: düğme -36*i derece döner.
+		var target := deg_to_rad(-36.0 * int(digit[0]))
+		var cur := rot.rotation
+		while target - cur > PI:
+			target -= TAU
+		while cur - target > PI:
+			target += TAU
+		tw.tween_property(rot, "rotation", target, 0.08)
+	var quit := func() -> void:
+		_close_puzzle(layer)
+		cancel.call()
+	var pick := func() -> void:
+		if locked[0]:
+			return
+		typed[0] = str(typed[0]) + str(digit[0])
+		_sfx("click")
+		refresh.call()
+		if str(typed[0]).length() < answer.length():
+			return
+		if str(typed[0]) == answer:
+			locked[0] = true
+			_sfx("kasa_acilis" if sfx.has("kasa_acilis") else "solve")
+			shown.add_theme_color_override("font_color", Color("#9fe870"))
+			var tw := layer.create_tween()
+			tw.tween_property(rot, "rotation", rot.rotation + TAU, 0.6)
+			tw.tween_interval(0.6)
+			tw.tween_callback(func():
+				_close_puzzle(layer)
+				ok.call())
+		else:
+			_sfx("wrong")
+			_shake(rot)
+			_set_label_text(hint, str(cfg.get("wrong", "Olmadı.")))
+			typed[0] = ""
+			var tw2 := layer.create_tween()
+			tw2.tween_interval(0.5)
+			tw2.tween_callback(refresh)
+	rot.gui_input.connect(func(ev: InputEvent) -> void:
+		var mb := ev as InputEventMouseButton
+		if mb == null or not mb.pressed:
+			return
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			turn.call(1)
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			turn.call(-1)
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
+			pick.call())
+	_puzzle_button(layer, Vector2(p0.x - 34, center.y - 12), Vector2(28, 24), "<", func(): turn.call(-1))
+	_puzzle_button(layer, Vector2(p0.x + sz.x + 6, center.y - 12), Vector2(28, 24), ">", func(): turn.call(1))
+	puzzle_key = func(key: InputEventKey) -> void:
+		match key.keycode:
+			KEY_ESCAPE:
+				quit.call()
+			KEY_LEFT, KEY_A:
+				turn.call(-1)
+			KEY_RIGHT, KEY_D:
+				turn.call(1)
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+				pick.call()
+	refresh.call()
 
 
 ## Şifre tuşu sesi: bilgisayarda klavye (sfx/klavye, klavye2), kasada tuş bipi (sfx/kasa_tus).
