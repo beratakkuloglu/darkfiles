@@ -1435,7 +1435,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1565,8 +1565,12 @@ func _footstep(dist: float) -> void:
 	var n := "step_" + kind
 	if not sfx.has(n):
 		return
-	if sfx.has(n + "2") and randf() < 0.5:
-		n += "2"   # iki farklı adım sesi sırayla karışsın, tekdüze olmasın
+	# Birden fazla adım sesi varsa (step_beton, step_beton2, step_beton3) rastgele karışsın, tekdüze olmasın.
+	var vars: Array = [n]
+	for i in [2, 3]:
+		if sfx.has(n + str(i)):
+			vars.append(n + str(i))
+	n = str(vars[randi() % vars.size()])
 	var a: AudioStreamPlayer = sfx[n]
 	a.pitch_scale = randf_range(0.9, 1.1)
 	a.play()
@@ -5153,7 +5157,9 @@ func _show_race(pick: String, done: Callable) -> void:
 			ic.position.y = float(base_y[i]) - absf(sin(t * 60.0 + i * 1.3)) * 2.0
 	var tw := create_tween()
 	tw.tween_interval(1.6)
-	tw.tween_callback(func(): status.text = "")
+	tw.tween_callback(func():
+		status.text = ""
+		_sfx("kopek"))
 	tw.tween_method(step, 0.0, 1.0, 6.0)
 	tw.tween_callback(func():
 		var order: Array = range(dogs.size())
