@@ -7492,27 +7492,44 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 		_child_rect(layer, p0 - Vector2(2, 2), sz + Vector2(4, 4), Color("#5d6166"))
 		_child_rect(layer, p0, sz, Color("#8d9196"))
 		_child_rect(layer, p0 + Vector2(sz.x / 2.0 - 40, 18), Vector2(80, 10), Color("#55595e"))
-	var wr: Array = cfg.get("wheel_rect", [0.3, 0.38, 0.4, 0.24])
+	var wr: Array = cfg.get("wheel_rect", [0.368, 0.567, 0.262, 0.115] if art else [0.3, 0.38, 0.4, 0.24])
 	var area := Rect2(p0 + Vector2(float(wr[0]), float(wr[1])) * sz, Vector2(float(wr[2]), float(wr[3])) * sz)
-	_child_rect(layer, area.position - Vector2(3, 3), area.size + Vector2(6, 6), Color("#a8873e"))
-	_child_rect(layer, area.position - Vector2(1, 1), area.size + Vector2(2, 2), Color("#2a2420"))
+	if not art:
+		_child_rect(layer, area.position - Vector2(3, 3), area.size + Vector2(6, 6), Color("#a8873e"))
+		_child_rect(layer, area.position - Vector2(1, 1), area.size + Vector2(2, 2), Color("#2a2420"))
 	var vals: Array = []
 	var labels: Array = []
+	var strips: Array = []
 	var sel := [0]
 	var locked := [false]
 	var ww := area.size.x / n
 	var marks: Array = []
+	var step_h := 15.0
+	var mid_y := (area.size.y - 16.0) / 2.0
 	for i in n:
 		vals.append(0)
-		var cell := _child_rect(layer, area.position + Vector2(i * ww + 2, 2), Vector2(ww - 4, area.size.y - 4), Color("#e8dcc0"))
+		# Kaydırmalı çark: gümüş silindir, ortada büyük rakam, üstte/altta komşu rakamlar yarım görünür.
+		var cell := _child_rect(layer, area.position + Vector2(i * ww + 1, 0), Vector2(ww - 2, area.size.y), Color("#c9ccce"))
+		cell.clip_contents = true
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
 		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		# Çarkın yuvarlak hissi: üst ve alt kenar koyu.
-		_child_rect(cell, Vector2.ZERO, Vector2(cell.size.x, 3), Color("#a89a7e"))
-		_child_rect(cell, Vector2(0, cell.size.y - 3), Vector2(cell.size.x, 3), Color("#a89a7e"))
-		var lb := _puzzle_label(cell, Vector2(0, cell.size.y / 2.0 - 10), "0", 16, Color("#1d1712"), cell.size.x)
-		labels.append(lb)
-		var mk := _child_rect(layer, area.position + Vector2(i * ww + 4, area.size.y + 5), Vector2(ww - 8, 2), C_YELLOW)
+		var strip := Control.new()
+		strip.size = cell.size
+		strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(strip)
+		var trio: Array = []
+		for k2 in 3:
+			var col := Color("#1d1712") if k2 == 1 else Color("#6f7275")
+			var lb := _puzzle_label(strip, Vector2(0, mid_y + (k2 - 1) * step_h), "0", 14 if k2 == 1 else 12, col, cell.size.x)
+			trio.append(lb)
+		labels.append(trio)
+		strips.append(strip)
+		# Silindir gölgesi: üst ve alt kenarlar koyu, ortada ince parlak çizgi.
+		var sh_top := _child_rect(cell, Vector2.ZERO, Vector2(cell.size.x, 5), Color(0, 0, 0, 0.35))
+		sh_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sh_bot := _child_rect(cell, Vector2(0, cell.size.y - 5), Vector2(cell.size.x, 5), Color(0, 0, 0, 0.35))
+		sh_bot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mk := _child_rect(layer, area.position + Vector2(i * ww + 3, area.size.y + 4), Vector2(ww - 6, 2), C_YELLOW)
 		marks.append(mk)
 	var hint := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 6), str(cfg.get("sub", "")), 9, C_LIGHT, VIEW_W)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -7522,7 +7539,9 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 	title_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var refresh := func() -> void:
 		for i in n:
-			(labels[i] as Label).text = str(vals[i])
+			var trio: Array = labels[i]
+			for k2 in 3:
+				(trio[k2] as Label).text = str((int(vals[i]) + k2 - 1 + 10) % 10)
 			(marks[i] as ColorRect).visible = i == int(sel[0])
 	var check := func() -> void:
 		var t := ""
@@ -7532,8 +7551,8 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 			return
 		locked[0] = true
 		_sfx("anahtar" if sfx.has("anahtar") else "solve")
-		for lb in labels:
-			(lb as Label).add_theme_color_override("font_color", Color("#2f7a2a"))
+		for trio in labels:
+			((trio as Array)[1] as Label).add_theme_color_override("font_color", Color("#2f7a2a"))
 		var tw := layer.create_tween()
 		tw.tween_interval(0.9)
 		tw.tween_callback(func():
@@ -7549,14 +7568,15 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 			var ta: AudioStreamPlayer = sfx[tn]
 			ta.pitch_scale = randf_range(1.05, 1.2)
 			ta.play()
-		var lb: Label = labels[i]
-		lb.position.y = (lb.get_parent() as Control).size.y / 2.0 - 10 - 3.0 * step
-		lb.create_tween().tween_property(lb, "position:y", (lb.get_parent() as Control).size.y / 2.0 - 10, 0.08)
+		# Çark kayar: yeni rakam alttan (ya da üstten) gelip ortaya oturur.
+		var strip: Control = strips[i]
+		strip.position.y = step_h * step
+		strip.create_tween().tween_property(strip, "position:y", 0.0, 0.1)
 		refresh.call()
 		check.call()
 	for i in n:
 		var idx := i
-		var cell: Control = (labels[i] as Label).get_parent()
+		var cell: Control = (strips[i] as Control).get_parent()
 		cell.gui_input.connect(func(ev: InputEvent) -> void:
 			var mb := ev as InputEventMouseButton
 			if mb == null or not mb.pressed:
