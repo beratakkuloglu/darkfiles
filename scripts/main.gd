@@ -6790,7 +6790,7 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 	var cols: Array = [Color("#c8402e"), Color("#3d6fc4"), Color("#e2b23a"), Color("#4f9a4a")]
 	var layer := _puzzle_layer()
 	var pw := 300.0
-	var ph := 210.0
+	var ph := 225.0   # panel_kablo.png 4:3 (1152x864 -> 300x225); soketler y 62.5 + 36.2*i
 	var box := _puzzle_box(layer, pw, ph, Color("#7a5a36"))
 	box.color = Color("#241a12")
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -6802,19 +6802,21 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 		skin_rect.stretch_mode = TextureRect.STRETCH_SCALE
 		skin_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(skin_rect)
-	_puzzle_label(box, Vector2(0, 8), str(cfg.get("title", "Radyonun kabloları")), 13, C_YELLOW, pw)
-	_puzzle_label(box, Vector2(0, ph - 20), str(cfg.get("sub", "Aynı renkteki uçları sürükleyip birleştir.")), 9, C_LIGHT, pw)
+	_puzzle_label(box, Vector2(0, 27), str(cfg.get("title", "Radyonun kabloları")), 13, C_YELLOW, pw)
+	_puzzle_label(box, Vector2(0, ph - 21), str(cfg.get("sub", "Aynı renkteki uçları sürükleyip birleştir.")), 9, C_LIGHT, pw)
 	var right_order: Array = [0, 1, 2, 3]
 	while right_order == [0, 1, 2, 3]:
 		right_order.shuffle()
 	var lpos: Array = []
 	var rpos: Array = []
 	for i in 4:
-		var y := 48.0 + i * 36.0
-		lpos.append(Vector2(44, y))
-		rpos.append(Vector2(pw - 44, 48.0 + right_order.find(i) * 36.0))
-		_child_rect(box, Vector2(14, y - 4), Vector2(30, 8), cols[i])
-		_child_rect(box, Vector2(pw - 44, rpos[i].y - 4), Vector2(30, 8), cols[i])
+		# Kablo uçları soketlerden çıkar (sol soket x 14, sağ soket x pw-14).
+		var y := roundf(62.5 + i * 36.2)
+		var ry := roundf(62.5 + right_order.find(i) * 36.2)
+		lpos.append(Vector2(38, y))
+		rpos.append(Vector2(pw - 38, ry))
+		_child_rect(box, Vector2(12, y - 3), Vector2(26, 6), cols[i])
+		_child_rect(box, Vector2(pw - 38, ry - 3), Vector2(26, 6), cols[i])
 	var lines: Array = []
 	for i in 4:
 		var ln := Line2D.new()
