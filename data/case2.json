@@ -3480,6 +3480,6 @@
  ],
  "wires": {
   "title": "Radyonun kabloları",
-  "sub": "Aynı renkteki uçları sürükleyip birleştir."
+  "sub": "Kablolar karışmış. Yanlış takılanları çıkar, her rengi kendi soketine tak."
  }
 }

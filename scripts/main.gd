@@ -6853,6 +6853,14 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 		box.add_child(ln)
 		lines.append(ln)
 	var done: Array = [false, false, false, false]
+	# Başta kablolar karışık: sarı kırmızının soketinde, kırmızı morun soketinde; mavi ve mor boşta.
+	# wrong[i] = i. kablonun yanlış takılı olduğu sağ soket (-1 boşta).
+	var wrong: Array = [3, -1, 0, -1]
+	for i in 4:
+		if int(wrong[i]) >= 0:
+			var wl: Line2D = lines[i]
+			wl.points = PackedVector2Array([lpos[i], rpos[int(wrong[i])]])
+			wl.visible = true
 	var drag := [-1]
 	box.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
@@ -6860,6 +6868,7 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 			if (ev as InputEventMouseButton).pressed:
 				for i in 4:
 					if not done[i] and (mp.distance_to(lpos[i]) < 16.0 or Rect2(4, lpos[i].y - 8, 44, 16).has_point(mp)):
+						wrong[i] = -1   # yanlış takılıysa tutunca soketten çıkar
 						drag[0] = i
 						var ln: Line2D = lines[i]
 						ln.points = PackedVector2Array([lpos[i], mp])
@@ -6870,6 +6879,11 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 				drag[0] = -1
 				var ln: Line2D = lines[i]
 				if mp.distance_to(rpos[i]) < 18.0:
+					# O sokette yanlış bir kablo takılıysa fırlar, boşa düşer.
+					for k in 4:
+						if int(wrong[k]) == i:
+							wrong[k] = -1
+							(lines[k] as Line2D).visible = false
 					done[i] = true
 					ln.points = PackedVector2Array([lpos[i], rpos[i]])
 					_sfx("pickup")
