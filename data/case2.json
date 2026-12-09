@@ -928,11 +928,11 @@
       "lines": [
        [
         "Oscar",
-        "Eski radyo lambaları, sigortalar, bir de 'ELLEME - RAY' yazan bir kutu."
+        "Eski radyo parçaları, sigortalar, bir de 'ELLEME - RAY' yazan bir kutu."
        ],
        [
         "Oscar",
-        "Ray'in kutusuna elledim. Bir lamba aldım. Maya'nın arabası için. Ray anlar."
+        "Ray'in kutusuna elledim. Bir araba radyosu sigortası aldım. Maya'nın arabası için. Ray anlar."
        ]
       ]
      }
@@ -1079,7 +1079,7 @@
          ],
          [
           "Maya",
-          "Lambayı dayanamadım, kendim taktım. Arabadaki radyodan duydum seni.",
+          "Sigortayı dayanamadım, kendim taktım. Arabadaki radyodan duydum seni.",
           "if:flag:radyo_tamir"
          ],
          [
@@ -1607,8 +1607,8 @@
    "comment": "Sid okuyordu. Nina yazıyordu. Şehir de Sid'i seviyordu."
   },
   "radyo_lambasi": {
-   "name": "Radyo lambası",
-   "short": "Lamba",
+   "name": "Radyo sigortası",
+   "short": "Sigorta",
    "item": true,
    "desc": "Ray'in yedek parça kutusundan. Maya'nın arabasındaki radyo için.",
    "comment": "Söz verdim. Bir kere de sözümü tutayım."
@@ -3026,12 +3026,12 @@
     ],
     [
      "Maya",
-     "Lambayı ben taktım zaten.",
+     "Sigortayı ben taktım zaten.",
      "if:flag:radyo_tamir"
     ],
     [
      "Oscar",
-     "Ters takmışsın. Kablolar da birbirine girmiş. Ver şunu.",
+     "Sigorta tamam. Ama kablolar birbirine girmiş. Ver şunu.",
      "if:flag:radyo_tamir"
     ],
     [
@@ -3375,7 +3375,7 @@
     ],
     [
      "Maya",
-     "Lamba bende kalsın. Sen kaybedersin."
+     "Sigorta bende kalsın. Sen kaybedersin."
     ]
    ]
   },
