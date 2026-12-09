@@ -7139,15 +7139,15 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 ## Kadranlı kasa: art/ui/kasa_kapak.png (kasa kapısı) + art/ui/kasa_kadran.png (rakamsız düğme, şeffaf).
 ## Rakamlar 0-9 düğmeyle birlikte döner; üstteki işaretin altındaki rakam seçilir.
 ## Sağ/sol ok, A/D ya da fare tekerleği: bir rakam çevirir. Enter / boşluk / düğmeye tık: rakamı kilitler.
-const DIAL_CENTER := Vector2(0.5, 0.5)   # düğmenin kapak resmindeki yeri (orana göre)
-const DIAL_SIZE := 0.42                  # düğme çapı / kapak genişliği
+const DIAL_CENTER := Vector2(0.498, 0.5)   # düğmenin kapak resmindeki yeri (orana göre)
+const DIAL_SIZE := 0.31                  # düğme çapı / kapak genişliği
 
 func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable) -> void:
 	busy = true
 	var door := _art("ui/kasa_kapak")
 	var knob := _art("ui/kasa_kadran")
 	var layer := _puzzle_layer(0.8)
-	var k := minf(300.0 / door.get_width(), 270.0 / door.get_height())
+	var k := minf(300.0 / door.get_width(), 296.0 / door.get_height())
 	var sz := Vector2(door.get_width(), door.get_height()) * k
 	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 12.0)
 	var dimg := TextureRect.new()
