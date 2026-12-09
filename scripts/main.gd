@@ -1444,7 +1444,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -2755,9 +2755,12 @@ func _npc_walk_up(e: Dictionary, done: Callable) -> void:
 ## ya da kapı sesiyle kapıda belirip kendi yerine yürür. Yürüme çizimi yoksa sadece solup belirir.
 func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 	var e := {}
+	# Aynı kişinin birden fazla nesnesi olabilir: çıkışta ekranda görüneni, girişte artık görünmesi gerekeni al.
 	for re in room_objects:
 		if str(re["data"]["type"]) == "npc" and str(re["data"].get("dialogue", "")) == did:
-			e = re
+			var want: bool = _obj_visible(re["data"]) if entering else (re["node"] as Control).visible
+			if want or e.is_empty():
+				e = re
 	if e.is_empty():
 		done.call()
 		return
@@ -5149,7 +5152,10 @@ func _epilogue() -> void:
 		_win()
 		return
 	_close_dialog()
-	_show_fullscreen(str(ep.get("art", "")), ep.get("lines", []), _win)
+	var art := str(ep.get("art", ""))
+	if _art(art) == null and ep.has("art_alt"):
+		art = str(ep["art_alt"])
+	_show_fullscreen(art, ep.get("lines", []), _win)
 
 
 ## Tam ekran resim üstünde satırlar (diyalog kutusu resmin önünde). Bitince resim söner.
@@ -5165,7 +5171,8 @@ func _show_fullscreen(art: String, lines: Array, done: Callable) -> void:
 		full_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		full_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		full_img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		full_img.mouse_filter = Control.MOUSE_FILTER_STOP
+		# Tıklama resimde takılmasın: diyalog ekranın her yerine tıklayınca ilerlesin.
+		full_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui_root.add_child(full_img)
 	ui_root.move_child(full_img, 0)
 	full_img.texture = tex
@@ -5983,7 +5990,8 @@ func _flat_color_material() -> ShaderMaterial:
 
 ## Sorgu odasında şüpheli masada: büyük portreler yerine sahnenin kendisi görünür.
 func _sorgu_scene() -> bool:
-	return room_id == "sorgu" and summoned != ""
+	# Final sonrası tam ekran sahne (epilog) sorgu odasında açılsa da kutu altta durur.
+	return room_id == "sorgu" and summoned != "" and not (full_img != null and full_img.visible)
 
 
 func _show_big_portrait(side: String, key: String, speaking: bool) -> void:
@@ -7107,6 +7115,9 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	if style == "kasa" and digits and _art("ui/kasa_kapak") != null and _art("ui/kasa_kadran") != null:
 		_open_dial(cfg, answer, ok, cancel)
 		return
+	if style == "cekmece" and digits:
+		_open_wheels(cfg, answer, ok, cancel)
+		return
 	var layer := _puzzle_layer()
 	var pw := 250.0 if digits else 384.0
 	var ph := 270.0 if digits else 276.0
@@ -7451,6 +7462,127 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 				turn.call(1)
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 				pick.call()
+	refresh.call()
+
+
+## Çekmece/dosya dolabı: çarklı şifre kilidi. Her çark yukarı/aşağı çevrilir (tık, tekerlek, ok tuşları);
+## doğru sıra tutunca kendiliğinden açılır. Arkada art/ui/cekmece_kilit.png varsa o çizim (çekmece önü),
+## çarklar çizimdeki kilit penceresine oturur: cfg "wheel_rect" [x, y, w, h] (resme oranla), yoksa ortada.
+func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable) -> void:
+	busy = true
+	var n := answer.length()
+	var layer := _puzzle_layer(0.8)
+	var art := _art("ui/cekmece_kilit")
+	var sz := Vector2(300, 200)
+	if art:
+		var k := minf(320.0 / art.get_width(), 250.0 / art.get_height())
+		sz = Vector2(art.get_width(), art.get_height()) * k
+	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 14.0)
+	if art:
+		var im := TextureRect.new()
+		im.texture = art
+		im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		im.stretch_mode = TextureRect.STRETCH_SCALE
+		im.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if art.get_width() > sz.x * 2.0 else CanvasItem.TEXTURE_FILTER_NEAREST
+		im.position = p0
+		im.size = sz
+		im.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(im)
+	else:
+		_child_rect(layer, p0 - Vector2(2, 2), sz + Vector2(4, 4), Color("#5d6166"))
+		_child_rect(layer, p0, sz, Color("#8d9196"))
+		_child_rect(layer, p0 + Vector2(sz.x / 2.0 - 40, 18), Vector2(80, 10), Color("#55595e"))
+	var wr: Array = cfg.get("wheel_rect", [0.3, 0.38, 0.4, 0.24])
+	var area := Rect2(p0 + Vector2(float(wr[0]), float(wr[1])) * sz, Vector2(float(wr[2]), float(wr[3])) * sz)
+	_child_rect(layer, area.position - Vector2(3, 3), area.size + Vector2(6, 6), Color("#a8873e"))
+	_child_rect(layer, area.position - Vector2(1, 1), area.size + Vector2(2, 2), Color("#2a2420"))
+	var vals: Array = []
+	var labels: Array = []
+	var sel := [0]
+	var locked := [false]
+	var ww := area.size.x / n
+	var marks: Array = []
+	for i in n:
+		vals.append(0)
+		var cell := _child_rect(layer, area.position + Vector2(i * ww + 2, 2), Vector2(ww - 4, area.size.y - 4), Color("#e8dcc0"))
+		cell.mouse_filter = Control.MOUSE_FILTER_STOP
+		cell.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		# Çarkın yuvarlak hissi: üst ve alt kenar koyu.
+		_child_rect(cell, Vector2.ZERO, Vector2(cell.size.x, 3), Color("#a89a7e"))
+		_child_rect(cell, Vector2(0, cell.size.y - 3), Vector2(cell.size.x, 3), Color("#a89a7e"))
+		var lb := _puzzle_label(cell, Vector2(0, cell.size.y / 2.0 - 10), "0", 16, Color("#1d1712"), cell.size.x)
+		labels.append(lb)
+		var mk := _child_rect(layer, area.position + Vector2(i * ww + 4, area.size.y + 5), Vector2(ww - 8, 2), C_YELLOW)
+		marks.append(mk)
+	var hint := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 6), str(cfg.get("sub", "")), 9, C_LIGHT, VIEW_W)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var keys_lb := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 22), "Çarka tıkla ya da tekerlekle çevir  ·  ok tuşları: seç / çevir  ·  Esc: vazgeç", 8, Color(C_LIGHT, 0.7), VIEW_W)
+	keys_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var title_lb := _puzzle_label(layer, Vector2(0, p0.y - 18), str(cfg.get("title", "Kilit")), 13, C_YELLOW, VIEW_W)
+	title_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var refresh := func() -> void:
+		for i in n:
+			(labels[i] as Label).text = str(vals[i])
+			(marks[i] as ColorRect).visible = i == int(sel[0])
+	var check := func() -> void:
+		var t := ""
+		for v in vals:
+			t += str(v)
+		if t != answer:
+			return
+		locked[0] = true
+		_sfx("anahtar" if sfx.has("anahtar") else "solve")
+		for lb in labels:
+			(lb as Label).add_theme_color_override("font_color", Color("#2f7a2a"))
+		var tw := layer.create_tween()
+		tw.tween_interval(0.9)
+		tw.tween_callback(func():
+			_close_puzzle(layer)
+			ok.call())
+	var roll := func(i: int, step: int) -> void:
+		if locked[0]:
+			return
+		sel[0] = i
+		vals[i] = (int(vals[i]) + step + 10) % 10
+		var tn := "kadran_tik" if sfx.has("kadran_tik") else "click"
+		if sfx.has(tn):
+			var ta: AudioStreamPlayer = sfx[tn]
+			ta.pitch_scale = randf_range(1.05, 1.2)
+			ta.play()
+		var lb: Label = labels[i]
+		lb.position.y = (lb.get_parent() as Control).size.y / 2.0 - 10 - 3.0 * step
+		lb.create_tween().tween_property(lb, "position:y", (lb.get_parent() as Control).size.y / 2.0 - 10, 0.08)
+		refresh.call()
+		check.call()
+	for i in n:
+		var idx := i
+		var cell: Control = (labels[i] as Label).get_parent()
+		cell.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb == null or not mb.pressed:
+				return
+			if mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_LEFT:
+				roll.call(idx, 1)
+			elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN or mb.button_index == MOUSE_BUTTON_RIGHT:
+				roll.call(idx, -1))
+	var quit := func() -> void:
+		_close_puzzle(layer)
+		cancel.call()
+	_puzzle_button(layer, Vector2(VIEW_W / 2.0 - 40, p0.y + sz.y + 36), Vector2(80, 18), "Vazgeç", quit)
+	puzzle_key = func(key: InputEventKey) -> void:
+		match key.keycode:
+			KEY_ESCAPE:
+				quit.call()
+			KEY_LEFT, KEY_A:
+				sel[0] = (int(sel[0]) - 1 + n) % n
+				refresh.call()
+			KEY_RIGHT, KEY_D:
+				sel[0] = (int(sel[0]) + 1) % n
+				refresh.call()
+			KEY_UP, KEY_W:
+				roll.call(int(sel[0]), 1)
+			KEY_DOWN, KEY_S:
+				roll.call(int(sel[0]), -1)
 	refresh.call()
 
 
