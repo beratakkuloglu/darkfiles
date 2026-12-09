@@ -3939,7 +3939,8 @@
        "Maya",
        "Romantizmi öldürmekte üstüne yok."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   },
@@ -3960,7 +3961,8 @@
        "Maya",
        "Bir şey olunca gelen kişi ben olayım istedim. Evet."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "Hiçbir şey olmayan geceler en zorudur.",
@@ -4043,7 +4045,8 @@
        "Oscar",
        "...Eski alışkanlık."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   },
@@ -4083,7 +4086,8 @@
        "Oscar",
        "Her şey soruşturmadır, Cole."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   },
@@ -4113,7 +4117,8 @@
        "Maya",
        "Hayır."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "Annem seçti. Sahne adını da o buldu.",

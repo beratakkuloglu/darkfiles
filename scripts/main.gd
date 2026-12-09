@@ -1351,6 +1351,9 @@ func _show_cut_card() -> void:
 	if c.has("music"):
 		_play_music(str(c["music"]))
 	_set_radio(bool(c.get("radio", false)))
+	# Kartta "ambient": "amb_yagmur" -> o karttan itibaren ortam sesi (boş = sus). Ara sahne bitince odanınki döner.
+	if c.has("ambient"):
+		_set_ambient(str(c["ambient"]))
 	if c.has("sfx"):
 		_sfx(str(c["sfx"]))
 	_play_voice(str(c.get("voice", "")))
@@ -1411,6 +1414,8 @@ func _end_cutscene() -> void:
 	_stop_sfx("daktilo")
 	_play_voice("")
 	_set_radio(false)
+	if room_id != "":
+		_set_ambient(_room_ambient(room_id))
 	if cut_tween:
 		cut_tween.kill()
 	var tw := create_tween()
@@ -1580,11 +1585,22 @@ func _footstep(dist: float) -> void:
 	a.play()
 
 
+func _room_ambient(id: String) -> String:
+	var rdat: Dictionary = data["rooms"].get(id, {})
+	return str(rdat.get("ambient", "amb_yagmur" if (id in RAIN_ROOMS or bool(rdat.get("rain", false))) else ""))
+
+
+var ambient_tw: Tween
+
 func _set_ambient(key: String) -> void:
 	if key == ambient_key or ambient_player == null:
 		return
 	ambient_key = key
-	var tw := create_tween()
+	# Önceki geçiş yarıda kalmasın: eski kısılma sonradan yeni sesi durdurmasın.
+	if ambient_tw:
+		ambient_tw.kill()
+	ambient_tw = create_tween()
+	var tw := ambient_tw
 	if key == "" or not ResourceLoader.exists("res://sfx/" + key + ".wav"):
 		tw.tween_property(ambient_player, "volume_db", -80.0, 0.8)
 		tw.tween_callback(ambient_player.stop)
@@ -1799,16 +1815,38 @@ func _office_talk() -> void:
 			if office_chair:
 				office_chair.visible = true
 			_set_hud_visible(true)
-			var door := float(data["rooms"]["oscar_ofis"].get("door_x", room_w - 30.0))
-			if maya:
-				maya_go(door, 1.1, func():
-					_sfx("door")
-					var mt := maya.create_tween()
-					mt.tween_property(maya, "modulate:a", 0.0, 0.3)
-					mt.tween_callback(func():
-						maya.visible = false
-						maya.modulate.a = 1.0))
+			# Ofiste Maya ile yapılacak bir konuşma (faz) varsa Maya o bitene kadar odada kalır.
+			if _phase_pending("oscar_ofis"):
+				maya_exit_after_phase = true
+			else:
+				_maya_exit_office()
 			play_lines(_scene("ofis_after"), Callable())))
+
+
+var maya_exit_after_phase := false
+
+func _maya_exit_office() -> void:
+	maya_exit_after_phase = false
+	if not maya or not maya.visible:
+		return
+	var door := float(data["rooms"]["oscar_ofis"].get("door_x", room_w - 30.0))
+	maya_go(door, 1.1, func():
+		_sfx("door")
+		var mt := maya.create_tween()
+		mt.tween_property(maya, "modulate:a", 0.0, 0.3)
+		mt.tween_callback(func():
+			maya.visible = false
+			maya.modulate.a = 1.0))
+
+
+func _phase_pending(room: String) -> bool:
+	for ph in data.get("phases", []):
+		if flags.has(str(ph["flag"])):
+			continue
+		var rooms: Array = ph.get("rooms", [])
+		if rooms.has(room) and _cond_ok(ph.get("requires", [])):
+			return true
+	return false
 
 
 # ---------------------------------------------------------------- araba
@@ -2230,6 +2268,8 @@ func _run_phase(ph: Dictionary) -> void:
 			phase_running = false
 			_refresh_visibility()
 			_refresh_npc_marks()
+			if maya_exit_after_phase and room_id == "oscar_ofis" and not _phase_pending("oscar_ofis"):
+				_maya_exit_office()
 			return
 		busy = true
 		var tw := create_tween()
@@ -2814,7 +2854,7 @@ func load_room(id: String, spawn_x: float) -> void:
 	room_id = id
 	# Ortam sesi: odada "ambient" yoksa dış mekanlarda yağmur (Ravenport'ta hep yağar).
 	var rdat: Dictionary = data["rooms"].get(id, {})
-	_set_ambient(str(rdat.get("ambient", "amb_yagmur" if id in RAIN_ROOMS else "")))
+	_set_ambient(_room_ambient(id))
 	for c in room_layer.get_children():
 		room_layer.remove_child(c)
 		c.queue_free()
@@ -6706,7 +6746,8 @@ func _apply_effects(a: Dictionary) -> void:
 	if bool(a.get("consume", false)) and used_item != "":
 		clues.erase(used_item)
 		used_item = ""
-	if a.has("maya") and int(a["maya"]) != 0:
+	# "maya": +1/-1 bağı değiştirir; 0 da yazılabilir: bağ değişmez ama "Maya bunu hatırlayacak." yine çıkar.
+	if a.has("maya"):
 		maya_bag += int(a["maya"])
 		_show_notice(str(a.get("maya_text", "Maya bunu hatırlayacak.")))
 	_refresh_visibility()

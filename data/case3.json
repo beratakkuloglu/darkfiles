@@ -2166,7 +2166,8 @@
          "Oscar",
          "Kowalski'ye söyleme."
         ]
-       ]
+       ],
+       "maya": 0
       },
       {
        "text": "\"Cole, rozetini göster.\"",
@@ -2188,7 +2189,8 @@
          "Maya",
          "Bir daha rozetimi senin adına sallamam, Penn. Ben senin tavşanın değilim."
         ]
-       ]
+       ],
+       "maya": 0
       },
       {
        "text": "\"Bir sonraki koşu. Ben kazanırsam borç kapanır.\"",
@@ -2260,7 +2262,8 @@
          ],
          "race": "sans"
         }
-       ]
+       ],
+       "maya": 0
       }
      ]
     }
@@ -2337,7 +2340,8 @@
          "Stan",
          "Ayılırım. Bir çocuğun babasıyım, ayılırım."
         ]
-       ]
+       ],
+       "maya": 1
       },
       {
        "text": "\"Muhtemelen bir arkadaşındadır. Uyu, Stan.\"",
@@ -2358,7 +2362,8 @@
          "Oscar",
          "Sarhoş bir babayı karanlıkta bir depo kapısına sokmak istemiyorum, Cole."
         ]
-       ]
+       ],
+       "maya": 0
       }
      ]
     }
@@ -2721,7 +2726,8 @@
        "Maya",
        "Sen de hiç korkutmadın onu, Penn."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "Ben de korkuyorum.",
@@ -2770,7 +2776,8 @@
        "Maya",
        "Annem uyumaz."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   },
@@ -2885,7 +2892,8 @@
        "Oscar",
        "Bu mahallede hiçbir şey çalışmıyor. Ben dahil."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   }
@@ -2994,7 +3002,8 @@
        "Maya",
        "Kowalski sana zaten kızgın."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "\"Resmî değil, Cole. Sadece sen ve ben.\"",
@@ -3015,7 +3024,8 @@
        "Maya",
        "Aşağıda bekliyorum."
       ]
-     ]
+     ],
+     "maya": 1
     }
    ]
   },
@@ -3368,7 +3378,8 @@
        "Oscar",
        "Ben senin tarafındayım. O yüzden."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "\"Aramızda. Ama bir daha köpek yok.\"",
@@ -3388,7 +3399,8 @@
        "Benny",
        "Faizsiz mi? Frankie bunu duysa bayılır."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "\"Aramızda. Ama bir daha köpek yok.\"",
@@ -3409,7 +3421,8 @@
        "Oscar",
        "Sihir."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   },

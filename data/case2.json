@@ -32,17 +32,18 @@
   {
    "art": "cutscene/pencere",
    "text": "Pencereye baktım. Yağmur camdan oluk gibi akıyordu. Güldüm. Sid hiç dışarı bakmazdı galiba.",
-   "radio": true
+   "radio": false,
+   "ambient": "amb_yagmur"
   },
   {
    "style": "note",
    "sfx": "gunshot",
    "text": "BAM.",
-   "radio": true
+   "radio": false
   },
   {
    "text": "Hemen ardından bir kadın sesi: \"Sid!\" Acı dolu bir çığlık. Biraz fazla temiz.",
-   "radio": true,
+   "radio": false,
    "voice": "sid_cigligi"
   },
   {
@@ -484,8 +485,7 @@
      "requires_flag": "gun2",
      "hide_if_flag": [
       "vaka_kapandi"
-     ],
-     "y": 2
+     ]
     },
     {
      "type": "npc",
@@ -612,8 +612,7 @@
      "x": 115,
      "hide_if_flag": [
       "gun2"
-     ],
-     "y": 2
+     ]
     },
     {
      "type": "door",
@@ -1526,15 +1525,15 @@
    "inspect": {
     "front": [
      {
-      "x": 0.5,
-      "y": 0.5,
+      "x": 0.646,
+      "y": 0.505,
       "text": "Kapağında kahve halkası. Sid her şeyi buraya yazarmış."
      }
     ],
     "back": [
      {
       "x": 0.5,
-      "y": 0.45,
+      "y": 0.445,
       "text": "'L. - zarf'. Yanında yuvarlak içinde bir 'N'."
      }
     ]
@@ -2552,7 +2551,8 @@
        "Maya",
        "Hepsini. Biri bana yazılmış gibi gelirdi."
       ]
-     ]
+     ],
+     "maya": 0
     },
     {
      "text": "Ben de.",
@@ -2641,7 +2641,8 @@
        "Maya",
        "Yanlış numara diyor, Penn. Konuyu kapat."
       ]
-     ]
+     ],
+     "maya": 0
     }
    ]
   }
