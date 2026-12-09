@@ -7483,7 +7483,7 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 		im.texture = art
 		im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		im.stretch_mode = TextureRect.STRETCH_SCALE
-		im.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if art.get_width() > sz.x * 2.0 else CanvasItem.TEXTURE_FILTER_NEAREST
+		im.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if art.get_width() > sz.x * 1.5 else CanvasItem.TEXTURE_FILTER_NEAREST
 		im.position = p0
 		im.size = sz
 		im.mouse_filter = Control.MOUSE_FILTER_IGNORE
