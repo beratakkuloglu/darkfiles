@@ -6787,7 +6787,9 @@ func _tr_upper(t: String) -> String:
 ## Aynı renkli uçları sürükleyip birleştirme (radyo tamiri). cfg: {title, sub}.
 ## art/ui/panel_kablo.png varsa kutunun arkasına konur (Gemini çizimi).
 func _open_wires(cfg: Dictionary, ok: Callable) -> void:
-	var cols: Array = [Color("#c8402e"), Color("#3d6fc4"), Color("#e2b23a"), Color("#4f9a4a")]
+	var cols: Array = [Color("#c8402e"), Color("#3d6fc4"), Color("#e2b23a"), Color("#7b4aa8")]
+	# Gemini çizimi kablolar: art/ui/kablo/<renk>_sol|kablo|sag.png (yoksa düz renk).
+	var cnames: Array = ["kirmizi", "mavi", "sari", "mor"]
 	var layer := _puzzle_layer()
 	var pw := 300.0
 	var ph := 225.0   # panel_kablo.png 4:3 (1152x864 -> 300x225); soketler y 62.5 + 36.2*i
@@ -6813,15 +6815,40 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 		# Kablo uçları soketlerden çıkar (sol soket x 14, sağ soket x pw-14).
 		var y := roundf(62.5 + i * 36.2)
 		var ry := roundf(62.5 + right_order.find(i) * 36.2)
-		lpos.append(Vector2(38, y))
-		rpos.append(Vector2(pw - 38, ry))
-		_child_rect(box, Vector2(12, y - 3), Vector2(26, 6), cols[i])
-		_child_rect(box, Vector2(pw - 38, ry - 3), Vector2(26, 6), cols[i])
+		var tl := _art("ui/kablo/" + str(cnames[i]) + "_sol")
+		var tr := _art("ui/kablo/" + str(cnames[i]) + "_sag")
+		if tl and tr:
+			# Fişin metal ucu sokete girer; kablo, fişin çıplak telinden hemen önce başlar.
+			var pl := TextureRect.new()
+			pl.texture = tl
+			pl.position = Vector2(6, y - 5)
+			pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			box.add_child(pl)
+			var pr := TextureRect.new()
+			pr.texture = tr
+			pr.position = Vector2(pw - 6 - tr.get_width(), ry - 5)
+			pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			box.add_child(pr)
+			lpos.append(Vector2(6 + 37, y + 0.5))
+			rpos.append(Vector2(pw - 6 - tr.get_width() + 8, ry + 0.5))
+		else:
+			lpos.append(Vector2(38, y))
+			rpos.append(Vector2(pw - 38, ry))
+			_child_rect(box, Vector2(12, y - 3), Vector2(26, 6), cols[i])
+			_child_rect(box, Vector2(pw - 38, ry - 3), Vector2(26, 6), cols[i])
 	var lines: Array = []
 	for i in 4:
 		var ln := Line2D.new()
 		ln.width = 5.0
 		ln.default_color = cols[i]
+		var wt := _art("ui/kablo/" + str(cnames[i]) + "_kablo")
+		if wt:
+			ln.texture = wt
+			ln.texture_mode = Line2D.LINE_TEXTURE_TILE
+			ln.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+			ln.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			ln.width = float(wt.get_height())
+			ln.default_color = Color.WHITE
 		ln.visible = false
 		box.add_child(ln)
 		lines.append(ln)
@@ -6832,7 +6859,7 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 			var mp: Vector2 = (ev as InputEventMouseButton).position
 			if (ev as InputEventMouseButton).pressed:
 				for i in 4:
-					if not done[i] and mp.distance_to(lpos[i]) < 16.0:
+					if not done[i] and (mp.distance_to(lpos[i]) < 16.0 or Rect2(4, lpos[i].y - 8, 44, 16).has_point(mp)):
 						drag[0] = i
 						var ln: Line2D = lines[i]
 						ln.points = PackedVector2Array([lpos[i], mp])
