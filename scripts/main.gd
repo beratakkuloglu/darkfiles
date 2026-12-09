@@ -139,7 +139,7 @@ var eye_bar: ColorRect
 var quip_bag: Dictionary = {}     # tekrarsız rastgele replik torbaları
 var npc_marks: Array = []         # [{data, mark}]
 const CAR_SCALE := 1.0            # araba çizimi karakterlerle aynı ölçüde (PixelLab)
-const CAR_WHEELS := [Vector2(30, 29), Vector2(101, 29)]  # araba.png'de teker merkezleri
+const CAR_WHEELS := [Vector2(30, 29), Vector2(102, 29)]  # araba.png'de teker merkezleri
 var wheels: Array = []            # [{node, car, last_x, road}]
 var wrong_accuse: int = 0
 var summoned: String = ""
@@ -4285,6 +4285,9 @@ func _add_board_card(id: String, relevant: bool, grid: Control = null) -> void:
 		while fsz > 5 and fnt.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x > CARD_W - 4:
 			fsz -= 1
 	_paper_label(lb, fsz, Color("#2b1d14"))
+	if fnt:
+		lb.add_theme_font_override("font", fnt)   # ölçülen yazı tipiyle aynı: ortası kaymasın
+	lb.clip_text = true
 	lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -7113,7 +7116,8 @@ func _open_sleight(cfg: Dictionary, ok: Callable) -> void:
 # ---------------------------------------------------------------- numarayı yeniden kur
 
 ## data "tricks": {anahtar: {title, cards: [doğru sırada metinler], wrong, ok_line}}.
-## Kartlar karışık gelir; oyuncu sırayla tıklar, dolunca "Canlandır". Yanlışsa sıfırlanır.
+## Sahne gibi bir panel: üstte numaralı boş kart yuvaları, altta karışık iskambil kartları.
+## Oyuncu kartlara olay sırasıyla tıklar; yuvadaki karta tıklayınca o karttan sonrası geri alınır. Dolunca "Canlandır".
 func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 	var td: Dictionary = data.get("tricks", {}).get(key, {})
 	var cards: Array = td.get("cards", [])
@@ -7122,55 +7126,74 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 		return
 	busy = true
 	var n := cards.size()
-	var layer := _puzzle_layer()
-	var pw := 520.0
-	var ph := 250.0
-	var box := _puzzle_box(layer, pw, ph)
-	_puzzle_label(box, Vector2(0, 8), "Numarayı yeniden kur: " + str(td.get("title", "")), 13, C_YELLOW, pw)
-	var status := _puzzle_label(box, Vector2(10, 26), str(td.get("sub", "Kartları olduğu sırayla seç.")), 9, C_LIGHT, pw - 20)
-	var cw := minf(118.0, (pw - 20.0 - (n - 1) * 8.0) / n)
-	var x0 := (pw - (cw * n + 8.0 * (n - 1))) / 2.0
+	var layer := _puzzle_layer(0.8)
+	var pw := 600.0
+	var ph := 306.0
+	var box := _puzzle_box(layer, pw, ph, Color("#6e1a12"))
+	box.color = Color("#1c1310")
+	# Perde: üstte bordo saçak, iki yanda dikey perde şeritleri, altta sahne tahtası.
+	_child_rect(box, Vector2(0, 0), Vector2(pw, 14), Color("#6e1a12"))
+	for i in int(pw / 12.0):
+		_child_rect(box, Vector2(i * 12.0 + 3.0, 14), Vector2(6, 4), Color("#6e1a12"))
+	_child_rect(box, Vector2(0, 14), Vector2(10, ph - 14), Color("#57140e"))
+	_child_rect(box, Vector2(pw - 10, 14), Vector2(10, ph - 14), Color("#57140e"))
+	_child_rect(box, Vector2(10, ph - 46), Vector2(pw - 20, 2), Color("#5a3d26"))
+	_puzzle_label(box, Vector2(0, 1), "NUMARAYI YENİDEN KUR", 9, C_PALE, pw)
+	_puzzle_label(box, Vector2(0, 20), str(td.get("title", "")), 14, C_YELLOW, pw)
+	var status := _puzzle_label(box, Vector2(30, 40), str(td.get("sub", "Alttaki kartlara, olayların olduğu sırayla tıkla. Yanlış koyduğun kartı yukarıdan tıklayıp geri al.")), 9, C_LIGHT, pw - 60)
+	var gap := 10.0
+	var cw := minf(132.0, (pw - 40.0 - (n - 1) * gap) / n)
+	var x0 := (pw - (cw * n + gap * (n - 1))) / 2.0
 	var order: Array = range(n)
 	order.shuffle()
 	if n > 1 and order == range(n):
 		order.reverse()
 	var placed: Array = []
 	var slot_labels: Array = []
-	var pool_buttons: Array = []
+	var slot_rects: Array = []
+	var pool: Array = []
 	var go_btn: Array = [null]
 	var refresh := func() -> void:
 		for i in n:
-			var lb: Label = slot_labels[i]
-			lb.text = (str(i + 1) + ". " + str(cards[placed[i]])) if i < placed.size() else str(i + 1) + "."
-		for b in pool_buttons:
-			var bb: Button = b
-			bb.disabled = placed.has(int(bb.get_meta("ci")))
-			bb.modulate.a = 0.35 if bb.disabled else 1.0
+			var filled := i < placed.size()
+			_set_label_text(slot_labels[i] as Label, str(cards[placed[i]]) if filled else "")
+			(slot_rects[i] as ColorRect).color = Color("#efe3c4") if filled else Color("#2c211b")
+		for pc in pool:
+			var used := placed.has(int((pc as Control).get_meta("ci")))
+			(pc as Control).modulate.a = 0.25 if used else 1.0
+			(pc as Control).set_meta("off", used)
 		(go_btn[0] as Button).visible = placed.size() == n
+	# Yuvalar: kesik çerçeveli boş kart, köşede büyük sıra numarası.
 	for i in n:
-		var slot := _child_rect(box, Vector2(x0 + i * (cw + 8), 46), Vector2(cw, 70), Color("#e9dcc0"))
-		var lb := _puzzle_label(slot, Vector2(4, 4), "", 9, C_BLACK, cw - 8)
-		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var sx := x0 + i * (cw + gap)
+		_child_rect(box, Vector2(sx - 1, 71), Vector2(cw + 2, 82), Color("#8a6a3a"))
+		var slot := _child_rect(box, Vector2(sx, 72), Vector2(cw, 80), Color("#2c211b"))
+		_puzzle_label(slot, Vector2(4, 2), str(i + 1), 13, Color("#b3261e"))
+		var lb := _puzzle_label(slot, Vector2(4, 18), "", 9, C_BLACK, cw - 8)
 		slot_labels.append(lb)
+		slot_rects.append(slot)
 		var idx := i
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
+		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		slot.gui_input.connect(func(ev: InputEvent):
 			var mb := ev as InputEventMouseButton
 			if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and idx < placed.size():
 				placed.resize(idx)
 				_sfx("click")
 				refresh.call())
+	_puzzle_label(box, Vector2(0, 158), "- kartlar -", 8, Color("#8a6a3a"), pw)
+	# Karışık kartlar: krem iskambil kartı, kırmızı kenar.
 	for j in n:
 		var ci: int = order[j]
-		var b := _puzzle_button(box, Vector2(x0 + j * (cw + 8), 128), Vector2(cw, 62), str(cards[ci]), func():
+		var cx := x0 + j * (cw + gap)
+		var card := _choice_card(box, Vector2(cx, 172), Vector2(cw, 80), str(cards[ci]), Color("#efe3c4"), Color("#b3261e"), func():
 			if not placed.has(ci) and placed.size() < n:
 				placed.append(ci)
+				_sfx("kart" if sfx.has("kart") else "click")
 				refresh.call())
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", 9)
-		b.set_meta("ci", ci)
-		pool_buttons.append(b)
-	go_btn[0] = _puzzle_button(box, Vector2(pw / 2.0 - 110, ph - 40), Vector2(120, 28), "Canlandır", func():
+		card.set_meta("ci", ci)
+		pool.append(card)
+	go_btn[0] = _puzzle_button(box, Vector2(pw / 2.0 - 130, ph - 38), Vector2(140, 26), "Canlandır", func():
 		var right := true
 		for i in n:
 			if int(placed[i]) != i:
@@ -7180,7 +7203,7 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 			_set_label_text(status, str(td.get("ok_line", "Perde. Seyirci ayakta.")))
 			status.add_theme_color_override("font_color", C_YELLOW)
 			var tw := layer.create_tween()
-			tw.tween_interval(1.2)
+			tw.tween_interval(1.4)
 			tw.tween_callback(func():
 				_close_puzzle(layer)
 				ok.call())
@@ -7190,7 +7213,7 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 			_set_label_text(status, str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Baştan.")))
 			placed.clear()
 			refresh.call())
-	_puzzle_button(box, Vector2(pw / 2.0 + 20, ph - 40), Vector2(90, 28), "Vazgeç", func():
+	_puzzle_button(box, Vector2(pw / 2.0 + 20, ph - 38), Vector2(100, 26), "Vazgeç", func():
 		_close_puzzle(layer)
 		cancel.call())
 	refresh.call()
@@ -7200,10 +7223,30 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 			cancel.call()
 
 
+## Tıklanabilir kart: düz renk kutu + kenar + ortalanmış, satırları kırılmış yazı. Üstüne gelince hafif aydınlanır.
+## meta "off" true ise tıklama çalışmaz.
+func _choice_card(parent: Node, pos: Vector2, sz: Vector2, text: String, bg: Color, edge: Color, cb: Callable) -> ColorRect:
+	_child_rect(parent, pos - Vector2(1, 1), sz + Vector2(2, 2), edge)
+	var c := _child_rect(parent, pos, sz, bg)
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var lb := _puzzle_label(c, Vector2(4, 0), text, 9, C_BLACK, sz.x - 8)
+	lb.position.y = maxf(2.0, (sz.y - (lb.text.count("\n") + 1) * 12.0) / 2.0)
+	c.mouse_entered.connect(func(): c.color = bg.lightened(0.18))
+	c.mouse_exited.connect(func(): c.color = bg)
+	c.gui_input.connect(func(ev: InputEvent):
+		var mb := ev as InputEventMouseButton
+		if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not bool(c.get_meta("off", false)):
+			cb.call())
+	return c
+
+
 # ---------------------------------------------------------------- tehlike sahnesi
 
-## data "dangers": {anahtar: {title, time (sn), intro, art, steps: [{text, options: [..], answer, wrong}], fail}}.
-## Süre biterse ya da yanlış seçilirse sahne baştan; ceza yok.
+## data "dangers": {anahtar: {title, time (sn), intro, art, steps: [{text, options: [..], answer, wrong}], win, fail}}.
+## Önce durum ve "Başla" (süre o zaman başlar). Her adımda kısa durum + yan yana büyük seçenek kartları.
+## Yanlış seçim: adım başa döner, süre devam eder. Süre biterse "Tekrar dene"; ceza yok.
+## "art" varsa tam ekran çizim arkada (PixelLab sahnesi).
 func _open_danger(key: String, ok: Callable) -> void:
 	var dd: Dictionary = data.get("dangers", {}).get(key, {})
 	var steps: Array = dd.get("steps", [])
@@ -7211,8 +7254,7 @@ func _open_danger(key: String, ok: Callable) -> void:
 		ok.call()
 		return
 	busy = true
-	var layer := _puzzle_layer(0.6)
-	_child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.45, 0.05, 0.02, 0.25))
+	var layer := _puzzle_layer(0.55)
 	var tex := _art(str(dd.get("art", "")))
 	if tex:
 		var img := TextureRect.new()
@@ -7221,35 +7263,49 @@ func _open_danger(key: String, ok: Callable) -> void:
 		img.size = Vector2(VIEW_W, VIEW_H)
 		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		img.modulate = Color(0.6, 0.45, 0.4)
+		img.modulate = Color(0.85, 0.75, 0.7)
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		layer.add_child(img)
-	var pw := 420.0
-	var ph := 210.0
-	var box := _puzzle_box(layer, pw, ph, Color("#c0392b"))
-	_puzzle_label(box, Vector2(0, 8), str(dd.get("title", "Tehlike")), 13, Color("#ff7a5c"), pw)
-	var timer_bg := _child_rect(box, Vector2(20, 30), Vector2(pw - 40, 6), C_BROWN)
-	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(pw - 40, 6), Color("#ff7a5c"))
-	var text := _puzzle_label(box, Vector2(16, 44), "", 10, C_PALE, pw - 32)
-	var opts := VBoxContainer.new()
-	opts.position = Vector2(40, 100)
-	opts.size = Vector2(pw - 80, 0)
-	opts.add_theme_constant_override("separation", 4)
+	else:
+		_child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.45, 0.05, 0.02, 0.25))
+	# Kırmızı nabız: kenarlar yavaşça yanıp söner.
+	var pulse := _child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.7, 0.05, 0.02, 0.0))
+	pulse.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ptw := pulse.create_tween().set_loops()
+	ptw.tween_property(pulse, "color:a", 0.16, 0.6)
+	ptw.tween_property(pulse, "color:a", 0.0, 0.6)
+	var pw := 560.0
+	var ph := 196.0
+	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - ph - 6.0)
+	_child_rect(layer, p0 - Vector2(2, 2), Vector2(pw + 4, ph + 4), Color("#c0392b"))
+	var box := _child_rect(layer, p0, Vector2(pw, ph), Color(0.09, 0.05, 0.04, 0.94))
+	_puzzle_label(box, Vector2(0, 6), str(dd.get("title", "Tehlike")), 14, Color("#ff7a5c"), pw)
+	var step_lb := _puzzle_label(box, Vector2(14, 8), "", 9, C_LIGHT)
+	var secs := _puzzle_label(box, Vector2(pw - 60, 8), "", 10, Color("#ff7a5c"))
+	var timer_bg := _child_rect(box, Vector2(14, 28), Vector2(pw - 28, 8), Color("#3a1a14"))
+	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(pw - 28, 8), Color("#ff7a5c"))
+	var text := _puzzle_label(box, Vector2(20, 44), "", 10, C_PALE, pw - 40)
+	var opts := Control.new()
+	opts.position = Vector2(0, 104)
+	opts.size = Vector2(pw, 84)
 	box.add_child(opts)
-	var total := float(dd.get("time", 45))
-	var st := {"t": total, "i": 0, "over": false}
-	var show_step := func(_self: Callable, note: String) -> void:
+	var total := float(dd.get("time", 45)) * 1.5
+	var st := {"t": total, "i": 0, "over": true}
+	var clear_opts := func() -> void:
 		for c in opts.get_children():
 			c.queue_free()
+	var show_step := func(_self: Callable, note: String) -> void:
+		clear_opts.call()
 		var sd: Dictionary = steps[int(st["i"])]
-		text.text = (note + "\n" if note != "" else "") + str(sd.get("text", ""))
+		step_lb.text = "Adım " + str(int(st["i"]) + 1) + "/" + str(steps.size())
+		_set_label_text(text, (note + "\n" if note != "" else "") + str(sd.get("text", "")))
 		var options: Array = sd.get("options", [])
-		for oi in options.size():
+		var k := options.size()
+		var gap := 10.0
+		var ow := (pw - 40.0 - (k - 1) * gap) / maxf(1.0, k)
+		for oi in k:
 			var choice_i := oi
-			var b := _sol_button(str(options[oi]), C_PAPER)
-			b.custom_minimum_size = Vector2(pw - 80, 22)
-			b.focus_mode = Control.FOCUS_NONE
-			b.pressed.connect(func():
+			_choice_card(opts, Vector2(20 + oi * (ow + gap), 4), Vector2(ow, 70), str(options[oi]), Color("#e9dcc0"), Color("#c0392b"), func():
 				if bool(st["over"]):
 					return
 				if choice_i == int(sd.get("answer", 0)):
@@ -7259,11 +7315,12 @@ func _open_danger(key: String, ok: Callable) -> void:
 						st["over"] = true
 						puzzle_tick = Callable()
 						_sfx("solve")
-						text.text = str(dd.get("win", "Kurtuldun."))
-						for c in opts.get_children():
-							c.queue_free()
+						ptw.kill()
+						pulse.color.a = 0.0
+						_set_label_text(text, str(dd.get("win", "Kurtuldun.")))
+						clear_opts.call()
 						var tw := layer.create_tween()
-						tw.tween_interval(1.2)
+						tw.tween_interval(1.6)
 						tw.tween_callback(func():
 							_close_puzzle(layer)
 							ok.call())
@@ -7274,28 +7331,34 @@ func _open_danger(key: String, ok: Callable) -> void:
 					_shake(box)
 					st["i"] = 0
 					_self.call(_self, str(sd.get("wrong", "Olmadı. Baştan!"))))
-			opts.add_child(b)
-	var restart := func() -> void:
+	var start := func() -> void:
 		st["t"] = total
 		st["i"] = 0
 		st["over"] = false
-		show_step.call(show_step, str(dd.get("intro", "")))
+		show_step.call(show_step, "")
+	var intro := func() -> void:
+		# Süre başlamadan önce durum: oyuncu okusun, hazır olunca başlasın.
+		st["over"] = true
+		clear_opts.call()
+		step_lb.text = ""
+		secs.text = ""
+		timer_fg.size.x = pw - 28
+		_set_label_text(text, str(dd.get("intro", "")) + "\n\nSüre bitmeden her adımda doğru hamleyi seç.")
+		var sb := _puzzle_button(opts, Vector2(pw / 2.0 - 70, 30), Vector2(140, 26), "Başla", start)
+		sb.add_theme_font_size_override("font_size", 11)
 	puzzle_tick = func(delta: float) -> void:
 		if bool(st["over"]):
 			return
 		st["t"] = float(st["t"]) - delta
-		timer_fg.size.x = maxf(0.0, (pw - 40) * float(st["t"]) / total)
+		timer_fg.size.x = maxf(0.0, (pw - 28) * float(st["t"]) / total)
+		secs.text = str(int(ceilf(maxf(0.0, float(st["t"]))))) + " sn"
 		if float(st["t"]) <= 0.0:
 			st["over"] = true
 			_sfx("wrong")
-			text.text = str(dd.get("fail", "Süre doldu."))
-			for c in opts.get_children():
-				c.queue_free()
-			var rb := _sol_button("Tekrar dene", C_PAPER)
-			rb.custom_minimum_size = Vector2(pw - 80, 22)
-			rb.pressed.connect(restart)
-			opts.add_child(rb)
-	restart.call()
+			_set_label_text(text, str(dd.get("fail", "Süre doldu.")))
+			clear_opts.call()
+			_puzzle_button(opts, Vector2(pw / 2.0 - 70, 30), Vector2(140, 26), "Tekrar dene", start)
+	intro.call()
 
 
 # ---------------------------------------------------------------- Maya menüsü ve ipucu

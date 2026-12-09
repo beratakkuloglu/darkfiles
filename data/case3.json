@@ -4047,7 +4047,8 @@
     }
    ],
    "win": "Duman kapıdan sokağa akıyor. Benny kucağında, öksürüyor ve atını soruyor.",
-   "fail": "Göğsün yandı. Neyse ki bu kafandaki ilk provaydı. Bir daha."
+   "fail": "Göğsün yandı. Neyse ki bu kafandaki ilk provaydı. Bir daha.",
+   "art": "cutscene/depo_duman"
   }
  },
  "tricks": {

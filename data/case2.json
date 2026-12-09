@@ -484,7 +484,8 @@
      "requires_flag": "gun2",
      "hide_if_flag": [
       "vaka_kapandi"
-     ]
+     ],
+     "y": 2
     },
     {
      "type": "npc",
@@ -612,7 +613,7 @@
      "hide_if_flag": [
       "gun2"
      ],
-     "y": -4
+     "y": 2
     },
     {
      "type": "door",
@@ -3307,7 +3308,8 @@
     }
    ],
    "win": "Kırmızı lamba yanıyor. Bir yerde, bir arabada, Maya radyonun sesini açıyor.",
-   "fail": "Hava ağırlaştı. Neyse ki bu kafandaki ilk provaydı. Bir daha."
+   "fail": "Hava ağırlaştı. Neyse ki bu kafandaki ilk provaydı. Bir daha.",
+   "art": "cutscene/studyo_kilit"
   }
  },
  "tricks": {

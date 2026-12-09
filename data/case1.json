@@ -4213,7 +4213,8 @@
     }
    ],
    "win": "Kese avucunda. Ağır. Gerçek bir yakut avuca oturur.",
-   "fail": "Leo kapıdan çıktı. Neyse ki bu sadece kafandaki provaydı. Bir daha."
+   "fail": "Leo kapıdan çıktı. Neyse ki bu sadece kafandaki provaydı. Bir daha.",
+   "art": "cutscene/leo_kacis"
   }
  },
  "maya_actions": [
