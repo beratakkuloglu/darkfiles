@@ -6713,6 +6713,9 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 		elif a.has("chess"):
 			hide_dialog.call()
 			_open_chess(a["chess"], finish, cancel)
+		elif a.has("tape"):
+			hide_dialog.call()
+			_open_tape(a["tape"], finish, cancel)
 		else:
 			finish.call()
 	var leave_then_start := func() -> void:
@@ -7604,6 +7607,173 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 			KEY_DOWN, KEY_S:
 				roll.call(int(sel[0]), -1)
 	refresh.call()
+
+
+## Bant makinesi (V2): makara takılı makine (art/items/bant_makinesi.png) büyük görünür, makaralar döner.
+## Geri sar / Oynat / İleri sar / Dur düğmeleri çizimin üstünde. Bant oynarken altta duyulan yazı çıkar.
+## İlk dinlemede silah sesinden sonra Oscar şüphelenir; görev: bandı silahtan hemen önceki kesikte durdurmak.
+## cfg: {segments: [{from, to, text, sfx?, voice?}], splice: [başla, bit], length, first_note, task, wrong, win}
+const TAPE_BTN := [Rect2(132, 390, 34, 32), Rect2(170, 390, 32, 32), Rect2(208, 390, 34, 32), Rect2(245, 390, 33, 32)]
+const TAPE_COUNTER := Rect2(370, 393, 50, 25)
+const TAPE_REELS := [Vector2(160, 150), Vector2(412, 150)]
+const TAPE_REEL_R := 116.0
+
+func _open_tape(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
+	var tex := _art("items/bant_makinesi")
+	if tex == null:
+		ok.call()
+		return
+	busy = true
+	var layer := _puzzle_layer(0.85)
+	var k := 232.0 / tex.get_height()
+	var sz := Vector2(tex.get_width(), tex.get_height()) * k
+	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), BAR_H + 4.0)
+	var u := k * tex.get_width() / 576.0
+	var mimg := TextureRect.new()
+	mimg.texture = tex
+	mimg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mimg.stretch_mode = TextureRect.STRETCH_SCALE
+	mimg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	mimg.position = p0
+	mimg.size = sz
+	mimg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(mimg)
+	# Dönen makaralar: aynı resmin makara bölgesi, daire maskeli kopya olarak üstte döner.
+	var mask := Shader.new()
+	mask.code = "shader_type canvas_item;\nvoid fragment() { vec4 c = texture(TEXTURE, UV); if (distance(UV, vec2(0.5)) > 0.5) { c.a = 0.0; } COLOR = c; }"
+	var reels: Array = []
+	for rc in TAPE_REELS:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		var src_k := tex.get_width() / 576.0
+		at.region = Rect2((Vector2(rc) - Vector2(TAPE_REEL_R, TAPE_REEL_R)) * src_k, Vector2(TAPE_REEL_R, TAPE_REEL_R) * 2.0 * src_k)
+		var r := TextureRect.new()
+		r.texture = at
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_SCALE
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		r.size = Vector2(TAPE_REEL_R, TAPE_REEL_R) * 2.0 * u
+		r.position = p0 + (Vector2(rc) - Vector2(TAPE_REEL_R, TAPE_REEL_R)) * u
+		r.pivot_offset = r.size / 2.0
+		var mat := ShaderMaterial.new()
+		mat.shader = mask
+		r.material = mat
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(r)
+		reels.append(r)
+	# Sayaç: çizimdeki pencerenin üstüne yazılır.
+	var cr: Rect2 = TAPE_COUNTER
+	var counter_bg := _child_rect(layer, p0 + cr.position * u, cr.size * u, Color("#141414"))
+	var counter := _puzzle_label(counter_bg, Vector2(0, -1), "000", 9, Color("#f2f0e6"), cr.size.x * u)
+	# Duyulan: makinenin altında, daktilo yazısıyla.
+	var heard := _puzzle_label(layer, Vector2(30, p0.y + sz.y + 6), "", 10, C_PALE, VIEW_W - 60)
+	var note := _puzzle_label(layer, Vector2(30, p0.y + sz.y + 36), str(cfg.get("intro", "Makara takılı. Oynat'a bas.")), 9, C_YELLOW, VIEW_W - 60)
+	var keys_lb := _puzzle_label(layer, Vector2(0, VIEW_H - BAR_H - 14), "Düğmelere tıkla  ·  A / D: geri / ileri sar  ·  Boşluk: oynat / dur  ·  Esc: çık", 8, Color(C_LIGHT, 0.7), VIEW_W)
+	keys_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var segs: Array = cfg.get("segments", [])
+	var length := float(cfg.get("length", 22.0))
+	var sp: Array = cfg.get("splice", [14.2, 15.4])
+	# mode: 0 dur, 1 oynat, -4 geri sar, 4 ileri sar
+	var st := {"t": 0.0, "mode": 0, "heard_shot": false, "done": false, "seg": -1}
+	var set_note := func(t: String) -> void:
+		_set_label_text(note, t)
+	var seg_at := func(t: float) -> int:
+		for i in segs.size():
+			var sd: Dictionary = segs[i]
+			if t >= float(sd["from"]) and t < float(sd["to"]):
+				return i
+		return -1
+	var set_mode := func(m: int) -> void:
+		if bool(st["done"]):
+			return
+		var prev := int(st["mode"])
+		st["mode"] = m
+		_sfx("click")
+		if m != 1:
+			_play_voice("")
+		if m == 0 and prev != 0 and bool(st["heard_shot"]):
+			var t := float(st["t"])
+			if t >= float(sp[0]) and t <= float(sp[1]):
+				st["done"] = true
+				_set_label_text(heard, "")
+				set_note.call(str(cfg.get("win", "Kesik!")))
+				_sfx("deduce")
+				var tw := layer.create_tween()
+				tw.tween_interval(2.4)
+				tw.tween_callback(func():
+					_close_puzzle(layer)
+					ok.call())
+				return
+			elif t > float(sp[1]) and t < float(sp[1]) + 4.0:
+				set_note.call(str(cfg.get("wrong", "Biraz daha geriden.")))
+		if m == 1:
+			st["seg"] = -1
+	var btns := [func(): set_mode.call(-4 if int(st["mode"]) != -4 else 0), func(): set_mode.call(1 if int(st["mode"]) != 1 else 0), func(): set_mode.call(4 if int(st["mode"]) != 4 else 0), func(): set_mode.call(0)]
+	for bi in 4:
+		var br: Rect2 = TAPE_BTN[bi]
+		var hot := Control.new()
+		hot.position = p0 + br.position * u
+		hot.size = br.size * u
+		hot.mouse_filter = Control.MOUSE_FILTER_STOP
+		hot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		layer.add_child(hot)
+		var cb: Callable = btns[bi]
+		hot.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				cb.call())
+	var quit := func() -> void:
+		_play_voice("")
+		_close_puzzle(layer)
+		cancel.call()
+	puzzle_tick = func(delta: float) -> void:
+		var m := int(st["mode"])
+		if m == 0 or bool(st["done"]):
+			return
+		var t0 := float(st["t"])
+		var t := clampf(t0 + delta * m, 0.0, length)
+		st["t"] = t
+		for r in reels:
+			(r as Control).rotation += delta * m * 2.2
+		counter.text = "%03d" % int(t * 10.0)
+		if t <= 0.0 or t >= length:
+			st["mode"] = 0
+			if t >= length and m == 1:
+				_set_label_text(heard, "")
+		if m != 1:
+			_set_label_text(heard, "")
+			return
+		var si: int = seg_at.call(t)
+		if si != int(st["seg"]):
+			st["seg"] = si
+			if si >= 0:
+				var sd: Dictionary = segs[si]
+				_set_label_text(heard, str(sd.get("text", "")))
+				if sd.has("voice") and t - float(sd["from"]) < 0.5:
+					_play_voice(str(sd["voice"]))
+				elif sd.has("voice") and voice_player:
+					_play_voice(str(sd["voice"]))
+					voice_player.seek(t - float(sd["from"]))
+				if sd.has("sfx"):
+					_sfx(str(sd["sfx"]))
+				if bool(sd.get("shot", false)) and not bool(st["heard_shot"]):
+					st["heard_shot"] = true
+			else:
+				_set_label_text(heard, "")
+		if bool(st["heard_shot"]) and t > float(sp[1]) + 2.0 and not bool(note.get_meta("tasked", false)):
+			note.set_meta("tasked", true)
+			set_note.call(str(cfg.get("task", "Geri sar.")))
+	puzzle_key = func(key: InputEventKey) -> void:
+		match key.keycode:
+			KEY_ESCAPE:
+				quit.call()
+			KEY_LEFT, KEY_A:
+				(btns[0] as Callable).call()
+			KEY_RIGHT, KEY_D:
+				(btns[2] as Callable).call()
+			KEY_SPACE, KEY_ENTER:
+				(btns[1] as Callable).call()
+	_sfx("bant_tak")
 
 
 ## Şifre tuşu sesi: bilgisayarda klavye (sfx/klavye, klavye2), kasada tuş bipi (sfx/kasa_tus).

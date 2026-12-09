@@ -882,28 +882,63 @@
       "bant_kutusu": {
        "set_flag": "bant_dinlendi",
        "gives": "bant_makinesi",
+       "pre_lines": [
+        [
+         "",
+         "Oscar makarayı takıyor.",
+         "sfx:bant_tak"
+        ]
+       ],
+       "tape": {
+        "length": 22,
+        "splice": [
+         14.2,
+         15.4
+        ],
+        "intro": "Makara takılı. Oynat'a bas.",
+        "task": "Silahtan hemen önce bir şey vardı. Geri sar, tam o yerde durdur.",
+        "wrong": "Geçtin. Biraz daha geriden.",
+        "win": "Kesik! Bant burada kesilip yapıştırılmış. Silah sesi sonradan eklenmiş.",
+        "segments": [
+         {
+          "from": 0,
+          "to": 9.7,
+          "text": "Sid: \"Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru...\"",
+          "voice": "sid_yayin"
+         },
+         {
+          "from": 9.7,
+          "to": 14.0,
+          "text": "(Sid bir dinleyici mektubu okuyor. Sonra hafif bir caz.)"
+         },
+         {
+          "from": 14.2,
+          "to": 15.4,
+          "text": "...tık.",
+          "sfx": "click"
+         },
+         {
+          "from": 15.4,
+          "to": 16.4,
+          "text": "BAM.",
+          "sfx": "gunshot",
+          "shot": true
+         },
+         {
+          "from": 16.4,
+          "to": 22,
+          "text": "Cızırtı. Başka hiçbir şey yok."
+         }
+        ]
+       },
        "lines": [
         [
-         "",
-         "Oscar makarayı takıp geri sarıyor. Oynat.",
-         "sfx:bant_tak"
-        ],
-        [
-         "",
-         "Hoparlörden Sid'in sesi: 'Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru...'"
-        ],
-        [
-         "",
-         "Mektup. Bir şarkı. Sonra BAM.",
-         "sfx:gunshot"
-        ],
-        [
-         "",
-         "Cızırtı. Başka hiçbir şey yok."
+         "Oscar",
+         "Duydun mu? Silahtan önce o tık. Makas izi. Biri bandı kesip silah sesini sonradan yapıştırmış."
         ],
         [
          "Oscar",
-         "Çığlık yok."
+         "Bir de çığlık yok."
         ],
         [
          "Maya",
@@ -3481,7 +3516,7 @@
     "clue:bant_makinesi"
    ],
    "h1": "Kontrol odasındaki bant makinesi boş dönüyor. Bandın kutusu stüdyonun çöp kutusunda olabilir.",
-   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan.",
+   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan. Bant çalarken silahtan hemen önce bir tık duyacaksın: geri sar, altta \"...tık.\" yazısı çıkınca Dur'a bas (sayaç 142-154 arası).",
    "room": "kontrol"
   },
   {
