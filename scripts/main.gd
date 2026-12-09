@@ -1436,7 +1436,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -7210,7 +7210,12 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 		if locked[0]:
 			return
 		digit[0] = (int(digit[0]) + step + 10) % 10
-		_sfx("kasa_tus" if sfx.has("kasa_tus") else "click")
+		# Kadran tıkırtısı (sfx/kadran_tik), yoksa tuş bipi. Her tıkta ton azıcık değişir.
+		var tn := "kadran_tik" if sfx.has("kadran_tik") else ("kasa_tus" if sfx.has("kasa_tus") else "click")
+		if sfx.has(tn):
+			var ta: AudioStreamPlayer = sfx[tn]
+			ta.pitch_scale = randf_range(0.95, 1.05)
+			ta.play()
 		var tw := rot.create_tween()
 		# Rakam i tepeye gelsin: düğme -36*i derece döner.
 		var target := deg_to_rad(-36.0 * int(digit[0]))
@@ -7227,7 +7232,7 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 		if locked[0]:
 			return
 		typed[0] = str(typed[0]) + str(digit[0])
-		_sfx("click")
+		_sfx("kadran_sec" if sfx.has("kadran_sec") else "click")
 		refresh.call()
 		if str(typed[0]).length() < answer.length():
 			return
