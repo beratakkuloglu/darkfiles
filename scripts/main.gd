@@ -1564,6 +1564,8 @@ func _footstep(dist: float) -> void:
 	var kind := str(room.get("floor_sfx", "ahsap" if room_id in WOOD_ROOMS else "beton"))
 	var n := "step_" + kind
 	if not sfx.has(n):
+		n = "step_beton"   # ahşap sesi kaldırıldı (Berat: fişt fişt); her yerde Berat'ın adım sesleri
+	if not sfx.has(n):
 		return
 	# Birden fazla adım sesi varsa (step_beton, step_beton2, step_beton3) rastgele karışsın, tekdüze olmasın.
 	var vars: Array = [n]
