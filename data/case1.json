@@ -607,10 +607,10 @@
     {
      "type": "look",
      "name": "Işık paneli",
-     "x": 80,
-     "y": 30,
-     "w": 14,
-     "h": 18,
+     "x": 62,
+     "y": 36,
+     "w": 8,
+     "h": 12,
      "set_flag": "panel_bakildi",
      "lines": [
       [
@@ -663,7 +663,7 @@
      "lines": [
       [
        "Oscar",
-       "Pirinç kilitli bir sandık. Oluğun tam altında."
+       "Eski, demir kilitli bir ahşap sandık. Oluğun tam altında."
       ],
       [
        "Maya",
@@ -673,7 +673,7 @@
      "use_wrong": [
       [
        "Oscar",
-       "Kilit pirinç. Pirinç anahtar ister. Bende sadece iyi niyet var."
+       "Kilit eski usul. Eski usul anahtar ister. Bende sadece iyi niyet var."
       ]
      ],
      "use": {
@@ -684,7 +684,7 @@
        "lines": [
         [
          "",
-         "Küçük pirinç anahtar kilide oturuyor. Klik."
+         "Anahtarlıktaki küçük, dişleri eski usul anahtar kilide oturuyor. Klik."
         ],
         [
          "",
@@ -1164,7 +1164,7 @@
    "name": "Museum Entrance",
    "place": "Finch-Moore Museum",
    "width": 344,
-   "floor_y": 171,
+   "floor_y": 168,
    "bg": "#14100c",
    "rain": true,
    "enter_lines": [
@@ -1311,7 +1311,8 @@
      "h_aksam": 42,
      "x_gunduz": 123,
      "y_gunduz": 57,
-     "h_gunduz": 42
+     "h_gunduz": 42,
+     "label_dx": 8
     },
     {
      "type": "door",
@@ -1541,11 +1542,10 @@
      "front": true,
      "keep": true,
      "set_flag": "araba_acik",
-     "sfx": "car_remote",
      "lines": [
       [
        "",
-       "Oscar anahtarlıktaki kumandaya basıyor. Bip bip. Kilitler açılıyor, farlar bir kez yanıp sönüyor."
+       "Arabanın kapısı kilitli değil. Harold her şeyi kilitler ama arabasını unutmuş."
       ],
       [
        "Oscar",
@@ -1946,7 +1946,7 @@
    "name": "Harold'ın anahtarlığı",
    "short": "Anahtarlık",
    "item": true,
-   "desc": "Harold'ın cebinden. Ofisin ve bodrumun anahtarı, bir de küçük pirinç bir anahtar.",
+   "desc": "Harold'ın cebinden. Ofisin ve bodrumun anahtarı, bir de ucu süslü, eski tip küçük bir anahtar.",
    "comment": "Eski alışkanlık. Maya görmedi. Yani görmemiş gibi yaptı.",
    "sets_flag": "anahtar_var",
    "inspect": {
@@ -1961,7 +1961,7 @@
      {
       "x": 0.6,
       "y": 0.5,
-      "text": "Küçük pirinç bir anahtar. Sandık anahtarına benziyor."
+      "text": "Ucu süslü, eski tip küçük bir anahtar. Kapıya göre fazla küçük. Bir sandığa ya da kutuya benziyor."
      }
     ]
    }
@@ -4279,7 +4279,8 @@
      "Maya",
      "İşte o yüzden."
     ]
-   ]
+   ],
+   "approach": "harold"
   },
   {
    "text": "Harold'ı odadan çıkar",
@@ -4314,7 +4315,8 @@
      "Maya",
      "Dört dakika."
     ]
-   ]
+   ],
+   "approach": "harold2"
   }
  ],
  "maya_greets": [
@@ -4570,7 +4572,49 @@
    ]
   },
   {
-   "text": "Harold'ın odasından bodruma in, sandığı aç",
+   "text": "Harold'ın odasına gir, etrafa bak",
+   "requires": [
+    "clue:anahtar"
+   ],
+   "until": [
+    "flag:panel_bakildi|clue:taban"
+   ]
+  },
+  {
+   "text": "Salonda Felix'e vitrini sor",
+   "requires": [
+    "clue:kamera"
+   ],
+   "until": [
+    "flag:guruldar|clue:taban"
+   ]
+  },
+  {
+   "text": "Salondaki vitrine dön, numarayı yeniden kur",
+   "requires": [
+    "clue:kamera",
+    "flag:panel_bakildi",
+    "flag:guruldar"
+   ],
+   "until": [
+    "clue:taban"
+   ]
+  },
+  {
+   "text": "Oluğun indiği yere, bodruma in",
+   "requires": [
+    "clue:taban"
+   ],
+   "until": [
+    "visited:depo"
+   ]
+  },
+  {
+   "text": "Bodrumdaki sandığı aç",
+   "requires": [
+    "clue:taban",
+    "visited:depo"
+   ],
    "until": [
     "clue:cam_yakut"
    ]

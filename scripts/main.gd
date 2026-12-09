@@ -1034,6 +1034,8 @@ func _build_menu() -> void:
 	menu_panel.modulate.a = 0.0
 	menu_panel.create_tween().tween_property(menu_panel, "modulate:a", 1.0, 1.0)
 	_set_hud_visible(false)
+	# Oyun ilk açılınca menü sönükten belirirken arkada ofis ve oturan Oscar görünmesin.
+	_set_world_visible(false)
 	busy = true
 	in_menu = true
 	_play_music("menu")
@@ -1208,6 +1210,7 @@ func _continue_game() -> void:
 	tw.tween_callback(func():
 		menu_panel.visible = false
 		_set_hud_visible(true)
+		_set_world_visible(true)
 		go_room(str(st["room"]), float(st.get("x", 100.0))))
 
 
@@ -1432,7 +1435,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1443,7 +1446,7 @@ func _build_sfx() -> void:
 			# Ses dosyaları 2026-12-08'de kulağı yormayacak seviyeye indirildi; burada ek kısma yok.
 			a.volume_db = 0.0
 			a.bus = "SFX"
-			if n.begins_with("step_") or n.begins_with("daktilo"):
+			if n.begins_with("step_") or n.begins_with("daktilo") or n.begins_with("klavye") or n == "kasa_tus":
 				a.max_polyphony = 3
 			add_child(a)
 			sfx[n] = a
@@ -1562,6 +1565,8 @@ func _footstep(dist: float) -> void:
 	var n := "step_" + kind
 	if not sfx.has(n):
 		return
+	if sfx.has(n + "2") and randf() < 0.5:
+		n += "2"   # iki farklı adım sesi sırayla karışsın, tekdüze olmasın
 	var a: AudioStreamPlayer = sfx[n]
 	a.pitch_scale = randf_range(0.9, 1.1)
 	a.play()
@@ -2395,7 +2400,12 @@ func _travel(pin: Dictionary) -> void:
 func _unboard_car() -> void:
 	var car := _room_obj("car")
 	var cx := float(car["data"]["x"]) if not car.is_empty() else player.position.x
-	player.position.x = clampf(cx + 26.0, walk_min, walk_max)
+	# Arabanın içinden değil yanından insinler: arabanın sağ ucunun biraz ötesi.
+	var half := 26.0
+	if not car.is_empty():
+		var cn: Control = car["node"]
+		half = cn.size.x * cn.scale.x / 2.0
+	player.position.x = clampf(cx + half + 14.0, walk_min, walk_max)
 	player.visible = true
 	player.modulate.a = 0.0
 	_sfx("car_door")
@@ -2403,7 +2413,7 @@ func _unboard_car() -> void:
 	tw.tween_property(player, "modulate:a", 1.0, 0.3)
 	tw.tween_callback(func():
 		if maya:
-			maya_x = clampf(cx + 4.0, walk_min, walk_max)
+			maya_x = clampf(cx + half + 34.0, walk_min, walk_max)
 			maya.visible = true
 			maya.modulate.a = 0.0
 			maya_follow()
@@ -2954,7 +2964,7 @@ func _spawn_object(o: Dictionary, has_bg: bool) -> void:
 		lb.size = Vector2(text_w + 12.0, 20)
 		lb.scale = Vector2(0.4, 0.4)
 		var lbw := lb.size.x * 0.4
-		var left_w := clampf(float(o["x"]) - lbw / 2.0, 1.0, room_w - lbw - 1.0)
+		var left_w := clampf(float(o["x"]) + float(o.get("label_dx", 0)) - lbw / 2.0, 1.0, room_w - lbw - 1.0)
 		lb.position = Vector2(left_w - pos.x, -12)
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lb.add_theme_font_size_override("font_size", 16)
@@ -3061,14 +3071,17 @@ func _refresh_visibility() -> void:
 
 
 func _object_at(pos: Vector2) -> Dictionary:
-	# Önce ipucu/kapı/eşya, sonra kişi: kişinin geniş alanı ayağının dibindeki ipucunu yutmasın.
-	for pass_npc in [false, true]:
+	# Önce ipucu/bakılacak şey, sonra kapı/araba, en son kişi: kapının ya da kişinin
+	# geniş alanı üstündeki notu, ayağının dibindeki ipucunu yutmasın.
+	for pass_i in 3:
 		for i in range(room_objects.size() - 1, -1, -1):
 			var e: Dictionary = room_objects[i]
 			var n: Control = e["node"]
 			if not n.visible:
 				continue
-			if (str(e["data"]["type"]) == "npc") != pass_npc:
+			var et := str(e["data"]["type"])
+			var tier := 2 if et == "npc" else (1 if et in ["door", "car"] else 0)
+			if tier != pass_i:
 				continue
 			if _obj_rect(e).has_point(pos):
 				return e["data"]
@@ -3191,6 +3204,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if puzzle_key.is_valid() and not dialog_panel.visible:
 			puzzle_key.call(key)
+			return
+		if map_panel != null:
+			# Haritada Esc = Geri (eskiden duraklatma menüsü açılıp karakterler arabada kalıyordu).
+			if key.keycode == KEY_ESCAPE:
+				_close_map(true)
 			return
 		if held_item != "" and key.keycode == KEY_ESCAPE and not busy:
 			_drop_item()
@@ -3434,6 +3452,8 @@ func _interact_nearest() -> void:
 			continue
 		var o: Dictionary = e["data"]
 		var d := absf(float(o["x"]) - player.position.x)
+		if str(o["type"]) in ["door", "car"]:
+			d += 8.0   # kapının üstündeki not/ipucu kapıdan önce gelsin
 		if str(o["type"]) == "npc":
 			d -= 16.0 * char_scale   # kişilerle biraz uzaktan da konuşulabilir
 			if d > 2.0 and best_d < INTERACT_RANGE:
@@ -3746,6 +3766,12 @@ func _next_line() -> void:
 		return
 	var l: Array = line_queue.pop_front()
 	_show_line(str(l[0]), str(l[1]), true)
+	# Üçüncü öğe "sfx:<ad>": bu satır ekrana gelince ses çalar (ör. banttaki silah sesi tam yerinde).
+	if l.size() > 2 and str(l[2]).begins_with("sfx:"):
+		_sfx(str(l[2]).substr(4))
+	# "music:<anahtar>": müzik o satırda music/<anahtar>.mp3'e geçer (oda değişince vakanın müziği döner).
+	if l.size() > 2 and str(l[2]).begins_with("music:"):
+		_play_music(str(l[2]).substr(6))
 	if l.size() > 2 and str(l[2]) == "LIE" and current_npc != "":
 		_offer_press(true)
 
@@ -6403,6 +6429,22 @@ func _spawn_office_chair() -> void:
 #   özel:    hint: true (Maya'nın iki seviyeli ipucu)
 
 func _run_action(a: Dictionary, done: Callable) -> void:
+	# "approach": "<diyalog id>": iş başlamadan Oscar (ve peşindeki Maya) o kişinin yanına yürür.
+	if a.has("approach") and not a.has("_approached"):
+		var tx := -1.0
+		for e in room_objects:
+			var od: Dictionary = e["data"]
+			if str(od["type"]) == "npc" and str(od.get("dialogue", "")) == str(a["approach"]) and (e["node"] as Control).visible:
+				tx = float(od["x"])
+		if tx >= 0.0 and absf(tx - player.position.x) > 36.0:
+			var a2 := a.duplicate()
+			a2["_approached"] = true
+			_close_dialog()
+			busy = false
+			walk_to(tx - 30.0 * signf(tx - player.position.x), func():
+				_face(tx - player.position.x)
+				_run_action(a2, done))
+			return
 	busy = true
 	var finish := func() -> void:
 		_apply_effects(a)
@@ -6625,22 +6667,50 @@ func _puzzle_box(layer: Control, w: float, h: float, border: Color = C_YELLOW) -
 
 func _puzzle_label(parent: Node, pos: Vector2, text: String, size: int, col: Color, w: float = 0.0) -> Label:
 	var lb := Label.new()
-	lb.text = text
 	lb.position = pos
 	lb.add_theme_font_size_override("font_size", size)
 	lb.add_theme_color_override("font_color", col)
 	var f := _ui_font()
 	if f:
 		lb.add_theme_font_override("font", f)
+	lb.text = text
 	if w > 0.0:
-		# Önce kaydırma, sonra genişlik: tersi olursa etiket metin boyuna uzayıp kutudan taşıyor.
-		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lb.custom_minimum_size = Vector2(w, 0)
+		# Satırları kendimiz kırıyoruz (Godot'un otomatik kaydırması burada tutmadı, yazı kutudan taşıyordu).
+		lb.set_meta("wrap_w", w)
+		lb.set_meta("wrap_size", size)
+		lb.text = _wrap_text(text, size, w)
 		lb.size = Vector2(w, 0)
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(lb)
 	return lb
+
+
+## Metni verilen genişliğe sığacak şekilde kelime kelime satırlara böler (UI yazı tipiyle ölçer).
+func _wrap_text(text: String, size: int, w: float) -> String:
+	var f := _ui_font()
+	var maxw := w - 6.0
+	var out: PackedStringArray = []
+	for para in text.split("\n"):
+		var line := ""
+		for word in para.split(" ", false):
+			var cand: String = word if line == "" else line + " " + word
+			var cw: float = f.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x if f else cand.length() * size * 0.6
+			if cw > maxw and line != "":
+				out.append(line)
+				line = word
+			else:
+				line = cand
+		out.append(line)
+	return "\n".join(out)
+
+
+## _puzzle_label ile genişlik verilmiş etikete sonradan yazı koyarken de satır kır.
+func _set_label_text(lb: Label, text: String) -> void:
+	if lb.has_meta("wrap_w"):
+		lb.text = _wrap_text(text, int(lb.get_meta("wrap_size")), float(lb.get_meta("wrap_w")))
+	else:
+		lb.text = text
 
 
 func _puzzle_button(parent: Node, pos: Vector2, sz: Vector2, text: String, cb: Callable) -> Button:
@@ -6683,7 +6753,7 @@ func _tr_upper(t: String) -> String:
 ## style "pc" / "kasa" zorlar. art/ui/panel_<style>.png varsa kutunun arkasına konur.
 func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	busy = true
-	var answer := _tr_upper(str(cfg.get("answer", "")))
+	var answer := str(cfg.get("answer", "")).to_upper().replace(" ", "")   # şifreler Türkçe harfsiz (A-Z, 0-9)
 	var digits := answer.is_valid_int()
 	var style := str(cfg.get("style", "kasa" if digits else "pc"))
 	var layer := _puzzle_layer()
@@ -6725,7 +6795,7 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		shown.text = s.strip_edges()
 	var check := func() -> void:
 		if typed[0] == answer:
-			_sfx("solve")
+			_sfx("kasa_acilis" if style == "kasa" and sfx.has("kasa_acilis") else "solve")
 			shown.add_theme_color_override("font_color", C_YELLOW)
 			var tw := layer.create_tween()
 			tw.tween_interval(0.6)
@@ -6735,13 +6805,13 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		else:
 			_sfx("wrong")
 			_shake(screen)
-			sub.text = str(cfg.get("wrong", "Olmadı."))
+			_set_label_text(sub, str(cfg.get("wrong", "Olmadı.")))
 			typed[0] = ""
 			refresh.call()
 	var press := func(ch: String) -> void:
 		if typed[0].length() < answer.length():
 			typed[0] += ch
-			_key_click(ch)
+			_code_key_sfx(style)
 			refresh.call()
 			if typed[0].length() == answer.length():
 				check.call()
@@ -6772,9 +6842,9 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 				else:
 					press.call(k))
 	else:
-		# Klavye: Türkçe Q dizilimi, koyu tuşlar.
+		# Klavye: düz Q dizilimi (Türkçe harf yok; şifreler de A-Z), açık renk tuşlar.
 		var base := _child_rect(box, Vector2(10, 134), Vector2(pw - 20, 104), Color("#45403a"))
-		var rows := ["QWERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZXCVBNMÖÇ"]
+		var rows := ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
 		for r in rows.size():
 			var row: String = rows[r]
 			var n := row.length() + (1 if r == 2 else 0)
@@ -6792,9 +6862,25 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		elif key.keycode == KEY_BACKSPACE:
 			back.call()
 		elif key.unicode > 32:
-			var ch := _tr_upper(String.chr(key.unicode))
-			if digits == ch.is_valid_int():
+			var ch := String.chr(key.unicode).to_upper()
+			var ok_ch := ch.is_valid_int() if digits else (ch.length() == 1 and ch >= "A" and ch <= "Z")
+			if ok_ch:
 				press.call(ch)
+
+
+## Şifre tuşu sesi: bilgisayarda klavye (sfx/klavye, klavye2), kasada tuş bipi (sfx/kasa_tus).
+## Dosya yoksa eski sesler (daktilo / tık) çalar.
+func _code_key_sfx(style: String) -> void:
+	if style == "kasa":
+		_sfx("kasa_tus" if sfx.has("kasa_tus") else "click")
+		return
+	if sfx.has("klavye"):
+		var n := "klavye2" if (sfx.has("klavye2") and randf() < 0.5) else "klavye"
+		var a: AudioStreamPlayer = sfx[n]
+		a.pitch_scale = randf_range(0.94, 1.06)
+		a.play()
+	else:
+		_key_click("x")
 
 
 ## Şifre panelinin tuşu: düz renkli, alt kenarı koyu (basılınca hafif iner).
@@ -6881,7 +6967,7 @@ func _open_chess(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		else:
 			_sfx("wrong")
 			_shake(screen)
-			sub.text = str(cfg.get("wrong", "Olmadı. Defterdeki sırayla, baştan."))
+			_set_label_text(sub, str(cfg.get("wrong", "Olmadı. Defterdeki sırayla, baştan.")))
 			idx[0] = 0
 			refresh.call()
 	for r in 8:
@@ -7091,7 +7177,7 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 				right = false
 		if right:
 			_sfx("solve")
-			status.text = str(td.get("ok_line", "Perde. Seyirci ayakta."))
+			_set_label_text(status, str(td.get("ok_line", "Perde. Seyirci ayakta.")))
 			status.add_theme_color_override("font_color", C_YELLOW)
 			var tw := layer.create_tween()
 			tw.tween_interval(1.2)
@@ -7101,7 +7187,7 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 		else:
 			_sfx("wrong")
 			_shake(box)
-			status.text = str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Baştan."))
+			_set_label_text(status, str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Baştan.")))
 			placed.clear()
 			refresh.call())
 	_puzzle_button(box, Vector2(pw / 2.0 + 20, ph - 40), Vector2(90, 28), "Vazgeç", func():

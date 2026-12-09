@@ -818,7 +818,6 @@
       "bant_kutusu": {
        "set_flag": "bant_dinlendi",
        "gives": "bant_makinesi",
-       "sfx": "gunshot",
        "lines": [
         [
          "",
@@ -830,7 +829,8 @@
         ],
         [
          "",
-         "Mektup. Bir şarkı. Sonra BAM."
+         "Mektup. Bir şarkı. Sonra BAM.",
+         "sfx:gunshot"
         ],
         [
          "",
@@ -1254,8 +1254,8 @@
     {
      "type": "clue",
      "id": "teddy_sise",
-     "x": 214,
-     "y": 0,
+     "x": 176,
+     "y": -4,
      "w": 5,
      "h": 9
     },
@@ -3183,14 +3183,23 @@
    ]
   },
   {
-   "text": "Birimde gözaltındaki görevliyle bir daha konuş",
+   "text": "Birimde gözaltındaki Ray ile konuş (arşivci, şapkalı)",
    "requires": [
     "flag:gun2"
    ],
    "until": [
+    "flag:seen_ray2|clue:plak_karti"
+   ]
+  },
+  {
+   "text": "Ray'in üzerine git, ona tabancayı göster",
+   "requires": [
+    "flag:gun2",
     "flag:seen_ray2",
-    "flag:pressed:ray2",
-    "clue:otopsi"
+    "clue:tabanca"
+   ],
+   "until": [
+    "clue:plak_karti"
    ]
   },
   {
@@ -3327,7 +3336,8 @@
     ],
     [
      "",
-     "Oscar arabanın radyosunu söküp lambayı değiştiriyor. Cızırtı. Sonra bir şarkı."
+     "Oscar arabanın radyosunu söküp lambayı değiştiriyor. Cızırtı. Sonra bir şarkı.",
+     "music:radyo_sarkisi"
     ],
     [
      "Maya",
