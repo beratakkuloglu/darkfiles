@@ -1217,6 +1217,16 @@
      "hide_if_flag": [
       "gun2"
      ]
+    },
+    {
+     "type": "door",
+     "to": "otopark",
+     "x": 22,
+     "spawn_x": 300,
+     "y": 0,
+     "w": 20,
+     "h": 72,
+     "label": "Arka otopark"
     }
    ],
    "walk": [
@@ -1832,6 +1842,74 @@
      ]
     }
    ]
+  },
+  "otopark": {
+   "name": "Back Lot",
+   "place": "Finch-Moore Museum",
+   "width": 344,
+   "floor_y": 178,
+   "bg": "#100c0a",
+   "rain": true,
+   "walk": [
+    20,
+    312
+   ],
+   "enter_lines": [
+    [
+     "Maya",
+     "Müzenin arkası. Personel girişi, çöp, bir de... biri var."
+    ],
+    [
+     "Oscar",
+     "Seyircisiz sahne arkası. En sevdiğim yer."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "muze_onu",
+     "x": 318,
+     "spawn_x": 40,
+     "y": 0,
+     "w": 24,
+     "h": 72,
+     "label": "Müzenin önü"
+    },
+    {
+     "type": "look",
+     "name": "Arka kapı",
+     "x": 60,
+     "y": 28,
+     "w": 24,
+     "h": 42,
+     "lines": [
+      [
+       "Oscar",
+       "Personel kapısı. Kolu aşınmış. Bu gece epey açılıp kapanmış."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Çöp konteyneri",
+     "x": 131,
+     "y": 2,
+     "w": 42,
+     "h": 26,
+     "lines": [
+      [
+       "Oscar",
+       "Çöp. Bir de yarım sandviç. Dooley'nin akşam yemeği, dokunmuyorum."
+      ]
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "dooley",
+     "art": "dooley",
+     "x": 188
+    }
+   ]
   }
  },
  "clues": {
@@ -1879,13 +1957,13 @@
   },
   "kart": {
    "name": "Kart kaydı",
-   "desc": "Işıklar sönmeden hemen önce müdürün kartıyla ofis kapısı açılmış. Işık paneli o odada.",
+   "desc": "Işıklar sönmeden hemen önce ofis kapısı yedek kartla açılmış. Işık paneli o odada.",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.35,
-      "text": "21:29:40, ofis kapısı: H. FINCH-MOORE girmiş."
+      "text": "21:29:40, ofis kapısı: YEDEK KART #2 girmiş."
      },
      {
       "x": 0.5,
@@ -2133,17 +2211,23 @@
    "short": "Makbuz",
    "desc": "Harold'ın kasasından. 'Kırmızı taş, peşin. L.' Köşede bir damga: Brandt Fotoğraf.",
    "comment": "Fotoğrafçı makbuzunda 'kırmızı taş' yazmaz. Yazmamalı en azından."
+  },
+  "tanik": {
+   "name": "Dooley'nin ifadesi",
+   "short": "Tanık",
+   "desc": "Arka otoparktaki Dooley: ışıklar sönerken Toby dışarıdaydı, çöpün yanında kusuyordu.",
+   "comment": "Bir sarhoşun tanığı bir serseri. Mahkemede güler geçerler. Bana yeter."
   }
  },
  "deductions": [
   {
    "id": "d_uyutma",
    "pair": [
-    "fincan",
-    "kart"
+    "kart",
+    "tanik"
    ],
-   "text": "Bekçiyi uyutan da ışığı söndüren de Harold.",
-   "where": "Gus'ın fincanına ve kapı kayıtlarına bak."
+   "text": "Işıklar sönerken Toby otoparktaydı. Yedek kart da kahve de Harold'dan çıktı.",
+   "where": "Kart kaydı ve arka otoparktaki tanık."
   },
   {
    "id": "d_satildi",
@@ -2315,11 +2399,19 @@
      ],
      [
       "Toby",
-      "Tamam! Amcamın viskisini içiyordum, bodrum kapısının önünde. Kilitliydi, girmedim. Anahtarı hep cebinde taşır zaten."
+      "Tamam! Amcamın viskisini içtim, ofiste, bodrum kapısının önünde. Sonra midem kalktı, arka kapıdan otoparka çıktım."
+     ],
+     [
+      "Toby",
+      "Işıklar ben dışarıdayken söndü. Yemin ederim!"
      ],
      [
       "Maya",
-      "Bir sarhoş, bir kilitli kapı, bir cep. Not aldım."
+      "Otoparkta seni gören oldu mu?"
+     ],
+     [
+      "Toby",
+      "Bir serseri vardı. Bana 'yazık' dedi."
      ]
     ],
     "nofact_lines": [
@@ -2331,7 +2423,8 @@
       "Toby",
       "Ben de söylemem o zaman."
      ]
-    ]
+    ],
+    "hint_flag": "toby_otopark"
    },
    "angry_lines": [
     [
@@ -2355,6 +2448,46 @@
       [
        "Toby",
        "Vay. Yakut! Bulmuşsunuz! ...Neden kimse sevinmiyor?"
+      ]
+     ]
+    },
+    "kart": {
+     "lines": [
+      [
+       "Toby",
+       "Yedek kart mı? Amcam galadan önce geri aldı! 'Sen her şeyi kaybedersin' dedi."
+      ],
+      [
+       "Oscar",
+       "Amcan da kartın sende olduğunu söylüyor."
+      ],
+      [
+       "Toby",
+       "Amcam her şeyi benim üstüme atar. Bu sefer de atar."
+      ]
+     ]
+    },
+    "fincan": {
+     "lines": [
+      [
+       "Toby",
+       "Kahveyi amcam verdi. 'Gus'a götür, uzun gece olacak' dedi."
+      ],
+      [
+       "Toby",
+       "İlk defa bana bir iş verdi. Ben de sevindim, salak gibi."
+      ]
+     ]
+    },
+    "tanik": {
+     "lines": [
+      [
+       "Toby",
+       "Gördünüz mü? Dışarıdaydım! ...Kusmam ilk defa işe yaradı."
+      ],
+      [
+       "Maya",
+       "Tebrikler, Toby."
       ]
      ]
     }
@@ -2384,11 +2517,11 @@
      "lines": [
       [
        "Gus",
-       "Harold Bey. Kendi fincanında, BOSS yazan. Her gala gecesi getirir, iyi adamdır."
+       "Toby getirdi. Patronun BOSS yazan fincanında. O çocuk hayatında ilk kez bana bir şey getirdi."
       ],
       [
        "Oscar",
-       "Çok iyi adam. Kahvesi de çok etkili."
+       "İlk kez. Hem de en uzun gecede."
       ]
      ]
     },
@@ -2452,11 +2585,15 @@
      "lines": [
       [
        "Gus",
-       "Harold Bey getirdi. 'Uzun bir gece olacak' dedi."
+       "Toby getirdi dedim ya. Çocuk amcasının her şeyini kullanır. Fincanını, viskisini, arabasını."
       ],
       [
        "Oscar",
-       "Haklıymış."
+       "Kartını da mı?"
+      ],
+      [
+       "Gus",
+       "Onu bilmem. Ben ekranlara bakarım."
       ]
      ]
     }
@@ -2774,11 +2911,19 @@
     "press_lines": [
      [
       "Oscar",
-      "Salonda değildiniz. Kartınız ışıklar sönmeden hemen önce odanızın kapısını açmış. Işık paneli de orada."
+      "Işıklar sönmeden hemen önce ofis kapısı yedek kartla açılmış. Işık paneli de o odada."
      ],
      [
       "Harold",
-      "Avukatım gelmeden bu konuşmaya devam etmem."
+      "Yedek kart mı? O kart Toby'de. Şampanya kasaları ofisteydi, taşısın diye verdim."
+     ],
+     [
+      "Harold",
+      "Yeğenimi suçlamak istemem, Penn. Ama sorarsanız... sorun."
+     ],
+     [
+      "Maya",
+      "Ya amca yalan söylüyor ya yeğen. Not aldım."
      ]
     ],
     "nofact_lines": [
@@ -2790,7 +2935,8 @@
       "Harold",
       "Şık giyinmeyi severim, Penn."
      ]
-    ]
+    ],
+    "hint_flag": "toby_kart"
    },
    "angry_lines": [
     [
@@ -3053,6 +3199,89 @@
    "claim": "Garaja yaklaşmayın. Orası özel.",
    "can_press": false,
    "topics": []
+  },
+  "dooley": {
+   "name": "Dooley",
+   "art": "dooley",
+   "intro": [
+    [
+     "Dooley",
+     "Burası benim otoparkım. Kira yok, kural yok. Çatı da yok ama olsun."
+    ],
+    [
+     "Oscar",
+     "Ben de kirasız yaşamayı denedim. Ev sahibim tavşanımı rehin aldı."
+    ],
+    [
+     "Dooley",
+     "Ne istiyorsun, şık ceket?"
+    ]
+   ],
+   "claim": "Ben bir şey görmedim. Görsem de unuturum. Unutmak bedava.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Işıklar sönünce burada kimse var mıydı?",
+     "gives_clue": "tanik",
+     "lines": [
+      [
+       "Dooley",
+       "Takım elbiseli bir çocuk. Arka kapıdan fırladı, şu çöpün dibine kustu."
+      ],
+      [
+       "Dooley",
+       "Işıklar söndüğünde hâlâ oradaydı. 'Amcam beni öldürür' deyip ağlıyordu."
+      ],
+      [
+       "Oscar",
+       "Işıkların söndüğünü nereden biliyorsun?"
+      ],
+      [
+       "Dooley",
+       "Müzenin bütün pencereleri bir anda karardı, şık ceket. Ben de alkışladım."
+      ]
+     ]
+    },
+    {
+     "q": "Başka kimseyi gördün mü?",
+     "lines": [
+      [
+       "Dooley",
+       "Daha önce şık bir kadın geldi, fotoğraf makinesiyle. Ofisin penceresinden içeri bir şeyler çekti."
+      ],
+      [
+       "Dooley",
+       "Sonra bana beş dolar verdi. 'Beni görmedin' dedi."
+      ],
+      [
+       "Oscar",
+       "Görmedin mi?"
+      ],
+      [
+       "Dooley",
+       "Beş dolarlık görmedim."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "kart": {
+     "lines": [
+      [
+       "Dooley",
+       "Ben kart kullanmam. Kapı kapalıysa bir sonrakine giderim."
+      ]
+     ]
+    },
+    "sise": {
+     "lines": [
+      [
+       "Dooley",
+       "Ooo. Bitmiş mi? Yazık."
+      ]
+     ]
+    }
+   }
   }
  },
  "final": {
@@ -3088,11 +3317,15 @@
   "lines": [
    [
     "Maya",
-    "Harold Bey, galadan önce Gus'a kendi fincanınızla ilaçlı kahve verdiniz."
+    "Harold Bey, ilaçlı kahveyi kendi fincanınızda Toby'nin eline verip Gus'a yolladınız."
    ],
    [
     "Oscar",
-    "Sonra odanıza girip ışığı söndürdünüz. Dört saniye. Taban döndü, taş bodruma düştü."
+    "Sonra yedek kartı yeğeninizden geri alıp odanıza girdiniz, ışığı söndürdünüz. Dört saniye. Taban döndü, taş bodruma düştü."
+   ],
+   [
+    "Maya",
+    "Suçu da Toby'ye atacaktınız. Ama Toby o sırada otoparkta kusuyordu."
    ],
    [
     "Maya",
@@ -3533,11 +3766,11 @@
      "lines": [
       [
        "Gus",
-       "...Müdür getirdi. 'Uzun bir gece olacak' dedi."
+       "...Toby getirdi. Patronun fincanında. Hayatımda ilk kez o çocuktan kahve gördüm."
       ],
       [
        "Oscar",
-       "Haklıymış."
+       "Ben de ilk kez bir yeğenin amcasının kahvesini taşıdığını görüyorum."
       ]
      ]
     },
@@ -4499,6 +4732,16 @@
    "h2": "Salonda Felix ile konuş, 'Kanıt göster' de, sandıktaki taşı seç."
   },
   {
+   "requires": [
+    "flag:toby_otopark|flag:toby_kart"
+   ],
+   "until": [
+    "clue:tanik"
+   ],
+   "h1": "Toby ışıklar sönerken otoparkta olduğunu söylüyor. Müzenin arkasına git, orada yatan serseriye sor.",
+   "h2": "Müzenin önünde en sola yürü, 'Arka otopark'tan geç. Dooley ile konuş, 'Işıklar sönünce burada kimse var mıydı?' diye sor."
+  },
+  {
    "until": [
     "clue:makbuz"
    ],
@@ -4740,6 +4983,15 @@
    ]
   },
   {
+   "text": "Müzenin arka otoparkındaki serseriyle konuş",
+   "requires": [
+    "flag:toby_otopark|flag:toby_kart"
+   ],
+   "until": [
+    "clue:tanik"
+   ]
+  },
+  {
    "text": "Kanıt tahtasında üç bağlantıyı kur",
    "requires": [
     "clue:yakut"
@@ -4759,5 +5011,8 @@
     "flag:vaka_kapandi"
    ]
   }
- ]
+ ],
+ "art_fallback": {
+  "dooley": "stan"
+ }
 }
