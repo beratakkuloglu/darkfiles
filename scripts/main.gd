@@ -143,6 +143,9 @@ const CAR_WHEELS := [Vector2(30, 29), Vector2(102, 29)]  # araba.png'de teker me
 var wheels: Array = []            # [{node, car, last_x, road}]
 var wrong_accuse: int = 0
 var summoned: String = ""
+const CARD_MAX := 150.0   # ortaya gelen eşya resminin en uzun kenarı
+var card_glow: TextureRect
+var card_glow_tw: Tween
 var wires_open := false   # kablo paneli açıkken diyalog ilerlemez
 var return_room: String = ""
 var return_x: float = 0.0
@@ -4006,7 +4009,8 @@ func _press_lie(did: String, resume: Callable) -> void:
 	if d.has("lie"):
 		var lie: Dictionary = d["lie"]
 		var needs := str(lie.get("needs", ""))
-		if needs != "" and not clues.has(needs):
+		var needs_flag := str(lie.get("needs_flag", ""))
+		if (needs != "" and not clues.has(needs)) or (needs_flag != "" and not flags.has(needs_flag)):
 			# Yalan var ama elde kanıt yok: Oscar takılır, ceza yok, sonra yeniden denenebilir.
 			play_lines(lie.get("nofact_lines", [["Oscar", "Bir şey saklıyorsunuz. Ama ne olduğunu bilmiyorum."], [nm, "O zaman ben de söylemem."]]), resume)
 			return
@@ -5073,19 +5077,54 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 		ui_root.add_child(card_img)
 		ui_root.move_child(card_img, dialog_panel.get_index())
 	var tw_size := Vector2(tex.get_width(), tex.get_height())
-	var k := maxf(1.0, floorf(minf(VIEW_W * 0.5 / tw_size.x, VIEW_H * 0.55 / tw_size.y)))
+	# Eşya ekranın ortasında, en uzun kenarı ~150 px (Berat: kova ekrandan taşıyordu). Büyük (576 px) çizimler
+	# yumuşak küçülür, küçük piksel çizimler keskin kalır.
+	var k := CARD_MAX / maxf(tw_size.x, tw_size.y)
+	card_img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if maxf(tw_size.x, tw_size.y) > CARD_MAX * 3.0 else CanvasItem.TEXTURE_FILTER_NEAREST
 	card_img.texture = tex
 	card_img.size = tw_size
 	card_img.pivot_offset = tw_size / 2.0
 	card_img.scale = Vector2(k, k)
-	card_img.position = Vector2(VIEW_W / 2.0, VIEW_H * 0.36) - tw_size / 2.0
+	var center := Vector2(VIEW_W / 2.0, VIEW_H * 0.42)
+	card_img.position = center - tw_size / 2.0
 	card_img.visible = true
 	card_img.modulate.a = 0.0
+	# Arkada yumuşak, nefes alan sarı parıltı.
+	if card_glow == null:
+		card_glow = TextureRect.new()
+		var gt := GradientTexture2D.new()
+		gt.width = 128
+		gt.height = 128
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.5, 0.5)
+		gt.fill_to = Vector2(1.0, 0.5)
+		var gr := Gradient.new()
+		gr.set_color(0, Color(1.0, 0.85, 0.45, 0.55))
+		gr.set_color(1, Color(1.0, 0.75, 0.3, 0.0))
+		gt.gradient = gr
+		card_glow.texture = gt
+		card_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		card_glow.stretch_mode = TextureRect.STRETCH_SCALE
+		card_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui_root.add_child(card_glow)
+	ui_root.move_child(card_glow, card_img.get_index())
+	var gs := CARD_MAX * 1.9
+	card_glow.size = Vector2(gs, gs)
+	card_glow.pivot_offset = card_glow.size / 2.0
+	card_glow.position = center - card_glow.size / 2.0
+	card_glow.visible = true
+	card_glow.modulate.a = 0.0
+	if card_glow_tw:
+		card_glow_tw.kill()
+	card_glow_tw = card_glow.create_tween().set_loops()
+	card_glow_tw.tween_property(card_glow, "scale", Vector2(1.08, 1.08), 0.9).set_trans(Tween.TRANS_SINE)
+	card_glow_tw.tween_property(card_glow, "scale", Vector2(0.94, 0.94), 0.9).set_trans(Tween.TRANS_SINE)
 	busy = true
 	var first: Array = lines if flip_at < 0 else lines.slice(0, flip_at)
 	var rest: Array = [] if flip_at < 0 else lines.slice(flip_at)
 	var tw := create_tween()
 	tw.tween_property(card_img, "modulate:a", 1.0, 0.3)
+	tw.parallel().tween_property(card_glow, "modulate:a", 1.0, 0.3)
 	tw.tween_callback(func():
 		play_lines(first, func():
 			if not rest.is_empty():
@@ -5097,8 +5136,12 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 				t2.tween_property(card_img, "scale:x", 0.0, 0.35)
 			else:
 				t2.tween_property(card_img, "modulate:a", 0.0, 0.3)
+			t2.parallel().tween_property(card_glow, "modulate:a", 0.0, 0.3)
 			t2.tween_callback(func():
 				card_img.visible = false
+				card_glow.visible = false
+				if card_glow_tw:
+					card_glow_tw.kill()
 				if rest.is_empty() and done.is_valid():
 					done.call())))
 

@@ -111,10 +111,10 @@
     {
      "type": "look",
      "name": "Kurucu portresi",
-     "x": 170,
-     "y": 62,
-     "w": 30,
-     "h": 40,
+     "x": 172,
+     "y": 42,
+     "w": 28,
+     "h": 38,
      "keep": true,
      "lines": [
       [
@@ -1311,8 +1311,7 @@
      "h_aksam": 42,
      "x_gunduz": 123,
      "y_gunduz": 57,
-     "h_gunduz": 42,
-     "label_dx": 8
+     "h_gunduz": 42
     },
     {
      "type": "door",
@@ -2749,6 +2748,7 @@
     "on": "claim",
     "tik": "harold_tik",
     "needs": "kart",
+    "needs_flag": "panel_bakildi",
     "press_lines": [
      [
       "Oscar",
