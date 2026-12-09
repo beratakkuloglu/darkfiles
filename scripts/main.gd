@@ -143,6 +143,7 @@ const CAR_WHEELS := [Vector2(30, 29), Vector2(102, 29)]  # araba.png'de teker me
 var wheels: Array = []            # [{node, car, last_x, road}]
 var wrong_accuse: int = 0
 var summoned: String = ""
+var wires_open := false   # kablo paneli açıkken diyalog ilerlemez
 var return_room: String = ""
 var return_x: float = 0.0
 var drive_street: Control
@@ -3770,6 +3771,8 @@ func _offer_choices(chs: Array, done: Callable) -> void:
 
 
 func _next_line() -> void:
+	if wires_open:
+		return
 	if line_queue.is_empty():
 		var cb := after_lines
 		after_lines = Callable()
@@ -3779,6 +3782,18 @@ func _next_line() -> void:
 			_close_dialog()
 		return
 	var l: Array = line_queue.pop_front()
+	# "wires": satır gelmeden önce kablo birleştirme paneli açılır (V2 radyo). Bitince satır gösterilir.
+	if l.has("wires"):
+		var l2: Array = l.duplicate()
+		l2.erase("wires")
+		dialog_panel.visible = false
+		wires_open = true
+		_open_wires(data.get("wires", {}), func():
+			wires_open = false
+			dialog_panel.visible = true
+			line_queue.push_front(l2)
+			_next_line())
+		return
 	_show_line(str(l[0]), str(l[1]), true)
 	# Üçüncü öğe "sfx:<ad>": bu satır ekrana gelince ses çalar (ör. banttaki silah sesi tam yerinde).
 	# "music:<anahtar>": müzik o satırda music/<anahtar>.mp3'e geçer (oda değişince vakanın müziği döner).
@@ -6765,6 +6780,86 @@ func _shake(n: Control) -> void:
 ## Türkçe büyük harf (i -> İ, ı -> I) ve boşluksuz karşılaştırma.
 func _tr_upper(t: String) -> String:
 	return t.replace("i", "İ").replace("ı", "I").to_upper().replace(" ", "")
+
+
+# ---------------------------------------------------------------- kablo paneli
+
+## Aynı renkli uçları sürükleyip birleştirme (radyo tamiri). cfg: {title, sub}.
+## art/ui/panel_kablo.png varsa kutunun arkasına konur (Gemini çizimi).
+func _open_wires(cfg: Dictionary, ok: Callable) -> void:
+	var cols: Array = [Color("#c8402e"), Color("#3d6fc4"), Color("#e2b23a"), Color("#4f9a4a")]
+	var layer := _puzzle_layer()
+	var pw := 300.0
+	var ph := 210.0
+	var box := _puzzle_box(layer, pw, ph, Color("#7a5a36"))
+	box.color = Color("#241a12")
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	var skin := _art("ui/panel_kablo")
+	if skin:
+		var skin_rect := TextureRect.new()
+		skin_rect.texture = skin
+		skin_rect.size = Vector2(pw, ph)
+		skin_rect.stretch_mode = TextureRect.STRETCH_SCALE
+		skin_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(skin_rect)
+	_puzzle_label(box, Vector2(0, 8), str(cfg.get("title", "Radyonun kabloları")), 13, C_YELLOW, pw)
+	_puzzle_label(box, Vector2(0, ph - 20), str(cfg.get("sub", "Aynı renkteki uçları sürükleyip birleştir.")), 9, C_LIGHT, pw)
+	var right_order: Array = [0, 1, 2, 3]
+	while right_order == [0, 1, 2, 3]:
+		right_order.shuffle()
+	var lpos: Array = []
+	var rpos: Array = []
+	for i in 4:
+		var y := 48.0 + i * 36.0
+		lpos.append(Vector2(44, y))
+		rpos.append(Vector2(pw - 44, 48.0 + right_order.find(i) * 36.0))
+		_child_rect(box, Vector2(14, y - 4), Vector2(30, 8), cols[i])
+		_child_rect(box, Vector2(pw - 44, rpos[i].y - 4), Vector2(30, 8), cols[i])
+	var lines: Array = []
+	for i in 4:
+		var ln := Line2D.new()
+		ln.width = 5.0
+		ln.default_color = cols[i]
+		ln.visible = false
+		box.add_child(ln)
+		lines.append(ln)
+	var done: Array = [false, false, false, false]
+	var drag := [-1]
+	box.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var mp: Vector2 = (ev as InputEventMouseButton).position
+			if (ev as InputEventMouseButton).pressed:
+				for i in 4:
+					if not done[i] and mp.distance_to(lpos[i]) < 16.0:
+						drag[0] = i
+						var ln: Line2D = lines[i]
+						ln.points = PackedVector2Array([lpos[i], mp])
+						ln.visible = true
+						_sfx("click")
+			elif drag[0] >= 0:
+				var i: int = drag[0]
+				drag[0] = -1
+				var ln: Line2D = lines[i]
+				if mp.distance_to(rpos[i]) < 18.0:
+					done[i] = true
+					ln.points = PackedVector2Array([lpos[i], rpos[i]])
+					_sfx("pickup")
+					if not done.has(false):
+						_sfx("solve")
+						var tw := layer.create_tween()
+						tw.tween_interval(0.7)
+						tw.tween_callback(func():
+							_close_puzzle(layer)
+							ok.call())
+				else:
+					ln.visible = false
+					for j in 4:
+						if mp.distance_to(rpos[j]) < 18.0:
+							_sfx("wrong")
+		elif ev is InputEventMouseMotion and drag[0] >= 0:
+			var i: int = drag[0]
+			var ln: Line2D = lines[i]
+			ln.points = PackedVector2Array([lpos[i], (ev as InputEventMouseMotion).position]))
 
 
 # ---------------------------------------------------------------- şifre paneli

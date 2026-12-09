@@ -3031,14 +3031,15 @@
     ],
     [
      "Oscar",
-     "Ters takmışsın.",
+     "Ters takmışsın. Kablolar da birbirine girmiş. Ver şunu.",
      "if:flag:radyo_tamir"
     ],
     [
      "",
-     "Oscar torpidonun altına uzanıp iki kabloyu oynattı. Cart. Curt. Cızırtı kesildi, yerine bir şarkı geldi.",
+     "Cızırtı kesildi. Yerine bir şarkı geldi.",
      "if:flag:radyo_tamir",
-     "music:radyo_sarkisi"
+     "music:radyo_sarkisi",
+     "wires"
     ],
     [
      "Maya",
@@ -3476,5 +3477,9 @@
    "h2": "Mektupların köşesindeki numara 2847. Çekmeceye 2847 yaz.",
    "room": "nina_ofis"
   }
- ]
+ ],
+ "wires": {
+  "title": "Radyonun kabloları",
+  "sub": "Aynı renkteki uçları sürükleyip birleştir."
+ }
 }
