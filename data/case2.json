@@ -3354,7 +3354,7 @@
     "flag:seen_ray",
     "clue:teddy_sise"
    ],
-   "h1": "Binaya girerken kapının önünde bir şey vardı.",
+   "h1": "Radyo binasının kapısının önünde bir viski şişesi var. Al onu, işimize yarayacak.",
    "h2": "Radyo binasının kapısının önündeki viski şişesini al.",
    "room": "radyo_onu"
   },
@@ -3365,15 +3365,15 @@
    "requires": [
     "flag:seen_ray"
    ],
-   "h1": "Ray'in kemerinde arşiv anahtarı var. Ray'in de bir zaafı var.",
-   "h2": "Kapıdaki viskiyi Ray'e göster ya da defterden seçip Ray'e kullan. Çubuk sarıdayken bas.",
+   "h1": "Arşiv anahtarı Ray'in kemerinde asılı. Ray içkiye zaafı olan biri: viskiyi ona ver, o içerken anahtarı al.",
+   "h2": "Ray ile konuş, 'Kanıt göster', viski şişesi. Ya da defterden şişeyi seçip Ray'e kullan. Çubuk sarıdayken bas, birkaç kere.",
    "room": "radyo_lobi"
   },
   {
    "until": [
     "clue:bant_makinesi"
    ],
-   "h1": "Kontrol odasındaki makine boş dönüyor. Bandı nereye atmışlar?",
+   "h1": "Kontrol odasındaki bant makinesi boş dönüyor. Bandın kutusu stüdyonun çöp kutusunda olabilir.",
    "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan.",
    "room": "kontrol"
   },
@@ -3384,7 +3384,7 @@
    "requires": [
     "clue:arsiv_anahtari"
    ],
-   "h1": "Ray'in anahtarı bu binada bir dolabı açıyor.",
+   "h1": "Ray'in arşiv anahtarı kontrol odasındaki arşiv dolabını açıyor.",
    "h2": "Kontrol odasındaki arşiv dolabına arşiv anahtarını kullan.",
    "room": "kontrol"
   },
@@ -3392,7 +3392,7 @@
    "until": [
     "clue:kahve"
    ],
-   "h1": "Stüdyo masasında Sid'in son içtiği bir şey olmalı.",
+   "h1": "Sid'in son kahvesi stüdyo masasında. Oscar'ın Gözü'nü aç ({key:eye}), masaya bak.",
    "h2": "Stüdyoda Oscar'ın Gözü'nü aç ({key:eye}), masadaki kahveyi al.",
    "room": "studyo"
   },
@@ -3403,7 +3403,7 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Şef otopsiyi bekliyordu.",
+   "h1": "Otopsi sonucu çıkmış olmalı. Arabaya bin, FCD'ye dön, Şef Calloway'e sor.",
    "h2": "FCD'de Şef Calloway'e otopsiyi sor."
   },
   {
@@ -3413,7 +3413,7 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Kapıdaki not Teddy'yi gösteriyor ama Teddy daktilo kullanmıyor.",
+   "h1": "Kapıdaki tehdit notu ile Gece Kuşu mektupları aynı daktiloyla yazılmış. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada tehdit notunu Gece Kuşu mektuplarıyla bağla. İkisinde de 'e' yarım."
   },
   {
@@ -3423,7 +3423,7 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Sid'in ajandasında 'L.' ve bir zarf var.",
+   "h1": "Sid'in ajandasındaki 'L.' Lorraine. Kafesine gidip yalanını yakalayalım.",
    "h2": "Lorraine'in yalanını giriş defteriyle yakala, sonra ajandayı göster. Ya da zarfı çantasından kendin al."
   },
   {
@@ -3433,8 +3433,8 @@
    "requires": [
     "flag:izin_nina"
    ],
-   "h1": "Nina'nın çekmecesi dört rakamla açılıyor. Nina her şeyi numaralandırır.",
-   "h2": "Gece Kuşu mektuplarının köşesindeki numara: 2847.",
+   "h1": "Nina'nın çekmecesi dört rakamla açılıyor. Gece Kuşu mektuplarının köşesinde bir numara vardı. Defteri aç, mektuplara bak.",
+   "h2": "Mektupların köşesindeki numara 2847. Çekmeceye 2847 yaz.",
    "room": "nina_ofis"
   }
  ]

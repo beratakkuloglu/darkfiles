@@ -4068,7 +4068,7 @@
    "until": [
     "clue:fidye_notu"
    ],
-   "h1": "Kowalski'nin evinde bir kağıt var, herkes ona bakıyor.",
+   "h1": "Fidye notu Kowalski'nin evinde, masanın üstünde. Onu alalım.",
    "h2": "Kowalski'nin evindeki masadan fidye notunu al."
   },
   {
@@ -4078,7 +4078,7 @@
    "requires": [
     "clue:fidye_notu"
    ],
-   "h1": "Benny'nin odasına bakalım. Çocukların sırları masalarında olur.",
+   "h1": "Benny'nin odasına gidelim. Masasındaki defteri oku.",
    "h2": "Benny'nin odasında masadaki defteri oku."
   },
   {
@@ -4088,7 +4088,7 @@
    "requires": [
     "flag:defter_bakildi"
    ],
-   "h1": "Defterdeki harf-rakam çiftleri satranç kareleri. Tahtaya bak.",
+   "h1": "Defterdeki harf-rakam çiftleri satranç kareleri. Odadaki satranç tahtasına tıkla, kareleri defterdeki sırayla seç.",
    "h2": "Satranç tahtasına tıkla, kareleri sırayla seç: c6, a1, e5, e5, h2, d4, b7, g3. Harf soldan sağa, rakam aşağıdan yukarı.",
    "room": "benny_oda"
   },
@@ -4099,7 +4099,7 @@
    "requires": [
     "flag:seen_hale"
    ],
-   "h1": "Hale bir şey saklıyor. Arka kapı kilitli ama benim rozetim var.",
+   "h1": "Hale okulun arka kapısını açmıyor. Bana tıkla, 'Rozetini göster' de, kapıyı açtırayım. Arkada bir çanta var.",
    "h2": "Bana tıkla, 'Rozetini göster' de. Sonra arka kapıdaki çantayı al.",
    "room": "okul"
   },
@@ -4110,7 +4110,7 @@
    "requires": [
     "clue:canta"
    ],
-   "h1": "'Derdi yoktu' diyen hocaya çantayı hatırlat.",
+   "h1": "Hale 'derdi yoktu' dedi ama çanta tersini söylüyor. Hale'nin üzerine git, çantayı göster.",
    "h2": "Hale ile konuş, 'Üzerine git' de, çantayı göster.",
    "room": "okul"
   },
@@ -4133,7 +4133,7 @@
     "flag:seen_stan",
     "clue:benny_not"
    ],
-   "h1": "Stan 'oğlum beni aramaz' diyor. Benny'nin defteri başka şey söylüyor.",
+   "h1": "Stan 'oğlum beni aramaz' diyor ama Benny'nin defteri tersini söylüyor. Stan'in üzerine git, defteri göster.",
    "h2": "Stan ile konuş, 'Üzerine git' de, Benny'nin defterini göster.",
    "room": "pansiyon"
   },
@@ -4178,7 +4178,7 @@
     "clue:canta",
     "clue:benny_not"
    ],
-   "h1": "Defter ve çanta aynı şeyi söylüyor.",
+   "h1": "Benny'nin defteri ile çanta aynı borcu anlatıyor. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada Benny'nin defterini çantayla bağla."
   },
   {
@@ -4210,7 +4210,7 @@
    "requires": [
     "clue:fis_rulosu"
    ],
-   "h1": "Fidye notunun yırtık kenarı tanıdık.",
+   "h1": "Fidye notunun yırtık kenarı bakkalın kasa rulosuna uyuyor. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada fidye notunu kasa rulosuyla bağla."
   },
   {
@@ -4221,7 +4221,7 @@
     "clue:kulube_ahize",
     "clue:corek"
    ],
-   "h1": "Ahizedeki toz bir yerden tanıdık.",
+   "h1": "Kulübenin ahizesinde tarçın kokusu vardı. Walter'ın çöreği de tarçınlı. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada kulübeyi çörekle bağla."
   },
   {
@@ -4231,7 +4231,7 @@
    "requires": [
     "clue:tahsilat_listesi"
    ],
-   "h1": "12.000 dolar. Listede buna yakın bir rakam var.",
+   "h1": "Fidye 12.000 dolar. Tahsilat listesinde W. Abbott'ın 11.000 dolarlık borcu var, vadesi yarın. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada tahsilat listesini fidye notuyla bağla."
   },
   {
@@ -4242,7 +4242,7 @@
     "clue:at_tasi",
     "clue:hale_ifadesi"
    ],
-   "h1": "Benny okuldan çıkıp nereye gitti, at nerede kaldı?",
+   "h1": "Hale'nin ifadesi ve kapının altından gelen at aynı yeri gösteriyor. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada satranç atını Hale'nin ifadesiyle bağla."
   },
   {

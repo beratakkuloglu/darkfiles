@@ -1164,7 +1164,7 @@
    "name": "Museum Entrance",
    "place": "Finch-Moore Museum",
    "width": 344,
-   "floor_y": 167,
+   "floor_y": 171,
    "bg": "#14100c",
    "rain": true,
    "enter_lines": [
@@ -1188,10 +1188,16 @@
      "to": "hol",
      "x": 275,
      "spawn_x": 85,
-     "y": 17,
+     "y": 24,
      "w": 46,
-     "h": 72,
-     "label": "Finch-Moore Museum"
+     "h": 70,
+     "label": "Finch-Moore Museum",
+     "x_gunduz": 256,
+     "y_gunduz": 18,
+     "h_gunduz": 57,
+     "y_aksam": 20,
+     "h_aksam": 68,
+     "x_aksam": 274
     },
     {
      "type": "npc",
@@ -1216,7 +1222,9 @@
     20,
     330
    ],
-   "talk_text": "Kapıdaki memurlarla konuş"
+   "talk_text": "Kapıdaki memurlarla konuş",
+   "floor_y_gunduz": 177,
+   "floor_y_aksam": 173
   },
   "sorgu": {
    "name": "Interrogation Room",
@@ -1286,17 +1294,24 @@
     {
      "type": "car",
      "x": 222,
-     "y": -16
+     "y": -16,
+     "y_gunduz": -8
     },
     {
      "type": "door",
      "to": "ev_calisma",
      "x": 113,
      "spawn_x": 70,
-     "y": 10,
+     "y": 57,
      "w": 40,
-     "h": 52,
-     "label": "Finch-Moore Konağı"
+     "h": 51,
+     "label": "Finch-Moore Konağı",
+     "x_aksam": 139,
+     "y_aksam": 51,
+     "h_aksam": 42,
+     "x_gunduz": 123,
+     "y_gunduz": 57,
+     "h_gunduz": 42
     },
     {
      "type": "door",
@@ -1322,9 +1337,12 @@
        "Maya",
        "Bakmak da yok."
       ]
-     ]
+     ],
+     "x_aksam": 306
     }
-   ]
+   ],
+   "floor_y_aksam": 176,
+   "floor_y_gunduz": 184
   },
   "ev_calisma": {
    "name": "Harold's Study",
@@ -4240,7 +4258,8 @@
       "Maya",
       "Harold Bey, sigortanın tarihine dönelim..."
      ]
-    ]
+    ],
+    "hits": 2
    },
    "gives": "anahtar",
    "lines": [
@@ -4309,20 +4328,38 @@
    "until": [
     "flag:vitrin_bakildi"
    ],
-   "h1": "Önce olay yerine bakalım. Vitrin salonda.",
-   "h2": "Holün sağındaki kapıdan salona geç, vitrine bak.",
+   "h1": "Olay yerinden başlayalım. Holün sağındaki kapıdan salona geç, boş vitrine bak.",
+   "h2": "Holde sağa yürü, salon kapısından gir. Ortadaki boş cam vitrine tıkla.",
    "room": "salon"
+  },
+  {
+   "until": [
+    "clue:kedi_foto|clue:kamera"
+   ],
+   "h1": "Kamera bilgisayarı Gus'ın aklındaki tek isimle açılıyor. Bu odada Gus'ın sevdiği bir şeyin fotoğrafı var. Oscar'ın Gözü'nü aç ({key:eye}), duvara bak.",
+   "h2": "Oscar'ın Gözü'nü aç ({key:eye}). Gus'ın masasının yanındaki duvarda parlayan kedi fotoğrafına tıkla. Tasmadaki isim şifre.",
+   "room": "guvenlik"
   },
   {
    "until": [
     "clue:kamera"
    ],
    "requires": [
-    "flag:seen_gus|flag:gus_uyandi|flag:vitrin_bakildi"
+    "clue:kedi_foto"
    ],
-   "h1": "Güvenlik odasındaki bilgisayar şifre istiyor. Gus'ın kişisel bir şeyi var mı, bakalım.",
-   "h2": "Oscar'ın Gözü'nü aç ({key:eye}), güvenlik odasında duvardaki kedi fotoğrafını al. Tasmadaki isim şifre.",
+   "h1": "Kedinin tasmasında PEANUT yazıyor. Kamera bilgisayarına tıkla, PEANUT yaz.",
+   "h2": "Güvenlik odasındaki kamera bilgisayarına tıkla, klavyeden P-E-A-N-U-T yaz.",
    "room": "guvenlik"
+  },
+  {
+   "until": [
+    "clue:kamera"
+   ],
+   "requires": [
+    "flag:vitrin_bakildi"
+   ],
+   "h1": "Salonun kamerası güvenlik odasında. Salonun yan kapısından güvenlik odasına geç, bilgisayara bak.",
+   "h2": "Salondaki yan kapıdan güvenlik odasına gir. Şifre için orada Oscar'ın Gözü'nü aç ({key:eye}), duvardaki kedi fotoğrafını al."
   },
   {
    "until": [
@@ -4331,9 +4368,8 @@
    "requires": [
     "flag:gus_gorundu|clue:kamera"
    ],
-   "h1": "Gus'ı uyandırmamız lazım. Galada soğuk bir şeyler vardı.",
-   "h2": "Salondaki şampanya kovasını al. Defterden seç, 'Bunu kullan' de, sonra Gus'a tıkla.",
-   "room": "salon"
+   "h1": "Gus uyumuyor, bayılmış. Ayıltmak için soğuk bir şey lazım: salondaki şampanya kovası.",
+   "h2": "Salondaki şampanya kovasını al. Sonra defteri aç, kovayı seç, 'Bunu kullan' de ve Gus'a tıkla."
   },
   {
    "until": [
@@ -4342,19 +4378,45 @@
    "requires": [
     "flag:seen_harold"
    ],
-   "h1": "Harold'ın odası kilitli, anahtar onun cebinde. Bana bir iş ver.",
-   "h2": "Bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Çubuk sarıdayken bas.",
+   "h1": "Harold'ın odası kilitli, anahtarlık Harold'ın ceket cebinde. Ben Harold'ı oyalarım, sen cebini boşalt.",
+   "h2": "Holde bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Sonra çubuk sarıdayken bas, birkaç kere.",
    "room": "hol"
   },
   {
    "until": [
-    "clue:taban|clue:cam_yakut"
+    "flag:guruldar|clue:taban"
    ],
    "requires": [
     "clue:kamera"
    ],
-   "h1": "Kamerada kimse vitrine dokunmuyor. Işık nereden söndü, vitrin neden boş?",
-   "h2": "Felix'e vitrini sor, Harold'ın odasındaki ışık paneline bak, sonra vitrine dön."
+   "h1": "Kamerada kimse vitrine dokunmuyor. Vitrinin kendisinde bir tuhaflık olmalı. Salondaki Felix'e vitrini sor.",
+   "h2": "Salonda Felix ile konuş, 'Vitrinde bir tuhaflık var mıydı?' sorusunu seç.",
+   "room": "salon"
+  },
+  {
+   "until": [
+    "flag:panel_bakildi|clue:taban"
+   ],
+   "requires": [
+    "clue:kamera",
+    "clue:anahtar"
+   ],
+   "h1": "Gala sırasında ışık söndü. Salonun ışık paneli Harold'ın odasında, ona bakalım.",
+   "h2": "Güvenlik odasından Harold'ın odasına geç, duvardaki küçük ışık paneline tıkla.",
+   "room": "ofis"
+  },
+  {
+   "until": [
+    "clue:taban"
+   ],
+   "requires": [
+    "clue:kamera",
+    "flag:guruldar",
+    "flag:panel_bakildi"
+   ],
+   "h1": "Her şey elimizde: ışık söndü, vitrin altı boş gibi guruldadı. Vitrine dön, numarayı yeniden kur.",
+   "h2": "Salondaki vitrine tıkla. Kartları şu sırayla seç: ışık söner, taban aşağı döner, yakut oluktan kayar, taban yerine oturur. Sonra Canlandır.",
+   "room": "salon"
   },
   {
    "until": [
@@ -4363,8 +4425,8 @@
    "requires": [
     "clue:taban"
    ],
-   "h1": "Oluk bodruma iniyorsa yakut da bodrumdadır.",
-   "h2": "Bodrumdaki sandığa Harold'ın anahtarlığını kullan.",
+   "h1": "Vitrinin oluğu bodruma iniyor. Harold'ın odasındaki kapıdan bodruma in, sandığa bak.",
+   "h2": "Bodrumdaki sandığa tıkla. Kilitliyse defterden Harold'ın anahtarlığını seç, 'Bunu kullan', sandığa tıkla.",
    "room": "depo"
   },
   {
@@ -4374,8 +4436,44 @@
    "requires": [
     "clue:cam_yakut"
    ],
-   "h1": "Bu taşı gerçekten tanıyan biri lazım.",
-   "h2": "Taşı salondaki Felix'e göster."
+   "h1": "Taş fazla parlak. Salondaki kuyumcu Felix bakarsa anlar.",
+   "h2": "Salonda Felix ile konuş, 'Kanıt göster' de, sandıktaki taşı seç."
+  },
+  {
+   "until": [
+    "clue:makbuz"
+   ],
+   "requires": [
+    "flag:gun2",
+    "!flag:portre_bakildi"
+   ],
+   "h1": "Harold'ın evine gidelim. Arabaya bin, haritadan Harold'ın evini seç. Çalışma odasında portreye bak.",
+   "h2": "Arabaya bin, haritada 'Harold'ın evi'. Konağa gir, çalışma odasındaki dede portresine tıkla.",
+   "room": "ev_calisma"
+  },
+  {
+   "until": [
+    "clue:makbuz"
+   ],
+   "requires": [
+    "flag:portre_bakildi",
+    "!flag:harold_disari"
+   ],
+   "h1": "Portrenin arkasında kasa var ama Harold başımızda dikiliyor. Bana tıkla, onu odadan çıkarayım.",
+   "h2": "Bana tıkla, 'Harold'ı odadan çıkar'ı seç. Sonra portreye tekrar tıkla.",
+   "room": "ev_calisma"
+  },
+  {
+   "until": [
+    "clue:makbuz"
+   ],
+   "requires": [
+    "flag:portre_bakildi",
+    "flag:harold_disari"
+   ],
+   "h1": "Harold her şeyi dedesine ve müzesine bağlıyor. Şifre müzenin kuruluş yılı olmalı. Müzenin holündeki kurucu portresinin plaketinde yazıyordu. Hatırlamıyorsan haritadan müzeye dönüp bak.",
+   "h2": "Müzenin holündeki kurucu portresinin plaketi: 'Kuruluş 1890'. Kasaya 1890 yaz.",
+   "room": "ev_calisma"
   },
   {
    "until": [
@@ -4384,19 +4482,8 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Felix'in anlatacakları vardı. Bir de Harold'ın evine bakalım.",
-   "h2": "Harold'ın çalışma odasındaki sigorta poliçesini al, atölyede Felix'e göster."
-  },
-  {
-   "until": [
-    "clue:makbuz"
-   ],
-   "requires": [
-    "flag:gun2"
-   ],
-   "h1": "Harold'ın dedesinin portresi biraz yamuk asılı.",
-   "h2": "Harold'ı odadan çıkarmamı iste, sonra portreye bak. Şifre müzenin kuruluş yılı, holdeki portrenin plaketinde yazıyor.",
-   "room": "ev_calisma"
+   "h1": "Felix bir şey saklıyor. Harold'ın çalışma odasındaki sigorta poliçesini al, Felix'in atölyesinde ona göster.",
+   "h2": "Çalışma odasındaki sigorta poliçesini al. Haritadan Felix'in atölyesine git, Felix'e 'Kanıt göster', poliçe."
   },
   {
    "until": [
@@ -4405,8 +4492,8 @@
    "requires": [
     "clue:makbuz"
    ],
-   "h1": "Makbuzda 'L.' yazıyor, bir de dükkan damgası var.",
-   "h2": "Haritada Leo'nun dükkanı açıldı. Leo'ya makbuzu göster."
+   "h1": "Makbuzda 'L.' ve Brandt Fotoğraf damgası var. Haritada Leo'nun dükkanı açıldı, oraya gidelim.",
+   "h2": "Arabaya bin, haritada Brandt Fotoğraf. Leo ile konuş, 'Kanıt göster', makbuz."
   }
  ],
  "goals": [
@@ -4471,7 +4558,7 @@
    ]
   },
   {
-   "text": "Kamera bilgisayarının şifresini bul",
+   "text": "Kamera şifresini bul (güvenlik odasında Oscar'ın Gözü ile duvara bak)",
    "until": [
     "clue:kamera"
    ]
@@ -4504,7 +4591,7 @@
    ]
   },
   {
-   "text": "Harold'ın kasasını aç (Maya onu odadan çıkarabilir)",
+   "text": "Harold'ın kasasını aç (Maya onu odadan çıkarabilir, şifre müzeyle ilgili)",
    "requires": [
     "flag:gun2"
    ],

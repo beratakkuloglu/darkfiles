@@ -168,6 +168,9 @@ var continue_label: Label
 var dialog_choices: VBoxContainer
 var notebook_panel: PanelContainer
 var notebook_list: Control
+var board_vbox: VBoxContainer   # kanıt ızgarası + "EŞYALAR" başlığı + eşya ızgarası
+var item_header: Label
+var item_list: GridContainer
 var board_content: Control
 var board_strings: Control
 var board_preview: TextureRect
@@ -736,12 +739,28 @@ func _build_ui() -> void:
 	left.add_child(scroll)
 	board_content = Control.new()
 	scroll.add_child(board_content)
+	# Kanıtlar üstte, eşyalar altta ayrı başlıkla (Berat: eşyalar kanıtlarla karışıyordu).
+	board_vbox = VBoxContainer.new()
+	board_vbox.position = Vector2(6, 6)
+	board_vbox.add_theme_constant_override("separation", 6)
+	board_content.add_child(board_vbox)
 	notebook_list = GridContainer.new()
 	(notebook_list as GridContainer).columns = 7
-	notebook_list.position = Vector2(6, 6)
 	notebook_list.add_theme_constant_override("h_separation", 6)
 	notebook_list.add_theme_constant_override("v_separation", 8)
-	board_content.add_child(notebook_list)
+	board_vbox.add_child(notebook_list)
+	item_header = Label.new()
+	item_header.text = "EŞYALAR"
+	item_header.add_theme_font_size_override("font_size", 10)
+	item_header.add_theme_color_override("font_color", C_PALE)
+	item_header.add_theme_color_override("font_outline_color", Color("#1a120c"))
+	item_header.add_theme_constant_override("outline_size", 4)
+	board_vbox.add_child(item_header)
+	item_list = GridContainer.new()
+	item_list.columns = 7
+	item_list.add_theme_constant_override("h_separation", 6)
+	item_list.add_theme_constant_override("v_separation", 8)
+	board_vbox.add_child(item_list)
 	board_strings = Control.new()
 	board_strings.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board_content.add_child(board_strings)
@@ -2684,6 +2703,31 @@ func _room_tex(id: String) -> Texture2D:
 	return t
 
 
+## Hangi saat çizimi kullanılıyor: "aksam", "gunduz" gibi; gece/varsayılan çizimde "".
+## Oda ve nesnelerde "<alan>_<varyant>" (ör. "floor_y_gunduz", "x_aksam") o çizime özel değeri verir.
+func _room_variant(id: String) -> String:
+	if _art("rooms/" + id + "_" + day_time) != null:
+		return day_time
+	if day_time in ["sabah", "ogle"] and _art("rooms/" + id + "_gunduz") != null:
+		return "gunduz"
+	return ""
+
+
+func _variant_obj(o: Dictionary, rv: String) -> Dictionary:
+	if rv == "":
+		return o
+	var out := o
+	var copied := false
+	for k in ["x", "y", "w", "h", "spawn_x"]:
+		var vk: String = str(k) + "_" + rv
+		if o.has(vk):
+			if not copied:
+				out = o.duplicate()
+				copied = true
+			out[k] = o[vk]
+	return out
+
+
 func load_room(id: String, spawn_x: float) -> void:
 	flags["visited:" + id] = true
 	room_id = id
@@ -2706,7 +2750,8 @@ func load_room(id: String, spawn_x: float) -> void:
 	door_labels.clear()
 	var r: Dictionary = data["rooms"][id]
 	room_w = float(r["width"])
-	floor_y = float(r.get("floor_y", DEFAULT_FLOOR_Y))
+	var rv := _room_variant(id)
+	floor_y = float(r.get("floor_y_" + rv, r.get("floor_y", DEFAULT_FLOOR_Y)))
 	char_scale = 1.0   # Berat kararı (2026-11-28): karakterler her mekanda sabit 1x, sahneler bu ölçüye göre çizilir
 	if player_sprite:
 		player_sprite.pivot_offset = Vector2(player_sprite.size.x / 2.0, player_sprite.size.y)
@@ -2738,7 +2783,7 @@ func load_room(id: String, spawn_x: float) -> void:
 	walk_min = float(wl[0])
 	walk_max = float(wl[1])
 	for o in r["objects"]:
-		_spawn_object(o, bg_tex != null)
+		_spawn_object(_variant_obj(o, rv), bg_tex != null)
 	if bool(r.get("rain", false)) and not (day_time in ["sabah", "ogle"] and _room_tex(id) != _art("rooms/" + id)):
 		_add_rain()
 	player.position = Vector2(clampf(spawn_x, walk_min, walk_max), floor_y)
@@ -3560,7 +3605,8 @@ func give_clue(id: String, done: Callable) -> void:
 	if c.has("inspect"):
 		open_inspect(id, func(): play_lines(lines, done))
 	else:
-		play_lines(lines, done)
+		# Çizimi varsa eşya/kanıt ekranın ortasında görünür, yazı altında akar.
+		_show_card("items/" + id, lines, -1, done)
 
 
 func _complete_lab() -> void:
@@ -3832,6 +3878,9 @@ func _ask_topic(t: Dictionary, akey: String) -> void:
 func _layout_dialog() -> void:
 	dialog_panel.reset_size()
 	dialog_panel.position.y = VIEW_H - BAR_H - 4.0 - dialog_panel.get_combined_minimum_size().y
+	if _sorgu_scene():
+		# Sorguda kutu üstte: masada oturan Oscar ve şüpheli altta görünsün (Berat: oturduklarını görmüyoruz).
+		dialog_panel.position.y = BAR_H + 4.0
 	for side in big_portraits:
 		var root: Control = big_portraits[side]["root"]
 		root.position.y = dialog_panel.position.y - BIG_PORTRAIT_ROWS * BIG_PORTRAIT_SCALE + 1.0
@@ -4082,9 +4131,10 @@ func open_notebook(mode: String) -> void:
 
 
 func _fill_notebook(info: String) -> void:
-	for c in notebook_list.get_children():
-		notebook_list.remove_child(c)
-		c.queue_free()
+	for grid in [notebook_list, item_list]:
+		for c in (grid as Control).get_children():
+			(grid as Control).remove_child(c)
+			c.queue_free()
 	board_cards.clear()
 	match select_mode:
 		"show":
@@ -4094,7 +4144,7 @@ func _fill_notebook(info: String) -> void:
 		"combine":
 			notebook_title.text = "BİRLEŞTİR  (ikinci eşyayı seç)"
 		_:
-			notebook_title.text = "KANIT TAHTASI  (" + str(clues.size()) + " kanıt)"
+			notebook_title.text = "KANIT TAHTASI  (" + str(clues.keys().filter(func(i): return not bool(data["clues"][i].get("item", false))).size()) + " kanıt)"
 	var shows: Dictionary = {}
 	if select_mode == "show" and current_npc != "":
 		shows = data["dialogues"][current_npc].get("show", {})
@@ -4105,9 +4155,15 @@ func _fill_notebook(info: String) -> void:
 		ids = rel + rest
 	else:
 		ids = _board_order(ids)
+	var n_items := 0
 	for id in ids:
-		_add_board_card(str(id), shows.has(id))
-	board_content.custom_minimum_size = notebook_list.get_combined_minimum_size() + Vector2(12, 12)
+		var is_item := bool(data["clues"][id].get("item", false))
+		if is_item:
+			n_items += 1
+		_add_board_card(str(id), shows.has(id), item_list if is_item else notebook_list)
+	item_header.visible = n_items > 0
+	item_header.text = "EŞYALAR  (" + str(n_items) + ")"
+	board_content.custom_minimum_size = board_vbox.get_combined_minimum_size() + Vector2(12, 12)
 	_draw_board_strings.call_deferred()
 	if clues.is_empty():
 		info = "Henüz kanıt yok. Mekanlardaki parlayan noktalara tıkla."
@@ -4157,7 +4213,7 @@ func _fill_notebook(info: String) -> void:
 
 
 ## Bir kanıt polaroidi: çizim, ad, raptiye; üstüne gelince büyür ve sağda detayı gösterir.
-func _add_board_card(id: String, relevant: bool) -> void:
+func _add_board_card(id: String, relevant: bool, grid: Control = null) -> void:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(CARD_W, CARD_H)
 	b.focus_mode = Control.FOCUS_NONE
@@ -4177,7 +4233,7 @@ func _add_board_card(id: String, relevant: bool) -> void:
 	b.add_theme_stylebox_override("normal", st)
 	b.add_theme_stylebox_override("hover", hv)
 	b.add_theme_stylebox_override("pressed", hv)
-	notebook_list.add_child(b)
+	(grid if grid != null else notebook_list).add_child(b)
 	var icon := TextureRect.new()
 	icon.position = Vector2(4, 4)
 	icon.size = Vector2(CARD_W - 8, CARD_H - 18)
@@ -4291,8 +4347,10 @@ func _draw_board_strings() -> void:
 		var line := Line2D.new()
 		line.width = 1.5
 		line.default_color = Color("#b3261e")
-		var pa := notebook_list.position + a.position + Vector2(CARD_W / 2.0, 0)
-		var pb := notebook_list.position + b.position + Vector2(CARD_W / 2.0, 0)
+		# Kart eşya ızgarasında da olabilir: konumu ipin katmanına göre hesapla.
+		var inv := board_strings.get_global_transform().affine_inverse()
+		var pa := inv * (a.global_position + Vector2(CARD_W / 2.0, 0))
+		var pb := inv * (b.global_position + Vector2(CARD_W / 2.0, 0))
 		var mid := (pa + pb) / 2.0 + Vector2(0, 10)   # ip biraz sarkar
 		line.points = PackedVector2Array([pa, mid, pb])
 		board_strings.add_child(line)
@@ -5693,10 +5751,15 @@ func _flat_color_material() -> ShaderMaterial:
 	return m
 
 
+## Sorgu odasında şüpheli masada: büyük portreler yerine sahnenin kendisi görünür.
+func _sorgu_scene() -> bool:
+	return room_id == "sorgu" and summoned != ""
+
+
 func _show_big_portrait(side: String, key: String, speaking: bool) -> void:
 	var p: Dictionary = big_portraits[side]
 	var root: Control = p["root"]
-	var tex: Texture2D = _art(key) if key != "" else null
+	var tex: Texture2D = _art(key) if key != "" and not _sorgu_scene() else null
 	if tex == null:
 		root.visible = false
 		p["key"] = ""
@@ -6570,8 +6633,10 @@ func _puzzle_label(parent: Node, pos: Vector2, text: String, size: int, col: Col
 	if f:
 		lb.add_theme_font_override("font", f)
 	if w > 0.0:
-		lb.size = Vector2(w, 0)
+		# Önce kaydırma, sonra genişlik: tersi olursa etiket metin boyuna uzayıp kutudan taşıyor.
 		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb.custom_minimum_size = Vector2(w, 0)
+		lb.size = Vector2(w, 0)
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(lb)
@@ -6613,19 +6678,44 @@ func _tr_upper(t: String) -> String:
 
 # ---------------------------------------------------------------- şifre paneli
 
-## Rakamlı kilit / kasa / bilgisayar şifresi. cfg: {answer, title, sub}. Rakamsa tuş takımı, harfse alfabe.
+## Rakamlı kilit / kasa / bilgisayar şifresi. cfg: {answer, title, sub, wrong, style}.
+## Rakamsa kasa tuş takımı (çelik panel, kırmızı ekran), harfse eski bilgisayar (monitör + Q klavye).
+## style "pc" / "kasa" zorlar. art/ui/panel_<style>.png varsa kutunun arkasına konur.
 func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	busy = true
 	var answer := _tr_upper(str(cfg.get("answer", "")))
 	var digits := answer.is_valid_int()
+	var style := str(cfg.get("style", "kasa" if digits else "pc"))
 	var layer := _puzzle_layer()
-	var pw := 250.0 if digits else 380.0
-	var ph := 236.0 if digits else 226.0
-	var box := _puzzle_box(layer, pw, ph)
-	_puzzle_label(box, Vector2(0, 8), str(cfg.get("title", "Şifre")), 13, C_YELLOW, pw)
-	var sub := _puzzle_label(box, Vector2(10, 26), str(cfg.get("sub", "")), 9, C_LIGHT, pw - 20)
-	var screen := _child_rect(box, Vector2(20, 46), Vector2(pw - 40, 26), Color("#141a12"))
-	var shown := _puzzle_label(screen, Vector2(0, 4), "", 14, Color("#9fe870"), pw - 40)
+	var pw := 250.0 if digits else 384.0
+	var ph := 270.0 if digits else 276.0
+	var box := _puzzle_box(layer, pw, ph, Color("#8d8f92") if digits else Color("#b9b096"))
+	box.color = Color("#3f4448") if digits else Color("#2b2723")
+	var skin := _art("ui/panel_" + style)
+	if skin:
+		var skin_rect := TextureRect.new()
+		skin_rect.texture = skin
+		skin_rect.size = Vector2(pw, ph)
+		skin_rect.stretch_mode = TextureRect.STRETCH_SCALE
+		skin_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(skin_rect)
+	var scr_bg := Color("#2a0c0a") if digits else Color("#0f170e")
+	var scr_fg := Color("#ff6a45") if digits else Color("#9fe870")
+	var sub: Label
+	var shown: Label
+	var screen: ColorRect
+	if digits:
+		_puzzle_label(box, Vector2(0, 8), str(cfg.get("title", "Kasa")), 13, C_YELLOW, pw)
+		sub = _puzzle_label(box, Vector2(14, 28), str(cfg.get("sub", "")), 9, C_LIGHT, pw - 28)
+		screen = _child_rect(box, Vector2(36, 72), Vector2(pw - 72, 26), scr_bg)
+		shown = _puzzle_label(screen, Vector2(0, 4), "", 14, scr_fg, pw - 72)
+	else:
+		# Monitör: bej çerçeve, içinde yeşil ekran; başlık, açıklama ve yazılan şifre ekranda.
+		var bezel := _child_rect(box, Vector2(18, 8), Vector2(pw - 36, 118), Color("#cfc7aa"))
+		screen = _child_rect(bezel, Vector2(10, 8), Vector2(bezel.size.x - 20, 102), scr_bg)
+		_puzzle_label(screen, Vector2(0, 5), str(cfg.get("title", "Şifre")), 12, scr_fg, screen.size.x)
+		sub = _puzzle_label(screen, Vector2(10, 22), str(cfg.get("sub", "")), 9, Color(scr_fg, 0.75), screen.size.x - 20)
+		shown = _puzzle_label(screen, Vector2(0, 76), "", 14, scr_fg, screen.size.x)
 	var typed := [""]
 	var refresh := func() -> void:
 		var t: String = typed[0]
@@ -6651,55 +6741,91 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	var press := func(ch: String) -> void:
 		if typed[0].length() < answer.length():
 			typed[0] += ch
-			_sfx("click")
+			_key_click(ch)
 			refresh.call()
 			if typed[0].length() == answer.length():
 				check.call()
 	var back := func() -> void:
 		if typed[0].length() > 0:
 			typed[0] = typed[0].substr(0, typed[0].length() - 1)
+			_sfx("click")
 			refresh.call()
-	var keys_list: Array = []
+	var quit := func() -> void:
+		_close_puzzle(layer)
+		cancel.call()
 	if digits:
-		keys_list = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "<", "0", "x"]
+		# Kasa tuş takımı: pirinç tuşlar.
+		var keys_list := ["1", "2", "3", "4", "5", "6", "7", "8", "9", "<", "0", "x"]
 		for i in keys_list.size():
 			var k: String = keys_list[i]
 			var label := k
 			if k == "<":
 				label = "Sil"
 			elif k == "x":
-				label = "Vazgeç"
-			var bpos := Vector2(pw / 2.0 - 75 + (i % 3) * 52, 82 + (i / 3) * 36)
-			_puzzle_button(box, bpos, Vector2(46, 30), label, func():
+				label = "Çık"
+			var bpos := Vector2(pw / 2.0 - 76 + (i % 3) * 52, 110 + (i / 3) * 38)
+			_key_cap(box, bpos, Vector2(48, 32), label, Color("#b8924a"), Color("#2a1d0c"), func():
 				if k == "<":
 					back.call()
 				elif k == "x":
-					_close_puzzle(layer)
-					cancel.call()
+					quit.call()
 				else:
 					press.call(k))
 	else:
-		for ch in "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ":
-			keys_list.append(ch)
-		for i in keys_list.size():
-			var k: String = keys_list[i]
-			var bpos := Vector2(16 + (i % 10) * 35, 84 + (i / 10) * 30)
-			_puzzle_button(box, bpos, Vector2(31, 26), k, func(): press.call(k))
-		_puzzle_button(box, Vector2(16 + 9 * 35 - 70, 84 + 2 * 30), Vector2(66, 26), "Sil", back)
-		_puzzle_button(box, Vector2(pw / 2.0 - 40, ph - 36), Vector2(80, 26), "Vazgeç", func():
-			_close_puzzle(layer)
-			cancel.call())
+		# Klavye: Türkçe Q dizilimi, koyu tuşlar.
+		var base := _child_rect(box, Vector2(10, 134), Vector2(pw - 20, 104), Color("#45403a"))
+		var rows := ["QWERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZXCVBNMÖÇ"]
+		for r in rows.size():
+			var row: String = rows[r]
+			var n := row.length() + (1 if r == 2 else 0)
+			var x0 := (base.size.x - n * 29.0 + 3.0) / 2.0
+			for i in row.length():
+				var k: String = row[i]
+				_key_cap(base, Vector2(x0 + i * 29.0, 8 + r * 31), Vector2(26, 26), k, Color("#e6dfcc"), Color("#2a2622"), func(): press.call(k))
+			if r == 2:
+				_key_cap(base, Vector2(x0 + row.length() * 29.0, 8 + r * 31), Vector2(40, 26), "Sil", Color("#b9a98a"), Color("#2a2622"), back)
+		_puzzle_button(box, Vector2(pw / 2.0 - 40, ph - 32), Vector2(80, 24), "Vazgeç", quit)
 	refresh.call()
 	puzzle_key = func(key: InputEventKey) -> void:
 		if key.keycode == KEY_ESCAPE:
-			_close_puzzle(layer)
-			cancel.call()
+			quit.call()
 		elif key.keycode == KEY_BACKSPACE:
 			back.call()
 		elif key.unicode > 32:
 			var ch := _tr_upper(String.chr(key.unicode))
 			if digits == ch.is_valid_int():
 				press.call(ch)
+
+
+## Şifre panelinin tuşu: düz renkli, alt kenarı koyu (basılınca hafif iner).
+func _key_cap(parent: Node, pos: Vector2, sz: Vector2, text: String, bg: Color, fg: Color, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.position = pos
+	b.size = sz
+	b.custom_minimum_size = sz
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 11)
+	var f := _ui_font()
+	if f:
+		b.add_theme_font_override("font", f)
+	for st in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(st, fg)
+	var mk := func(c: Color, down: bool) -> StyleBoxFlat:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = c
+		sb.border_color = c.darkened(0.45)
+		sb.set_border_width_all(1)
+		sb.border_width_bottom = 1 if down else 3
+		sb.set_corner_radius_all(3)
+		sb.content_margin_top = 2 if down else 0
+		return sb
+	b.add_theme_stylebox_override("normal", mk.call(bg, false))
+	b.add_theme_stylebox_override("hover", mk.call(bg.lightened(0.12), false))
+	b.add_theme_stylebox_override("pressed", mk.call(bg.darkened(0.1), true))
+	b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
 
 
 # ---------------------------------------------------------------- satranç şifresi
@@ -6786,28 +6912,73 @@ func _open_chess(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 
 # ---------------------------------------------------------------- el çabukluğu
 
-## Kısa zamanlama çubuğu: imleç gidip gelir, sarı bölgede basılırsa Oscar başarır.
-## cfg: {title, zone (px, 50), speed (px/sn, 230), fail_lines}. Kaçırınca espri, sonra yeniden dener.
+## Zamanlama çubuğu: imleç gidip gelir, sarı bölgede basılırsa bir vuruş sayılır.
+## Süre bitmeden "hits" kadar vuruş gerekir; her doğru vuruşta sarı bölge daralır, yer değiştirir, imleç hızlanır.
+## cfg: {title, hits (3), time (sn, 7), zone (px, 54), shrink (0.7), speed (px/sn, 220), fail_lines}.
+## Yanlış basış ya da süre bitişi: espri, sonra baştan.
 func _open_sleight(cfg: Dictionary, ok: Callable) -> void:
 	busy = true
 	var layer := _puzzle_layer(0.35)
 	var pw := 340.0
 	var bar_w := 300.0
-	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - 96.0)
-	_child_rect(layer, p0 - Vector2(2, 2), Vector2(pw + 4, 74), C_YELLOW)
-	var box := _child_rect(layer, p0, Vector2(pw, 70), C_DARK)
-	_puzzle_label(box, Vector2(0, 6), str(cfg.get("title", "El çabukluğu")), 12, C_YELLOW, pw)
-	_puzzle_label(box, Vector2(0, 52), "Sarıdayken bas: tıkla, Boşluk ya da etkileşim tuşu", 8, C_LIGHT, pw)
-	var bar := _child_rect(box, Vector2((pw - bar_w) / 2.0, 28), Vector2(bar_w, 16), C_BROWN)
-	var zone_w := float(cfg.get("zone", 50))
-	var zone_x := randf_range(bar_w * 0.35, bar_w - zone_w - 6)
-	_child_rect(bar, Vector2(zone_x, 0), Vector2(zone_w, 16), C_YELLOW)
+	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - 104.0)
+	_child_rect(layer, p0 - Vector2(2, 2), Vector2(pw + 4, 84), C_YELLOW)
+	var box := _child_rect(layer, p0, Vector2(pw, 80), C_DARK)
+	_puzzle_label(box, Vector2(0, 5), str(cfg.get("title", "El çabukluğu")), 12, C_YELLOW, pw)
+	var need := int(cfg.get("hits", 3))
+	var total_t := float(cfg.get("time", 7.0))
+	_puzzle_label(box, Vector2(0, 62), "Sarıdayken bas: tıkla, Boşluk ya da etkileşim", 8, C_LIGHT, pw)
+	# Kaç vuruş kaldı: sağ üstte küçük kutucuklar, vurdukça yeşerir.
+	var pips: Array = []
+	for i in need:
+		pips.append(_child_rect(box, Vector2(pw - 14 - (need - 1 - i) * 10, 8), Vector2(7, 7), Color("#5a4636")))
+	var bar := _child_rect(box, Vector2((pw - bar_w) / 2.0, 26), Vector2(bar_w, 16), C_BROWN)
+	var zone_w := [float(cfg.get("zone", 54))]
+	var zone := _child_rect(bar, Vector2.ZERO, Vector2(zone_w[0], 16), C_YELLOW)
 	var cursor := _child_rect(bar, Vector2(0, -3), Vector2(3, 22), C_PALE)
-	var speed := float(cfg.get("speed", 230))
+	# Süre şeridi: çubuğun altında, soldan sağa azalır.
+	var time_bg := _child_rect(box, Vector2((pw - bar_w) / 2.0, 48), Vector2(bar_w, 4), Color("#3a2c22"))
+	var time_fill := _child_rect(time_bg, Vector2.ZERO, Vector2(bar_w, 4), Color("#d9c7a0"))
+	var speed := [float(cfg.get("speed", 220))]
 	var pos := [0.0, 1.0]   # konum, yön
-	var done := [false]
+	var st := {"hits": 0, "left": total_t, "done": false}
+	var place_zone := func() -> void:
+		var zx := randf_range(6.0, bar_w - zone_w[0] - 6.0)
+		# imlecin hemen üstüne düşmesin
+		if absf(zx + zone_w[0] / 2.0 - pos[0]) < 60.0:
+			zx = fmod(zx + bar_w / 2.0, bar_w - zone_w[0] - 6.0)
+		zone.position.x = zx
+		zone.size.x = zone_w[0]
+	var show_info := func() -> void:
+		for i in need:
+			(pips[i] as ColorRect).color = Color("#9fe870") if i < int(st["hits"]) else Color("#5a4636")
+	place_zone.call()
+	show_info.call()
+	var fail := func() -> void:
+		st["done"] = true
+		puzzle_tick = Callable()
+		_sfx("wrong")
+		cursor.color = Color("#e05040")
+		var tw2 := layer.create_tween()
+		tw2.tween_interval(0.4)
+		tw2.tween_callback(func():
+			_close_puzzle(layer)
+			var fl: Array = cfg.get("fail_lines", [["Oscar", "Ha ha. Elim kaydı. Ceketinizde tüy vardı, onu alıyordum."]])
+			play_lines(fl, func():
+				var keep_npc := current_npc   # kaçırınca konuşma bitmesin; başarınca menü aynı kişiyle döner
+				_close_dialog()
+				current_npc = keep_npc
+				busy = true
+				_open_sleight(cfg, ok)))
 	puzzle_tick = func(delta: float) -> void:
-		pos[0] += speed * delta * pos[1]
+		if st["done"]:
+			return
+		st["left"] = float(st["left"]) - delta
+		time_fill.size.x = bar_w * clampf(float(st["left"]) / total_t, 0.0, 1.0)
+		if float(st["left"]) <= 0.0:
+			fail.call()
+			return
+		pos[0] += speed[0] * delta * pos[1]
 		if pos[0] >= bar_w - 3.0:
 			pos[0] = bar_w - 3.0
 			pos[1] = -1.0
@@ -6816,38 +6987,39 @@ func _open_sleight(cfg: Dictionary, ok: Callable) -> void:
 			pos[1] = 1.0
 		cursor.position.x = pos[0]
 	var hit := func() -> void:
-		if done[0]:
+		if st["done"]:
 			return
-		done[0] = true
-		puzzle_tick = Callable()
 		var c: float = pos[0] + 1.5
-		if c >= zone_x and c <= zone_x + zone_w:
-			_sfx("pickup")
-			cursor.color = Color("#9fe870")
-			var tw := layer.create_tween()
-			tw.tween_interval(0.35)
-			tw.tween_callback(func():
-				_close_puzzle(layer)
-				ok.call())
+		if c >= zone.position.x and c <= zone.position.x + zone.size.x:
+			st["hits"] = int(st["hits"]) + 1
+			show_info.call()
+			if int(st["hits"]) >= need:
+				st["done"] = true
+				puzzle_tick = Callable()
+				_sfx("pickup")
+				cursor.color = Color("#9fe870")
+				var tw := layer.create_tween()
+				tw.tween_interval(0.35)
+				tw.tween_callback(func():
+					_close_puzzle(layer)
+					ok.call())
+			else:
+				_sfx("click")
+				zone_w[0] = maxf(14.0, zone_w[0] * float(cfg.get("shrink", 0.7)))
+				speed[0] *= 1.12
+				place_zone.call()
+				var fl := zone.create_tween()
+				zone.color = Color("#9fe870")
+				fl.tween_property(zone, "color", C_YELLOW, 0.25)
 		else:
-			_sfx("wrong")
-			cursor.color = Color("#e05040")
-			var tw2 := layer.create_tween()
-			tw2.tween_interval(0.35)
-			tw2.tween_callback(func():
-				_close_puzzle(layer)
-				var fl: Array = cfg.get("fail_lines", [["Oscar", "Ha ha. Elim kaydı. Ceketinizde tüy vardı, onu alıyordum."]])
-				play_lines(fl, func():
-					var keep_npc := current_npc   # kaçırınca konuşma bitmesin; başarınca menü aynı kişiyle döner
-					_close_dialog()
-					current_npc = keep_npc
-					busy = true
-					_open_sleight(cfg, ok)))
+			fail.call()
 	layer.gui_input.connect(func(ev: InputEvent):
 		var mb := ev as InputEventMouseButton
 		if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 			hit.call())
 	puzzle_key = func(key: InputEventKey) -> void:
+		if key.echo:
+			return
 		if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or _is_interact(key):
 			hit.call()
 
