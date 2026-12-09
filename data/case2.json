@@ -1079,7 +1079,7 @@
          ],
          [
           "Maya",
-          "Arabadaki radyodan duydum. Sayende çalışıyor.",
+          "Lambayı dayanamadım, kendim taktım. Arabadaki radyodan duydum seni.",
           "if:flag:radyo_tamir"
          ],
          [
@@ -3011,11 +3011,43 @@
     ],
     [
      "",
-     "Arabada Maya alışkanlıkla radyoyu açtı. 23:00. Sadece cızırtı."
+     "Arabada Maya alışkanlıkla radyoyu açtı. 23:00. Sadece cızırtı.",
+     "if:!flag:radyo_tamir"
+    ],
+    [
+     "",
+     "Arabada Maya radyoyu açtı. Cızırtı.",
+     "if:flag:radyo_tamir"
+    ],
+    [
+     "Oscar",
+     "Söz verdim. Dönüşte tamir.",
+     "if:flag:radyo_tamir"
     ],
     [
      "Maya",
-     "Radyo çalışıyor. Yine de dinleyecek bir şey yok.",
+     "Lambayı ben taktım zaten.",
+     "if:flag:radyo_tamir"
+    ],
+    [
+     "Oscar",
+     "Ters takmışsın.",
+     "if:flag:radyo_tamir"
+    ],
+    [
+     "",
+     "Oscar torpidonun altına uzanıp iki kabloyu oynattı. Cart. Curt. Cızırtı kesildi, yerine bir şarkı geldi.",
+     "if:flag:radyo_tamir",
+     "music:radyo_sarkisi"
+    ],
+    [
+     "Maya",
+     "...Jamie'nin taktığı gün de bu şarkı çalıyordu.",
+     "if:flag:radyo_tamir"
+    ],
+    [
+     "Maya",
+     "Teşekkür ederim, Penn.",
      "if:flag:radyo_tamir"
     ],
     [
@@ -3337,17 +3369,12 @@
      "Cole, arabanın anahtarı? Beş dakika."
     ],
     [
-     "",
-     "Oscar arabanın radyosunu söküp lambayı değiştiriyor. Cızırtı. Sonra bir şarkı.",
-     "music:radyo_sarkisi"
+     "Maya",
+     "Şimdi değil, Penn. Önce dava. Dönüşte tamir edersin."
     ],
     [
      "Maya",
-     "...Jamie'nin taktığı gün de bu şarkı çalıyordu."
-    ],
-    [
-     "Maya",
-     "Teşekkür ederim, Penn."
+     "Lamba bende kalsın. Sen kaybedersin."
     ]
    ]
   },

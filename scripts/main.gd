@@ -3735,10 +3735,20 @@ func _filter_lines(lines: Array) -> Array:
 	var out: Array = []
 	for l in lines:
 		var row: Array = l
-		if row.size() > 2 and str(row[2]).begins_with("if:"):
-			if not _cond_ok(Array(str(row[2]).substr(3).split(","))):
-				continue
-			row = [row[0], row[1]]
+		# Satırda birden fazla etiket olabilir: ["Maya", "...", "if:flag:x", "music:y"].
+		var keep := true
+		var tags: Array = []
+		for ti in range(2, row.size()):
+			var tg := str(row[ti])
+			if tg.begins_with("if:"):
+				if not _cond_ok(Array(tg.substr(3).split(","))):
+					keep = false
+			else:
+				tags.append(row[ti])
+		if not keep:
+			continue
+		if row.size() > 2:
+			row = [row[0], row[1]] + tags
 		out.append(row)
 	return out
 
@@ -3771,11 +3781,13 @@ func _next_line() -> void:
 	var l: Array = line_queue.pop_front()
 	_show_line(str(l[0]), str(l[1]), true)
 	# Üçüncü öğe "sfx:<ad>": bu satır ekrana gelince ses çalar (ör. banttaki silah sesi tam yerinde).
-	if l.size() > 2 and str(l[2]).begins_with("sfx:"):
-		_sfx(str(l[2]).substr(4))
 	# "music:<anahtar>": müzik o satırda music/<anahtar>.mp3'e geçer (oda değişince vakanın müziği döner).
-	if l.size() > 2 and str(l[2]).begins_with("music:"):
-		_play_music(str(l[2]).substr(6))
+	for ti in range(2, l.size()):
+		var tg := str(l[ti])
+		if tg.begins_with("sfx:"):
+			_sfx(tg.substr(4))
+		elif tg.begins_with("music:"):
+			_play_music(tg.substr(6))
 	if l.size() > 2 and str(l[2]) == "LIE" and current_npc != "":
 		_offer_press(true)
 
