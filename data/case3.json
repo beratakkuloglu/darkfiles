@@ -1562,14 +1562,14 @@
  "clues": {
   "fidye_notu": {
    "name": "Fidye notu",
-   "desc": "Kowalski'nin kapısının altından atılmış. '12.000 dolar. Sabah 8, İskele 14. Polis yok.' Harfler eğri, sol elle yazılmış gibi.",
+   "desc": "Kowalski'nin kapısının altından atılmış. '$12,000. 8 AM. PIER 14. NO COPS.' Harfler eğri, sol elle yazılmış gibi.",
    "short": "Fidye",
    "inspect": {
     "front": [
      {
       "x": 0.5,
       "y": 0.4,
-      "text": "'12.000 DOLAR. SABAH 8. İSKELE 14. POLİS YOK.' Harfler sağa değil sola yatıyor."
+      "text": "'$12,000. 8 AM. PIER 14. NO COPS.' İskele 14, sabah sekiz. Harfler acemice, kalem zorla bastırılmış."
      },
      {
       "x": 0.15,

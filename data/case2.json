@@ -1477,7 +1477,7 @@
   },
   "tehdit_notu": {
    "name": "Tehdit notu",
-   "desc": "Stüdyonun kontrol odası kapısına sıkıştırılmış. Daktiloyla: 'Bu koltuk benim olacak, Harlow. -T'. Bütün 'e' harfleri yarım basmış.",
+   "desc": "Stüdyonun kontrol odası kapısına sıkıştırılmış. Daktiloyla: 'This seat will be mine, Harlow. -T' (Bu koltuk benim olacak). Bütün 'e' harfleri yarım basmış.",
    "short": "Not",
    "inspect": {
     "front": [
