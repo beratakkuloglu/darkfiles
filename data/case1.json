@@ -1339,6 +1339,16 @@
       ]
      ],
      "x_aksam": 306
+    },
+    {
+     "type": "npc",
+     "dialogue": "harold_bahce",
+     "art": "harold",
+     "x": 282,
+     "requires_flag": "harold_disari",
+     "hide_if_flag": [
+      "kasa_acik"
+     ]
     }
    ],
    "floor_y_aksam": 176,
@@ -1451,6 +1461,11 @@
        [
         "Maya",
         "Çabuk. Harold dönüyor."
+       ],
+       [
+        "Harold",
+        "Bahçede kimse yok! Ayakkabılarım çamur içinde kaldı.",
+        "enter:harold3"
        ]
       ]
      }
@@ -2895,7 +2910,7 @@
    "intro": [
     [
      "Harold",
-     "Arabamın yanında kimse yoktu, Memur Cole. ...Neden portrem yamuk?"
+     "...Bir dakika. Portrem neden yamuk?"
     ],
     [
      "Oscar",
@@ -3006,6 +3021,31 @@
      ]
     }
    }
+  },
+  "harold_bahce": {
+   "name": "Harold Finch-Moore",
+   "art": "harold",
+   "intro": [
+    [
+     "Harold",
+     "Kimse yok! Çalıya baktım, arabanın altına baktım. Memur Cole kimi gördü acaba?"
+    ],
+    [
+     "Oscar",
+     "Gölgeler aldatır, Harold Bey. Ben bir keresinde kendi gölgemden imza istedim."
+    ],
+    [
+     "Harold",
+     "Siz niye dışarıdasınız? Çalışma odamda kimse kalmadı mı?"
+    ],
+    [
+     "Oscar",
+     "Temiz hava. Migreninize iyi gelir diye düşündüm."
+    ]
+   ],
+   "claim": "Garaja yaklaşmayın. Orası özel.",
+   "can_press": false,
+   "topics": []
   }
  },
  "final": {
@@ -4312,12 +4352,9 @@
      "Ne? Kim? Bugün herkes eşyalarımın peşinde!"
     ],
     [
-     "",
-     "Harold koşarak çıkıyor."
-    ],
-    [
      "Maya",
-     "Beş dakikan var, Penn. Ben hiçbir şey görmüyorum."
+     "Beş dakikan var, Penn. Ben hiçbir şey görmüyorum.",
+     "exit:harold2"
     ],
     [
      "Oscar",

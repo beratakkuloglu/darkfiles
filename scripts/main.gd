@@ -2711,6 +2711,69 @@ func _npc_walk_up(e: Dictionary, done: Callable) -> void:
 		done.call())
 
 
+## Kişi odanın kapısına (Oscar'ın girdiği en yakın kapı) hızlı adımlarla yürüyüp çıkar,
+## ya da kapı sesiyle kapıda belirip kendi yerine yürür. Yürüme çizimi yoksa sadece solup belirir.
+func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
+	var e := {}
+	for re in room_objects:
+		if str(re["data"]["type"]) == "npc" and str(re["data"].get("dialogue", "")) == did:
+			e = re
+	if e.is_empty():
+		done.call()
+		return
+	var o: Dictionary = e["data"]
+	var n: Control = e["node"]
+	var home := float(o["x"])
+	var door_x := home
+	var best := INF
+	for re in room_objects:
+		if str(re["data"]["type"]) == "door":
+			var dx := float(re["data"]["x"])
+			if absf(dx - home) < best:
+				best = absf(dx - home)
+				door_x = dx
+	var anim := {}
+	for a in npc_anims:
+		if a["node"] == n:
+			anim = a
+	var can_walk := not anim.is_empty() and not (anim["walk"] as Array).is_empty()
+	if not can_walk:
+		door_x = home
+	var from_x := door_x if entering else home
+	var to_x := home if entering else door_x
+	var was_busy := busy
+	busy = true
+	var step := func(x: float) -> void:
+		o["x"] = x
+		n.position.x = x - n.size.x / 2.0
+	step.call(from_x)
+	n.visible = true
+	o["_dir"] = signf(to_x - from_x)
+	if can_walk:
+		anim["moving"] = true
+	var tw := create_tween()
+	if entering:
+		_sfx("door")
+		n.modulate.a = 0.0
+		tw.tween_interval(0.35)
+		tw.tween_property(n, "modulate:a", 1.0, 0.25)
+	if can_walk:
+		tw.tween_method(step, from_x, to_x, absf(to_x - from_x) / 75.0)
+	if not entering:
+		tw.tween_property(n, "modulate:a", 0.0, 0.25)
+		tw.tween_callback(func(): _sfx("door"))
+		tw.tween_interval(0.3)
+	tw.tween_callback(func():
+		if not anim.is_empty():
+			anim["moving"] = false
+		o.erase("_dir")
+		step.call(home)
+		n.modulate.a = 1.0
+		n.visible = _obj_visible(o)
+		busy = was_busy
+		done.call())
+
+
 ## Dış mekanlar günün saatine göre: rooms/<id>_<saat>.png, sabah/öğlen için rooms/<id>_gunduz.png, yoksa gece çizimi.
 func _room_tex(id: String) -> Texture2D:
 	var t := _art("rooms/" + id + "_" + day_time)
@@ -3384,6 +3447,8 @@ func _animate(delta: float) -> void:
 		if str(o["type"]) != "npc" or not (e["node"] is TextureRect):
 			continue
 		var dx := player.position.x - float(o["x"])
+		if o.has("_dir"):
+			dx = float(o["_dir"]) * 10.0
 		if absf(dx) > 3.0:
 			var faces_right := str(o.get("faces", "right")) == "right"
 			(e["node"] as TextureRect).flip_h = (dx < 0.0) == faces_right
@@ -3797,6 +3862,21 @@ func _next_line() -> void:
 			line_queue.push_front(l2)
 			_next_line())
 		return
+	# "exit:<diyalog>" / "enter:<diyalog>": satırdan önce o kişi kapıya yürüyüp çıkar
+	# ya da kapı sesiyle kapıdan girip yerine yürür (Harold kasa sahnesi).
+	for ti in range(2, l.size()):
+		var tg0 := str(l[ti])
+		if tg0.begins_with("exit:") or tg0.begins_with("enter:"):
+			var l3: Array = l.duplicate()
+			l3.erase(tg0)
+			dialog_panel.visible = false
+			wires_open = true
+			_npc_door_walk(tg0.get_slice(":", 1), tg0.begins_with("enter:"), func():
+				wires_open = false
+				dialog_panel.visible = true
+				line_queue.push_front(l3)
+				_next_line())
+			return
 	_show_line(str(l[0]), str(l[1]), true)
 	# Üçüncü öğe "sfx:<ad>": bu satır ekrana gelince ses çalar (ör. banttaki silah sesi tam yerinde).
 	# "music:<anahtar>": müzik o satırda music/<anahtar>.mp3'e geçer (oda değişince vakanın müziği döner).
