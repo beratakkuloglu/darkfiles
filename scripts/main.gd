@@ -7047,7 +7047,7 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 ## Monitör: art/ui/monitor.png (Gemini, boş siyah ekranlı eski CRT). Ekranın içine yeşil yazı:
 ## "PASSWORD:" ve yazılan şifre, yanıp sönen imleç, tarama çizgileri. Klavyeden yazılır.
 ## Ekranın resimdeki yeri MONITOR_SCREEN (resim boyuna oranla).
-const MONITOR_SCREEN := Rect2(0.2, 0.14, 0.6, 0.46)
+const MONITOR_SCREEN := Rect2(0.25, 0.24, 0.51, 0.5)
 
 func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable) -> void:
 	busy = true
@@ -7072,7 +7072,7 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(screen)
 	var green := Color("#9fe870")
-	var title := _puzzle_label(screen, Vector2(0, 8), str(cfg.get("title", "SECURITY SYSTEM")).to_upper(), 11, Color(green, 0.85), sr.size.x)
+	var title := _puzzle_label(screen, Vector2(0, 8), str(cfg.get("screen_title", "SECURITY SYSTEM")), 11, Color(green, 0.85), sr.size.x)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var prompt_lb := _puzzle_label(screen, Vector2(12, sr.size.y * 0.42), "PASSWORD:", 13, green)
 	var typed_lb := _puzzle_label(screen, Vector2(12, sr.size.y * 0.42 + 18), "", 15, green)
