@@ -3204,7 +3204,7 @@ func _process(delta: float) -> void:
 	if goals_acc > 0.3:
 		goals_acc = 0.0
 		_update_goals()
-	if busy or paused:
+	if busy or paused or dialog_panel.visible:
 		return
 	if not phase_running and not in_car and _check_phases():
 		return
@@ -3344,8 +3344,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _no_player() and not busy and _is_interact(key):
 			_leave_interior()
 			return
-		if busy:
-			if dialog_panel.visible and dialog_choices.get_child_count() == 0 and (key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or _is_interact(key)):
+		if busy or dialog_panel.visible:
+			if dialog_panel.visible and not wires_open and dialog_choices.get_child_count() == 0 and (key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or _is_interact(key)):
 				_advance()
 			return
 		if _is_interact(key):
@@ -3359,6 +3359,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if in_car and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not dialog_panel.visible:
 		_exit_car()
+		return
+	# Diyalog açıkken ekranın herhangi bir yerine tıklamak satırı ilerletir; arkada yürüme/inceleme olmaz.
+	if mb != null and dialog_panel.visible:
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not wires_open and dialog_choices.get_child_count() == 0:
+			_advance()
 		return
 	if busy:
 		return
@@ -6843,6 +6848,12 @@ func _puzzle_label(parent: Node, pos: Vector2, text: String, size: int, col: Col
 	if f:
 		lb.add_theme_font_override("font", f)
 	lb.text = text
+	if col.get_luminance() < 0.3:
+		# Krem kart üstündeki koyu yazı: temanın siyah gölgesi harfleri kalın ve bulanık gösteriyordu.
+		lb.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+		lb.add_theme_constant_override("shadow_offset_x", 0)
+		lb.add_theme_constant_override("shadow_offset_y", 0)
+		lb.add_theme_constant_override("outline_size", 0)
 	if w > 0.0:
 		# Satırları kendimiz kırıyoruz (Godot'un otomatik kaydırması burada tutmadı, yazı kutudan taşıyordu).
 		lb.set_meta("wrap_w", w)
@@ -7794,7 +7805,6 @@ func _open_danger(key: String, ok: Callable) -> void:
 		img.size = Vector2(VIEW_W, VIEW_H)
 		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		img.modulate = Color(0.85, 0.75, 0.7)
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		layer.add_child(img)
 	else:
@@ -7805,20 +7815,22 @@ func _open_danger(key: String, ok: Callable) -> void:
 	var ptw := pulse.create_tween().set_loops()
 	ptw.tween_property(pulse, "color:a", 0.16, 0.6)
 	ptw.tween_property(pulse, "color:a", 0.0, 0.6)
-	var pw := 560.0
-	var ph := 196.0
-	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - ph - 6.0)
-	_child_rect(layer, p0 - Vector2(2, 2), Vector2(pw + 4, ph + 4), Color("#c0392b"))
-	var box := _child_rect(layer, p0, Vector2(pw, ph), Color(0.09, 0.05, 0.04, 0.94))
-	_puzzle_label(box, Vector2(0, 6), str(dd.get("title", "Tehlike")), 14, Color("#ff7a5c"), pw)
-	var step_lb := _puzzle_label(box, Vector2(14, 8), "", 9, C_LIGHT)
-	var secs := _puzzle_label(box, Vector2(pw - 60, 8), "", 10, Color("#ff7a5c"))
-	var timer_bg := _child_rect(box, Vector2(14, 28), Vector2(pw - 28, 8), Color("#3a1a14"))
-	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(pw - 28, 8), Color("#ff7a5c"))
-	var text := _puzzle_label(box, Vector2(20, 44), "", 10, C_PALE, pw - 40)
+	# Önce çizim tek başına, altta kısa durum yazısı; 2 sn sonra panel gelir ve süre kendiliğinden başlar.
+	var cap := _puzzle_label(layer, Vector2(20, VIEW_H - BAR_H - 34), str(dd.get("intro", "")), 12, C_PALE, VIEW_W - 40)
+	var pw := 600.0
+	var ph := 132.0
+	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - ph - 4.0)
+	var frame := _child_rect(layer, p0 - Vector2(1, 1), Vector2(pw + 2, ph + 2), Color("#c0392b"))
+	var box := _child_rect(frame, Vector2(1, 1), Vector2(pw, ph), Color(0.06, 0.03, 0.02, 0.86))
+	frame.modulate.a = 0.0
+	_puzzle_label(box, Vector2(0, 3), str(dd.get("title", "Tehlike")), 12, Color("#ff7a5c"), pw)
+	var step_lb := _puzzle_label(box, Vector2(10, 5), "", 8, Color("#b9a68a"))
+	var timer_bg := _child_rect(box, Vector2(10, 21), Vector2(pw - 20, 4), Color("#3a1a14"))
+	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(pw - 20, 4), Color("#ff7a5c"))
+	var text := _puzzle_label(box, Vector2(16, 30), "", 10, C_PALE, pw - 32)
 	var opts := Control.new()
-	opts.position = Vector2(0, 104)
-	opts.size = Vector2(pw, 84)
+	opts.position = Vector2(0, 74)
+	opts.size = Vector2(pw, 54)
 	box.add_child(opts)
 	var total := float(dd.get("time", 45)) * 1.5
 	var st := {"t": total, "i": 0, "over": true}
@@ -7832,11 +7844,11 @@ func _open_danger(key: String, ok: Callable) -> void:
 		_set_label_text(text, (note + "\n" if note != "" else "") + str(sd.get("text", "")))
 		var options: Array = sd.get("options", [])
 		var k := options.size()
-		var gap := 10.0
-		var ow := (pw - 40.0 - (k - 1) * gap) / maxf(1.0, k)
+		var gap := 8.0
+		var ow := (pw - 24.0 - (k - 1) * gap) / maxf(1.0, k)
 		for oi in k:
 			var choice_i := oi
-			_choice_card(opts, Vector2(20 + oi * (ow + gap), 4), Vector2(ow, 70), str(options[oi]), Color("#e9dcc0"), Color("#c0392b"), func():
+			_choice_card(opts, Vector2(12 + oi * (ow + gap), 2), Vector2(ow, 46), str(options[oi]), Color("#e9dcc0"), Color("#c0392b"), func():
 				if bool(st["over"]):
 					return
 				if choice_i == int(sd.get("answer", 0)):
@@ -7867,29 +7879,24 @@ func _open_danger(key: String, ok: Callable) -> void:
 		st["i"] = 0
 		st["over"] = false
 		show_step.call(show_step, "")
-	var intro := func() -> void:
-		# Süre başlamadan önce durum: oyuncu okusun, hazır olunca başlasın.
-		st["over"] = true
-		clear_opts.call()
-		step_lb.text = ""
-		secs.text = ""
-		timer_fg.size.x = pw - 28
-		_set_label_text(text, str(dd.get("intro", "")) + "\n\nSüre bitmeden her adımda doğru hamleyi seç.")
-		var sb := _puzzle_button(opts, Vector2(pw / 2.0 - 70, 30), Vector2(140, 26), "Başla", start)
-		sb.add_theme_font_size_override("font_size", 11)
+	var itw := layer.create_tween()
+	itw.tween_interval(2.0)
+	itw.tween_property(cap, "modulate:a", 0.0, 0.2)
+	itw.tween_property(frame, "modulate:a", 1.0, 0.25)
+	itw.tween_callback(start)
 	puzzle_tick = func(delta: float) -> void:
 		if bool(st["over"]):
 			return
 		st["t"] = float(st["t"]) - delta
-		timer_fg.size.x = maxf(0.0, (pw - 28) * float(st["t"]) / total)
-		secs.text = str(int(ceilf(maxf(0.0, float(st["t"]))))) + " sn"
+		timer_fg.size.x = maxf(0.0, (pw - 20) * float(st["t"]) / total)
 		if float(st["t"]) <= 0.0:
 			st["over"] = true
 			_sfx("wrong")
-			_set_label_text(text, str(dd.get("fail", "Süre doldu.")))
+			_set_label_text(text, str(dd.get("fail", "Süre doldu.")) + "\nBaştan.")
 			clear_opts.call()
-			_puzzle_button(opts, Vector2(pw / 2.0 - 70, 30), Vector2(140, 26), "Tekrar dene", start)
-	intro.call()
+			var rtw := layer.create_tween()
+			rtw.tween_interval(2.2)
+			rtw.tween_callback(start)
 
 
 # ---------------------------------------------------------------- Maya menüsü ve ipucu
