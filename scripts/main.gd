@@ -201,7 +201,7 @@ var case_idx := 0
 var case_widgets: Dictionary = {}
 var fade_rect: ColorRect
 var sfx: Dictionary = {}
-const MUSIC_DB := -6.0
+const MUSIC_DB := -16.0
 var music_player: AudioStreamPlayer
 var static_player: AudioStreamPlayer
 var voice_player: AudioStreamPlayer   # kart seslendirmesi (sfx/voice/<ad>)
@@ -223,7 +223,7 @@ var msg_tween: Tween
 # Ayarlar ve duraklatma
 const SETTINGS_PATH := "user://settings.cfg"
 const SAVE_PATH := "user://kayit.json"   # otomatik kayıt: kanıt bulununca, sonuç kartında ve oda değişince
-var settings := {"music": 0.7, "sfx": 0.8, "fullscreen": true, "text_speed": 1, "atmosphere": true, "brightness": 0.5}
+var settings := {"music": 0.5, "sfx": 0.8, "fullscreen": true, "text_speed": 1, "atmosphere": true, "brightness": 0.5}
 var pause_panel: Control
 var settings_panel: Control
 var atmo_dust: CPUParticles2D
@@ -1256,6 +1256,7 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 	cut_done = done
 	in_cutscene = true
 	busy = true
+	_sfx("kart")   # ilk kart da sesle gelsin (açılıştaki ay sahnesi)
 	if cut_panel == null:
 		cut_panel = ColorRect.new()
 		cut_panel.color = Color(0, 0, 0, 1)
@@ -1297,7 +1298,7 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 		cut_panel.add_child(cut_text)
 		var hint := _make_rich(9, C_LIGHT)
 		_rich_set(hint, "{k:mouse_left} / {k:space} devam     {k:esc} atla", 13, HORIZONTAL_ALIGNMENT_RIGHT)
-		hint.position = Vector2(0, VIEW_H - 48)
+		hint.position = Vector2(0, VIEW_H - 26)
 		hint.size = Vector2(VIEW_W - 16, 18)
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(hint)
@@ -1444,7 +1445,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1615,7 +1616,8 @@ func _set_ambient(key: String) -> void:
 
 func go_room(id: String, spawn_x: float) -> void:
 	busy = true
-	_sfx(next_door_sfx if next_door_sfx != "" and sfx.has(next_door_sfx) else "door")
+	if next_door_sfx != "-":
+		_sfx(next_door_sfx if next_door_sfx != "" and sfx.has(next_door_sfx) else "door")
 	next_door_sfx = ""
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.25)
@@ -1691,6 +1693,9 @@ func _room_setup(id: String, spawn_x: float) -> void:
 				_face(1.0)
 				if maya:
 					maya.visible = false
+			elif maya and _maya_at_lift():
+				# Maya asansörün önünde bekliyor; odaya geri dönersek peşimizden ışınlanmasın.
+				maya.visible = false
 		"sorgu":
 			if summoned != "":
 				# Oscar ve şüpheli masada oturur (çizim varsa), Maya ayakta bekler.
@@ -1718,6 +1723,10 @@ func _room_setup(id: String, spawn_x: float) -> void:
 			if not flags.has("koridor_done") and maya:
 				maya_x = spawn_x + 20.0
 				maya_go(maya_x, 1.0, Callable())
+			elif maya and _maya_at_lift():
+				var elev := float(data["rooms"]["koridor"].get("elevator_x", room_w - 30.0))
+				maya_x = elev - 12.0
+				maya_go(maya_x, 1.0, Callable())
 		_:
 			pass
 	if arriving and not _room_obj("car").is_empty():
@@ -1735,6 +1744,11 @@ func _room_setup(id: String, spawn_x: float) -> void:
 				cn.set_meta("final_x", cn.position.x)
 			cn.position.x = -cn.size.x * cn.scale.x - 40.0
 		camera.reset_smoothing()
+
+
+## Vaka başında Maya asansörün önünde bekler (koridor sahnesi bitti, FCD'ye daha inilmedi).
+func _maya_at_lift() -> bool:
+	return flags.has("koridor_done") and not flags.has("visited:fcd") and data["rooms"].has("koridor")
 
 
 ## Kapıdan girip ekran açılınca: odaya özel sahne, yoksa "enter_lines".
@@ -1909,6 +1923,7 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.5)
 	tw.tween_callback(func():
 		_advance_day_time()
+		_set_ambient("amb_yagmur")
 		drive_panel.visible = true
 		drive_street.visible = true
 		drive_road.visible = false
@@ -1934,8 +1949,11 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 		flags["drive_intro"] = true
 		lines = _scene("drive")
 	tw.tween_callback(func():
+		if not lines.is_empty():
+			_show_car_inside(true)
 		play_lines(lines, func():
 			_close_dialog()
+			_show_car_inside(false)
 			busy = true
 			var by_car := false
 			for o in data["rooms"][dest]["objects"]:
@@ -1956,6 +1974,65 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 				else:
 					busy = false
 					_room_event())))
+
+
+## Yolculuk konuşması arabanın içinden: art/drive/araba_ic.png (Oscar ve Maya önde, camdan yağmurlu sokak).
+## Hafif sarsıntı, camdan geçen sokak lambası ışığı ve yağmur kodla. Çizim yoksa dışarıdan görünüş kalır.
+var car_inside: Control
+
+func _show_car_inside(on: bool) -> void:
+	var tex := _art("drive/araba_ic")
+	if tex == null:
+		return
+	if on:
+		if is_instance_valid(car_inside):
+			car_inside.queue_free()
+		var root := Control.new()
+		root.size = Vector2(VIEW_W, VIEW_H)
+		root.clip_contents = true
+		root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		drive_panel.add_child(root)
+		car_inside = root
+		var img := TextureRect.new()
+		img.texture = tex
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		img.size = Vector2(VIEW_W + 8, VIEW_H + 8)
+		img.position = Vector2(-4, -4)
+		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root.add_child(img)
+		# Yol sarsıntısı
+		var bob := img.create_tween().set_loops()
+		bob.tween_property(img, "position:y", -3.0, 0.22).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(img, "position:y", -4.0, 0.3).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(img, "position:y", -5.0, 0.18).set_trans(Tween.TRANS_SINE)
+		bob.tween_property(img, "position:y", -4.0, 0.26).set_trans(Tween.TRANS_SINE)
+		# Geçen sokak lambası: sarı ışık bandı sağdan sola süzülür.
+		var glow := ColorRect.new()
+		glow.color = Color(1.0, 0.82, 0.45, 0.0)
+		glow.size = Vector2(140, VIEW_H)
+		glow.position = Vector2(VIEW_W, 0)
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		glow.material = mat
+		root.add_child(glow)
+		var gt := glow.create_tween().set_loops()
+		gt.tween_property(glow, "position:x", VIEW_W, 0.0)
+		gt.parallel().tween_property(glow, "color:a", 0.0, 0.0)
+		gt.tween_property(glow, "position:x", -140.0, 1.1)
+		gt.parallel().tween_property(glow, "color:a", 0.16, 0.45)
+		gt.tween_interval(1.4)
+		_add_screen_rain(root, -0.6)
+		root.modulate.a = 0.0
+		root.create_tween().tween_property(root, "modulate:a", 1.0, 0.5)
+	elif is_instance_valid(car_inside):
+		var r := car_inside
+		car_inside = null
+		var tw := r.create_tween()
+		tw.tween_property(r, "modulate:a", 0.0, 0.5)
+		tw.tween_callback(r.queue_free)
 
 
 ## Arabanın üstüne iki dönen teker koyar (art/araba_wheel.png). road: yolculukta sürekli döner.
@@ -2108,6 +2185,28 @@ func _build_drive() -> void:
 	var bob := car.create_tween().set_loops()
 	bob.tween_property(car, "position:y", car.position.y - 2.0, 0.18)
 	bob.tween_property(car, "position:y", car.position.y, 0.18)
+	# Ravenport'ta hep yağar: yolculukta da yağmur (araba ilerlerken damlalar eğik düşer).
+	_add_screen_rain(drive_street, -0.15)
+	_add_screen_rain(drive_road, -0.45)
+
+
+func _add_screen_rain(parent: Control, slant: float) -> void:
+	var rain := CPUParticles2D.new()
+	rain.amount = 140
+	rain.lifetime = 0.9
+	rain.preprocess = 1.0
+	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	rain.emission_rect_extents = Vector2(VIEW_W * 0.75, 2)
+	rain.position = Vector2(VIEW_W * 0.6, -6)
+	rain.direction = Vector2(slant, 1)
+	rain.spread = 2.0
+	rain.gravity = Vector2.ZERO
+	rain.initial_velocity_min = 420.0
+	rain.initial_velocity_max = 500.0
+	rain.scale_amount_min = 1.0
+	rain.scale_amount_max = 2.0
+	rain.color = Color(0.75, 0.7, 0.6, 0.3)
+	parent.add_child(rain)
 
 
 ## Gece yolu çizimleri gelene kadar geçici görüntü. moving: direkler ve şeritler kayar.
@@ -2911,7 +3010,12 @@ func load_room(id: String, spawn_x: float) -> void:
 	if bool(r.get("rain", false)) and not (day_time in ["sabah", "ogle"] and _room_tex(id) != _art("rooms/" + id)):
 		_add_rain()
 	player.position = Vector2(clampf(spawn_x, walk_min, walk_max), floor_y)
-	maya_x = clampf(spawn_x + (-22.0 if spawn_x > room_w / 2.0 else 22.0) * char_scale, walk_min, walk_max)
+	# Odaya girince Oscar odanın içine baksın; Maya arkasında dursun (o da aynı yöne bakar).
+	var in_dir := 1.0 if player.position.x <= room_w / 2.0 else -1.0
+	_face(in_dir)
+	maya_x = clampf(player.position.x - in_dir * 22.0 * char_scale, walk_min, walk_max)
+	if absf(maya_x - player.position.x) < 12.0:
+		maya_x = clampf(player.position.x + in_dir * 22.0 * char_scale, walk_min, walk_max)
 	# Sahne 180'den uzunsa (PixelLab 192) dikeyde ortala.
 	# Alt/üst siyah bantlar dünyadan BAR_H/ZOOM kadar örter: zemini bandın üstünde tut,
 	# gerekirse kamera odanın altına taşabilsin (bandın arkası zaten siyah).
@@ -2926,6 +3030,7 @@ func load_room(id: String, spawn_x: float) -> void:
 	camera.limit_right = int(room_w)
 	camera.limit_bottom = int(maxf(room_h, floor_y + FEET_MARGIN) + bar_w)
 	camera.reset_smoothing()
+	talk_npc_x = -1.0
 	eye_on = false
 	eye_uses = 3
 	_update_eye_button()
@@ -3178,6 +3283,9 @@ func _refresh_visibility() -> void:
 		n.modulate = dim if (eye_on and str(o["type"]) != "clue") else Color(1, 1, 1)
 	for b in bg_nodes:
 		b.modulate = dim if eye_on else Color(1, 1, 1)
+	# Oscar'ın odasındaki boş sandalye ayrı çizilir; o da kararsın (Oscar'la birlikte parlamasın).
+	if is_instance_valid(office_chair):
+		office_chair.modulate = dim if eye_on else Color(1, 1, 1)
 	if maya:
 		maya.self_modulate = dim if eye_on else Color(1, 1, 1)
 	if player_sprite:
@@ -3588,8 +3696,11 @@ func _interact_nearest() -> void:
 
 ## Konuşurken Oscar kişiye, kişi Oscar'a döner (çizimler sağa bakıyor varsayılır;
 ## sola bakan bir çizim için JSON'da "faces": "left").
+var talk_npc_x := -1.0   # konuşulan kişinin yeri (Maya araya girince Oscar sonra ona geri döner)
+
 func _face_each_other(o: Dictionary) -> void:
 	var dx := float(o["x"]) - player.position.x
+	talk_npc_x = float(o["x"])
 	_face(dx)
 	for e in room_objects:
 		if e["data"] == o and e["node"] is TextureRect:
@@ -3640,6 +3751,10 @@ func _interact(o: Dictionary) -> void:
 				flags["scene_seen:" + str(o["scene"])] = true
 				var to_id := str(o["to"])
 				var to_x := float(o["spawn_x"])
+				# Kapı sesi (asansör) sahne açılırken çalsın, varışta ikinci kez çalmasın.
+				if next_door_sfx != "" and sfx.has(next_door_sfx):
+					_sfx(next_door_sfx)
+					next_door_sfx = "-"
 				_show_fullscreen(str(o.get("scene_art", "")), _scene(str(o["scene"])), func(): go_room(to_id, to_x))
 			else:
 				go_room(str(o["to"]), float(o["spawn_x"]))
@@ -3932,10 +4047,68 @@ func _next_line() -> void:
 		var tg := str(l[ti])
 		if tg.begins_with("sfx:"):
 			_sfx(tg.substr(4))
+		elif tg.begins_with("splash:"):
+			_splash_on(tg.substr(7))
+		elif tg.begins_with("hop:"):
+			_hop_obj(tg.substr(4))
 		elif tg.begins_with("music:"):
 			_play_music(tg.substr(6))
 	if l.size() > 2 and str(l[2]) == "LIE" and current_npc != "":
 		_offer_press(true)
+
+
+## Satır etiketi "splash:<ad>": o kişinin/nesnenin (diyalog id ya da çizim adı) tepesinden su dökülür.
+func _splash_on(key: String) -> void:
+	var n := _obj_node_by_key(key)
+	if n == null:
+		return
+	var w := CPUParticles2D.new()
+	w.amount = 46
+	w.lifetime = 0.7
+	w.one_shot = true
+	w.explosiveness = 0.55
+	w.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	w.emission_rect_extents = Vector2(6, 1)
+	w.position = n.position + Vector2(n.size.x * n.scale.x / 2.0, 4.0)
+	w.direction = Vector2(0, 1)
+	w.spread = 25.0
+	w.gravity = Vector2(0, 420)
+	w.initial_velocity_min = 20.0
+	w.initial_velocity_max = 60.0
+	w.scale_amount_min = 1.0
+	w.scale_amount_max = 2.0
+	w.color = Color(0.62, 0.78, 0.92, 0.85)
+	fx_layer.add_child(w)
+	w.emitting = true
+	get_tree().create_timer(1.6).timeout.connect(w.queue_free)
+	# Islanan kişi bir an titrer
+	var x0 := n.position.x
+	var tw := n.create_tween()
+	for i in 6:
+		tw.tween_property(n, "position:x", x0 + (1.0 if i % 2 == 0 else -1.0), 0.05)
+	tw.tween_property(n, "position:x", x0, 0.05)
+
+
+## Satır etiketi "hop:<ad>": kişi irkilip zıplar (ör. uyanan bekçi).
+func _hop_obj(key: String) -> void:
+	var n := _obj_node_by_key(key)
+	if n == null:
+		return
+	var y0 := n.position.y
+	var tw := n.create_tween()
+	tw.tween_property(n, "position:y", y0 - 7.0, 0.1).set_ease(Tween.EASE_OUT)
+	tw.tween_property(n, "position:y", y0, 0.16).set_ease(Tween.EASE_IN)
+
+
+func _obj_node_by_key(key: String) -> Control:
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		var n: Control = e["node"]
+		if not n.visible:
+			continue
+		if str(od.get("dialogue", "")) == key or str(od.get("art", "")) == key or str(od.get("id", "")) == key:
+			return n
+	return null
 
 
 ## Konuşan kişinin adını, portresini ve metni gösterir.
@@ -3943,6 +4116,11 @@ func _show_line(who: String, text: String, animate: bool) -> void:
 	name_label.text = who
 	name_label.visible = who != ""
 	_set_portrait(who)
+	# Maya konuşurken Oscar ona dönsün; Maya zaten Oscar'a bakar (karşılıklı dururlar).
+	if who == "Maya" and maya and maya.visible and player.visible and absf(maya_x - player.position.x) > 2.0 and not player_walking_script and player_pose == null and room_id != "sorgu":
+		_face(maya_x - player.position.x)
+	elif who != "Maya" and who != "" and current_npc != "" and talk_npc_x >= 0.0 and player_pose == null and room_id != "sorgu" and not player_walking_script:
+		_face(talk_npc_x - player.position.x)
 	_rich_set(dialog_text, text, 13, HORIZONTAL_ALIGNMENT_LEFT)
 	if animate:
 		typing = true
@@ -5562,90 +5740,167 @@ func _build_settings() -> void:
 	var o := _overlay("AYARLAR")
 	settings_panel = o[0]
 	var outer: VBoxContainer = o[1]
-	var panel := outer.get_parent() as Control
-	panel.custom_minimum_size = Vector2(440, 0)
-	panel.position = Vector2(VIEW_W / 2.0 - 220, 62)
-	# İki sütun: solda ses ve oyun, sağda görüntü ve kontroller. Ekrana sığar.
-	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 18)
-	outer.add_child(cols)
-	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(200, 0)
-	cols.add_child(box)
-	var box2 := VBoxContainer.new()
-	box2.custom_minimum_size = Vector2(200, 0)
-	cols.add_child(box2)
-	_settings_header(box, "SES")
-	_add_slider(box, "Müzik", "music")
-	_add_slider(box, "Efekt sesleri", "sfx")
-	_settings_header(box, "OYUN")
-	var speed_btn := Button.new()
+	var panel := outer.get_parent() as PanelContainer
+	panel.custom_minimum_size = Vector2(330, 0)
+	panel.position = Vector2(VIEW_W / 2.0 - 165, 40)
+	var psb := StyleBoxFlat.new()
+	psb.bg_color = Color(0.06, 0.045, 0.035, 0.97)
+	psb.border_color = C_BROWN
+	psb.set_border_width_all(1)
+	psb.border_width_top = 2
+	psb.border_color = C_BROWN
+	psb.set_corner_radius_all(2)
+	psb.content_margin_left = 18
+	psb.content_margin_right = 18
+	psb.content_margin_top = 12
+	psb.content_margin_bottom = 12
+	psb.shadow_color = Color(0, 0, 0, 0.6)
+	psb.shadow_size = 6
+	panel.add_theme_stylebox_override("panel", psb)
+	outer.add_theme_constant_override("separation", 3)
+	var title := outer.get_child(0) as Label
+	var tf := _title_font()
+	if tf:
+		title.add_theme_font_override("font", tf)
+	title.add_theme_font_size_override("font_size", 16)
+	_settings_header(outer, "SES")
+	_add_slider(outer, "Müzik", "music")
+	_add_slider(outer, "Efektler", "sfx")
+	_settings_header(outer, "OYUN")
 	var names := ["Yavaş", "Normal", "Hızlı", "Anında"]
-	speed_btn.text = "Yazı hızı: " + str(names[int(settings["text_speed"])])
+	var speed_btn := _settings_value_btn(_settings_row(outer, "Yazı hızı"))
+	speed_btn.text = "‹  " + str(names[int(settings["text_speed"])]) + "  ›"
 	speed_btn.pressed.connect(func():
 		settings["text_speed"] = (int(settings["text_speed"]) + 1) % 4
-		speed_btn.text = "Yazı hızı: " + str(names[int(settings["text_speed"])])
+		speed_btn.text = "‹  " + str(names[int(settings["text_speed"])]) + "  ›"
 		_sfx("click")
 		_save_settings())
-	box.add_child(speed_btn)
-	box = box2
-	_settings_header(box, "GÖRÜNTÜ")
-	var fs := CheckButton.new()
-	fs.text = "Tam ekran"
-	fs.button_pressed = bool(settings["fullscreen"])
-	fs.add_theme_color_override("font_color", C_PALE)
-	fs.add_theme_font_size_override("font_size", 10)
-	fs.toggled.connect(func(on: bool):
-		settings["fullscreen"] = on
-		_apply_settings()
-		_save_settings())
-	box.add_child(fs)
-	_add_slider(box, "Parlaklık", "brightness")
-	var at := CheckButton.new()
-	at.text = "Toz efekti"
-	at.add_theme_font_size_override("font_size", 10)
-	at.button_pressed = bool(settings["atmosphere"])
-	at.add_theme_color_override("font_color", C_PALE)
-	at.toggled.connect(func(on: bool):
-		settings["atmosphere"] = on
-		_apply_settings()
-		_save_settings())
-	box.add_child(at)
-	_settings_header(box, "KONTROLLER")
-	var kb := Button.new()
-	kb.text = "Tuşları değiştir"
-	kb.add_theme_font_size_override("font_size", 10)
+	_settings_header(outer, "GÖRÜNTÜ")
+	_add_toggle(outer, "Tam ekran", "fullscreen")
+	_add_slider(outer, "Parlaklık", "brightness")
+	_add_toggle(outer, "Toz efekti", "atmosphere")
+	_settings_header(outer, "KONTROLLER")
+	var kb := _settings_value_btn(_settings_row(outer, "Tuşlar"))
+	kb.text = "Değiştir  ›"
 	kb.pressed.connect(open_controls)
-	box.add_child(kb)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(0, 6)
+	outer.add_child(gap)
 	_menu_btn(outer, "Geri [Esc]", _close_settings)
 
 
+## Ayarlar başlığı: küçük sarı harfler, sağa uzanan ince çizgi.
 func _settings_header(box: Control, text: String) -> void:
+	var top := Control.new()
+	top.custom_minimum_size = Vector2(0, 4)
+	box.add_child(top)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
+	box.add_child(hb)
 	var h := Label.new()
 	h.text = text
-	h.add_theme_font_size_override("font_size", 10)
+	h.add_theme_font_size_override("font_size", 8)
 	h.add_theme_color_override("font_color", C_YELLOW)
-	box.add_child(h)
+	hb.add_child(h)
 	var ln := ColorRect.new()
-	ln.color = C_BROWN
+	ln.color = Color(C_BROWN, 0.8)
 	ln.custom_minimum_size = Vector2(0, 1)
-	box.add_child(ln)
+	ln.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ln.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(ln)
 
 
-func _add_slider(box: Control, label_text: String, key: String) -> void:
+## Bir ayar satırı: solda ad, sağda kontrol. Sağdaki kutuyu döndürür.
+func _settings_row(box: Control, label_text: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size = Vector2(0, 18)
+	row.add_theme_constant_override("separation", 8)
+	box.add_child(row)
 	var lb := Label.new()
-	box.add_child(lb)
+	lb.text = label_text
+	lb.custom_minimum_size = Vector2(96, 0)
+	lb.add_theme_font_size_override("font_size", 10)
+	lb.add_theme_color_override("font_color", C_PALE)
+	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(lb)
+	var right := HBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.alignment = BoxContainer.ALIGNMENT_END
+	right.add_theme_constant_override("separation", 6)
+	row.add_child(right)
+	return right
+
+
+## Satırın sağındaki düz yazı düğmesi (yazı hızı, tuşlar): kutusuz, üstüne gelince sarı.
+func _settings_value_btn(parent: Control) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_color_override("font_color", C_PALE)
+	b.add_theme_color_override("font_hover_color", C_YELLOW)
+	b.add_theme_color_override("font_pressed_color", C_YELLOW)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, empty)
+	parent.add_child(b)
+	return b
+
+
+## Açık / kapalı anahtarı: küçük kutu, açıkken sarı dolu.
+func _add_toggle(box: Control, label_text: String, key: String) -> void:
+	var b := _settings_value_btn(_settings_row(box, label_text))
+	var paint := func() -> void:
+		var on := bool(settings[key])
+		b.text = "AÇIK" if on else "KAPALI"
+		b.add_theme_color_override("font_color", C_YELLOW if on else C_LIGHT)
+	paint.call()
+	b.pressed.connect(func():
+		settings[key] = not bool(settings[key])
+		paint.call()
+		_sfx("click")
+		_apply_settings()
+		_save_settings())
+
+
+## İnce kaydırıcı: koyu ray, dolu kısım sarı, küçük kare tutamaç; sağda yüzde.
+func _add_slider(box: Control, label_text: String, key: String) -> void:
+	var right := _settings_row(box, label_text)
 	var sl := HSlider.new()
 	sl.min_value = 0.0
 	sl.max_value = 1.0
 	sl.step = 0.05
 	sl.value = float(settings[key])
-	sl.custom_minimum_size = Vector2(190, 12)
-	box.add_child(sl)
-	lb.text = label_text + ": %d%%" % int(round(sl.value * 100))
+	sl.custom_minimum_size = Vector2(150, 12)
+	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sl.focus_mode = Control.FOCUS_NONE
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.16, 0.11, 0.08)
+	track.content_margin_top = 2
+	track.content_margin_bottom = 2
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(C_YELLOW, 0.85)
+	fill.content_margin_top = 2
+	fill.content_margin_bottom = 2
+	sl.add_theme_stylebox_override("slider", track)
+	sl.add_theme_stylebox_override("grabber_area", fill)
+	sl.add_theme_stylebox_override("grabber_area_highlight", fill)
+	var gi := Image.create(6, 10, false, Image.FORMAT_RGBA8)
+	gi.fill(C_PALE)
+	var gt := ImageTexture.create_from_image(gi)
+	sl.add_theme_icon_override("grabber", gt)
+	sl.add_theme_icon_override("grabber_highlight", gt)
+	right.add_child(sl)
+	var val := Label.new()
+	val.custom_minimum_size = Vector2(26, 0)
+	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	val.add_theme_font_size_override("font_size", 9)
+	val.add_theme_color_override("font_color", C_LIGHT)
+	val.text = str(int(round(sl.value * 100)))
+	right.add_child(val)
 	sl.value_changed.connect(func(v: float):
 		settings[key] = v
-		lb.text = label_text + ": %d%%" % int(round(v * 100))
+		val.text = str(int(round(v * 100)))
 		_apply_settings()
 		if key == "sfx":
 			_sfx("blip"))
@@ -5706,6 +5961,8 @@ func _apply_settings() -> void:
 		if idx == -1:
 			continue
 		var v: float = float(settings[pair[1]])
+		if pair[1] == "music":
+			v = v * v   # müzik kulağa daha yumuşak azalsın: %25 ayar = %6 ses
 		AudioServer.set_bus_mute(idx, v <= 0.001)
 		AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(v, 0.001)))
 	if atmo_dust:
@@ -6131,6 +6388,8 @@ func _update_maya_chat(delta: float) -> void:
 		maya_chat_idle = 0.0
 		maya_chat_cool = 45.0
 		_face(maya_x - player.position.x)
+	elif who != "Maya" and who != "" and current_npc != "" and talk_npc_x >= 0.0 and player_pose == null and room_id != "sorgu" and not player_walking_script:
+		_face(talk_npc_x - player.position.x)
 		play_lines(chat["lines"], func():
 			var last: Array = (chat["lines"] as Array).back()
 			_show_line(str(last[0]), str(last[1]), false)
@@ -6664,6 +6923,23 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 		if bool(a.get("hint", false)):
 			lines = [["Oscar", "Cole, ne yapsak?"], ["Maya", _maya_hint()]]
 		var after0 := func() -> void:
+			# "set_flag_after": satırlar bitince konan bayrak (ör. uyanan bekçi ancak o zaman ayağa kalkar).
+			if a.has("set_flag_after"):
+				var sfa = a["set_flag_after"]
+				for fk in (sfa if typeof(sfa) == TYPE_ARRAY else [sfa]):
+					flags[str(fk)] = true
+				_refresh_visibility()
+				_refresh_npc_marks()
+			# "talk": "<diyalog>": ardından o kişiyle konuşma kendiliğinden başlar.
+			if a.has("talk"):
+				var who := str(a["talk"])
+				for e in room_objects:
+					var od: Dictionary = e["data"]
+					if str(od["type"]) == "npc" and str(od.get("dialogue", "")) == who and (e["node"] as Control).visible:
+						_face_each_other(od)
+				_close_dialog()
+				start_dialogue(who)
+				return
 			if a.has("choices"):
 				_offer_choices(a["choices"], done)
 			elif done.is_valid():
@@ -6759,13 +7035,130 @@ func _apply_effects(a: Dictionary) -> void:
 		used_item = ""
 	# "maya": +1/-1 bağı değiştirir; 0 da yazılabilir: bağ değişmez ama "Maya bunu hatırlayacak." yine çıkar.
 	if a.has("maya"):
+		var bag0 := maya_bag
 		maya_bag += int(a["maya"])
-		_show_notice(str(a.get("maya_text", "Maya bunu hatırlayacak.")))
+		_show_maya_notice(str(a.get("maya_text", "Maya bunu hatırlayacak.")), bag0, maya_bag)
 	_refresh_visibility()
 	_save_game()
 
 
-## Ekranın sağ üstünde birkaç saniyelik not ("Maya bunu hatırlayacak.").
+## "Maya bunu hatırlayacak." (Telltale tarzı): sağ üstte Maya'nın yüzü, kalın yazı, altında bağ çubuğu.
+## Çubuk eski bağdan yenisine kayar; artınca yeşil, azalınca kırmızı parlar. Bağ -10..+10 arası gösterilir.
+const BAG_SHOW := 10.0
+var maya_notice: Control
+
+func _show_maya_notice(text: String, old_bag: int, new_bag: int) -> void:
+	if is_instance_valid(maya_notice):
+		maya_notice.queue_free()
+	var box := Control.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Sol üstte hedef yazısı var; not sağ üstte durur.
+	box.position = Vector2(VIEW_W - 220, BAR_H + 6)
+	box.size = Vector2(240, 34)
+	ui_root.add_child(box)
+	maya_notice = box
+	var bg := ColorRect.new()
+	bg.color = Color(0.03, 0.02, 0.015, 0.72)
+	bg.size = Vector2(210, 32)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(bg)
+	# Maya'nın yüzü: duruş çiziminin üst kısmı, küçük çerçevede.
+	var face_tex: Texture2D = maya_idle[0] if not maya_idle.is_empty() else null
+	if face_tex:
+		var at := AtlasTexture.new()
+		at.atlas = face_tex
+		at.region = Rect2(face_tex.get_width() / 2.0 - 9.0, 0, 18, 18)
+		var fr := ColorRect.new()
+		fr.color = C_YELLOW
+		fr.position = Vector2(5, 5)
+		fr.size = Vector2(22, 22)
+		fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(fr)
+		var fi := TextureRect.new()
+		fi.texture = at
+		fi.position = Vector2(6, 6)
+		fi.size = Vector2(20, 20)
+		fi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fi.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fi.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		fi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var face_bg := ColorRect.new()
+		face_bg.color = Color(0.1, 0.07, 0.05)
+		face_bg.position = Vector2(6, 6)
+		face_bg.size = Vector2(20, 20)
+		face_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(face_bg)
+		box.add_child(fi)
+	var lb := Label.new()
+	lb.text = text
+	lb.position = Vector2(33, 2)
+	lb.size = Vector2(176, 16)
+	lb.add_theme_font_size_override("font_size", 11)
+	lb.add_theme_color_override("font_color", C_PALE)
+	lb.add_theme_color_override("font_outline_color", Color(0.03, 0.02, 0.01))
+	lb.add_theme_constant_override("outline_size", 3)
+	lb.add_theme_constant_override("shadow_offset_x", 0)
+	lb.add_theme_constant_override("shadow_offset_y", 0)
+	var tf := _title_font()
+	if tf:
+		lb.add_theme_font_override("font", tf)
+	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(lb)
+	# Bağ çubuğu
+	var bw := 150.0
+	var bx := 34.0
+	var by := 21.0
+	var track := ColorRect.new()
+	track.color = Color(0.18, 0.12, 0.09)
+	track.position = Vector2(bx, by)
+	track.size = Vector2(bw, 5)
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(track)
+	var frac := func(b: int) -> float:
+		return clampf((float(b) + BAG_SHOW) / (BAG_SHOW * 2.0), 0.0, 1.0)
+	var fill := ColorRect.new()
+	fill.color = C_YELLOW
+	fill.position = Vector2(bx, by)
+	fill.size = Vector2(bw * float(frac.call(old_bag)), 5)
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(fill)
+	var mid := ColorRect.new()
+	mid.color = Color(C_PALE, 0.5)
+	mid.position = Vector2(bx + bw / 2.0, by - 1)
+	mid.size = Vector2(1, 7)
+	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(mid)
+	var delta := new_bag - old_bag
+	var up_col := Color("#7fd36b")
+	var down_col := Color("#d8553f")
+	if delta != 0:
+		# Küçük üçgen ok: artınca yukarı yeşil, azalınca aşağı kırmızı.
+		var arrow := Polygon2D.new()
+		var ax := bx + bw + 8.0
+		var ay := by + 2.5
+		if delta > 0:
+			arrow.polygon = PackedVector2Array([Vector2(ax - 4, ay + 3), Vector2(ax + 4, ay + 3), Vector2(ax, ay - 3)])
+			arrow.color = up_col
+		else:
+			arrow.polygon = PackedVector2Array([Vector2(ax - 4, ay - 3), Vector2(ax + 4, ay - 3), Vector2(ax, ay + 3)])
+			arrow.color = down_col
+		box.add_child(arrow)
+	box.modulate.a = 0.0
+	ui_root.move_child(box, ui_root.get_child_count() - 1)
+	var tw := box.create_tween()
+	tw.tween_property(box, "modulate:a", 1.0, 0.35)
+	tw.tween_interval(0.25)
+	if delta != 0:
+		tw.tween_callback(func(): fill.color = up_col if delta > 0 else down_col)
+		tw.tween_property(fill, "size:x", bw * float(frac.call(new_bag)), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.5)
+		tw.tween_property(fill, "color", C_YELLOW, 0.5)
+	tw.tween_interval(2.6)
+	tw.tween_property(box, "modulate:a", 0.0, 0.8)
+	tw.tween_callback(box.queue_free)
+
+
+## Ekranın sağ üstünde birkaç saniyelik not.
 func _show_notice(text: String) -> void:
 	if notice_label == null:
 		notice_label = Label.new()
@@ -7242,9 +7635,9 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 	busy = true
 	var tex := _art("ui/monitor")
 	var layer := _puzzle_layer(0.8)
-	var k := minf(420.0 / tex.get_width(), 300.0 / tex.get_height())
+	var k := minf(360.0 / tex.get_width(), 248.0 / tex.get_height())
 	var sz := Vector2(tex.get_width(), tex.get_height()) * k
-	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 14.0)
+	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 20.0)
 	var img := TextureRect.new()
 	img.texture = tex
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -7271,9 +7664,9 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 	while yy < sr.size.y:
 		_child_rect(screen, Vector2(0, yy), Vector2(sr.size.x, 1), Color(0, 0, 0, 0.22))
 		yy += 3.0
-	var hint := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 6), str(cfg.get("sub", "")), 9, C_LIGHT, VIEW_W)
+	var hint := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 6), str(cfg.get("sub", "")), 10, C_PALE, VIEW_W)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var keys_lb := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 22), "Klavyeden yaz  ·  Enter: gir  ·  Esc: vazgeç", 9, Color(C_LIGHT, 0.7), VIEW_W)
+	var keys_lb := _puzzle_label(layer, Vector2(0, p0.y + sz.y + 24), "Klavyeden yaz  ·  Enter: gir  ·  Esc: vazgeç", 9, Color(C_LIGHT, 0.7), VIEW_W)
 	keys_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var typed := [""]
 	var blink := [0.0]

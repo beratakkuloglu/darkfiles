@@ -3794,9 +3794,19 @@
    ]
   },
   {
-   "text": "Bakkalın önündeki kulübeden son aranan numarayı tekrar ara",
+   "text": "Haritadan bakkala git, önüne bir göz at",
    "requires": [
     "flag:gece"
+   ],
+   "until": [
+    "visited:bakkal_onu"
+   ]
+  },
+  {
+   "text": "Bakkalın önündeki kulübeden son aranan numarayı tekrar ara",
+   "requires": [
+    "flag:gece",
+    "visited:bakkal_onu"
    ],
    "until": [
     "clue:kulube_ahize"

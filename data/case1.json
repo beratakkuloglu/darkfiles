@@ -9,31 +9,43 @@
   },
   {
    "art": "drive/sky",
-   "text": "Ravenport, 2003. Yağmur yağıyor. Burada zaten hep yağar."
+   "text": "Ravenport, 2003. Yağmur yağıyor. Burada zaten hep yağar.",
+   "ambient": "amb_yagmur"
   },
   {
    "art": "cutscene/sahne_parlak",
-   "text": "Beş yıl önce bütün şehir adımı bağırıyordu. Büyük Valentino. Evet, o benim."
+   "text": "Beş yıl önce bütün şehir adımı bağırıyordu. Büyük Valentino. Evet, o benim.",
+   "ambient": "amb_tiyatro"
   },
   {
-   "text": "Sahnede yalnız değildim. Danny Rourke, çocukluk arkadaşım. Numaraları o kurardı, alkışı ben toplardım."
+   "text": "Sahnede yalnız değildim. Danny Rourke, çocukluk arkadaşım. Numaraları o kurardı, alkışı ben toplardım.",
+   "art": "cutscene/danny_oscar"
   },
   {
    "art": "cutscene/sahne",
-   "text": "Sonra son numaramda bir şey ters gitti. Danny sahnede kayboldu ve bir daha ortaya çıkmadı."
+   "text": "Sonra son numaramda bir şey ters gitti. Danny sahnede kayboldu ve bir daha ortaya çıkmadı.",
+   "ambient": ""
   },
   {
-   "text": "Kanalı üç gün taradılar. Ceset çıkmadı. Gazeteler 'kaza' yazdı. O geceden sonra da kimse bilet almadı."
+   "text": "Kanalı üç gün taradılar. Ceset çıkmadı. Gazeteler 'kaza' yazdı. O geceden sonra da kimse bilet almadı.",
+   "art": "cutscene/kanal",
+   "ambient": "amb_yagmur"
   },
   {
    "text": "Şimdi 12.480 dolar borcum var, bir de ev sahibim. İkisinin de sabrı tükenmek üzere."
   },
   {
-   "text": "Hâlâ iyi olduğum tek şey insanların ellerini okumak. FCD beni bu yüzden aldı. Bir haftadır oradayım, daha hiçbir şey çözemedim."
+   "text": "Hâlâ iyi olduğum tek şey insanların ellerini okumak. FCD beni bu yüzden aldı. Bir haftadır oradayım, daha hiçbir şey çözemedim.",
+   "art": "cutscene/fcd_ise_alim"
+  },
+  {
+   "art": "cutscene/oscar_kahve",
+   "art_alt": "rooms/oscar_ofis",
+   "text": "O gece büroda buz gibi olmuş kahvemi içiyordum."
   },
   {
    "art": "rooms/muze_onu",
-   "text": "O gece büroda buz gibi olmuş kahvemi içiyordum. Şehrin öbür ucunda da bir yakut, kilitli vitrinden buhar olup uçmuştu.",
+   "text": "Ta ki şehrin öbür ucunda bir yakut, kilitli vitrininden buhar olup uçana kadar.",
    "sfx": "alarm"
   }
  ],
@@ -434,7 +446,33 @@
        ],
        [
         "Oscar",
-        "Gus'ın aklındaki tek isim bir kedi. Bunu bilmek bana bir şey hissettirdi ama ne olduğunu söylemem."
+        "Gus'ın aklındaki tek isim bir kedi. Bunu bilmek bana bir şey hissettirdi ama ne olduğunu söylemem.",
+        "if:flag:seen_gus|clue:kedi_foto"
+       ],
+       [
+        "Maya",
+        "Dur. Şifreyi nereden bildin? Bekçiyle daha konuşmadık bile.",
+        "if:!flag:seen_gus,!clue:kedi_foto"
+       ],
+       [
+        "Oscar",
+        "Mesaisinde uyuyan, masasında kedi tüyü olan yalnız bir adam. Şifresi ya kedisinin adıdır ya annesinin.",
+        "if:!flag:seen_gus,!clue:kedi_foto"
+       ],
+       [
+        "Oscar",
+        "Annesine 'Peanut' diyeceğini sanmıyorum.",
+        "if:!flag:seen_gus,!clue:kedi_foto"
+       ],
+       [
+        "Maya",
+        "Bazen seni gerçekten ürkütücü buluyorum, Penn.",
+        "if:!flag:seen_gus,!clue:kedi_foto"
+       ],
+       [
+        "Oscar",
+        "Bir sihirbaza söylenebilecek en güzel iltifat bu.",
+        "if:!flag:seen_gus,!clue:kedi_foto"
        ]
       ]
      }
@@ -466,7 +504,7 @@
     },
     {
      "type": "look",
-     "name": "Uyuyan bekçi",
+     "name": "Bekçi",
      "x": 210,
      "y": 0,
      "w": 24,
@@ -504,16 +542,18 @@
      ],
      "use": {
       "buz_kovasi": {
-       "set_flag": "gus_uyandi",
        "consume": true,
        "lines": [
         [
          "",
-         "Oscar kovayı Gus'ın ensesinden aşağı boşaltıyor. Şlap."
+         "Oscar kovayı Gus'ın ensesinden aşağı boşaltıyor. Şlap.",
+         "sfx:su_dokme",
+         "splash:gus_sit"
         ],
         [
          "Gus",
-         "HAH! Hırsız! Yangın! ...Ne oluyor?"
+         "HAH! Hırsız! Yangın! ...Ne oluyor?",
+         "hop:gus_sit"
         ],
         [
          "Oscar",
@@ -527,7 +567,9 @@
          "Maya",
          "İlk defa, Gus."
         ]
-       ]
+       ],
+       "set_flag_after": "gus_uyandi",
+       "talk": "gus"
       }
      },
      "set_flag": "gus_gorundu",
@@ -536,7 +578,7 @@
     {
      "type": "npc",
      "dialogue": "gus",
-     "x": 255,
+     "x": 226,
      "requires_flag": "gus_uyandi",
      "idle": "gus_nervous",
      "idle_pause": 2.5
@@ -3633,7 +3675,8 @@
   "Memur Alvarez": "polis2",
   "Riley": "polis1",
   "Alvarez": "polis2",
-  "Leo": "leo"
+  "Leo": "leo",
+  "Dooley": "dooley"
  },
  "scenes": {
   "ofis": [
@@ -3661,7 +3704,7 @@
   "ofis_after": [
    [
     "Maya",
-    "Aşağıda bekliyorum. Oyalanma."
+    "Asansörün önünde bekliyorum. Oyalanma."
    ],
    [
     "",
@@ -4871,7 +4914,22 @@
    ]
   },
   {
-   "text": "Güvenlik odasında uyuyan bekçiyi uyandır",
+   "text": "Güvenlik odasına göz at",
+   "until": [
+    "visited:guvenlik"
+   ]
+  },
+  {
+   "text": "Bekçiyle konuş",
+   "until": [
+    "flag:gus_gorundu"
+   ]
+  },
+  {
+   "text": "Uyuyan bekçiyi uyandır",
+   "requires": [
+    "flag:gus_gorundu"
+   ],
    "until": [
     "flag:gus_uyandi"
    ]
@@ -4883,7 +4941,7 @@
    ]
   },
   {
-   "text": "Harold'ın anahtarlığını al (Maya'ya tıkla, dikkatini dağıtsın)",
+   "text": "Maya ile iş birliği yap, Harold'ın anahtarlığını al (Maya'ya tıkla)",
    "until": [
     "clue:anahtar"
    ]
