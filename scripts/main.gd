@@ -7336,7 +7336,7 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 	var door := _art("ui/kasa_kapak")
 	var knob := _art("ui/kasa_kadran")
 	var layer := _puzzle_layer(0.8)
-	var k := minf(300.0 / door.get_width(), 296.0 / door.get_height())
+	var k := minf(280.0 / door.get_width(), 272.0 / door.get_height())
 	var sz := Vector2(door.get_width(), door.get_height()) * k
 	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 12.0)
 	var dimg := TextureRect.new()
