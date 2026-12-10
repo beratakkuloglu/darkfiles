@@ -2740,7 +2740,8 @@
     "my": 128,
     "requires": [],
     "hint": "Büro. Şef orada.",
-    "emoji": "🚨"
+    "emoji": "🚨",
+    "short": "FCD"
    },
    {
     "id": "radyo",
@@ -2751,7 +2752,8 @@
     "my": 70,
     "requires": [],
     "hint": "Radyo binası. Sid'in son yayını.",
-    "emoji": "📻"
+    "emoji": "📻",
+    "short": "Radyo"
    },
    {
     "id": "diner",
@@ -2764,7 +2766,8 @@
      "flag:gun2"
     ],
     "hint": "Sid'in eski karısı burada çalışıyor.",
-    "emoji": "☕"
+    "emoji": "☕",
+    "short": "Kafe"
    }
   ]
  },

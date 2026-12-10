@@ -4242,7 +4242,8 @@
     "my": 128,
     "requires": [],
     "hint": "Büro. Kahve kötü, sandalye gıcırtılı. Evim gibi.",
-    "emoji": "🚨"
+    "emoji": "🚨",
+    "short": "FCD"
    },
    {
     "id": "muze",
@@ -4253,7 +4254,8 @@
     "my": 39,
     "requires": [],
     "hint": "Müze. Vitrin hâlâ boş.",
-    "emoji": "🏛"
+    "emoji": "🏛",
+    "short": "Müze"
    },
    {
     "id": "ev",
@@ -4279,7 +4281,8 @@
      "flag:gun2"
     ],
     "hint": "Felix'in atölyesi. Yarın uğrayın demişti.",
-    "emoji": "🔧"
+    "emoji": "🔧",
+    "short": "Atölye"
    },
    {
     "id": "leo",
@@ -4293,7 +4296,8 @@
      "flag:leo_duyuldu"
     ],
     "hint": "Leo'nun dükkanı. Makbuzdaki damga buradan.",
-    "emoji": "📷"
+    "emoji": "📷",
+    "short": "Fotoğrafçı"
    }
   ]
  },

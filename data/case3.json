@@ -2910,7 +2910,8 @@
     "my": 128,
     "requires": [],
     "hint": "Büro ve Kowalski'nin binası.",
-    "emoji": "🚨"
+    "emoji": "🚨",
+    "short": "FCD"
    },
    {
     "id": "bakkal",
@@ -2923,7 +2924,8 @@
      "flag:gece"
     ],
     "hint": "Telefon kulübesi. Fidye araması buradan.",
-    "emoji": "☎"
+    "emoji": "☎",
+    "short": "Bakkal"
    },
    {
     "id": "okul",
@@ -2936,7 +2938,8 @@
      "flag:gece"
     ],
     "hint": "Satranç kulübü. Bay Hale.",
-    "emoji": "♞"
+    "emoji": "♞",
+    "short": "Okul"
    },
    {
     "id": "pist",
@@ -2949,7 +2952,8 @@
      "flag:gece"
     ],
     "hint": "Gece koşuları. 'F' burada olabilir.",
-    "emoji": "🐕"
+    "emoji": "🐕",
+    "short": "Köpek pisti"
    },
    {
     "id": "pansiyon",
@@ -2962,7 +2966,8 @@
      "flag:gece"
     ],
     "hint": "Stan Kowalski. Altıncı oda.",
-    "emoji": "🍺"
+    "emoji": "🍺",
+    "short": "Pansiyon"
    }
   ]
  },

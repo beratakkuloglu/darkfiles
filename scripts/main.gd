@@ -1983,6 +1983,8 @@ var car_inside: Control
 func _show_car_inside(on: bool) -> void:
 	var tex := _art("drive/araba_ic")
 	if tex == null:
+		tex = _art("cutscene/araba_radyo")   # ayrı çizim gelene kadar Vaka 2 sonundaki araba içi
+	if tex == null:
 		return
 	if on:
 		if is_instance_valid(car_inside):
@@ -2446,7 +2448,8 @@ func _open_map(from_car: bool) -> void:
 		if ic:
 			b.icon = ic
 			b.expand_icon = false
-		b.text = mark + str(pin["name"]) + ("  (buradasın)" if here else "")
+		# Kısa ad ("short": "FCD") göz yormasın; bulunduğun yer soluk renkte ve başında ">" ile.
+		b.text = ("> " if here else "") + mark + str(pin.get("short", pin["name"]))
 		b.add_theme_font_size_override("font_size", 9)
 		var col := C_PALE if here else C_YELLOW
 		b.add_theme_color_override("font_color", col)
