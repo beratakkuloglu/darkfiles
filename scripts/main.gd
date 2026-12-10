@@ -7334,7 +7334,9 @@ const DIAL_SIZE := 0.31                  # düğme çapı / kapak genişliği
 func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable) -> void:
 	busy = true
 	var door := _art("ui/kasa_kapak")
-	var knob := _art("ui/kasa_kadran")
+	# Rakamları çizimde olan kadran (art/ui/kasa_kadran_rakamli.png) varsa o kullanılır, kod rakam yazmaz.
+	var knob_num := _art("ui/kasa_kadran_rakamli")
+	var knob := knob_num if knob_num != null else _art("ui/kasa_kadran")
 	var layer := _puzzle_layer(0.8)
 	var k := minf(280.0 / door.get_width(), 272.0 / door.get_height())
 	var sz := Vector2(door.get_width(), door.get_height()) * k
@@ -7363,7 +7365,7 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 	kimg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rot.add_child(kimg)
 	# Rakamlar düğmenin dış halkasında, düğmeyle birlikte döner.
-	for i in 10:
+	for i in (0 if knob_num != null else 10):
 		var a := deg_to_rad(i * 36.0 - 90.0)
 		var r := d * 0.39
 		var lb := _puzzle_label(rot, Vector2.ZERO, str(i), 11, Color("#f1e3b8"))
