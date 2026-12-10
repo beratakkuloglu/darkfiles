@@ -1,5 +1,5 @@
 extends Node2D
-## Dark Files - Vaka 1. Tüm oyun bu tek sahnede, vaka verisi data/case1.json içinde.
+## Blackstage - Vaka 1. Tüm oyun bu tek sahnede, vaka verisi data/case1.json içinde.
 ##
 ## Dünya "çizim pikseli" biriminde kurulur ve kamera 2x yakınlaştırır: ekran 640x360,
 ## dünya görünümü 320x180. Böylece 32x48 karakterler ve 344x192 PixelLab sahneleri aynı
@@ -979,7 +979,7 @@ func _build_menu() -> void:
 
 	var tf := _title_font()
 	var title := Label.new()
-	title.text = "DARK FILES"
+	title.text = "BLACKSTAGE"
 	title.position = Vector2(44, 62)
 	title.size = Vector2(360, 56)
 	title.add_theme_font_size_override("font_size", 52)
