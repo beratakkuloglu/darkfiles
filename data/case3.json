@@ -2906,8 +2906,8 @@
     "name": "FCD Bürosu",
     "room": "sokak",
     "x": 200,
-    "mx": 164,
-    "my": 128,
+    "mx": 148,
+    "my": 100,
     "requires": [],
     "hint": "Büro ve Kowalski'nin binası.",
     "emoji": "🚨",
@@ -2918,8 +2918,8 @@
     "name": "Abbott Bakkaliyesi",
     "room": "bakkal_onu",
     "x": 130,
-    "mx": 186,
-    "my": 112,
+    "mx": 190,
+    "my": 130,
     "requires": [
      "flag:gece"
     ],
@@ -2932,8 +2932,8 @@
     "name": "Ravenport Lisesi",
     "room": "okul",
     "x": 60,
-    "mx": 90,
-    "my": 60,
+    "mx": 80,
+    "my": 72,
     "requires": [
      "flag:gece"
     ],
@@ -2946,8 +2946,8 @@
     "name": "Köpek Pisti",
     "room": "pist",
     "x": 60,
-    "mx": 250,
-    "my": 50,
+    "mx": 52,
+    "my": 160,
     "requires": [
      "flag:gece"
     ],
@@ -2960,8 +2960,8 @@
     "name": "Harbor Pansiyonu",
     "room": "pansiyon",
     "x": 60,
-    "mx": 60,
-    "my": 140,
+    "mx": 232,
+    "my": 152,
     "requires": [
      "flag:gece"
     ],

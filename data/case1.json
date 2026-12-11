@@ -4238,8 +4238,8 @@
     "name": "FCD Bürosu",
     "room": "sokak",
     "x": 200,
-    "mx": 164,
-    "my": 128,
+    "mx": 148,
+    "my": 100,
     "requires": [],
     "hint": "Büro. Kahve kötü, sandalye gıcırtılı. Evim gibi.",
     "emoji": "🚨",
@@ -4250,8 +4250,8 @@
     "name": "Finch-Moore Müzesi",
     "room": "muze_onu",
     "x": 120,
-    "mx": 204,
-    "my": 39,
+    "mx": 176,
+    "my": 40,
     "requires": [],
     "hint": "Müze. Vitrin hâlâ boş.",
     "emoji": "🏛",
@@ -4262,8 +4262,8 @@
     "name": "Harold'ın evi",
     "room": "ev_dis",
     "x": 150,
-    "mx": 63,
-    "my": 48,
+    "mx": 50,
+    "my": 46,
     "requires": [
      "flag:gun2"
     ],
@@ -4275,8 +4275,8 @@
     "name": "Felix'in atölyesi",
     "room": "felix_atolye",
     "x": 60,
-    "mx": 118,
-    "my": 140,
+    "mx": 62,
+    "my": 150,
     "requires": [
      "flag:gun2"
     ],
@@ -4289,8 +4289,8 @@
     "name": "Brandt Fotoğraf",
     "room": "leo_dukkan",
     "x": 60,
-    "mx": 180,
-    "my": 101,
+    "mx": 210,
+    "my": 125,
     "requires": [
      "clue:makbuz",
      "flag:leo_duyuldu"
