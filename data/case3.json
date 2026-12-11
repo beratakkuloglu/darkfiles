@@ -1382,13 +1382,15 @@
      "art": "okul_kapi_kapali"
     },
     {
-     "type": "clue",
-     "id": "canta",
-     "x": 318,
-     "y": 8,
-     "w": 14,
-     "h": 10,
-     "requires_flag": "okul_arka"
+     "type": "door",
+     "to": "okul_bahce",
+     "x": 314.5,
+     "spawn_x": 50,
+     "y": 15,
+     "w": 26,
+     "h": 76,
+     "requires_flag": "okul_arka",
+     "label": "Arka bahçe"
     }
    ]
   },
@@ -1575,6 +1577,74 @@
        "Üstüne kırmızıyla bir çarpı atılmış."
       ]
      ]
+    }
+   ]
+  },
+  "okul_bahce": {
+   "name": "Arka Bahçe",
+   "place": "Ravenport Lisesi",
+   "width": 344,
+   "floor_y": 174,
+   "bg": "#101420",
+   "rain": true,
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Konteynerin kapağında bir okul çantası var. Yağmura rağmen neredeyse kuru. Buraya yeni bırakılmış.",
+     "if:!clue:canta"
+    ],
+    [
+     "Maya",
+     "Kim çantasını çöpün üstüne koyar ki?",
+     "if:!clue:canta"
+    ],
+    [
+     "Oscar",
+     "Çöpe atmak isteyen ama kıyamayan biri.",
+     "if:!clue:canta"
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "okul",
+     "x": 29,
+     "spawn_x": 305,
+     "y": -2,
+     "w": 30,
+     "h": 66,
+     "label": "Satranç kulübü"
+    },
+    {
+     "type": "look",
+     "name": "Konteyner",
+     "x": 203,
+     "y": -2,
+     "w": 74,
+     "h": 38,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Paslı bir çöp konteyneri. Kokusu tam bir lise kantini."
+      ],
+      [
+       "Maya",
+       "Kapağı açık bırakılmış. Biri aceleyle kaçmış."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "canta",
+     "x": 222,
+     "y": 36,
+     "w": 16,
+     "h": 12
     }
    ]
   }
@@ -3797,9 +3867,18 @@
    ]
   },
   {
-   "text": "Okulun arka kapısını açtır, oraya bak",
+   "text": "Okulun arka kapısını açtır",
    "requires": [
     "flag:seen_hale"
+   ],
+   "until": [
+    "flag:okul_arka"
+   ]
+  },
+  {
+   "text": "Arka bahçeye çık, konteynere bak",
+   "requires": [
+    "flag:okul_arka"
    ],
    "until": [
     "clue:canta"
@@ -3931,12 +4010,12 @@
    "lines": [
     [
      "",
-     "Hale arka kapıyı açıyor. Dışarıda yağmurun altında paslı bir çöp konteyneri.",
+     "Hale arka kapının kilidini açtı. Dışarıdan yağmur sesi doldu.",
      "sfx:anahtar"
     ],
     [
-     "Oscar",
-     "Konteynerin üstünde bir okul çantası var. Islanmamış. Buraya yeni bırakılmış."
+     "Maya",
+     "Buyur Penn. Çöp senin."
     ]
    ],
    "pre_lines": [
@@ -3962,8 +4041,7 @@
      "",
      "Hale anahtarı uzattı. Eli hafifçe titriyordu."
     ]
-   ],
-   "scene_art": "cutscene/okul_arka"
+   ]
   },
   {
    "text": "Kulağından jeton çıkar",
@@ -4174,14 +4252,24 @@
   },
   {
    "until": [
-    "clue:canta"
+    "flag:okul_arka"
    ],
    "requires": [
     "flag:seen_hale"
    ],
-   "h1": "Hale okulun arka kapısını açmıyor. Bana tıkla, 'Rozetini göster' de, kapıyı açtırayım. Arkada bir çanta var.",
-   "h2": "Bana tıkla, 'Rozetini göster' de. Sonra arka kapıdaki çantayı al.",
+   "h1": "Hale okulun arka kapısını açmıyor. Bana tıkla, 'Rozetini göster' de, kapıyı açtırayım.",
+   "h2": "Bana tıkla, 'Rozetini göster' de. Kapı açılınca arka bahçeye çık.",
    "room": "okul"
+  },
+  {
+   "until": [
+    "clue:canta"
+   ],
+   "requires": [
+    "flag:okul_arka"
+   ],
+   "h1": "Arka bahçedeki konteynerin üstünde bir çanta var. Git bak.",
+   "h2": "Okulun sağındaki arka kapıdan bahçeye çık, konteynerin kapağındaki çantayı al."
   },
   {
    "until": [
