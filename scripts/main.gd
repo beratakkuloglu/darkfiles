@@ -6963,6 +6963,14 @@ func _build_case_select() -> void:
 		ar.add_theme_constant_override("outline_size", 5)
 		ar.size = Vector2(40, 34)
 		ar.position = Vector2(VIEW_W / 2.0 - 150 if dir < 0 else VIEW_W / 2.0 + 110, 12)
+		# Pirinç ok çizimi (art/ui/ok.png) varsa yazı yerine o.
+		var okt := _ok_tex(dir < 0)
+		if okt != null:
+			ar.text = ""
+			ar.icon = okt
+			ar.expand_icon = true
+			ar.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ar.add_theme_constant_override("icon_max_width", 26)
 		var d: int = dir
 		ar.pressed.connect(func(): _case_step(d))
 		case_panel.add_child(ar)
@@ -7795,6 +7803,19 @@ func _set_label_text(lb: Label, text: String) -> void:
 		lb.text = _wrap_text(text, int(lb.get_meta("wrap_size")), float(lb.get_meta("wrap_w")))
 	else:
 		lb.text = text
+
+
+var ok_left_tex: Texture2D
+
+func _ok_tex(left: bool) -> Texture2D:
+	var t := _art("ui/ok")
+	if t == null or not left:
+		return t
+	if ok_left_tex == null:
+		var img := t.get_image()
+		img.flip_x()
+		ok_left_tex = ImageTexture.create_from_image(img)
+	return ok_left_tex
 
 
 func _puzzle_button(parent: Node, pos: Vector2, sz: Vector2, text: String, cb: Callable) -> Control:
