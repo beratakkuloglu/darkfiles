@@ -117,6 +117,7 @@ var maya_script: bool = false     # true: Maya senaryoyla yürür, Oscar'ı taki
 var maya_target: float = 0.0
 var maya_speed: float = 1.0
 var maya_cb: Callable = Callable()
+var maya_hold: bool = false      # diyalogda Maya yerinde çakılı
 var player_shadow: Polygon2D = null
 var player_pose: Texture2D = null  # oturma gibi sabit poz (null: normal animasyon)
 var in_car: bool = false
@@ -4624,7 +4625,7 @@ func _show_line(who: String, text: String, animate: bool) -> void:
 	_set_portrait(who)
 	_car_inside_speaker(who)
 	# Maya konuşurken Oscar ona dönsün; Maya zaten Oscar'a bakar (karşılıklı dururlar).
-	if who == "Maya" and maya and maya.visible and player.visible and absf(maya_x - player.position.x) > 2.0 and not player_walking_script and player_pose == null and room_id != "sorgu":
+	if who == "Maya" and current_npc == "" and maya and maya.visible and player.visible and absf(maya_x - player.position.x) > 2.0 and not player_walking_script and player_pose == null and room_id != "sorgu":
 		_face(maya_x - player.position.x)
 	elif who != "Maya" and who != "" and current_npc != "" and talk_npc_x >= 0.0 and player_pose == null and room_id != "sorgu" and not player_walking_script:
 		_face(talk_npc_x - player.position.x)
@@ -6863,17 +6864,30 @@ func _update_maya(delta: float) -> void:
 	if maya_script:
 		target = maya_target
 		speed = SPEED * maya_speed
-	elif dialog_panel.visible and not maya_moving and not player_walking_script:
-		# Diyalogda Oscar konuşana döndükçe takip noktası sağa sola atlar; Maya yerinde dursun.
+		maya_hold = false
+	elif dialog_panel.visible and not player_walking_script and absf(maya_x - player.position.x) < 70.0:
+		# Diyalogda Maya olduğu yerde çakılı durur (yürüyorsa da hemen durur); sadece
+		# senaryolu sahnelerde (maya_go: anahtar çalma, kapıya omuz) yer değiştirir.
 		target = maya_x
+		maya_hold = true
+	else:
+		maya_hold = false
 	target = clampf(target, walk_min, walk_max)
 	var dx := target - maya_x
-	maya_moving = absf(dx) > (0.5 if maya_script else 4.0)
+	maya_moving = absf(dx) > (0.5 if maya_script else 4.0) and not maya_hold
 	if maya_moving:
 		maya_x += signf(dx) * minf(absf(dx), speed * delta)
 		maya.flip_h = dx < 0.0
 	else:
-		maya.flip_h = player.position.x < maya_x if maya_face_lock == 0.0 else maya_face_lock < 0.0
+		if maya_face_lock != 0.0:
+			maya.flip_h = maya_face_lock < 0.0
+		elif maya_hold:
+			# Kişiyle konuşurken Maya da o kişiye bakar; yalnız sohbetteyse Oscar'a. Dönüp durmaz.
+			var look_x := talk_npc_x if current_npc != "" and talk_npc_x >= 0.0 else player.position.x
+			if absf(look_x - maya_x) > 6.0:
+				maya.flip_h = look_x < maya_x
+		else:
+			maya.flip_h = player.position.x < maya_x
 		if maya_script and maya_cb.is_valid():
 			var cb := maya_cb
 			maya_cb = Callable()
