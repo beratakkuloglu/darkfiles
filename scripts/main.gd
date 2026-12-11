@@ -6407,8 +6407,6 @@ func _update_maya_chat(delta: float) -> void:
 		maya_chat_idle = 0.0
 		maya_chat_cool = 45.0
 		_face(maya_x - player.position.x)
-	elif who != "Maya" and who != "" and current_npc != "" and talk_npc_x >= 0.0 and player_pose == null and room_id != "sorgu" and not player_walking_script:
-		_face(talk_npc_x - player.position.x)
 		play_lines(chat["lines"], func():
 			var last: Array = (chat["lines"] as Array).back()
 			_show_line(str(last[0]), str(last[1]), false)
