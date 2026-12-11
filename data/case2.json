@@ -440,7 +440,12 @@
      "spawn_x": 40,
      "w": 40,
      "h": 68,
-     "panel": [609, 112, 40, 56],
+     "panel": [
+      609,
+      112,
+      40,
+      56
+     ],
      "label": "Elevator",
      "y": 0,
      "scene": "asansor",
@@ -466,7 +471,12 @@
      "spawn_x": 600,
      "w": 30,
      "h": 46,
-     "panel": [16, 135, 30, 43],
+     "panel": [
+      16,
+      135,
+      30,
+      43
+     ],
      "label": "Elevator",
      "y": -2,
      "sfx": "asansor"
@@ -760,6 +770,26 @@
      "requires_flag": "gun2"
     },
     {
+     "type": "npc",
+     "dialogue": "riley_nina",
+     "art": "polis1",
+     "x": 74,
+     "requires_flag": "studyo_kurtuldu",
+     "hide_if_flag": [
+      "nina_goturuldu"
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "nina_kelepce",
+     "art": "nina",
+     "x": 98,
+     "requires_flag": "studyo_kurtuldu",
+     "hide_if_flag": [
+      "nina_goturuldu"
+     ]
+    },
+    {
      "type": "look",
      "name": "Masadaki makara",
      "x": 166,
@@ -818,9 +848,34 @@
        ],
        [
         "Maya",
-        "Nina merdivende Riley'e çarptı. Ofisinde, kelepçeli."
+        "Nina kaçıyordu. Merdivende Riley'e çarptı."
+       ],
+       [
+        "Riley",
+        "Şunu arayan var mıydı? Merdivenden üçer üçer iniyordu.",
+        "enter:riley_nina",
+        "enter:nina_kelepce"
+       ],
+       [
+        "Nina",
+        "Bay Penn. Sesiniz yayında çok iyi çıktı. Sid'den iyi."
+       ],
+       [
+        "Oscar",
+        "Teşekkürler. Ama bu işin sonunda alkış yok, Nina."
+       ],
+       [
+        "Maya",
+        "Ofisine götür, Riley. Kelepçe kalsın. Biz de geliyoruz."
+       ],
+       [
+        "Riley",
+        "Yürü bakalım. Bu sefer yavaş.",
+        "exit:nina_kelepce",
+        "exit:riley_nina"
        ]
-      ]
+      ],
+      "set_flag_after": "nina_goturuldu"
      }
     }
    ]
@@ -898,9 +953,9 @@
          14.2,
          15.4
         ],
-        "intro": "Makara takılı. Oynat'a bas.",
-        "task": "Silahtan hemen önce bir şey vardı. Geri sar, tam o yerde durdur.",
-        "wrong": "Geçtin. Biraz daha geriden.",
+        "intro": "Bant çalıyor. Silah sesinden hemen önce kısa bir 'tık' var. Onu duyunca durdur (boşluk ya da makineye tıkla).",
+        "early": "Daha değil. Tekrar oynat, silahtan hemen önceki tık sesini bekle.",
+        "wrong": "Kaçırdın. Bant biraz geri sarıldı. Silahtan hemen önceki tıkta durdur.",
         "win": "Kesik! Bant burada kesilip yapıştırılmış. Silah sesi sonradan eklenmiş.",
         "segments": [
          {
@@ -1644,7 +1699,7 @@
      }
     ]
    },
-   "comment": "Dün geceki silah sesi 1987'den. Ray kaydetmiş."
+   "comment": "Dün geceki silah sesi 1998'de kaydedilmiş bir plaktan. Ray kaydetmiş."
   },
   "zarf": {
    "name": "Mühürlü zarf",
@@ -1771,7 +1826,8 @@
   "Ray": "ray",
   "Lorraine": "lorraine",
   "Teddy": "teddy",
-  "Sid": "oscar"
+  "Sid": "oscar",
+  "Riley": "polis1"
  },
  "dialogues": {
   "sef": {
@@ -2482,6 +2538,28 @@
      ]
     ]
    }
+  },
+  "riley_nina": {
+   "name": "Memur Riley",
+   "intro": [
+    [
+     "Riley",
+     "Şüpheli ofisinde. Kelepçe takılı."
+    ]
+   ],
+   "claim": "Görevdeyim.",
+   "topics": []
+  },
+  "nina_kelepce": {
+   "name": "Nina Voss",
+   "intro": [
+    [
+     "Nina",
+     "Söyleyeceklerimi ofisimde söylerim."
+    ]
+   ],
+   "claim": "Ofisimde konuşuruz.",
+   "topics": []
   }
  },
  "scenes": {

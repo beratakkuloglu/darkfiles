@@ -144,7 +144,8 @@ var wheels: Array = []            # [{node, car, last_x, road}]
 var wrong_accuse: int = 0
 var summoned: String = ""
 const CARD_MAX := 150.0   # ortaya gelen eşya resminin en uzun kenarı
-var card_glow: TextureRect
+var card_glow: Control
+var card_glow_inner: Control
 var card_glow_tw: Tween
 var wires_open := false   # kablo paneli açıkken diyalog ilerlemez
 var return_room: String = ""
@@ -1439,8 +1440,8 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 		cut_panel.add_child(cut_text)
 		var hint := _make_rich(9, C_LIGHT)
 		_rich_set(hint, "{k:mouse_left} / {k:space} devam     {k:esc} atla", 13, HORIZONTAL_ALIGNMENT_RIGHT)
-		hint.position = Vector2(0, VIEW_H - 42)
-		hint.size = Vector2(VIEW_W - 16, 18)
+		hint.position = Vector2(0, VIEW_H - 56)
+		hint.size = Vector2(VIEW_W - 36, 20)
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(hint)
 	ui_root.move_child(cut_panel, -1)
@@ -5839,36 +5840,45 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 	card_img.position = center - tw_size / 2.0
 	card_img.visible = true
 	card_img.modulate.a = 0.0
-	# Arkada yumuşak, nefes alan sarı parıltı.
+	# Eşyanın kendi hatlarında sarı parıltı (diyalog portreleri gibi): aynı çizim sarıya boyanıp
+	# sekiz yöne kaydırılır, arkada kalır ve nefes alır.
 	if card_glow == null:
-		card_glow = TextureRect.new()
-		var gt := GradientTexture2D.new()
-		gt.width = 128
-		gt.height = 128
-		gt.fill = GradientTexture2D.FILL_RADIAL
-		gt.fill_from = Vector2(0.5, 0.5)
-		gt.fill_to = Vector2(1.0, 0.5)
-		var gr := Gradient.new()
-		gr.set_color(0, Color(1.0, 0.85, 0.45, 0.55))
-		gr.set_color(1, Color(1.0, 0.75, 0.3, 0.0))
-		gt.gradient = gr
-		card_glow.texture = gt
-		card_glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		card_glow.stretch_mode = TextureRect.STRETCH_SCALE
+		card_glow = Control.new()
 		card_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui_root.add_child(card_glow)
+		card_glow_inner = Control.new()
+		card_glow_inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card_glow.add_child(card_glow_inner)
+		var mat := _flat_color_material()
+		for i in 8:
+			var g := TextureRect.new()
+			g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			g.stretch_mode = TextureRect.STRETCH_SCALE
+			g.modulate = Color(C_YELLOW.r, C_YELLOW.g, C_YELLOW.b, 0.6)
+			g.material = mat
+			g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card_glow_inner.add_child(g)
 	ui_root.move_child(card_glow, card_img.get_index())
-	var gs := CARD_MAX * 1.9
-	card_glow.size = Vector2(gs, gs)
-	card_glow.pivot_offset = card_glow.size / 2.0
-	card_glow.position = center - card_glow.size / 2.0
+	card_glow.size = tw_size
+	card_glow.pivot_offset = tw_size / 2.0
+	card_glow.scale = Vector2(k, k)
+	card_glow.position = card_img.position
+	var dirs := [Vector2(-1, 0), Vector2(1, 0), Vector2(0, -1), Vector2(0, 1), Vector2(-0.7, -0.7), Vector2(0.7, -0.7), Vector2(-0.7, 0.7), Vector2(0.7, 0.7)]
+	var off := 2.5 / k   # ekranda ~2.5 px kalınlık
+	for i in 8:
+		var g: TextureRect = card_glow_inner.get_child(i)
+		g.texture = tex
+		g.texture_filter = card_img.texture_filter
+		g.size = tw_size
+		g.position = (dirs[i] as Vector2) * off
 	card_glow.visible = true
 	card_glow.modulate.a = 0.0
+	card_glow_inner.modulate.a = 1.0
 	if card_glow_tw:
 		card_glow_tw.kill()
-	card_glow_tw = card_glow.create_tween().set_loops()
-	card_glow_tw.tween_property(card_glow, "scale", Vector2(1.08, 1.08), 0.9).set_trans(Tween.TRANS_SINE)
-	card_glow_tw.tween_property(card_glow, "scale", Vector2(0.94, 0.94), 0.9).set_trans(Tween.TRANS_SINE)
+	card_glow_tw = card_glow_inner.create_tween().set_loops()
+	card_glow_tw.tween_property(card_glow_inner, "modulate:a", 0.35, 0.6).set_trans(Tween.TRANS_SINE)
+	card_glow_tw.tween_property(card_glow_inner, "modulate:a", 1.0, 0.6).set_trans(Tween.TRANS_SINE)
 	busy = true
 	var first: Array = lines if flip_at < 0 else lines.slice(0, flip_at)
 	var rest: Array = [] if flip_at < 0 else lines.slice(flip_at)
@@ -5884,6 +5894,7 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 			var t2 := create_tween()
 			if flip_at >= 0:
 				t2.tween_property(card_img, "scale:x", 0.0, 0.35)
+				t2.parallel().tween_property(card_glow, "scale:x", 0.0, 0.35)
 			else:
 				t2.tween_property(card_img, "modulate:a", 0.0, 0.3)
 			t2.parallel().tween_property(card_glow, "modulate:a", 0.0, 0.3)
@@ -8570,7 +8581,7 @@ func _open_tape(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	# Duyulan: makinenin altında, daktilo yazısıyla.
 	var heard := _puzzle_label(layer, Vector2(30, p0.y + sz.y + 6), "", 10, C_PALE, VIEW_W - 60)
 	var note := _puzzle_label(layer, Vector2(30, p0.y + sz.y + 36), str(cfg.get("intro", "Makara takılı. Oynat'a bas.")), 9, C_YELLOW, VIEW_W - 60)
-	var keys_lb := _puzzle_label(layer, Vector2(0, VIEW_H - BAR_H - 14), "Düğmelere tıkla  ·  A / D: geri / ileri sar  ·  Boşluk: oynat / dur  ·  Esc: çık", 8, Color(C_LIGHT, 0.7), VIEW_W)
+	var keys_lb := _puzzle_label(layer, Vector2(0, VIEW_H - BAR_H - 14), "Boşluk ya da makineye tıkla: oynat / durdur  ·  Esc: çık", 8, Color(C_LIGHT, 0.7), VIEW_W)
 	keys_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var segs: Array = cfg.get("segments", [])
 	var length := float(cfg.get("length", 22.0))
@@ -8593,9 +8604,11 @@ func _open_tape(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		_sfx("click")
 		if m != 1:
 			_play_voice("")
-		if m == 0 and prev != 0 and bool(st["heard_shot"]):
+		# Basit kural (Berat 2026-12-11): bant kendiliğinden çalar; "tık" ya da hemen ardındaki
+		# silah sesinde durdurmak yeter. Erken durdurursan bekler, kaçırırsan bant kendisi geri sarar.
+		if m == 0 and prev == 1:
 			var t := float(st["t"])
-			if t >= float(sp[0]) and t <= float(sp[1]):
+			if t >= float(sp[0]) - 0.3 and t <= float(sp[1]) + 1.2:
 				st["done"] = true
 				_set_label_text(heard, "")
 				set_note.call(str(cfg.get("win", "Kesik!")))
@@ -8606,8 +8619,8 @@ func _open_tape(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 					_close_puzzle(layer)
 					ok.call())
 				return
-			elif t > float(sp[1]) and t < float(sp[1]) + 4.0:
-				set_note.call(str(cfg.get("wrong", "Biraz daha geriden.")))
+			elif t < float(sp[0]):
+				set_note.call(str(cfg.get("early", "Daha değil. Oynat'a bas, tık sesini bekle.")))
 		if m == 1:
 			st["seg"] = -1
 	var btns := [func(): set_mode.call(-4 if int(st["mode"]) != -4 else 0), func(): set_mode.call(1 if int(st["mode"]) != 1 else 0), func(): set_mode.call(4 if int(st["mode"]) != 4 else 0), func(): set_mode.call(0)]
@@ -8624,10 +8637,27 @@ func _open_tape(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 			var mb := ev as InputEventMouseButton
 			if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 				cb.call())
+	var whole := Control.new()
+	whole.position = p0
+	whole.size = sz
+	whole.mouse_filter = Control.MOUSE_FILTER_PASS
+	whole.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	layer.add_child(whole)
+	layer.move_child(whole, mimg.get_index() + 1)
+	whole.gui_input.connect(func(ev: InputEvent) -> void:
+		var mb := ev as InputEventMouseButton
+		if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			(btns[1] as Callable).call())
 	var quit := func() -> void:
 		_play_voice("")
 		_close_puzzle(layer)
 		cancel.call()
+	# Makine açılınca bant kendiliğinden çalmaya başlar.
+	var auto := layer.create_tween()
+	auto.tween_interval(0.8)
+	auto.tween_callback(func():
+		if int(st["mode"]) == 0 and float(st["t"]) == 0.0:
+			set_mode.call(1))
 	puzzle_tick = func(delta: float) -> void:
 		var m := int(st["mode"])
 		if m == 0 or bool(st["done"]):
@@ -8662,9 +8692,13 @@ func _open_tape(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 					st["heard_shot"] = true
 			else:
 				_set_label_text(heard, "")
-		if bool(st["heard_shot"]) and t > float(sp[1]) + 2.0 and not bool(note.get_meta("tasked", false)):
-			note.set_meta("tasked", true)
-			set_note.call(str(cfg.get("task", "Geri sar.")))
+		# Kaçırdı: bant silahtan biraz öncesine kendisi geri sarar ve yeniden çalar.
+		if t > float(sp[1]) + 1.6:
+			st["t"] = float(cfg.get("rewind_to", maxf(0.0, float(sp[0]) - 4.5)))
+			st["seg"] = -1
+			_play_voice("")
+			_sfx("click")
+			set_note.call(str(cfg.get("wrong", "Kaçırdın. Bant geri sarıldı.")))
 	puzzle_key = func(key: InputEventKey) -> void:
 		match key.keycode:
 			KEY_ESCAPE:
