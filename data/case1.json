@@ -29,10 +29,11 @@
   {
    "text": "Kanalı üç gün taradılar. Ceset çıkmadı. Gazeteler 'kaza' yazdı. O geceden sonra da kimse bilet almadı.",
    "art": "cutscene/kanal",
-   "ambient": "amb_yagmur"
+   "ambient": "amb_arama|amb_yagmur"
   },
   {
-   "text": "Şimdi 12.480 dolar borcum var, bir de ev sahibim. İkisinin de sabrı tükenmek üzere."
+   "ambient": "amb_yagmur",
+   "text": "Tiyatro beni mahkemeye verdi. Hâlâ 12.480 dolar borçluyum. Danny'ye olan borcumu ise hiçbir rakam kapatmaz."
   },
   {
    "text": "Hâlâ iyi olduğum tek şey insanların ellerini okumak. FCD beni bu yüzden aldı. Bir haftadır oradayım, daha hiçbir şey çözemedim.",
@@ -695,10 +696,10 @@
     {
      "type": "look",
      "name": "Kilitli sandık",
-     "x": 186,
-     "y": -1,
-     "w": 16,
-     "h": 17,
+     "x": 315,
+     "y": 0,
+     "w": 30,
+     "h": 28,
      "keep": true,
      "hide_if_flag": [
       "sandik_acik"
@@ -724,6 +725,7 @@
        "set_flag": "sandik_acik",
        "gives": "cam_yakut",
        "sfx": "trunk_open",
+       "scene_art": "cutscene/sandik_acik",
        "lines": [
         [
          "",
@@ -757,10 +759,10 @@
     {
      "type": "look",
      "name": "Açık sandık",
-     "x": 186,
-     "y": -1,
-     "w": 16,
-     "h": 17,
+     "x": 315,
+     "y": 0,
+     "w": 30,
+     "h": 28,
      "requires_flag": "sandik_acik",
      "keep": true,
      "lines": [
@@ -774,9 +776,9 @@
      "type": "look",
      "name": "Oluk",
      "x": 316,
-     "y": 0,
-     "w": 30,
-     "h": 80,
+     "y": 30,
+     "w": 26,
+     "h": 60,
      "lines": [
       [
        "Oscar",
@@ -822,6 +824,7 @@
      "spawn_x": 600,
      "w": 30,
      "h": 46,
+     "panel": [16, 135, 30, 43],
      "label": "Elevator",
      "y": -2,
      "sfx": "asansor"
@@ -1008,6 +1011,7 @@
      "w": 40,
      "h": 52,
      "fullscreen": "cutscene/pencere",
+     "fs_ambient": "amb_yagmur",
      "lines": [
       [
        "Oscar",
@@ -1141,6 +1145,7 @@
      "spawn_x": 40,
      "w": 40,
      "h": 68,
+     "panel": [609, 112, 40, 56],
      "label": "Elevator",
      "y": 0,
      "scene": "asansor",
@@ -1700,7 +1705,17 @@
      "dialogue": "leo",
      "x": 150,
      "hide_if_flag": [
-      "leo_yakalandi"
+      "leo_goturuldu"
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "riley_leo",
+     "art": "polis1",
+     "x": 64,
+     "requires_flag": "leo_yakalandi",
+     "hide_if_flag": [
+      "leo_goturuldu"
      ]
     },
     {
@@ -2270,7 +2285,7 @@
     "tanik"
    ],
    "text": "Işıklar sönerken Toby otoparktaydı. Yedek kart da kahve de Harold'dan çıktı.",
-   "where": "Kart kaydı ve arka otoparktaki tanık."
+   "where": "Kart kaydı ve Toby'yi ışıklar sönerken gören tanık (müzenin arka otoparkı)."
   },
   {
    "id": "d_satildi",
@@ -2376,6 +2391,17 @@
     ]
    ],
    "claim": "Hâlâ buradayım. Hâlâ sırılsıklamım.",
+   "topics": []
+  },
+  "riley_leo": {
+   "name": "Memur Riley",
+   "intro": [
+    [
+     "Riley",
+     "Arabada bekliyor. Bir şey söylerse not alırım."
+    ]
+   ],
+   "claim": "Şüpheli arabada.",
    "topics": []
   },
   "alvarez": {
@@ -3211,8 +3237,24 @@
         [
          "Maya",
          "Bunu FCD'de anlatırsın. Riley yolda."
+        ],
+        [
+         "Riley",
+         "Geldim. Sırılsıklam ama geldim. Kimi alıyoruz?",
+         "enter:riley_leo"
+        ],
+        [
+         "Maya",
+         "Fotoğrafçıyı. Haklarını arabada oku, gözleri biraz kamaşık."
+        ],
+        [
+         "Oscar",
+         "Gülümse, Leo. Bu kare arşive girecek.",
+         "exit:leo",
+         "exit:riley_leo"
         ]
-       ]
+       ],
+       "set_flag_after": "leo_goturuldu"
       }
      ]
     }
@@ -4786,12 +4828,12 @@
   },
   {
    "requires": [
-    "flag:toby_otopark|flag:toby_kart"
+    "flag:toby_otopark|flag:toby_kart|clue:yakut"
    ],
    "until": [
     "clue:tanik"
    ],
-   "h1": "Toby ışıklar sönerken otoparkta olduğunu söylüyor. Müzenin arkasına git, orada yatan serseriye sor.",
+   "h1": "Işıklar sönerken Toby salonda değildi, birinin onu görmüş olması lazım. Müzenin arkasındaki otoparka git, orada yatan serseriye sor.",
    "h2": "Müzenin önünde en sola yürü, 'Arka otopark'tan geç. Dooley ile konuş, 'Işıklar sönünce burada kimse var mıydı?' diye sor."
   },
   {
@@ -5051,9 +5093,9 @@
    ]
   },
   {
-   "text": "Müzenin arka otoparkındaki serseriyle konuş",
+   "text": "Işıklar sönerken Toby neredeydi? Müzenin önünde en soldaki 'Arka otopark' kapısından geç, oradaki serseriyle konuş",
    "requires": [
-    "flag:toby_otopark|flag:toby_kart"
+    "flag:toby_otopark|flag:toby_kart|clue:yakut"
    ],
    "until": [
     "clue:tanik"

@@ -292,6 +292,7 @@
      "w": 40,
      "h": 52,
      "fullscreen": "cutscene/pencere",
+     "fs_ambient": "amb_yagmur",
      "lines": [
       [
        "Oscar",
@@ -439,6 +440,7 @@
      "spawn_x": 40,
      "w": 40,
      "h": 68,
+     "panel": [609, 112, 40, 56],
      "label": "Elevator",
      "y": 0,
      "scene": "asansor",
@@ -464,6 +466,7 @@
      "spawn_x": 600,
      "w": 30,
      "h": 46,
+     "panel": [16, 135, 30, 43],
      "label": "Elevator",
      "y": -2,
      "sfx": "asansor"

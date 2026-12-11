@@ -1036,7 +1036,7 @@ func _build_menu() -> void:
 	else:
 		var play := _menu_item(box, "VAKA SEÇ", true, _open_case_select)
 		play.grab_focus.call_deferred()
-	_menu_item(box, "Kontroller", false, open_controls)
+	_menu_item(box, "Kayıtlı Oyunlar", false, open_slots)
 	_menu_item(box, "Ayarlar", false, open_settings)
 	_menu_item(box, "Çıkış", false, func(): get_tree().quit())
 	var help := Label.new()
@@ -1111,15 +1111,143 @@ const SAVE_KEYS := ["flags", "clues", "lab_done", "deductions", "pending_lab", "
 
 
 ## Sorgu, araba, ara sahne gibi yarım anlarda kayıt alınmaz; bir sonraki uygun anda alınır.
-func _save_game() -> void:
-	if in_menu or room_id == "" or room_id == "sorgu" or summoned != "" or flags.has("vaka_kapandi") or _no_player():
-		return
+func _save_state() -> Dictionary:
+	if room_id == "" or room_id == "sorgu" or summoned != "" or flags.has("vaka_kapandi") or _no_player():
+		return {}
 	var st := {"version": 1, "case": case_no, "room": room_id, "x": player.position.x}
 	for k in SAVE_KEYS:
 		st[k] = get(k)
+	return st
+
+
+func _save_game() -> void:
+	if in_menu:
+		return
+	var st := _save_state()
+	if st.is_empty():
+		return
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(st))
+
+
+# ================================================================ kayıt yuvaları
+
+const SLOT_COUNT := 3
+var slots_panel: Control
+var slots_box: VBoxContainer
+
+
+func _slot_path(i: int) -> String:
+	return "user://yuva_%d.json" % i
+
+
+func _read_slot(i: int) -> Dictionary:
+	if not FileAccess.file_exists(_slot_path(i)):
+		return {}
+	var f := FileAccess.open(_slot_path(i), FileAccess.READ)
+	var st = JSON.parse_string(f.get_as_text()) if f else null
+	return st if typeof(st) == TYPE_DICTIONARY else {}
+
+
+func _slot_label(i: int, st: Dictionary) -> String:
+	if st.is_empty():
+		return "Yuva %d   ·   boş" % (i + 1)
+	var room_name := str(st.get("room_name", st.get("room", "")))
+	return "Yuva %d   ·   %s   ·   %s   ·   %s" % [i + 1, str(st.get("case_name", "Vaka %d" % int(st.get("case", 1)))), room_name, str(st.get("time", ""))]
+
+
+## Ana menüde sadece yükleme; oyun içinde (duraklatma menüsü) kaydet + yükle.
+func open_slots() -> void:
+	if slots_panel == null:
+		var o := _overlay("KAYITLI OYUNLAR")
+		slots_panel = o[0]
+		var outer: VBoxContainer = o[1]
+		var panel := outer.get_parent() as Control
+		panel.custom_minimum_size = Vector2(380, 0)
+		panel.position = Vector2(VIEW_W / 2.0 - 190, 50)
+		slots_box = VBoxContainer.new()
+		slots_box.add_theme_constant_override("separation", 6)
+		outer.add_child(slots_box)
+		_menu_btn(outer, "Geri [Esc]", _close_slots)
+	_sfx("click")
+	_refresh_slots()
+	slots_panel.visible = true
+	ui_root.move_child(slots_panel, ui_root.get_child_count() - 1)
+
+
+func _close_slots() -> void:
+	if slots_panel:
+		slots_panel.visible = false
+
+
+func _refresh_slots() -> void:
+	for c in slots_box.get_children():
+		c.queue_free()
+	var can_save := not in_menu and not _save_state().is_empty()
+	for i in SLOT_COUNT:
+		var st := _read_slot(i)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		slots_box.add_child(row)
+		var lb := Label.new()
+		lb.text = _slot_label(i, st)
+		lb.custom_minimum_size = Vector2(250, 0)
+		lb.clip_text = true
+		lb.add_theme_font_size_override("font_size", 9)
+		lb.add_theme_color_override("font_color", C_PALE if not st.is_empty() else C_LIGHT)
+		row.add_child(lb)
+		if not in_menu:
+			var sb := Button.new()
+			sb.text = "Kaydet"
+			sb.add_theme_font_size_override("font_size", 9)
+			sb.disabled = not can_save
+			sb.pressed.connect(_save_slot.bind(i))
+			row.add_child(sb)
+		var ld := Button.new()
+		ld.text = "Yükle"
+		ld.add_theme_font_size_override("font_size", 9)
+		ld.disabled = st.is_empty()
+		ld.pressed.connect(_load_slot.bind(i))
+		row.add_child(ld)
+	if not in_menu and not can_save:
+		var hint := Label.new()
+		hint.text = "Burada kayıt alınamıyor (sorgu, ara sahne ya da vaka sonu)."
+		hint.add_theme_font_size_override("font_size", 8)
+		hint.add_theme_color_override("font_color", C_LIGHT)
+		slots_box.add_child(hint)
+
+
+func _save_slot(i: int) -> void:
+	var st := _save_state()
+	if st.is_empty():
+		return
+	st["time"] = Time.get_datetime_string_from_system(false, true).substr(0, 16)
+	st["case_name"] = str(data.get("case_name", "Vaka %d" % case_no))
+	st["room_name"] = str(data["rooms"][room_id].get("name", room_id))
+	var f := FileAccess.open(_slot_path(i), FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(st))
+		f.close()
+	_sfx("kagit")
+	_refresh_slots()
+
+
+## Yuvayı otomatik kaydın yerine koyup o vakayla oyunu yeniden açar (Devam Et gibi).
+func _load_slot(i: int) -> void:
+	var st := _read_slot(i)
+	if st.is_empty():
+		return
+	_sfx("click")
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify(st))
+	f.close()
+	Engine.set_meta("case_no", int(st.get("case", 1)))
+	Engine.set_meta("autocontinue", true)
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 ## Vakalar arası kalıcı ilerleme: borç ve bitirilen vakalar (user://ilerleme.json).
@@ -1311,7 +1439,7 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 		cut_panel.add_child(cut_text)
 		var hint := _make_rich(9, C_LIGHT)
 		_rich_set(hint, "{k:mouse_left} / {k:space} devam     {k:esc} atla", 13, HORIZONTAL_ALIGNMENT_RIGHT)
-		hint.position = Vector2(0, VIEW_H - 26)
+		hint.position = Vector2(0, VIEW_H - 42)
 		hint.size = Vector2(VIEW_W - 16, 18)
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(hint)
@@ -1602,14 +1730,30 @@ func _footstep(dist: float) -> void:
 	a.play()
 
 
+## Yağmur sadece akşam ve gece (gündüz hava kapalı ama yağmıyor). Vaka "rain_day": true ile gündüz de yağar.
+func _is_rainy() -> bool:
+	return bool(data.get("rain_day", false)) or not (day_time in ["sabah", "ogle"])
+
+
 func _room_ambient(id: String) -> String:
 	var rdat: Dictionary = data["rooms"].get(id, {})
-	return str(rdat.get("ambient", "amb_yagmur" if (id in RAIN_ROOMS or bool(rdat.get("rain", false))) else ""))
+	var amb := str(rdat.get("ambient", "amb_yagmur" if (id in RAIN_ROOMS or bool(rdat.get("rain", false))) else ""))
+	if amb == "amb_yagmur" and not _is_rainy():
+		return ""
+	return amb
 
 
 var ambient_tw: Tween
 
 func _set_ambient(key: String) -> void:
+	# "a|b": ilk var olan ses (ör. amb_arama gelene kadar amb_yagmur).
+	if "|" in key:
+		var pick := ""
+		for k in key.split("|"):
+			if ResourceLoader.exists("res://sfx/" + k + ".wav"):
+				pick = k
+				break
+		key = pick
 	if key == ambient_key or ambient_player == null:
 		return
 	ambient_key = key
@@ -1638,8 +1782,23 @@ func go_room(id: String, spawn_x: float) -> void:
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.25)
 	tw.tween_callback(load_room.bind(id, spawn_x))
+	# Asansörle geliniyorsa ekran karanlıkken herkes kapalı kapının arkasına yerleşir.
+	var prep := {}
+	tw.tween_callback(func():
+		if elevator_arriving:
+			elevator_arriving = false
+			player.modulate = Color(1, 1, 1, 1)
+			if maya:
+				maya.modulate = Color(1, 1, 1, 1)
+			prep.merge(_elevator_prepare()))
 	tw.tween_property(fade_rect, "color:a", 0.0, 0.3)
 	tw.tween_callback(func():
+		if not prep.is_empty():
+			_elevator_open(prep, func() -> void:
+				busy = false
+				_room_event()
+				_save_game.call_deferred())
+			return
 		if not dialog_panel.visible and not notebook_panel.visible:
 			if paused:
 				busy_before_pause = false
@@ -1647,6 +1806,191 @@ func go_room(id: String, spawn_x: float) -> void:
 				busy = false
 				_room_event()
 				_save_game.call_deferred())
+
+
+# ================================================================ asansör
+
+var elevator_arriving := false
+
+
+## Odadaki kapının ekrandaki dikdörtgeni (yakalama payı olmadan).
+func _door_rect_of(o: Dictionary) -> Rect2:
+	if o.has("panel"):
+		# Kapı kanatlarının çizimdeki tam yeri: [x, y, w, h] (dünya px).
+		var pa: Array = o["panel"]
+		return Rect2(float(pa[0]), float(pa[1]), float(pa[2]), float(pa[3]))
+	for e in room_objects:
+		if e["data"] == o:
+			var n: Control = e["node"]
+			return Rect2(n.position, n.size * n.scale)
+	return Rect2()
+
+
+## Kapının çizimini (mekan resminden) iki kanada böler; kanatlar kayarak açılıp kapanır.
+## Arkada karanlık asansör içi (fx_layer, karakterlerin arkası), kanatlar front_layer'da (önü).
+func _elevator_doors(r: Rect2) -> Dictionary:
+	if bg_nodes.is_empty() or r.size.x < 4.0:
+		return {}
+	var bg: TextureRect = bg_nodes[0]
+	var k := 1.0 / bg.scale.x
+	var inside := ColorRect.new()
+	inside.color = Color(0.05, 0.045, 0.04)
+	inside.position = r.position
+	inside.size = r.size
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.visible = false
+	fx_layer.add_child(inside)
+	var clip := Control.new()
+	clip.position = r.position
+	clip.size = r.size
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	front_layer.add_child(clip)
+	var half := r.size.x / 2.0
+	var leaves: Array = []
+	for i in 2:
+		var at := AtlasTexture.new()
+		at.atlas = bg.texture
+		at.region = Rect2((r.position + Vector2(half * i, 0)) * k, Vector2(half, r.size.y) * k)
+		var leaf := TextureRect.new()
+		leaf.texture = at
+		leaf.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		leaf.stretch_mode = TextureRect.STRETCH_SCALE
+		leaf.texture_filter = bg.texture_filter
+		leaf.size = Vector2(half, r.size.y)
+		leaf.position = Vector2(half * i, 0)
+		leaf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clip.add_child(leaf)
+		leaves.append(leaf)
+	return {"inside": inside, "clip": clip, "leaves": leaves, "half": half}
+
+
+func _elevator_slide(d: Dictionary, open: bool, t: float) -> Tween:
+	var half: float = d["half"]
+	var tw := create_tween().set_parallel(true)
+	var l: TextureRect = d["leaves"][0]
+	var rr: TextureRect = d["leaves"][1]
+	tw.tween_property(l, "position:x", -half + 1.0 if open else 0.0, t).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(rr, "position:x", half * 2.0 - 1.0 if open else half, t).set_trans(Tween.TRANS_SINE)
+	return tw
+
+
+func _elevator_free(d: Dictionary) -> void:
+	if d.is_empty():
+		return
+	(d["inside"] as Node).queue_free()
+	(d["clip"] as Node).queue_free()
+
+
+func _elevator_board(o: Dictionary, done: Callable) -> void:
+	var r := _door_rect_of(o)
+	var d := _elevator_doors(r)
+	if d.is_empty():
+		_sfx("asansor")
+		done.call()
+		return
+	busy = true
+	var cx := r.position.x + r.size.x / 2.0
+	var shade := Color(0.6, 0.58, 0.62)
+	var maya_in := maya != null and maya.visible
+	(d["inside"] as Control).visible = true
+	var tw := create_tween()
+	tw.tween_callback(func(): _sfx("kadran_tik"))
+	tw.tween_interval(0.05)
+	tw.tween_callback(func(): _elevator_slide(d, true, 0.5))
+	tw.tween_interval(0.5)
+	# Önce Maya biner, ardından Oscar.
+	if maya_in:
+		tw.tween_callback(func(): maya_go(cx - 5.0, 1.3, Callable()))
+	var walk_t := absf(player.position.x - (cx + 4.0)) / SPEED
+	tw.tween_callback(func():
+		player_walking_script = true
+		_face(cx - player.position.x))
+	tw.tween_property(player, "position:x", cx + 4.0, maxf(0.15, walk_t))
+	tw.tween_callback(func():
+		player_walking_script = false
+		_face(1.0))
+	if maya_in:
+		tw.tween_interval(maxf(0.0, absf(maya_x - (cx - 5.0)) / (SPEED * 1.3) - walk_t))
+	tw.tween_property(player, "modulate", shade, 0.25)
+	if maya_in:
+		tw.parallel().tween_property(maya, "modulate", shade, 0.25)
+	tw.tween_interval(0.2)
+	tw.tween_callback(func():
+		_sfx("asansor")
+		_elevator_slide(d, false, 0.55))
+	tw.tween_interval(0.85)
+	tw.tween_callback(func():
+		# Kapı kapandı: tepeden saç ucu görünmesin diye içeridekiler gizlenir (varışta geri gelir).
+		player.modulate = Color(1, 1, 1, 0)
+		if maya:
+			maya.modulate = Color(1, 1, 1, 0)
+		_elevator_free(d)
+		if maya_in:
+			maya_follow()
+		done.call())
+
+
+## Asansörle gelince: kapı kapalıyken içeridedirler, kapı açılır (ses), dışarı çıkarlar, kapı kapanır.
+## Odada asansör kapısı yoksa boş döner (normal varış).
+func _elevator_prepare() -> Dictionary:
+	var best: Dictionary = {}
+	var best_d := 90.0
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		if str(od["type"]) == "door" and str(od.get("sfx", "")) == "asansor" and absf(float(od["x"]) - player.position.x) < best_d:
+			best_d = absf(float(od["x"]) - player.position.x)
+			best = od
+	if best.is_empty() or dialog_panel.visible:
+		return {}
+	var r := _door_rect_of(best)
+	var d := _elevator_doors(r)
+	if d.is_empty():
+		return {}
+	var cx := r.position.x + r.size.x / 2.0
+	d["out_x"] = player.position.x
+	d["cx"] = cx
+	d["maya_in"] = maya != null and maya.visible
+	(d["inside"] as Control).visible = true
+	player.position.x = cx + 4.0
+	player.modulate = Color(1, 1, 1, 0)
+	if bool(d["maya_in"]):
+		maya_x = cx - 5.0
+		maya_go(cx - 5.0, 1.3, Callable())
+		maya.modulate = Color(1, 1, 1, 0)
+	return d
+
+
+func _elevator_open(d: Dictionary, done: Callable) -> void:
+	busy = true
+	var shade := Color(0.6, 0.58, 0.62)
+	var maya_in: bool = d["maya_in"]
+	var out_x: float = d["out_x"]
+	var tw := create_tween()
+	tw.tween_interval(0.15)
+	tw.tween_callback(func():
+		_sfx("asansor")
+		player.modulate = shade
+		if maya_in:
+			maya.modulate = shade
+		_elevator_slide(d, true, 0.55))
+	tw.tween_interval(0.6)
+	tw.tween_property(player, "modulate", Color(1, 1, 1, 1), 0.2)
+	if maya_in:
+		tw.parallel().tween_property(maya, "modulate", Color(1, 1, 1, 1), 0.2)
+	tw.tween_callback(func():
+		player_walking_script = true
+		_face(out_x - player.position.x)
+		if maya_in:
+			maya_follow())
+	tw.tween_property(player, "position:x", out_x, maxf(0.2, absf(out_x - player.position.x) / SPEED))
+	tw.tween_callback(func():
+		player_walking_script = false
+		_elevator_slide(d, false, 0.5))
+	tw.tween_interval(0.55)
+	tw.tween_callback(func():
+		_elevator_free(d)
+		done.call())
 
 
 # ================================================================ açılış akışı
@@ -1939,7 +2283,10 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 	tw.tween_property(fade_rect, "color:a", 1.0, 0.5)
 	tw.tween_callback(func():
 		_advance_day_time()
-		_set_ambient("amb_yagmur")
+		# Gündüz yağmur yok: yolculuk yağmuru ve sesi günün saatine göre.
+		for rn in get_tree().get_nodes_in_group("screen_rain"):
+			(rn as CanvasItem).visible = _is_rainy()
+		_set_ambient("amb_yagmur" if _is_rainy() else "")
 		drive_panel.visible = true
 		drive_street.visible = true
 		drive_road.visible = false
@@ -1996,10 +2343,30 @@ func _start_drive(dest: String = "muze_onu", spawn: float = 0.0) -> void:
 ## Hafif sarsıntı, camdan geçen sokak lambası ışığı ve yağmur kodla. Çizim yoksa dışarıdan görünüş kalır.
 var car_inside: Control
 
+## Araba içi iki bağlantılı plan: drive/araba_ic_maya (direksiyonda Maya, Oscar'ın koltuğundan)
+## ve drive/araba_ic_oscar (yolcu koltuğunda Oscar, Maya'nın tarafından). Konuşan kişiye göre plan değişir.
+## Çizim yoksa dışarıdan görünüş kalır (Vaka 2'nin radyo resmi artık burada kullanılmıyor).
+var car_inside_img: TextureRect
+
+func _car_inside_tex(who: String) -> Texture2D:
+	var t := _art("drive/araba_ic_" + ("oscar" if who == "Oscar" else "maya"))
+	if t == null:
+		t = _art("drive/araba_ic")
+	return t
+
+
+func _car_inside_speaker(who: String) -> void:
+	if not is_instance_valid(car_inside) or not is_instance_valid(car_inside_img):
+		return
+	if who != "Oscar" and who != "Maya":
+		return
+	var t := _car_inside_tex(who)
+	if t != null and car_inside_img.texture != t:
+		car_inside_img.texture = t
+
+
 func _show_car_inside(on: bool) -> void:
-	var tex := _art("drive/araba_ic")
-	if tex == null:
-		tex = _art("cutscene/araba_radyo")   # ayrı çizim gelene kadar Vaka 2 sonundaki araba içi
+	var tex := _car_inside_tex("Maya")
 	if tex == null:
 		return
 	if on:
@@ -2020,6 +2387,7 @@ func _show_car_inside(on: bool) -> void:
 		img.position = Vector2(-4, -4)
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(img)
+		car_inside_img = img
 		# Yol sarsıntısı
 		var bob := img.create_tween().set_loops()
 		bob.tween_property(img, "position:y", -3.0, 0.22).set_trans(Tween.TRANS_SINE)
@@ -2210,6 +2578,8 @@ func _build_drive() -> void:
 
 func _add_screen_rain(parent: Control, slant: float) -> void:
 	var rain := CPUParticles2D.new()
+	rain.add_to_group("screen_rain")
+	rain.visible = _is_rainy()
 	rain.amount = 140
 	rain.lifetime = 0.9
 	rain.preprocess = 1.0
@@ -2872,6 +3242,7 @@ func _npc_walk_up(e: Dictionary, done: Callable) -> void:
 ## Kişi odanın kapısına (Oscar'ın girdiği en yakın kapı) hızlı adımlarla yürüyüp çıkar,
 ## ya da kapı sesiyle kapıda belirip kendi yerine yürür. Yürüme çizimi yoksa sadece solup belirir.
 func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
+	enter_hold.erase(did)
 	var e := {}
 	# Aynı kişinin birden fazla nesnesi olabilir: çıkışta ekranda görüneni, girişte artık görünmesi gerekeni al.
 	for re in room_objects:
@@ -2930,7 +3301,8 @@ func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 		o.erase("_dir")
 		step.call(home)
 		n.modulate.a = 1.0
-		n.visible = _obj_visible(o)
+		# Çıkan kişi bayrağı sonradan konsa bile (set_flag_after) geri belirmesin.
+		n.visible = _obj_visible(o) if entering else false
 		busy = was_busy
 		done.call())
 
@@ -2971,6 +3343,7 @@ func _variant_obj(o: Dictionary, rv: String) -> Dictionary:
 
 
 func load_room(id: String, spawn_x: float) -> void:
+	enter_hold.clear()
 	flags["visited:" + id] = true
 	room_id = id
 	# Ortam sesi: odada "ambient" yoksa dış mekanlarda yağmur (Ravenport'ta hep yağar).
@@ -3026,7 +3399,7 @@ func load_room(id: String, spawn_x: float) -> void:
 	walk_max = float(wl[1])
 	for o in r["objects"]:
 		_spawn_object(_variant_obj(o, rv), bg_tex != null)
-	if bool(r.get("rain", false)) and not (day_time in ["sabah", "ogle"] and _room_tex(id) != _art("rooms/" + id)):
+	if bool(r.get("rain", false)) and _is_rainy():
 		_add_rain()
 	player.position = Vector2(clampf(spawn_x, walk_min, walk_max), floor_y)
 	# Odaya girince Oscar odanın içine baksın; Maya arkasında dursun (o da aynı yöne bakar).
@@ -3280,6 +3653,9 @@ func _look_key(o: Dictionary) -> String:
 func _obj_visible(o: Dictionary) -> bool:
 	if o.has("requires_flag") and not _has_flags(o["requires_flag"]):
 		return false
+	# Sırada "enter:<diyalog>" satırı varsa kişi kapıdan girene kadar görünmesin (Harold garaj önünde belirmesin).
+	if str(o["type"]) == "npc" and _enter_pending(str(o.get("dialogue", ""))):
+		return false
 	if o.has("hide_if_flag") and _has_flags(o["hide_if_flag"]):
 		return false
 	if str(o["type"]) == "look" and looked.has(_look_key(o)) and not bool(o.get("keep", false)):
@@ -3290,6 +3666,20 @@ func _obj_visible(o: Dictionary) -> bool:
 		if bool(o.get("hidden", false)) and not eye_on:
 			return false
 	return true
+
+
+var enter_hold: Dictionary = {}
+
+
+func _enter_pending(did: String) -> bool:
+	if did == "":
+		return false
+	if enter_hold.has(did):
+		return true
+	for q in line_queue:
+		if q is Array and (q as Array).has("enter:" + did):
+			return true
+	return false
 
 
 func _refresh_visibility() -> void:
@@ -3465,6 +3855,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_close_settings()
 			elif controls_panel and controls_panel.visible:
 				_close_controls()
+			elif slots_panel and slots_panel.visible:
+				_close_slots()
 			elif case_panel and case_panel.visible:
 				_close_case_select()
 			elif inspect_panel.visible:
@@ -3483,7 +3875,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_apply_settings()
 			_save_settings()
 			return
-		if paused or settings_panel.visible or (controls_panel and controls_panel.visible):
+		if paused or settings_panel.visible or (controls_panel and controls_panel.visible) or (slots_panel and slots_panel.visible):
 			return
 		if inspect_panel.visible:
 			if key.keycode == _key("interact"):
@@ -3602,13 +3994,17 @@ func _animate(delta: float) -> void:
 	anim_clock += delta
 	for a in npc_anims:
 		var frames: Array = a["frames"]
-		var ft := IDLE_FRAME_TIME if frames.size() <= 2 else 0.22
+		# 2 kare = nefes (sürekli). Daha uzun şeritler hareket (sigara, el ovuşturma): yavaş oynar,
+		# sonra kişi bir süre normal durur ("idle_pause", yoksa 4-7 sn arası).
+		var ft := IDLE_FRAME_TIME if frames.size() <= 2 else 0.3
 		if bool(a["moving"]) and not (a["walk"] as Array).is_empty():
 			frames = a["walk"]
 			ft = 0.1
 		var i := int((anim_clock + float(a["phase"])) / ft) % frames.size()
 		var od: Dictionary = a["data"]
 		var pause := float(od.get("idle_pause", 0.0))
+		if frames.size() > 2 and not bool(a["moving"]):
+			pause = maxf(pause, 4.0 + float(a["phase"]) * 1.5)
 		if pause > 0.0 and not bool(a["moving"]):
 			var play_t := frames.size() * ft
 			var t := fmod(anim_clock + float(a["phase"]) * 3.0, play_t + pause)
@@ -3765,12 +4161,26 @@ func _interact(o: Dictionary) -> void:
 					play_lines(o["locked_lines"], Callable())
 				else:
 					play_lines([["Oscar", str(o.get("locked_text", "Kilitli."))]], Callable())
+			elif next_door_sfx == "asansor":
+				# Asansör: karakterler içeri biner, kapı kapanır (ses), sonra varsa ara sahne, varışta kapı açılır (ses).
+				var to_id := str(o["to"])
+				var to_x := float(o["spawn_x"])
+				var scene_key := str(o.get("scene", ""))
+				var play_scene := scene_key != "" and not flags.has("scene_seen:" + scene_key)
+				if play_scene:
+					flags["scene_seen:" + scene_key] = true
+				_elevator_board(o, func():
+					next_door_sfx = "-"
+					elevator_arriving = true
+					if play_scene:
+						_show_fullscreen(str(o.get("scene_art", "")), _scene(scene_key), func(): go_room(to_id, to_x))
+					else:
+						go_room(to_id, to_x))
 			elif o.has("scene") and not flags.has("scene_seen:" + str(o["scene"])):
-				# Kapıdan geçerken bir kez oynayan ara sahne (ör. asansör).
+				# Kapıdan geçerken bir kez oynayan ara sahne.
 				flags["scene_seen:" + str(o["scene"])] = true
 				var to_id := str(o["to"])
 				var to_x := float(o["spawn_x"])
-				# Kapı sesi (asansör) sahne açılırken çalsın, varışta ikinci kez çalmasın.
 				if next_door_sfx != "" and sfx.has(next_door_sfx):
 					_sfx(next_door_sfx)
 					next_door_sfx = "-"
@@ -3806,7 +4216,16 @@ func _interact(o: Dictionary) -> void:
 			if o.has("fullscreen"):
 				var again: bool = looked.has(_look_key(o))
 				looked[_look_key(o)] = true
-				_show_fullscreen(str(o["fullscreen"]), _fill_lines(o.get("lines_after", o["lines"]) if again else o["lines"]), _refresh_visibility)
+				# "fs_ambient": tam ekran resme bakarken çalan ortam sesi (pencereden yağmur); kapanınca odanınki döner.
+				var fs_amb := str(o.get("fs_ambient", ""))
+				if fs_amb == "amb_yagmur" and not _is_rainy():
+					fs_amb = ""
+				if fs_amb != "":
+					_set_ambient(fs_amb)
+				_show_fullscreen(str(o["fullscreen"]), _fill_lines(o.get("lines_after", o["lines"]) if again else o["lines"]), func():
+					if fs_amb != "":
+						_set_ambient(_room_ambient(room_id))
+					_refresh_visibility())
 				return
 			looked[_look_key(o)] = true
 			if o.has("enter") and flags.has(str(o.get("set_flag", ""))) and _art("rooms/" + str(o["enter"])):
@@ -4052,6 +4471,7 @@ func _next_line() -> void:
 			var l3: Array = l.duplicate()
 			l3.erase(tg0)
 			dialog_panel.visible = false
+			_hide_big_portraits()
 			wires_open = true
 			_npc_door_walk(tg0.get_slice(":", 1), tg0.begins_with("enter:"), func():
 				wires_open = false
@@ -4135,6 +4555,7 @@ func _show_line(who: String, text: String, animate: bool) -> void:
 	name_label.text = who
 	name_label.visible = who != ""
 	_set_portrait(who)
+	_car_inside_speaker(who)
 	# Maya konuşurken Oscar ona dönsün; Maya zaten Oscar'a bakar (karşılıklı dururlar).
 	if who == "Maya" and maya and maya.visible and player.visible and absf(maya_x - player.position.x) > 2.0 and not player_walking_script and player_pose == null and room_id != "sorgu":
 		_face(maya_x - player.position.x)
@@ -5749,6 +6170,7 @@ func _build_pause() -> void:
 	pause_panel = o[0]
 	var box: VBoxContainer = o[1]
 	_menu_btn(box, "Devam et", close_pause)
+	_menu_btn(box, "Kaydet / Yükle", open_slots)
 	_menu_btn(box, "Ayarlar", open_settings)
 	_menu_btn(box, "Kontroller", open_controls)
 	_menu_btn(box, "Ana menüye dön", func(): get_tree().reload_current_scene())
@@ -6330,6 +6752,9 @@ func _update_maya(delta: float) -> void:
 	if maya_script:
 		target = maya_target
 		speed = SPEED * maya_speed
+	elif dialog_panel.visible and not maya_moving and not player_walking_script:
+		# Diyalogda Oscar konuşana döndükçe takip noktası sağa sola atlar; Maya yerinde dursun.
+		target = maya_x
 	target = clampf(target, walk_min, walk_max)
 	var dx := target - maya_x
 	maya_moving = absf(dx) > (0.5 if maya_script else 4.0)
@@ -6800,27 +7225,34 @@ func _build_controls() -> void:
 	controls_panel = o[0]
 	var outer: VBoxContainer = o[1]
 	var panel := outer.get_parent() as Control
-	panel.custom_minimum_size = Vector2(340, 0)
-	panel.position = Vector2(VIEW_W / 2.0 - 170, 40)
-	var mouse := _make_rich(9, C_LIGHT)
-	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri", 13, HORIZONTAL_ALIGNMENT_LEFT)
+	panel.custom_minimum_size = Vector2(300, 0)
+	panel.position = Vector2(VIEW_W / 2.0 - 150, 22)
+	outer.add_theme_constant_override("separation", 5)
+	var mouse := _make_rich(8, C_LIGHT)
+	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri", 12, HORIZONTAL_ALIGNMENT_LEFT)
 	outer.add_child(mouse)
+	# Tuşlar sığmazsa liste kaydırılır (fare tekerleği / sürükleme çubuğu).
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(290, minf(KEY_NAMES.size() * 18.0, 170.0))
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	outer.add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 3)
-	outer.add_child(grid)
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 2)
+	scroll.add_child(grid)
 	for pair in KEY_NAMES:
 		var action: String = pair[0]
 		var lb := Label.new()
 		lb.text = str(pair[1])
-		lb.custom_minimum_size = Vector2(180, 0)
-		lb.add_theme_font_size_override("font_size", 10)
+		lb.custom_minimum_size = Vector2(170, 0)
+		lb.add_theme_font_size_override("font_size", 9)
 		lb.add_theme_color_override("font_color", C_PALE)
 		grid.add_child(lb)
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(110, 16)
-		b.add_theme_font_size_override("font_size", 10)
+		b.custom_minimum_size = Vector2(96, 15)
+		b.add_theme_font_size_override("font_size", 9)
 		b.pressed.connect(func():
 			_sfx("click")
 			rebinding = action
@@ -6935,11 +7367,21 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 			return
 	busy = true
 	var finish := func() -> void:
+		# Satırlarda "enter:<diyalog>" varsa o kişi bayrak konunca hemen belirmesin, kapıdan girene kadar beklesin.
+		for key in ["lines", "after_lines"]:
+			for ln in a.get(key, []):
+				if ln is Array:
+					for tg in ln:
+						if str(tg).begins_with("enter:"):
+							enter_hold[str(tg).substr(6)] = true
 		_apply_effects(a)
 		var lines: Array = a.get("lines", [])
 		if bool(a.get("hint", false)):
 			lines = [["Oscar", "Cole, ne yapsak?"], ["Maya", _maya_hint()]]
 		var after0 := func() -> void:
+			if not enter_hold.is_empty():
+				enter_hold.clear()
+				_refresh_visibility()
 			# "set_flag_after": satırlar bitince konan bayrak (ör. uyanan bekçi ancak o zaman ayağa kalkar).
 			if a.has("set_flag_after"):
 				var sfa = a["set_flag_after"]
@@ -7355,7 +7797,30 @@ func _set_label_text(lb: Label, text: String) -> void:
 		lb.text = text
 
 
-func _puzzle_button(parent: Node, pos: Vector2, sz: Vector2, text: String, cb: Callable) -> Button:
+func _puzzle_button(parent: Node, pos: Vector2, sz: Vector2, text: String, cb: Callable) -> Control:
+	# Ok düğmeleri: art/ui/ok.png (sağa bakan) varsa çizim kullanılır, sol ok aynalanır. Üstüne gelince parlar.
+	var ok_tex := _art("ui/ok")
+	if ok_tex != null and (text == "<" or text == ">"):
+		var tb := TextureButton.new()
+		tb.texture_normal = ok_tex
+		tb.ignore_texture_size = true
+		tb.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		tb.flip_h = text == "<"
+		tb.position = pos
+		tb.size = sz
+		tb.custom_minimum_size = sz
+		tb.focus_mode = Control.FOCUS_NONE
+		tb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tb.mouse_entered.connect(func(): tb.modulate = Color(1.25, 1.2, 1.0))
+		tb.mouse_exited.connect(func(): tb.modulate = Color(1, 1, 1))
+		tb.button_down.connect(func(): tb.scale = Vector2(0.92, 0.92))
+		tb.button_up.connect(func(): tb.scale = Vector2.ONE)
+		tb.pivot_offset = sz / 2.0
+		tb.pressed.connect(func():
+			_sfx("click")
+			cb.call())
+		parent.add_child(tb)
+		return tb
 	var b := _sol_button(text, C_PAPER)
 	b.position = pos
 	b.size = sz
