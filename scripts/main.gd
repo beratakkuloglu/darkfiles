@@ -146,6 +146,7 @@ var summoned: String = ""
 const CARD_MAX := 150.0   # ortaya gelen eşya resminin en uzun kenarı
 var card_glow: Control
 var card_glow_inner: Control
+var card_glow_next := false
 var card_glow_tw: Tween
 var wires_open := false   # kablo paneli açıkken diyalog ilerlemez
 var return_room: String = ""
@@ -2085,8 +2086,8 @@ func _room_setup(id: String, spawn_x: float) -> void:
 				maya_x = spawn_x + 20.0
 				maya_go(maya_x, 1.0, Callable())
 			elif maya and _maya_at_lift():
-				var elev := float(data["rooms"]["koridor"].get("elevator_x", room_w - 30.0))
-				maya_x = elev - 12.0
+				var elev := _maya_wait_x()
+				maya_x = elev
 				maya_go(maya_x, 1.0, Callable())
 		_:
 			pass
@@ -2109,7 +2110,19 @@ func _room_setup(id: String, spawn_x: float) -> void:
 
 ## Vaka başında Maya asansörün önünde bekler (koridor sahnesi bitti, FCD'ye daha inilmedi).
 func _maya_at_lift() -> bool:
-	return flags.has("koridor_done") and not flags.has("visited:fcd") and data["rooms"].has("koridor")
+	if not data["rooms"].has("koridor"):
+		return false
+	# Koridor "maya_wait_until": Maya'nın beklemeyi bıraktığı şart (Vaka 3: Kowalski'nin evine girilince).
+	var until := str(data["rooms"]["koridor"].get("maya_wait_until", "visited:fcd"))
+	return flags.has("koridor_done") and not _cond_ok([until])
+
+
+## Maya'nın koridorda beklediği yer: "maya_wait_x" (Vaka 3 Kowalski'nin kapısı), yoksa asansörün önü.
+func _maya_wait_x() -> float:
+	var r: Dictionary = data["rooms"]["koridor"]
+	if r.has("maya_wait_x"):
+		return float(r["maya_wait_x"])
+	return float(r.get("elevator_x", room_w - 30.0)) - 12.0
 
 
 ## Kapıdan girip ekran açılınca: odaya özel sahne, yoksa "enter_lines".
@@ -2121,10 +2134,10 @@ func _room_event() -> void:
 		"koridor":
 			if not flags.has("koridor_done"):
 				flags["koridor_done"] = true
-				var elev := float(data["rooms"]["koridor"].get("elevator_x", room_w - 30.0))
+				var elev := _maya_wait_x()
 				play_lines(_scene("koridor"), func():
 					_close_dialog()
-					maya_go(elev - 12.0, 1.7, Callable()))
+					maya_go(elev, 1.7, Callable()))
 				return
 		"sorgu":
 			if summoned != "":
@@ -3242,6 +3255,45 @@ func _npc_walk_up(e: Dictionary, done: Callable) -> void:
 
 ## Kişi odanın kapısına (Oscar'ın girdiği en yakın kapı) hızlı adımlarla yürüyüp çıkar,
 ## ya da kapı sesiyle kapıda belirip kendi yerine yürür. Yürüme çizimi yoksa sadece solup belirir.
+var maya_face_lock := 0.0   # 0 değilse Maya o yöne bakar (omuz atarken kapıya)
+
+
+func _maya_shove(door_x: float, done: Callable) -> void:
+	if maya == null or not maya.visible:
+		_sfx("kapi_gum" if sfx.has("kapi_gum") else "kilitli")
+		done.call()
+		return
+	busy = true
+	var side := -1.0 if maya_x < door_x else 1.0
+	var stand := clampf(door_x + side * 16.0, walk_min, walk_max)
+	var into := -side   # kapıya doğru yön
+	maya_go(stand, 1.6, func():
+		maya_face_lock = into
+		var hit := func(last: bool) -> void:
+			_sfx("kapi_gum" if sfx.has("kapi_gum") else "kilitli")
+			if last:
+				_sfx("door")
+			var cam0 := camera.offset
+			var ct := create_tween()
+			for i in 4:
+				ct.tween_property(camera, "offset", cam0 + Vector2(randf_range(-2, 2), randf_range(-1.5, 1.5)), 0.03)
+			ct.tween_property(camera, "offset", cam0, 0.04)
+		var set_x := func(x: float) -> void:
+			maya_x = x
+			maya_target = x
+		var tw := create_tween()
+		for k in 2:
+			tw.tween_method(set_x, stand, stand - into * 4.0, 0.2).set_trans(Tween.TRANS_SINE)
+			tw.tween_method(set_x, stand - into * 4.0, stand + into * 7.0, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tw.tween_callback(hit.bind(k == 1))
+			tw.tween_method(set_x, stand + into * 7.0, stand, 0.22).set_trans(Tween.TRANS_SINE)
+			tw.tween_interval(0.35)
+		tw.tween_callback(func():
+			maya_face_lock = 0.0
+			maya_follow()
+			done.call()))
+
+
 func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 	enter_hold.erase(did)
 	var e := {}
@@ -4301,6 +4353,7 @@ func give_clue(id: String, done: Callable) -> void:
 		open_inspect(id, func(): play_lines(lines, done))
 	else:
 		# Çizimi varsa eşya/kanıt ekranın ortasında görünür, yazı altında akar.
+		card_glow_next = true
 		_show_card("items/" + id, lines, -1, done)
 
 
@@ -4468,6 +4521,19 @@ func _next_line() -> void:
 	# ya da kapı sesiyle kapıdan girip yerine yürür (Harold kasa sahnesi).
 	for ti in range(2, l.size()):
 		var tg0 := str(l[ti])
+		# "shove:<x>": Maya o x'teki kapıya yürür, iki kez omuz atar (gümleme sesi, sarsıntı), kapı açılır.
+		if tg0.begins_with("shove:"):
+			var l4: Array = l.duplicate()
+			l4.erase(tg0)
+			dialog_panel.visible = false
+			_hide_big_portraits()
+			wires_open = true
+			_maya_shove(float(tg0.substr(6)), func():
+				wires_open = false
+				dialog_panel.visible = true
+				line_queue.push_front(l4)
+				_next_line())
+			return
 		if tg0.begins_with("exit:") or tg0.begins_with("enter:"):
 			var l3: Array = l.duplicate()
 			l3.erase(tg0)
@@ -5339,7 +5405,14 @@ func _accuse(id: String) -> void:
 			elif fin.has("choice"):
 				# Final kararı (ör. Vaka 3 Benny'nin sırrı): satırlar, seçim, sonra epilog.
 				var fc: Dictionary = fin["choice"]
-				play_lines(fc.get("lines", []), func(): _offer_choices(fc.get("choices", []), _epilogue))
+				# "art": karar sahnesi tam ekran resmin üstünde (V3: FCD önünde Benny), seçimler de onun üstünde.
+				var fart: Texture2D = _art(str(fc.get("art", ""))) if fc.has("art") else null
+				if fart != null:
+					_full_img_show(fart)
+				play_lines(fc.get("lines", []), func(): _offer_choices(fc.get("choices", []), func():
+					if fart != null:
+						_full_img_hide()
+					_epilogue()))
 			else:
 				_epilogue())
 	else:
@@ -5814,6 +5887,30 @@ func _show_fullscreen(art: String, lines: Array, done: Callable) -> void:
 					done.call())))
 
 
+func _full_img_show(tex: Texture2D) -> void:
+	if full_img == null:
+		full_img = TextureRect.new()
+		full_img.size = Vector2(VIEW_W, VIEW_H)
+		full_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		full_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		full_img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		full_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui_root.add_child(full_img)
+	ui_root.move_child(full_img, 0)
+	full_img.texture = tex
+	full_img.visible = true
+	full_img.modulate.a = 0.0
+	_set_hud_visible(false)
+	full_img.create_tween().tween_property(full_img, "modulate:a", 1.0, 0.5)
+
+
+func _full_img_hide() -> void:
+	if full_img == null:
+		return
+	full_img.visible = false
+	_set_hud_visible(true)
+
+
 ## Bakılan şeyin resmi ekranın ortasında, konuşma kutusunun üstünde durur (satranç pozisyonu, fotoğraf).
 ## flip_at >= 0 ise o satıra gelince resim yatay dönüp kaybolur (ör. fotoğraf duvara çevrilir).
 func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void:
@@ -5842,6 +5939,9 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 	card_img.modulate.a = 0.0
 	# Eşyanın kendi hatlarında sarı parıltı (diyalog portreleri gibi): aynı çizim sarıya boyanıp
 	# sekiz yöne kaydırılır, arkada kalır ve nefes alır.
+	# Parıltı sadece eşya/kanıt alınınca; sadece bakılan resimler (satranç tahtası, masalar) parlamaz.
+	var want_glow := card_glow_next
+	card_glow_next = false
 	if card_glow == null:
 		card_glow = Control.new()
 		card_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -5871,7 +5971,7 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 		g.texture_filter = card_img.texture_filter
 		g.size = tw_size
 		g.position = (dirs[i] as Vector2) * off
-	card_glow.visible = true
+	card_glow.visible = want_glow
 	card_glow.modulate.a = 0.0
 	card_glow_inner.modulate.a = 1.0
 	if card_glow_tw:
@@ -6773,7 +6873,7 @@ func _update_maya(delta: float) -> void:
 		maya_x += signf(dx) * minf(absf(dx), speed * delta)
 		maya.flip_h = dx < 0.0
 	else:
-		maya.flip_h = player.position.x < maya_x
+		maya.flip_h = player.position.x < maya_x if maya_face_lock == 0.0 else maya_face_lock < 0.0
 		if maya_script and maya_cb.is_valid():
 			var cb := maya_cb
 			maya_cb = Callable()
@@ -9114,40 +9214,67 @@ func _open_danger(key: String, ok: Callable) -> void:
 	var ptw := pulse.create_tween().set_loops()
 	ptw.tween_property(pulse, "color:a", 0.16, 0.6)
 	ptw.tween_property(pulse, "color:a", 0.0, 0.6)
-	# Önce çizim tek başına, altta kısa durum yazısı; 2 sn sonra panel gelir ve süre kendiliğinden başlar.
+	# Önce çizim tek başına, altta kısa durum yazısı; 2 sn sonra düzen gelir ve süre kendiliğinden başlar.
+	# Düzen (2026-12-11): üstte süre şeridi ve kalan saniye, solda kâğıt not (durum), sağda numaralı
+	# seçenek kartları (1/2/3 tuşları), adımlar nokta olarak.
 	var cap := _puzzle_label(layer, Vector2(20, VIEW_H - BAR_H - 34), str(dd.get("intro", "")), 12, C_PALE, VIEW_W - 40)
-	var pw := 600.0
-	var ph := 132.0
-	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - ph - 4.0)
-	var frame := _child_rect(layer, p0 - Vector2(1, 1), Vector2(pw + 2, ph + 2), Color("#c0392b"))
-	var box := _child_rect(frame, Vector2(1, 1), Vector2(pw, ph), Color(0.06, 0.03, 0.02, 0.86))
-	frame.modulate.a = 0.0
-	_puzzle_label(box, Vector2(0, 3), str(dd.get("title", "Tehlike")), 12, Color("#ff7a5c"), pw)
-	var step_lb := _puzzle_label(box, Vector2(10, 5), "", 8, Color("#b9a68a"))
-	var timer_bg := _child_rect(box, Vector2(10, 21), Vector2(pw - 20, 4), Color("#3a1a14"))
-	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(pw - 20, 4), Color("#ff7a5c"))
-	var text := _puzzle_label(box, Vector2(16, 30), "", 10, C_PALE, pw - 32)
+	var hud := Control.new()
+	hud.size = Vector2(VIEW_W, VIEW_H)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.modulate.a = 0.0
+	layer.add_child(hud)
+	var shade := _child_rect(hud, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0, 0, 0, 0.45))
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var red := Color("#ff5a3c")
+	var top := BAR_H + 6.0
+	# Süre şeridi
+	var timer_bg := _child_rect(hud, Vector2(24, top), Vector2(VIEW_W - 92, 5), Color("#3a1a14"))
+	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(VIEW_W - 92, 5), red)
+	var secs := _puzzle_label(hud, Vector2(VIEW_W - 62, top - 6), "", 13, red, 40)
+	secs.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	# Başlık ve adım noktaları
+	var title := _puzzle_label(hud, Vector2(24, top + 10), str(dd.get("title", "Tehlike")).to_upper(), 14, red)
+	var tf := _title_font()
+	if tf:
+		title.add_theme_font_override("font", tf)
+	var dots: Array = []
+	for i in steps.size():
+		var dot := _child_rect(hud, Vector2(VIEW_W - 24 - (steps.size() - i) * 12.0, top + 16), Vector2(7, 7), Color("#5a2a20"))
+		dots.append(dot)
+	# Sol: kâğıt not
+	var paper := _child_rect(hud, Vector2(28, top + 44), Vector2(272, 150), C_PAPER)
+	paper.pivot_offset = paper.size / 2.0
+	paper.rotation = deg_to_rad(-1.5)
+	_child_rect(paper, Vector2(0, 0), Vector2(272, 3), Color("#c0392b"))
+	var text := _puzzle_label(paper, Vector2(14, 14), "", 11, Color("#2a1d14"), 244)
+	var tyf := _type_font()
+	if tyf:
+		text.add_theme_font_override("font", tyf)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Sağ: seçenekler
 	var opts := Control.new()
-	opts.position = Vector2(0, 74)
-	opts.size = Vector2(pw, 54)
-	box.add_child(opts)
+	opts.position = Vector2(320, top + 44)
+	opts.size = Vector2(VIEW_W - 344, 160)
+	hud.add_child(opts)
 	var total := float(dd.get("time", 45)) * 1.5
 	var st := {"t": total, "i": 0, "over": true}
+	var picks: Array = []
 	var clear_opts := func() -> void:
+		picks.clear()
 		for c in opts.get_children():
 			c.queue_free()
+	var flash := _child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.8, 0.05, 0.02, 0.0))
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var show_step := func(_self: Callable, note: String) -> void:
 		clear_opts.call()
 		var sd: Dictionary = steps[int(st["i"])]
-		step_lb.text = "Adım " + str(int(st["i"]) + 1) + "/" + str(steps.size())
-		_set_label_text(text, (note + "\n" if note != "" else "") + str(sd.get("text", "")))
+		for di in dots.size():
+			(dots[di] as ColorRect).color = red if di < int(st["i"]) else (C_PAPER if di == int(st["i"]) else Color("#5a2a20"))
+		_set_label_text(text, (note + "\n\n" if note != "" else "") + str(sd.get("text", "")))
 		var options: Array = sd.get("options", [])
-		var k := options.size()
-		var gap := 8.0
-		var ow := (pw - 24.0 - (k - 1) * gap) / maxf(1.0, k)
-		for oi in k:
+		for oi in options.size():
 			var choice_i := oi
-			_choice_card(opts, Vector2(12 + oi * (ow + gap), 2), Vector2(ow, 46), str(options[oi]), Color("#e9dcc0"), Color("#c0392b"), func():
+			var pick := func() -> void:
 				if bool(st["over"]):
 					return
 				if choice_i == int(sd.get("answer", 0)):
@@ -9156,9 +9283,12 @@ func _open_danger(key: String, ok: Callable) -> void:
 					if int(st["i"]) >= steps.size():
 						st["over"] = true
 						puzzle_tick = Callable()
+						puzzle_key = Callable()
 						_sfx("solve")
 						ptw.kill()
 						pulse.color.a = 0.0
+						for d2 in dots:
+							(d2 as ColorRect).color = red
 						_set_label_text(text, str(dd.get("win", "Kurtuldun.")))
 						clear_opts.call()
 						var tw := layer.create_tween()
@@ -9170,24 +9300,68 @@ func _open_danger(key: String, ok: Callable) -> void:
 						_self.call(_self, "")
 				else:
 					_sfx("wrong")
-					_shake(box)
+					_shake(paper)
+					flash.color.a = 0.35
+					flash.create_tween().tween_property(flash, "color:a", 0.0, 0.35)
 					st["i"] = 0
-					_self.call(_self, str(sd.get("wrong", "Olmadı. Baştan!"))))
+					_self.call(_self, str(sd.get("wrong", "Olmadı. Baştan!")))
+			picks.append(pick)
+			var row := ColorRect.new()
+			row.color = Color(0.08, 0.04, 0.03, 0.9)
+			row.position = Vector2(0, oi * 48.0)
+			row.size = Vector2(opts.size.x, 40)
+			row.mouse_filter = Control.MOUSE_FILTER_STOP
+			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			opts.add_child(row)
+			var stripe := _child_rect(row, Vector2.ZERO, Vector2(3, 40), red)
+			var num := _puzzle_label(row, Vector2(10, 9), str(oi + 1), 14, red, 18)
+			if tf:
+				num.add_theme_font_override("font", tf)
+			var ol := _puzzle_label(row, Vector2(34, 0), str(options[oi]), 10, C_PALE, row.size.x - 42)
+			ol.size.y = 40
+			ol.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			ol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			row.mouse_entered.connect(func():
+				row.color = Color(0.28, 0.07, 0.04, 0.95)
+				stripe.size.x = 6
+				row.position.x = 4)
+			row.mouse_exited.connect(func():
+				row.color = Color(0.08, 0.04, 0.03, 0.9)
+				stripe.size.x = 3
+				row.position.x = 0)
+			row.gui_input.connect(func(ev: InputEvent) -> void:
+				var mb := ev as InputEventMouseButton
+				if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+					pick.call())
 	var start := func() -> void:
 		st["t"] = total
 		st["i"] = 0
 		st["over"] = false
 		show_step.call(show_step, "")
+	puzzle_key = func(key: InputEventKey) -> void:
+		var n := -1
+		match key.keycode:
+			KEY_1, KEY_KP_1:
+				n = 0
+			KEY_2, KEY_KP_2:
+				n = 1
+			KEY_3, KEY_KP_3:
+				n = 2
+			KEY_4, KEY_KP_4:
+				n = 3
+		if n >= 0 and n < picks.size():
+			(picks[n] as Callable).call()
 	var itw := layer.create_tween()
 	itw.tween_interval(2.0)
 	itw.tween_property(cap, "modulate:a", 0.0, 0.2)
-	itw.tween_property(frame, "modulate:a", 1.0, 0.25)
+	itw.tween_property(hud, "modulate:a", 1.0, 0.25)
 	itw.tween_callback(start)
 	puzzle_tick = func(delta: float) -> void:
 		if bool(st["over"]):
 			return
 		st["t"] = float(st["t"]) - delta
-		timer_fg.size.x = maxf(0.0, (pw - 20) * float(st["t"]) / total)
+		timer_fg.size.x = maxf(0.0, (VIEW_W - 92) * float(st["t"]) / total)
+		secs.text = str(maxi(0, ceili(float(st["t"]))))
 		if float(st["t"]) <= 0.0:
 			st["over"] = true
 			_sfx("wrong")

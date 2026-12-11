@@ -33,8 +33,9 @@
    "text": "Elinde kapısının altından atılmış bir kağıt vardı. \"Benny eve gelmedi\" dedi. Kirayı sormadı. Kirayı sormaması beni her şeyden çok korkuttu."
   },
   {
-   "style": "note",
-   "text": "Cole'u aradım. On dakikada geldi."
+   "text": "Cole'u aradım. On dakikada geldi.",
+   "art": "cutscene/cole_arama",
+   "art_alt": "rooms/oscar_ofis"
   }
  ],
  "wrong_quips": [
@@ -398,7 +399,12 @@
      "spawn_x": 40,
      "w": 40,
      "h": 68,
-     "panel": [609, 112, 40, 56],
+     "panel": [
+      609,
+      112,
+      40,
+      56
+     ],
      "label": "Elevator",
      "y": 0,
      "scene": "asansor",
@@ -413,9 +419,12 @@
    "enter_lines": [
     [
      "Maya",
-     "Kowalski'nin kapısı açık. Ayakkabılarını sil, Penn. Ciddiyim."
+     "Kowalski'nin kapısı açık. Bu kadın kapısını hiç açık bırakmaz, Penn.",
+     "if:!visited:kowalski_ev"
     ]
-   ]
+   ],
+   "maya_wait_x": 352,
+   "maya_wait_until": "visited:kowalski_ev"
   },
   "kowalski_ev": {
    "name": "Kowalski'nin Evi",
@@ -761,7 +770,12 @@
      "spawn_x": 600,
      "w": 30,
      "h": 46,
-     "panel": [16, 135, 30, 43],
+     "panel": [
+      16,
+      135,
+      30,
+      43
+     ],
      "label": "Elevator",
      "y": -2,
      "sfx": "asansor"
@@ -1126,8 +1140,8 @@
     {
      "type": "clue",
      "id": "at_tasi",
-     "x": 300,
-     "y": -2,
+     "x": 293,
+     "y": -3,
      "w": 6,
      "h": 5
     },
@@ -1187,6 +1201,7 @@
        [
         "",
         "Maya omzuyla kapıya yüklendi. İkinci seferde kilit dayanamadı.",
+        "shove:312",
         "if:flag:polis_gizli"
        ],
        [
@@ -1198,7 +1213,8 @@
       "lines": [
        [
         "Benny",
-        "Atı gördünüz mü? Fil olsaydı kapının altından sığmazdı."
+        "Atı gördünüz mü? Fil olsaydı kapının altından sığmazdı.",
+        "enter:benny"
        ],
        [
         "Oscar",
@@ -1259,7 +1275,7 @@
      "type": "npc",
      "dialogue": "benny",
      "art": "benny",
-     "x": 262,
+     "x": 292,
      "requires_flag": "benny_kurtuldu"
     }
    ]
@@ -1341,8 +1357,8 @@
     {
      "type": "look",
      "name": "Arka kapı",
-     "x": 312,
-     "y": 0,
+     "x": 314.5,
+     "y": 15,
      "w": 26,
      "h": 76,
      "keep": true,
@@ -1362,7 +1378,8 @@
        "Maya",
        "Rozetim cebimde, Penn. Söylemen yeter."
       ]
-     ]
+     ],
+     "art": "okul_kapi_kapali"
     },
     {
      "type": "clue",
@@ -2205,11 +2222,19 @@
         [
          "Frankie",
          "Kaybederseniz çocuğun borcu sizin. Seçin bakalım, Valentino. Duman, Gece Yağmuru, Şans."
+        ],
+        [
+         "",
+         "Tabelada üç köpeğin kartı asılı. Pist çamur içinde, koşu uzun."
+        ],
+        [
+         "Maya",
+         "Çamurda ilk çıkan değil, sonuna kadar dayanan kazanır. Babam öyle derdi. Kaybederdi ama öyle derdi."
         ]
        ],
        "choices": [
         {
-         "text": "Duman",
+         "text": "Duman   (Hız 3 · Güç 4 · Dayanıklılık 5)",
          "set_flag": "benny_borc_kapandi",
          "lines": [
           [
@@ -2228,7 +2253,7 @@
          "race": "duman"
         },
         {
-         "text": "Gece Yağmuru",
+         "text": "Gece Yağmuru   (Hız 4 · Güç 3 · Dayanıklılık 1)",
          "debt": 300,
          "lines": [
           [
@@ -2247,7 +2272,7 @@
          "race": "gece"
         },
         {
-         "text": "Şans",
+         "text": "Şans   (Hız 5 · Güç 3 · Dayanıklılık 3)",
          "debt": 300,
          "lines": [
           [
@@ -3040,8 +3065,7 @@
   {
    "flag": "gece",
    "rooms": [
-    "kowalski_ev",
-    "benny_oda"
+    "kowalski_ev"
    ],
    "requires": [
     "clue:fidye_notu",
@@ -3070,7 +3094,13 @@
     {
      "art": "cutscene/fidye_aramasi",
      "art_alt": "cutscene/kowalski",
-     "text": "\"Sesini duyayım! Benny'nin sesini!\" Bir sessizlik. \"...Tekrar ararım.\" Hat kapandı.",
+     "text": "Kowalski ahizeye bağırdı: \"Sesini duyayım! Benny'nin sesini!\"",
+     "voice": "kowalski_ses"
+    },
+    {
+     "art": "cutscene/fidye_aramasi",
+     "art_alt": "cutscene/kowalski",
+     "text": "Uzun bir sessizlik. Sonra: \"...Tekrar ararım.\" Hat kapandı.",
      "voice": "fidye2"
     }
    ],
@@ -3162,7 +3192,7 @@
    "cards": [
     {
      "art": "cutscene/pencere",
-     "text": "04:30. Ofisimde Bay Fındık'ın kafesini masaya koydum. Kowalski 'gece burada kalsın' demişti. Ilk defa bir şeyi bana emanet etti."
+     "text": "04:30. Ofisimde Bay Fındık'ın kafesini masaya koydum. Kowalski 'gece burada kalsın' demişti. İlk defa bir şeyi bana emanet etti."
     },
     {
      "art": "cutscene/pencere",
@@ -3432,7 +3462,8 @@
      ],
      "maya": 0
     }
-   ]
+   ],
+   "art": "cutscene/benny_fcd"
   },
   "wrong": {
    "frankie": [
@@ -3739,6 +3770,15 @@
    ]
   },
   {
+   "text": "Oturma odasına, Bayan Kowalski'nin yanına dön",
+   "requires": [
+    "clue:benny_not"
+   ],
+   "until": [
+    "flag:gece"
+   ]
+  },
+  {
    "text": "Aşağı in, arabaya bin",
    "requires": [
     "flag:gece"
@@ -3890,6 +3930,17 @@
    "set_flag": "okul_arka",
    "lines": [
     [
+     "",
+     "Hale arka kapıyı açıyor. Dışarıda yağmurun altında paslı bir çöp konteyneri.",
+     "sfx:anahtar"
+    ],
+    [
+     "Oscar",
+     "Konteynerin üstünde bir okul çantası var. Islanmamış. Buraya yeni bırakılmış."
+    ]
+   ],
+   "pre_lines": [
+    [
      "Maya",
      "Bay Hale. FCD. Arka kapının anahtarı lütfen."
     ],
@@ -3910,12 +3961,9 @@
     [
      "",
      "Hale anahtarı uzattı. Eli hafifçe titriyordu."
-    ],
-    [
-     "Oscar",
-     "Konteynerin üstünde bir okul çantası var."
     ]
-   ]
+   ],
+   "scene_art": "cutscene/okul_arka"
   },
   {
    "text": "Kulağından jeton çıkar",
