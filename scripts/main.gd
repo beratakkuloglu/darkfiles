@@ -475,14 +475,27 @@ func _build_atmosphere() -> void:
 
 
 ## Diyalog ve arayüz: daktilo yazısı (Courier Prime Bold, OFL, Türkçe karakterli). Ekran çözünürlüğünde net çizilir.
+## Diyalog ve arayüz yazısı: Source Serif 4 SemiBold (OFL). Uzun okumada göz yormaz.
 func _ui_font() -> Font:
+	var p := "res://fonts/SourceSerif4-SemiBold.ttf"
+	if not ResourceLoader.exists(p):
+		return _type_font()
+	var f: FontFile = load(p)
+	f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+	f.hinting = TextServer.HINTING_LIGHT
+	f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_ONE_QUARTER
+	return f
+
+
+## Daktilo yazısı (Courier Prime Bold): sadece notlar, not kartları ve bilgisayar ekranı.
+func _type_font() -> Font:
 	var p := "res://fonts/CourierPrime-Bold.ttf"
 	if not ResourceLoader.exists(p):
 		return null
 	var f: FontFile = load(p)
 	f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 	f.hinting = TextServer.HINTING_NONE
-	f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_ONE_QUARTER   # harfler eşit aralıklı, kaymasın
+	f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_ONE_QUARTER
 	return f
 
 
@@ -1329,6 +1342,9 @@ func _show_cut_card() -> void:
 	var note := str(c.get("style", "")) == "note"
 	cut_text.add_theme_font_size_override("font_size", 19 if note else 15)
 	cut_text.add_theme_color_override("font_color", C_YELLOW if note else C_PALE)
+	var tyf := _type_font() if note else _ui_font()
+	if tyf:
+		cut_text.add_theme_font_override("font", tyf)
 	# Sahnedeki kişiler: "actors": [[çizim, x, zemin_y, sola_bak], ...] (mekan pikseli, 344x192 sahneye göre)
 	for ch in cut_actors.get_children():
 		cut_actors.remove_child(ch)
@@ -7662,6 +7678,10 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 	var prompt_lb := _puzzle_label(screen, Vector2(12, sr.size.y * 0.42), "PASSWORD:", 13, green)
 	var typed_lb := _puzzle_label(screen, Vector2(12, sr.size.y * 0.42 + 18), "", 15, green)
 	var msg := _puzzle_label(screen, Vector2(12, sr.size.y - 22), "", 10, Color(green, 0.8))
+	var tyf := _type_font()
+	if tyf:
+		for lbx in [title, prompt_lb, typed_lb, msg]:
+			(lbx as Label).add_theme_font_override("font", tyf)
 	# Tarama çizgileri: her 3 pikselde bir koyu ince çizgi.
 	var yy := 0.0
 	while yy < sr.size.y:
