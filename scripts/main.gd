@@ -1592,7 +1592,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme", "kapi_gum", "cep_telefon", "kart_dusme"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1688,7 +1688,13 @@ func _stop_sfx(n: String) -> void:
 		(sfx[n] as AudioStreamPlayer).stop()
 
 
+## Henüz gelmemiş sesin yerine çalan yakın ses (dosya gelince kendisi çalar).
+const SFX_FALLBACK := {"cep_telefon": "telefon_zil", "kart_dusme": "kart"}
+
+
 func _sfx(n: String) -> void:
+	if not sfx.has(n) and SFX_FALLBACK.has(n):
+		n = str(SFX_FALLBACK[n])
 	if sfx.has(n):
 		var a: AudioStreamPlayer = sfx[n]
 		if n == "blip":
@@ -1836,12 +1842,37 @@ func _elevator_doors(r: Rect2) -> Dictionary:
 		return {}
 	var bg: TextureRect = bg_nodes[0]
 	var k := 1.0 / bg.scale.x
+	# Asansörün içi aydınlık (Berat: karanlık duruyordu): pirinç duvar, tepede lamba, ortada panel çizgileri.
 	var inside := ColorRect.new()
-	inside.color = Color(0.05, 0.045, 0.04)
+	inside.color = Color(0.46, 0.36, 0.24)
 	inside.position = r.position
 	inside.size = r.size
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inside.visible = false
+	var glow_top := ColorRect.new()
+	glow_top.color = Color(0.62, 0.5, 0.32)
+	glow_top.size = Vector2(r.size.x, r.size.y * 0.45)
+	glow_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(glow_top)
+	var lamp := ColorRect.new()
+	lamp.color = Color(1.0, 0.9, 0.6)
+	lamp.position = Vector2(2, 1)
+	lamp.size = Vector2(maxf(r.size.x - 4.0, 1.0), 2)
+	lamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(lamp)
+	for px in [r.size.x * 0.25, r.size.x * 0.75]:
+		var seam := ColorRect.new()
+		seam.color = Color(0.3, 0.22, 0.14)
+		seam.position = Vector2(px, 4)
+		seam.size = Vector2(1, r.size.y - 4.0)
+		seam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inside.add_child(seam)
+	var rail := ColorRect.new()
+	rail.color = Color(0.78, 0.62, 0.34)
+	rail.position = Vector2(0, r.size.y * 0.55)
+	rail.size = Vector2(r.size.x, 1)
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.add_child(rail)
 	fx_layer.add_child(inside)
 	var clip := Control.new()
 	clip.position = r.position
@@ -1894,7 +1925,7 @@ func _elevator_board(o: Dictionary, done: Callable) -> void:
 		return
 	busy = true
 	var cx := r.position.x + r.size.x / 2.0
-	var shade := Color(0.6, 0.58, 0.62)
+	var shade := Color(1, 1, 1)
 	var maya_in := maya != null and maya.visible
 	(d["inside"] as Control).visible = true
 	var tw := create_tween()
@@ -1966,7 +1997,7 @@ func _elevator_prepare() -> Dictionary:
 
 func _elevator_open(d: Dictionary, done: Callable) -> void:
 	busy = true
-	var shade := Color(0.6, 0.58, 0.62)
+	var shade := Color(1, 1, 1)
 	var maya_in: bool = d["maya_in"]
 	var out_x: float = d["out_x"]
 	var tw := create_tween()
@@ -2036,6 +2067,9 @@ func _room_setup(id: String, spawn_x: float) -> void:
 		player_sprite.position.y = -player_sprite.size.y
 	in_car = false
 	maya_follow()
+	# Maya bir işe gittiyse (delil torbaları arabada) "maya_in" satırına kadar yanımıza ışınlanmaz.
+	if flags.has("maya_away") and maya:
+		maya.visible = false
 	player.modulate.a = 1.0
 	if _no_player():
 		player.visible = false
@@ -3296,6 +3330,22 @@ func _maya_shove(door_x: float, done: Callable) -> void:
 
 
 func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
+	# "exit:leo,riley_leo": birden fazla kişi aynı anda kapıdan çıkar (polis şüpheliyi önüne katıp götürür).
+	if "," in did:
+		var ids := did.split(",", false)
+		var left := [ids.size()]
+		for i in ids.size():
+			var one := str(ids[i]).strip_edges()
+			var fin := func() -> void:
+				left[0] -= 1
+				if left[0] == 0:
+					done.call()
+			# Arkadaki kişi bir adım geriden gelir.
+			if i == 0:
+				_npc_door_walk(one, entering, fin)
+			else:
+				_wait(0.25 * i, _npc_door_walk.bind(one, entering, fin))
+		return
 	enter_hold.erase(did)
 	var e := {}
 	# Aynı kişinin birden fazla nesnesi olabilir: çıkışta ekranda görüneni, girişte artık görünmesi gerekeni al.
@@ -3323,15 +3373,21 @@ func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 		if a["node"] == n:
 			anim = a
 	var can_walk := not anim.is_empty() and not (anim["walk"] as Array).is_empty()
-	if not can_walk:
+	# Yürüme çizimi olmayan kişi de kapıya kadar gider (Berat: Leo tutuklanınca yerinde kayboluyordu);
+	# adım hissi için her birkaç pikselde bir piksel sekerek ilerler. Yürüme çizimi Ocak PixelLab turunda.
+	var glide := not can_walk and bool(o.get("glide_exit", true)) and absf(door_x - home) > 8.0
+	if not can_walk and not glide:
 		door_x = home
 	var from_x := door_x if entering else home
 	var to_x := home if entering else door_x
 	var was_busy := busy
 	busy = true
+	var y0 := n.position.y
 	var step := func(x: float) -> void:
 		o["x"] = x
 		n.position.x = x - n.size.x / 2.0
+		if glide:
+			n.position.y = y0 - (1.0 if int(absf(x - from_x) / 5.0) % 2 == 1 else 0.0)
 	step.call(from_x)
 	n.visible = true
 	o["_dir"] = signf(to_x - from_x)
@@ -3343,7 +3399,10 @@ func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 		n.modulate.a = 0.0
 		tw.tween_interval(0.35)
 		tw.tween_property(n, "modulate:a", 1.0, 0.25)
-	if can_walk:
+	if glide and n is TextureRect:
+		var faces_right := str(o.get("faces", "right")) == "right"
+		(n as TextureRect).flip_h = (to_x > from_x) != faces_right
+	if can_walk or glide:
 		tw.tween_method(step, from_x, to_x, absf(to_x - from_x) / 75.0)
 	if not entering:
 		tw.tween_property(n, "modulate:a", 0.0, 0.25)
@@ -3354,6 +3413,7 @@ func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 			anim["moving"] = false
 		o.erase("_dir")
 		step.call(home)
+		n.position.y = y0
 		n.modulate.a = 1.0
 		# Çıkan kişi bayrağı sonradan konsa bile (set_flag_after) geri belirmesin.
 		n.visible = _obj_visible(o) if entering else false
@@ -3386,7 +3446,7 @@ func _variant_obj(o: Dictionary, rv: String) -> Dictionary:
 		return o
 	var out := o
 	var copied := false
-	for k in ["x", "y", "w", "h", "spawn_x"]:
+	for k in ["x", "y", "w", "h", "spawn_x", "label_y", "label_dx"]:
 		var vk: String = str(k) + "_" + rv
 		if o.has(vk):
 			if not copied:
@@ -3627,10 +3687,15 @@ func _spawn_object(o: Dictionary, has_bg: bool) -> void:
 		if wf:
 			text_w = wf.get_string_size(label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		lb.size = Vector2(text_w + 12.0, 20)
-		lb.scale = Vector2(0.4, 0.4)
-		var lbw := lb.size.x * 0.4
+		# "label_scale": tabelaya sığsın diye küçültme; "label_y": yazı ortasının dünya y'si (çizimdeki tabelanın içi).
+		var ls := float(o.get("label_scale", 0.4))
+		lb.scale = Vector2(ls, ls)
+		var lbw := lb.size.x * ls
 		var left_w := clampf(float(o["x"]) + float(o.get("label_dx", 0)) - lbw / 2.0, 1.0, room_w - lbw - 1.0)
-		lb.position = Vector2(left_w - pos.x, -12)
+		var top_y := -12.0
+		if o.has("label_y"):
+			top_y = float(o["label_y"]) - lb.size.y * ls / 2.0 - pos.y
+		lb.position = Vector2(left_w - pos.x, top_y)
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lb.add_theme_font_size_override("font_size", 16)
 		if wf:
@@ -4183,7 +4248,7 @@ func _room_locked() -> bool:
 		return false
 	for e in room_objects:
 		var od: Dictionary = e["data"]
-		if str(od["type"]) != "npc" or not (e["node"] as Control).visible:
+		if str(od["type"]) != "npc" or not (e["node"] as Control).visible or bool(od.get("no_lock", false)):
 			continue
 		var did := str(od["dialogue"])
 		if not flags.has("seen_" + did):
@@ -4211,6 +4276,9 @@ func _interact(o: Dictionary) -> void:
 			if lock != "" and not flags.has(lock):
 				next_door_sfx = ""
 				_sfx("kilitli")
+				# Hedefler kilitli kapıyı görmeye bağlanabilir: "flag:kilitli_<oda>".
+				flags["kilitli_" + str(o["to"])] = true
+				_update_goals.call_deferred()
 				if o.has("locked_lines"):
 					play_lines(o["locked_lines"], Callable())
 				else:
@@ -4560,6 +4628,8 @@ func _next_line() -> void:
 			_hop_obj(tg.substr(4))
 		elif tg.begins_with("music:"):
 			_play_music(tg.substr(6))
+		elif tg == "maya_in":
+			_maya_comes_in()
 	if l.size() > 2 and str(l[2]) == "LIE" and current_npc != "":
 		_offer_press(true)
 
@@ -4979,8 +5049,18 @@ func _show_clue(id: String) -> void:
 	var shows: Dictionary = d.get("show", {})
 	if shows.has(id):
 		_sfx("raptiye")
+		var r: Dictionary = shows[id]
+		# Seçimli bir gösterme (rüşvet, takas) bir kez yaşanır; tekrar gösterilince etkisi yinelenmez
+		# (Berat: Vivian'a kanıtı tekrar gösterip Maya bağını sonsuz artırmak mümkündü).
+		var once_key := "shown_" + current_npc + "_" + id
+		if r.has("choices") and flags.has(once_key):
+			play_lines(r.get("again_lines", [["Oscar", "Bunu zaten konuştuk."]]), _npc_menu)
+			return
+		flags[once_key] = true
+		# Gösterilen eşya seçimdeki "consume" ile elden çıkar (Ray'e verilen viski envanterde kalıyordu).
+		used_item = id if r.has("choices") else ""
 		_sfx("deduce")
-		_run_result(shows[id])
+		_run_result(r)
 	else:
 		wrong_shows += 1
 		_sfx("wrong")
@@ -5310,6 +5390,10 @@ func _try_link(a: String, b: String) -> String:
 		if (p[0] == a and p[1] == b) or (p[0] == b and p[1] == a):
 			if deductions.has(d["id"]):
 				return "Bu bağlantıyı zaten kurdun."
+			# "requires": önce gerekli konuşma yapılmalı (Berat: Teddy'ye sormadan daktilo bilgisi çıkmasın).
+			if d.has("requires") and not _cond_ok(d["requires"]):
+				_sfx("wrong")
+				return str(d.get("not_yet", "Oscar: Bir parça eksik. Önce birine sormam lazım."))
 			deductions[d["id"]] = true
 			_save_game()
 			_sfx("raptiye")
@@ -5960,6 +6044,10 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 			g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			card_glow_inner.add_child(g)
 	ui_root.move_child(card_glow, card_img.get_index())
+	# move_child, parıltı zaten resmin hemen arkasındaysa onu öne atar (her eşyada yer değiştiriyordu,
+	# sarı kutu hatası); parıltı her zaman resmin arkasında kalsın.
+	if card_glow.get_index() > card_img.get_index():
+		ui_root.move_child(card_glow, card_img.get_index())
 	card_glow.size = tw_size
 	card_glow.pivot_offset = tw_size / 2.0
 	card_glow.scale = Vector2(k, k)
@@ -6141,6 +6229,16 @@ func _win() -> void:
 		t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
 		t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
 	_show_line("VAKA KAPANDI", t, false)
+	# Berat 2026-12-12: vaka bitince mekanlarda serbest dolaşma şimdilik kapalı ("allow_stay": true ile açılır).
+	if bool(data["final"].get("allow_stay", false)):
+		_add_stay_choice()
+	_add_choice("Vaka seçimine dön", func():
+		Engine.set_meta("open_cases", true)
+		get_tree().reload_current_scene())
+	_layout_dialog()
+
+
+func _add_stay_choice() -> void:
 	_add_choice(str(data["final"].get("stay_label", "Etrafta dolaş")), func():
 		_close_dialog()
 		summoned = ""
@@ -6150,10 +6248,6 @@ func _win() -> void:
 		if not (data["rooms"] as Dictionary).has(sr):
 			sr = "fcd" if (data["rooms"] as Dictionary).has("fcd") else str(data["start_room"])
 		go_room(sr, float(stay[1])))
-	_add_choice("Vaka seçimine dön", func():
-		Engine.set_meta("open_cases", true)
-		get_tree().reload_current_scene())
-	_layout_dialog()
 
 
 # ================================================================ küçük yardımcılar
@@ -6899,9 +6993,31 @@ func _update_maya(delta: float) -> void:
 	maya.texture = frames[int(anim_clock / ft) % frames.size()]
 
 
+## Satır etiketi "maya_in": işe giden Maya en yakın kapıdan girip Oscar'ın yanına koşar.
+func _maya_comes_in() -> void:
+	flags.erase("maya_away")
+	if maya == null or not player.visible:
+		return
+	var door_x := player.position.x - 80.0
+	var best := INF
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		if str(od["type"]) == "door" and absf(float(od["x"]) - player.position.x) < best:
+			best = absf(float(od["x"]) - player.position.x)
+			door_x = float(od["x"])
+	_sfx("door")
+	maya_x = clampf(door_x, walk_min, walk_max)
+	maya.visible = true
+	maya.modulate.a = 0.0
+	maya.create_tween().tween_property(maya, "modulate:a", 1.0, 0.25)
+	maya_go(clampf(player.position.x - 22.0 * signf(player.position.x - door_x if player.position.x != door_x else 1.0), walk_min, walk_max), 1.6, func(): maya_follow())
+
+
 ## Maya'nın konuştuğu bir satır gelir ama Maya odada yoksa (ofisten çıkmış, asansörde kalmış),
 ## önce gelir: kapıdan/ekran kenarından girip Oscar'ın yanına yürür.
 func _ensure_maya() -> void:
+	if flags.has("maya_away"):
+		return
 	if maya == null or in_car or _no_player() or in_cutscene or in_menu or room_id == "" or room_id == "sorgu":
 		return
 	if not player.visible:
@@ -7482,6 +7598,54 @@ func _spawn_office_chair() -> void:
 #   özel:    hint: true (Maya'nın iki seviyeli ipucu)
 
 func _run_action(a: Dictionary, done: Callable) -> void:
+	# "maya_to": "<diyalog id>": Maya o kişinin öbür yanına yürür, karşılıklı konuşurlar (kişi Maya'ya döner,
+	# Oscar'a sırtı döner). İş bitince Maya Oscar'ın arkasına döner. Oscar sonra "approach" ile arkadan yanaşır.
+	if a.has("maya_to") and not a.has("_maya_there") and maya and maya.visible:
+		var mx := -1.0
+		var mo := {}
+		for e in room_objects:
+			var od: Dictionary = e["data"]
+			if str(od["type"]) == "npc" and str(od.get("dialogue", "")) == str(a["maya_to"]) and (e["node"] as Control).visible:
+				mx = float(od["x"])
+				mo = e
+		if mx >= 0.0:
+			var side := 1.0 if mx >= player.position.x else -1.0
+			var stand := clampf(mx + side * 24.0, walk_min, walk_max)
+			if absf(stand - mx) < 12.0:
+				side = -side
+				stand = clampf(mx + side * 24.0, walk_min, walk_max)
+			var a3 := a.duplicate()
+			a3["_maya_there"] = true
+			a3.erase("pre_lines")
+			var back := func() -> void:
+				maya_face_lock = 0.0
+				maya_follow()
+				if done.is_valid():
+					done.call()
+				else:
+					_close_dialog()
+					_refresh_visibility()
+			var go := func() -> void:
+				_close_dialog()
+				busy = true
+				maya_go(stand, 1.2, func():
+					maya_face_lock = -side
+					var nn: Control = mo["node"]
+					if nn is TextureRect:
+						var faces_right := str((mo["data"] as Dictionary).get("faces", "right")) == "right"
+						(nn as TextureRect).flip_h = (side > 0.0) != faces_right
+					var run := func() -> void:
+						busy = false
+						_run_action(a3, back)
+					if a.has("maya_lines"):
+						play_lines(_fill_lines(a["maya_lines"]), run)
+					else:
+						run.call())
+			if a.has("pre_lines"):
+				play_lines(_fill_lines(a["pre_lines"]), go)
+			else:
+				go.call()
+			return
 	# "approach": "<diyalog id>": iş başlamadan Oscar (ve peşindeki Maya) o kişinin yanına yürür.
 	if a.has("approach") and not a.has("_approached"):
 		var tx := -1.0
@@ -7588,13 +7752,32 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 			finish.call()
 	var leave_then_start := func() -> void:
 		if bool(a.get("maya_leave", false)) and maya and maya.visible:
-			# Maya kısa süreliğine sahneden çıkar (arabaya iner); sonraki Maya satırında geri gelir.
-			var mt := maya.create_tween()
-			mt.tween_property(maya, "modulate:a", 0.0, 0.4)
-			mt.tween_callback(func():
-				maya.visible = false
-				maya.modulate.a = 1.0
-				start.call())
+			# Maya sahneden kapıdan yürüyerek çıkar (arabaya iner, ışınlanmaz). "maya_in" etiketli satıra kadar
+			# hiçbir mekanda yanımıza gelmez (Berat 2026-12-12).
+			flags["maya_away"] = true
+			var door_x := -1.0
+			var best := INF
+			for e in room_objects:
+				var od: Dictionary = e["data"]
+				if str(od["type"]) == "door" and absf(float(od["x"]) - maya_x) < best:
+					best = absf(float(od["x"]) - maya_x)
+					door_x = float(od["x"])
+			var gone := func() -> void:
+				var mt := maya.create_tween()
+				mt.tween_callback(func(): _sfx("door"))
+				mt.tween_property(maya, "modulate:a", 0.0, 0.25)
+				mt.tween_callback(func():
+					maya.visible = false
+					maya.modulate.a = 1.0
+					maya_follow()
+					maya.visible = false
+					start.call())
+			if door_x >= 0.0:
+				busy = true
+				dialog_panel.visible = false
+				maya_go(door_x, 1.2, gone)
+			else:
+				gone.call()
 		else:
 			start.call()
 	if a.has("pre_lines"):

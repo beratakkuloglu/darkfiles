@@ -32,7 +32,8 @@
    "ambient": "amb_arama|amb_yagmur"
   },
   {
-   "ambient": "amb_yagmur",
+   "ambient": "",
+   "art": "cutscene/borc",
    "text": "Tiyatro beni mahkemeye verdi. Hâlâ 12.480 dolar borçluyum. Danny'ye olan borcumu ise hiçbir rakam kapatmaz."
   },
   {
@@ -629,6 +630,16 @@
      "w": 42,
      "h": 67,
      "y": 1
+    },
+    {
+     "type": "door",
+     "to": "otopark",
+     "x": 312,
+     "spawn_x": 72,
+     "y": 6,
+     "w": 38,
+     "h": 64,
+     "label": "Arka otopark"
     },
     {
      "type": "door",
@@ -1265,16 +1276,6 @@
      "hide_if_flag": [
       "gun2"
      ]
-    },
-    {
-     "type": "door",
-     "to": "otopark",
-     "x": 22,
-     "spawn_x": 300,
-     "y": 0,
-     "w": 20,
-     "h": 72,
-     "label": "Arka otopark"
     }
    ],
    "walk": [
@@ -1934,18 +1935,14 @@
      "label": "Müzenin önü"
     },
     {
-     "type": "look",
-     "name": "Arka kapı",
+     "type": "door",
+     "to": "ofis",
      "x": 60,
+     "spawn_x": 300,
      "y": 28,
      "w": 24,
      "h": 42,
-     "lines": [
-      [
-       "Oscar",
-       "Personel kapısı. Kolu aşınmış. Bu gece epey açılıp kapanmış."
-      ]
-     ]
+     "label": "Müdürün odası"
     },
     {
      "type": "look",
@@ -3250,8 +3247,7 @@
         [
          "Oscar",
          "Gülümse, Leo. Bu kare arşive girecek.",
-         "exit:leo",
-         "exit:riley_leo"
+         "exit:leo,riley_leo"
         ]
        ],
        "set_flag_after": "leo_goturuldu"
@@ -4610,9 +4606,11 @@
    "room": "hol",
    "requires": [
     "flag:seen_harold",
+    "flag:kilitli_ofis",
     "!clue:anahtar"
    ],
    "set_flag": "maya_dagitti",
+   "maya_to": "harold",
    "pre_lines": [
     [
      "Oscar",
@@ -4621,7 +4619,9 @@
     [
      "Maya",
      "Ne yapacağını biliyorum, Penn. Ve bilmiyorum. Anlaştık mı?"
-    ],
+    ]
+   ],
+   "maya_lines": [
     [
      "Maya",
      "Harold Bey, yakutun sigortası ne kadardı?"
@@ -4763,7 +4763,8 @@
     "clue:anahtar"
    ],
    "requires": [
-    "flag:seen_harold"
+    "flag:seen_harold",
+    "flag:kilitli_ofis"
    ],
    "h1": "Harold'ın odası kilitli, anahtarlık Harold'ın ceket cebinde. Ben Harold'ı oyalarım, sen cebini boşalt.",
    "h2": "Holde bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Sonra çubuk sarıdayken bas, birkaç kere.",
@@ -4834,7 +4835,7 @@
     "clue:tanik"
    ],
    "h1": "Işıklar sönerken Toby salonda değildi, birinin onu görmüş olması lazım. Müzenin arkasındaki otoparka git, orada yatan serseriye sor.",
-   "h2": "Müzenin önünde en sola yürü, 'Arka otopark'tan geç. Dooley ile konuş, 'Işıklar sönünce burada kimse var mıydı?' diye sor."
+   "h2": "Harold'ın ofisindeki yeşil EXIT kapısından arka otoparka çık. Dooley ile konuş, 'Işıklar sönünce burada kimse var mıydı?' diye sor."
   },
   {
    "until": [
@@ -4981,13 +4982,22 @@
    ]
   },
   {
-   "text": "Kamera şifresini bul (güvenlik odasında Oscar'ın Gözü ile duvara bak)",
+   "text": "Kamera şifresini bul (Oscar'ın Gözü yardımcı olabilir)",
    "until": [
     "clue:kamera"
    ]
   },
   {
+   "text": "Müdürün odasına göz at",
+   "until": [
+    "flag:kilitli_ofis|clue:anahtar"
+   ]
+  },
+  {
    "text": "Maya ile iş birliği yap, Harold'ın anahtarlığını al (Maya'ya tıkla)",
+   "requires": [
+    "flag:kilitli_ofis"
+   ],
    "until": [
     "clue:anahtar"
    ]
@@ -5093,7 +5103,7 @@
    ]
   },
   {
-   "text": "Işıklar sönerken Toby neredeydi? Müzenin önünde en soldaki 'Arka otopark' kapısından geç, oradaki serseriyle konuş",
+   "text": "Işıklar sönerken Toby neredeydi? Harold'ın ofisindeki arka kapıdan otoparka çık, oradaki serseriyle konuş",
    "requires": [
     "flag:toby_otopark|flag:toby_kart|clue:yakut"
    ],

@@ -619,6 +619,61 @@
      ]
     },
     {
+     "type": "look",
+     "name": "Arşiv dolabı",
+     "x": 265,
+     "y": 1,
+     "w": 24,
+     "h": 57,
+     "keep": true,
+     "hide_if_flag": [
+      "arsiv_acik"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Ray'in dosya dolabı. Alt çekmece kilitli, etiketinde 'R.D.' yazıyor."
+      ],
+      [
+       "Maya",
+       "Ray Dunn. Anahtar onda.",
+       "if:!clue:arsiv_anahtari"
+      ],
+      [
+       "Maya",
+       "Ray'in anahtarı sende, Penn. Defterden seç, çekmecede kullan.",
+       "if:clue:arsiv_anahtari"
+      ]
+     ],
+     "use_wrong": [
+      [
+       "Oscar",
+       "Kilit bunu beğenmedi."
+      ]
+     ],
+     "use": {
+      "arsiv_anahtari": {
+       "set_flag": "arsiv_acik",
+       "gives": "tabanca",
+       "lines": [
+        [
+         "",
+         "Anahtar dönüyor. Çekmecede makara kutuları, hepsinde Ray'in etiketi.",
+         "sfx:anahtar"
+        ],
+        [
+         "",
+         "Birinin içinde makara yok. Bir tabanca var."
+        ],
+        [
+         "Maya",
+         "Penn. Geri çekil."
+        ]
+       ]
+      }
+     }
+    },
+    {
      "type": "npc",
      "dialogue": "ray",
      "art": "ray",
@@ -767,7 +822,21 @@
      "dialogue": "teddy",
      "art": "teddy",
      "x": 112,
-     "requires_flag": "gun2"
+     "requires_flag": "gun2",
+     "hide_if_flag": [
+      "cekmece_acik"
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "nina_studyo",
+     "art": "nina",
+     "x": 262,
+     "requires_flag": "cekmece_acik",
+     "no_lock": true,
+     "hide_if_flag": [
+      "studyo_kurtuldu"
+     ]
     },
     {
      "type": "npc",
@@ -810,23 +879,34 @@
       "pre_lines": [
        [
         "Oscar",
-        "Nina? Burada değil. Bant da makinede değil, masada bekliyor."
+        "Bant makinede değil, masada bekliyor."
+       ],
+       [
+        "Nina",
+        "Keyfini çıkarın, Bay Penn. Sid'in en iyi bölümü."
+       ],
+       [
+        "Nina",
+        "Ben dışarıdayım.",
+        "exit:nina_studyo"
        ],
        [
         "",
-        "Arkanda kapı ağır ağır kapanıyor. Kauçuk sızlar. Kilit sesi."
+        "Arkanda kapı ağır ağır kapanıyor. Kauçuk sızlar. Kilit sesi.",
+        "sfx:kilitli"
        ]
       ],
       "danger": "studyo_kilit",
       "set_flag": "studyo_kurtuldu",
       "lines": [
        [
-        "Maya",
-        "Penn!"
-       ],
-       [
         "",
         "Kapı açılıyor. Maya nefes nefese, elinde Ray'in anahtarlığı."
+       ],
+       [
+        "Maya",
+        "Penn!",
+        "maya_in"
        ],
        [
         "Maya",
@@ -1026,61 +1106,6 @@
     },
     {
      "type": "look",
-     "name": "Arşiv dolabı",
-     "x": 271,
-     "y": 54,
-     "w": 18,
-     "h": 14,
-     "keep": true,
-     "hide_if_flag": [
-      "arsiv_acik"
-     ],
-     "lines": [
-      [
-       "Oscar",
-       "Kilitli bir arşiv dolabı. Kapağında 'R.D.' yazıyor."
-      ],
-      [
-       "Maya",
-       "Ray Dunn. Anahtar onda.",
-       "if:!clue:arsiv_anahtari"
-      ],
-      [
-       "Maya",
-       "Ray'in anahtarı sende, Penn. Defterden seç, dolapta kullan.",
-       "if:clue:arsiv_anahtari"
-      ]
-     ],
-     "use_wrong": [
-      [
-       "Oscar",
-       "Kilit bunu beğenmedi."
-      ]
-     ],
-     "use": {
-      "arsiv_anahtari": {
-       "set_flag": "arsiv_acik",
-       "gives": "tabanca",
-       "lines": [
-        [
-         "",
-         "Anahtar dönüyor. Dolapta makara kutuları, hepsinde Ray'in etiketi.",
-         "sfx:anahtar"
-        ],
-        [
-         "",
-         "Birinin içinde makara yok. Bir tabanca var."
-        ],
-        [
-         "Maya",
-         "Penn. Geri çekil."
-        ]
-       ]
-      }
-     }
-    },
-    {
-     "type": "look",
      "name": "Yedek parça kutusu",
      "x": 110,
      "y": 20,
@@ -1097,8 +1122,13 @@
        [
         "Oscar",
         "Ray'in kutusuna elledim. Bir araba radyosu sigortası aldım. Maya'nın arabası için. Ray anlar."
+       ],
+       [
+        "Maya",
+        "Şimdi değil, Penn. Önce dava. Dönüşte tamir edersin."
        ]
-      ]
+      ],
+      "set_flag": "radyo_tamir"
      }
     },
     {
@@ -1218,7 +1248,8 @@
        ],
        [
         "Nina",
-        "Onları bulmamanız gerekiyordu."
+        "Onları bulmamanız gerekiyordu.",
+        "enter:nina_kapi"
        ],
        [
         "",
@@ -1227,9 +1258,10 @@
        [
         "Nina",
         "Sid'in son bandını dinlemek ister misiniz, Bay Penn? Stüdyoda. Sizi bekliyor olacağım.",
-        "exit:nina2"
+        "exit:nina_kapi"
        ]
-      ]
+      ],
+      "set_flag_after": "nina_ofisten_cikti"
      },
      "set_flag": "cekmece_bakildi"
     },
@@ -1270,6 +1302,17 @@
      "art": "nina",
      "x": 180,
      "requires_flag": "studyo_kurtuldu"
+    },
+    {
+     "type": "npc",
+     "dialogue": "nina_kapi",
+     "art": "nina",
+     "x": 64,
+     "no_lock": true,
+     "requires_flag": "cekmece_acik",
+     "hide_if_flag": [
+      "nina_ofisten_cikti"
+     ]
     }
    ]
   },
@@ -1406,7 +1449,11 @@
      "y": 6,
      "w": 40,
      "h": 59,
-     "label": "Ravenport Radyosu"
+     "label": "Ravenport Radyosu",
+     "label_scale": 0.32,
+     "label_dx": 0.5,
+     "label_y": 61.5,
+     "label_y_gunduz": 78.5
     }
    ],
    "walk": [
@@ -1637,7 +1684,7 @@
   },
   "tabanca": {
    "name": "Sid'in tabancası",
-   "desc": "Kontrol odasındaki arşiv dolabında, 'R.D.' etiketli bir makara kutusunun içinde. Tek kurşun eksik.",
+   "desc": "Lobideki dosya dolabının kilitli alt çekmecesinde, 'R.D.' etiketli bir makara kutusunun içinde. Tek kurşun eksik.",
    "short": "Tabanca",
    "inspect": {
     "front": [
@@ -1795,6 +1842,10 @@
     "tehdit_notu",
     "mektup"
    ],
+   "requires": [
+    "flag:teddy_not"
+   ],
+   "not_yet": "Oscar: Notun altında 'T' var. Önce Teddy'ye notu gösterelim, ne diyecek görelim.",
    "text": "Notu Teddy yazmadı. Gece Kuşu'nun daktilosu yazdı. Biri Teddy'yi yakmaya çalışmış.",
    "where": "Kapıdaki notu panodaki mektuplarla karşılaştır."
   },
@@ -2282,6 +2333,29 @@
      ]
     }
    ],
+   "show": {
+    "tehdit_notu": {
+     "set_flag": "teddy_not",
+     "lines": [
+      [
+       "Teddy",
+       "'Bu koltuk benim olacak.' ...Evet, bunu söylerim. Ama böyle yazmam."
+      ],
+      [
+       "Oscar",
+       "Altında 'T' var."
+      ],
+      [
+       "Teddy",
+       "Daktiloyla yazılmış. Ben daktilo kullanmam, el yazımla yazarım. Bu binada daktilo kalan tek yer Nina'nın ofisi."
+      ],
+      [
+       "Maya",
+       "Bu 'e' harflerini bir yerden hatırlıyorum, Penn."
+      ]
+     ]
+    }
+   },
    "lie": {
     "on": "claim",
     "tik": "teddy_tik",
@@ -2548,6 +2622,28 @@
     ]
    ],
    "claim": "Görevdeyim.",
+   "topics": []
+  },
+  "nina_kapi": {
+   "name": "Nina Voss",
+   "intro": [
+    [
+     "Nina",
+     "Stüdyoda, Bay Penn. Sizi bekliyorum."
+    ]
+   ],
+   "claim": "Stüdyoda bekliyorum.",
+   "topics": []
+  },
+  "nina_studyo": {
+   "name": "Nina Voss",
+   "intro": [
+    [
+     "Nina",
+     "Bant masada. Dinleyin, Bay Penn."
+    ]
+   ],
+   "claim": "Bant masada.",
    "topics": []
   },
   "nina_kelepce": {
@@ -3239,11 +3335,13 @@
     ],
     [
      "",
-     "Maya beceremedi, kart yere düştü. İlk kez güldü."
+     "Maya beceremedi, kart yere düştü. İlk kez güldü.",
+     "sfx:kart_dusme"
     ],
     [
      "",
-     "Maya'nın telefonu çaldı."
+     "Maya'nın telefonu çaldı.",
+     "sfx:cep_telefon"
     ],
     [
      "Maya",
@@ -3366,7 +3464,7 @@
    ]
   },
   {
-   "text": "Kontrol odasındaki arşiv dolabını aç",
+   "text": "Lobideki dosya dolabının kilitli çekmecesini aç",
    "requires": [
     "clue:arsiv_anahtari"
    ],
@@ -3422,9 +3520,20 @@
    ]
   },
   {
+   "text": "Kapıdaki tehdit notunu Teddy'ye göster",
+   "requires": [
+    "flag:gun2",
+    "clue:tehdit_notu"
+   ],
+   "until": [
+    "flag:teddy_not|ded:d_tuzak"
+   ]
+  },
+  {
    "text": "Kapıdaki notu Gece Kuşu mektuplarıyla tahtada bağla",
    "requires": [
-    "flag:gun2"
+    "flag:gun2",
+    "flag:teddy_not"
    ],
    "until": [
     "ded:d_tuzak"
@@ -3600,7 +3709,7 @@
     "clue:bant_makinesi"
    ],
    "h1": "Kontrol odasındaki bant makinesi boş dönüyor. Bandın kutusu stüdyonun çöp kutusunda olabilir.",
-   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan. Bant çalarken silahtan hemen önce bir tık duyacaksın: geri sar, altta \"...tık.\" yazısı çıkınca Dur'a bas (sayaç 142-154 arası).",
+   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan. Bant kendiliğinden çalar: silahtan hemen önceki tık sesinde boşluğa bas ya da makineye tıkla.",
    "room": "kontrol"
   },
   {
@@ -3610,9 +3719,9 @@
    "requires": [
     "clue:arsiv_anahtari"
    ],
-   "h1": "Ray'in arşiv anahtarı kontrol odasındaki arşiv dolabını açıyor.",
-   "h2": "Kontrol odasındaki arşiv dolabına arşiv anahtarını kullan.",
-   "room": "kontrol"
+   "h1": "Ray'in arşiv anahtarı lobideki dosya dolabının alt çekmecesini açıyor.",
+   "h2": "Lobideki gri dosya dolabına arşiv anahtarını kullan.",
+   "room": "radyo_lobi"
   },
   {
    "until": [
@@ -3639,7 +3748,7 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Kapıdaki tehdit notu ile Gece Kuşu mektupları aynı daktiloyla yazılmış. Kanıt tahtasında ikisini bağla.",
+   "h1": "Önce tehdit notunu Teddy'ye göster, altında onun harfi var. Sonra notu Gece Kuşu mektuplarıyla tahtada bağla.",
    "h2": "Tahtada tehdit notunu Gece Kuşu mektuplarıyla bağla. İkisinde de 'e' yarım."
   },
   {
