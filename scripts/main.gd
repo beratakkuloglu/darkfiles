@@ -2825,6 +2825,8 @@ func _run_phase(ph: Dictionary) -> void:
 			phase_running = false
 			_refresh_visibility()
 			_refresh_npc_marks()
+			if ph.has("msg"):
+				show_msg(str(ph["msg"]))   # arayüz ipucu (ör. "Arabaya binince harita açılır"), anlatıcı satırı değil
 			if maya_exit_after_phase and room_id == "oscar_ofis" and not _phase_pending("oscar_ofis"):
 				_maya_exit_office()
 			return
@@ -2839,7 +2841,9 @@ func _run_phase(ph: Dictionary) -> void:
 				t2.tween_property(fade_rect, "color:a", 0.0, 0.8)
 				t2.tween_callback(func():
 					phase_running = false
-					play_lines(ph.get("after_lines", []), Callable())))))
+					play_lines(ph.get("after_lines", []), func():
+						if ph.has("msg"):
+							show_msg(str(ph["msg"])))))))
 
 
 # ================================================================ şehir haritası

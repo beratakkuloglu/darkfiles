@@ -3237,12 +3237,9 @@
      "Maya",
      "Bunu bana borçlusun, Penn. Kiradan önce.",
      "if:flag:polis_gizli"
-    ],
-    [
-     "",
-     "Arabaya binince harita açılır. Okul, pist, pansiyon ve kulübe. Her yolculuk saati ilerletir."
     ]
    ],
+   "msg": "Arabaya bin: harita açılır. Her yolculuk saati ilerletir.",
    "hint": "Fidye notunu ve Benny'nin odasındaki defteri bul, Kowalski ile konuş."
   },
   {
@@ -3913,7 +3910,7 @@
    ]
   },
   {
-   "text": "Köpek pistinde Benny'nin borçlu olduğu adamı bul",
+   "text": "Benny kime borçlu? Köpek pistinde o adamı bul",
    "requires": [
     "flag:gece"
    ],
@@ -3940,7 +3937,7 @@
    ]
   },
   {
-   "text": "Haritadan Delancey'deki kulübeye git",
+   "text": "Fidyeci nereden aradı? Haritadan Delancey'deki kulübeye git",
    "requires": [
     "flag:gece"
    ],
@@ -3996,7 +3993,7 @@
    ]
   },
   {
-   "text": "Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
+   "text": "Fidye notunu kim yazdı? Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
    "requires": [
     "flag:benny_kurtuldu"
    ],

@@ -3039,12 +3039,9 @@
     [
      "Maya",
      "Teddy Marsh radyoda, Sid'in koltuğunda sabah programı yapıyor. Sid'in eski karısı Lorraine de kafede çalışıyor."
-    ],
-    [
-     "",
-     "Arabaya binince harita açılır."
     ]
    ],
+   "msg": "Arabaya bin: harita açılır.",
    "hint": "Sid'i kim öldürdü? Takılırsan Maya'ya tıkla.",
    "day_time": "sabah"
   },
@@ -3305,18 +3302,6 @@
    "art": "cutscene/araba_radyo",
    "lines": [
     [
-     "Maya",
-     "Fena değildin, Penn."
-    ],
-    [
-     "Oscar",
-     "İki vakada iki kere. Alışma."
-    ],
-    [
-     "Maya",
-     "Alışmam."
-    ],
-    [
      "",
      "Arabada Maya alışkanlıkla radyoyu açtı. 23:00. Sadece cızırtı.",
      "if:!flag:radyo_tamir"
@@ -3373,15 +3358,6 @@
     [
      "Oscar",
      "Ben öndeydim. Bedelini ödedim."
-    ],
-    [
-     "Oscar",
-     "Kartı böyle tut. Başparmağın üstte."
-    ],
-    [
-     "",
-     "Maya beceremedi, kart yere düştü. İlk kez güldü.",
-     "sfx:kart_dusme"
     ],
     [
      "",
@@ -3500,7 +3476,7 @@
    ]
   },
   {
-   "text": "Stüdyodan aldığın makarayı bant makinesinde dinle",
+   "text": "Yayında gerçekte ne oldu? Makarayı bant makinesinde dinle",
    "requires": [
     "clue:bant_kutusu"
    ],
@@ -3536,7 +3512,7 @@
    ]
   },
   {
-   "text": "Ray'in üzerine git, ona tabancayı göster",
+   "text": "Silah neden Ray'in dolabındaydı? Ray'e tabancayı göster",
    "requires": [
     "flag:gun2",
     "flag:seen_ray2",
@@ -3565,7 +3541,7 @@
    ]
   },
   {
-   "text": "Kapıdaki tehdit notunu Teddy'ye göster",
+   "text": "Notu Teddy mi yazdı? Notu Teddy'ye göster",
    "requires": [
     "flag:gun2",
     "clue:tehdit_notu"
@@ -3612,7 +3588,7 @@
    ]
   },
   {
-   "text": "Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
+   "text": "Sid'i kim öldürdü? Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
    "requires": [
     "flag:studyo_kurtuldu"
    ],

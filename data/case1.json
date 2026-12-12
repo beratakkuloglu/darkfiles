@@ -4424,12 +4424,9 @@
     [
      "Maya",
      "Bin arabaya, Penn."
-    ],
-    [
-     "",
-     "Arabaya binince harita açılır."
     ]
    ],
+   "msg": "Arabaya bin: harita açılır.",
    "hint": "Gerçek yakut nerede? Takılırsan Maya'ya tıkla.",
    "day_time": "sabah"
   }
