@@ -1763,7 +1763,7 @@
   },
   "tahsilat_listesi": {
    "name": "Tahsilat listesi",
-   "desc": "Moretti'nin borçluları, Frankie'nin defterinden yırtılmış. Benny K. 300. W. Abbott 11.000, vade: cuma. Birkaç isim daha.",
+   "desc": "Moretti'nin borçluları, Frankie'nin defterinden yırtılmış. Benny K. 300. W. Abbott 11.000, vade: cuma. S. Kowalski 2.000. Birkaç isim daha.",
    "short": "Liste",
    "inspect": {
     "front": [
@@ -2108,7 +2108,7 @@
       ],
       [
        "Hale",
-       "Pek yok. Bir tek bakkal Bay Abbott'la sohbet eder. Sabahları ona çörek taşırmış."
+       "Pek yok. Satranç tahtası ona yetiyor. Bana da yetiyordu, o yaşta."
       ]
      ]
     }
@@ -2389,6 +2389,14 @@
     [
      "Stan",
      "...Ne?"
+    ],
+    [
+     "",
+     "Stan bardağı sol eliyle kaldırdı, yarıda bıraktı."
+    ],
+    [
+     "Maya",
+     "Solak, Penn. Fidye notu da sol elle yazılmış gibiydi."
     ]
    ],
    "claim": "Oğlum beni aramaz. Bir yıldır sesini duymadım.",
@@ -2521,7 +2529,7 @@
     ],
     [
      "Walter",
-     "Benny... Allah korusun. Üç saattir mahalleyi doyuruyorum. Başka ne yapayım bilmiyorum."
+     "Benny... Allah korusun. Dokuzdan beri hamur yoğurup mahalleyi doyuruyorum. Başka ne yapayım bilmiyorum."
     ]
    ],
    "claim": "Benny bu hafta hiç uğramadı. Okul, kulüp... O çocuğun vakti mi var?",
@@ -3021,7 +3029,7 @@
    },
    {
     "id": "bakkal",
-    "name": "Abbott Bakkaliyesi",
+    "name": "Delancey ve 4. Cadde",
     "room": "bakkal_onu",
     "x": 130,
     "mx": 190,
@@ -3235,10 +3243,6 @@
      "if:flag:polis_gizli"
     ],
     [
-     "Oscar",
-     "Delancey. Walter'ın dükkanının oradası."
-    ],
-    [
      "",
      "Arabaya binince harita açılır. Okul, pist, pansiyon ve kulübe. Her yolculuk saati ilerletir."
     ]
@@ -3257,6 +3261,10 @@
    ],
    "day_time": "sabah",
    "lines": [
+    [
+     "Oscar",
+     "Stan solak, Moretti'ye de borcu var. Ama solak biri bu kadar titrek yazmaz. O notu sağ elini saklayan biri yazdı."
+    ],
     [
      "Maya",
      "Babası değil. Frankie değil. Elimizde bir kasa fişi, biraz un ve dört saat var."
@@ -3285,6 +3293,14 @@
     150
    ],
    "after_lines": [
+    [
+     "Oscar",
+     "Walter dün gece 'dokuzdan beri hamur yoğuruyorum' dedi. Hamuru dört buçukta yoğurur. Yirmi iki yıldır."
+    ],
+    [
+     "Maya",
+     "Dokuzda neredeydi o zaman?"
+    ],
     [
      "Maya",
      "Kahve içelim bari. Senin bakkal açmış."
@@ -3928,7 +3944,7 @@
    ]
   },
   {
-   "text": "Haritadan bakkala git, önüne bir göz at",
+   "text": "Haritadan Delancey'deki kulübeye git",
    "requires": [
     "flag:gece"
    ],
