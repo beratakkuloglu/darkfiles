@@ -1253,6 +1253,10 @@
         "sfx:anahtar"
        ],
        [
+        "",
+        "En dipte bir anahtar vardı. Etiketi: 'R.D. ARŞİV'. Ray'in kemerindekinin ikizi. Sid'in masasından kaybolan anahtar."
+       ],
+       [
         "Nina",
         "Onları bulmamanız gerekiyordu.",
         "enter:nina_kapi"
@@ -1578,7 +1582,7 @@
   },
   "giris_defteri": {
    "name": "Giriş defteri",
-   "desc": "Lobide. Nina Voss girmiş, çıkmamış. Lorraine Harlow 22:00. Teddy Marsh 22:30. Ray Dunn: 'vardiya'.",
+   "desc": "Lobide. Nina Voss girmiş, çıkmamış. Lorraine Harlow 22:00 giriş, 22:10 çıkış. Teddy Marsh 22:30 giriş, 22:45 çıkış. Ray Dunn: 'vardiya'.",
    "short": "Giriş defteri",
    "inspect": {
     "front": [
@@ -1590,7 +1594,7 @@
      {
       "x": 0.72,
       "y": 0.4,
-      "text": "Lorraine Harlow 22:00. Teddy Marsh 22:30."
+      "text": "Lorraine Harlow 22:00 giriş, 22:10 çıkış. Teddy Marsh 22:30 giriş, 22:45 çıkış."
      }
     ],
     "back": [
@@ -1800,7 +1804,7 @@
   "taslaklar": {
    "name": "Gece Kuşu taslakları",
    "short": "Taslaklar",
-   "desc": "Nina'nın çekmecesinden. Sekiz yıllık mektup taslakları ve Sid'in espri defteri. Hepsi Nina'nın el yazısı.",
+   "desc": "Nina'nın çekmecesinden. Sekiz yıllık mektup taslakları ve Sid'in espri defteri. Hepsi Nina'nın el yazısı. Altlarında 'R.D. ARŞİV' etiketli ikinci bir anahtar.",
    "comment": "Sid okuyordu. Nina yazıyordu. Şehir de Sid'i seviyordu."
   },
   "radyo_lambasi": {
@@ -1820,6 +1824,15 @@
    ],
    "text": "Sid yayından bir saat önce ölmüş. O zaman 23:00'te kim konuştu?",
    "where": "Stüdyodaki kahveyi Oscar'ın Gözü ile bul, otopsiyi Şef'ten al."
+  },
+  {
+   "id": "d_ciglik",
+   "pair": [
+    "bant_makinesi",
+    "giris_defteri"
+   ],
+   "text": "Çığlık canlıydı. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada kalan tek kadın Nina.",
+   "where": "Banttaki yayını lobideki giriş defteriyle karşılaştır."
   },
   {
    "id": "d_bant",
@@ -3048,6 +3061,7 @@
   "required": [
    "d_erken",
    "d_bant",
+   "d_ciglik",
    "d_perde",
    "d_motif"
   ],
@@ -3124,6 +3138,10 @@
    [
     "Oscar",
     "Sid'e yedek bir bölüm kaydettirdiniz. Sonuna arşivdeki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
+   ],
+   [
+    "Maya",
+    "Giriş defteri, Bayan Voss. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada çığlık atabilecek tek kadın sizdiniz."
    ],
    [
     "Nina",
@@ -3586,6 +3604,7 @@
    "until": [
     "ded:d_erken",
     "ded:d_bant",
+    "ded:d_ciglik",
     "ded:d_perde",
     "ded:d_motif"
    ]
