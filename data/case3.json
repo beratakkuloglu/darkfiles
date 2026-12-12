@@ -10,7 +10,8 @@
   "benny": "toby",
   "frankie": "leo",
   "stan": "gus",
-  "hale": "harold"
+  "hale": "harold",
+  "lou": "leo"
  },
  "cutscene": [
   {
@@ -976,6 +977,16 @@
      ]
     },
     {
+     "type": "npc",
+     "dialogue": "lou",
+     "x": 172,
+     "requires_flag": [
+      "safak",
+      "polis_gizli"
+     ],
+     "hide_if_flag": "lou_gitti"
+    },
+    {
      "type": "clue",
      "id": "corek",
      "x": 214,
@@ -1654,6 +1665,29 @@
   }
  },
  "clues": {
+  "lou_makbuz": {
+   "name": "Lou'nun zarfı",
+   "short": "Tahsilat zarfı",
+   "item": true,
+   "desc": "Moretti'nin tahsildarı Lou'nun cebinden. İçinde bir makbuz: 'W. Abbott. 11.000. Son gün: cuma 06:00. Ödemezse dükkan.'",
+   "comment": "Walter'ın borcu artık kağıt üstünde. Moretti'nin kendi el yazısıyla.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.45,
+      "text": "Zarfın üstünde: 'ABBOTT - CUMA'."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Makbuz: 11.000. 'Ödemezse dükkan.' İmza: S.M."
+     }
+    ]
+   }
+  },
   "fidye_notu": {
    "name": "Fidye notu",
    "desc": "Kowalski'nin kapısının altından atılmış. '$12,000. 8 AM. PIER 14. NO COPS.' Harfler eğri, sol elle yazılmış gibi.",
@@ -1958,9 +1992,95 @@
   "Benny": "benny",
   "Frankie": "frankie",
   "Stan": "stan",
-  "Hale": "hale"
+  "Hale": "hale",
+  "Lou": "lou"
  },
  "dialogues": {
+  "lou": {
+   "name": "Lou",
+   "art": "lou",
+   "intro": [
+    [
+     "",
+     "Kepengin önünde deri ceketli bir adam bekliyordu. Elinde bir zarf, ağzında kürdan."
+    ],
+    [
+     "Lou",
+     "Lou. Bay Moretti'nin muhasebesi. Walter'ı bekliyorum. Siz kimsiniz, kiracı mı?"
+    ],
+    [
+     "Oscar",
+     "Kiracı. Bu sefer başka birinin borcu için buradayım."
+    ]
+   ],
+   "claim": "Saat altıda kepenk açılır, para gelir, ben giderim. Her ay aynı.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Walter ne kadar borçlu?",
+     "set_flag": "lou_konustu",
+     "lines": [
+      [
+       "Lou",
+       "Saklamam. On bir bin. Bugün son gün."
+      ],
+      [
+       "Lou",
+       "Dün gece telefonla aradı. 'Bin fazlasıyla getireceğim' dedi. Faiz için. Walter'dan ilk defa faiz gördüm."
+      ],
+      [
+       "Maya",
+       "Fidye on iki bin, Penn."
+      ]
+     ]
+    },
+    {
+     "q": "Bu sabah Walter'dan para alamayacaksın, Lou.",
+     "requires_flag": "lou_konustu",
+     "hide_if_flag": "lou_gitti",
+     "lines": [
+      [
+       "Lou",
+       "Siz mi alacaksınız? Kiracı?"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Git, Lou. Birazdan burası polis kaynayacak.\"",
+       "set_flag": [
+        "lou_gitti",
+        "lou_yol"
+       ],
+       "maya": 1,
+       "lines": [
+        [
+         "Lou",
+         "Polis mi? Ben hiç burada değildim. Bay Moretti'ye de öyle söylerim."
+        ],
+        [
+         "Lou",
+         "Bir iyilik yaptınız, kiracı. Moretti iyiliği unutmaz. Ben de.",
+         "exit:lou"
+        ],
+        [
+         "Maya",
+         "Tahsildara iyilik. Bunu nereye yazacağım?"
+        ]
+       ]
+      },
+      {
+       "text": "\"Bekle o zaman. Ben de bekleyeceğim.\"",
+       "lines": [
+        [
+         "Lou",
+         "Bekleyin. Bekleyenleri severim."
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "sef": {
    "name": "Şef Calloway",
    "intro": [
@@ -2209,6 +2329,8 @@
     },
     {
      "q": "Moretti'ye borcu olan başka kim var?",
+     "requires_flag": "frankie_karar",
+     "hide_if_flag": "frankie_tehdit",
      "gives_clue": "tahsilat_listesi",
      "lines": [
       [
@@ -2337,6 +2459,7 @@
         {
          "text": "Gece Yağmuru",
          "debt": 300,
+         "set_flag": "frankie_borc",
          "lines": [
           [
            "",
@@ -2356,6 +2479,7 @@
         {
          "text": "Şans",
          "debt": 300,
+         "set_flag": "frankie_borc",
          "lines": [
           [
            "",
@@ -3307,6 +3431,16 @@
      "Kahve içelim bari. Senin bakkal açmış."
     ],
     [
+     "Maya",
+     "Devriye bütün gece sokağı dolaştı. Moretti'nin tahsildarı bu sabah uğramaz. Polis gören kaçar.",
+     "if:flag:polis_resmi"
+    ],
+    [
+     "",
+     "Kepengin önünde deri ceketli bir adam bekliyordu. Bakkalı bizden önce açtırmak isteyen biri daha vardı.",
+     "if:flag:polis_gizli"
+    ],
+    [
      "Oscar",
      "Bedava."
     ]
@@ -3352,7 +3486,10 @@
    "frankie_odendi",
    "frankie_tehdit",
    "benny_borc_kapandi",
-   "gec_kaldi"
+   "gec_kaldi",
+   "lou_yol",
+   "lou_soyuldu",
+   "frankie_borc"
   ],
   "suspects": [
    [
@@ -3498,12 +3635,18 @@
      ]
     ],
     "answers": [
-     "tahsilat_listesi"
+     "tahsilat_listesi",
+     "lou_makbuz"
     ],
     "hit_lines": [
      [
       "Oscar",
       "Moretti'ye 11.000 borçlusun. Vadesi bugün. Fidye 12.000. Bin doları ne için istedin? Faiz mi?"
+     ],
+     [
+      "Oscar",
+      "Lou'nun zarfı da burada, Walter. 'Ödemezse dükkan.' Moretti'nin imzası.",
+      "if:clue:lou_makbuz"
      ]
     ],
     "miss_lines": [
@@ -4205,6 +4348,131 @@
      "Sadece sen yanımdayken."
     ]
    ]
+  },
+  {
+   "text": "Telefon ekibine sor",
+   "room": "bakkal_onu",
+   "requires": [
+    "flag:polis_resmi",
+    "flag:kulube_bakildi",
+    "!flag:kulube_arandi"
+   ],
+   "set_flag": "kulube_arandi",
+   "gives": "kulube_ahize",
+   "lines": [
+    [
+     "Maya",
+     "Ekip kulübeyi taradı, Penn. Son arama Kowalski'nin evine. Ahizede de bir şey bulmuşlar."
+    ],
+    [
+     "Oscar",
+     "Ahize bembeyaz. Un. Bir de tarçın kokuyor."
+    ],
+    [
+     "Maya",
+     "Resmî olmanın tek iyi yanı bu. Jeton aramıyorsun."
+    ]
+   ]
+  },
+  {
+   "text": "Lou'yu oyala, zarfını alayım",
+   "room": "bakkal_onu",
+   "requires": [
+    "flag:lou_konustu",
+    "!flag:lou_gitti",
+    "!clue:lou_makbuz"
+   ],
+   "pre_lines": [
+    [
+     "Oscar",
+     "Cole, şu adama yol tarifi sor. Uzun bir tarif."
+    ],
+    [
+     "Maya",
+     "Penn. Bu bir tahsildar."
+    ]
+   ],
+   "sleight": {
+    "title": "El çabukluğu: Lou'nun cebi",
+    "fail_lines": [
+     [
+      "Lou",
+      "Elin cebimde ne arıyor, kiracı?"
+     ],
+     [
+      "Oscar",
+      "Kibrit. Sigara içmem ama."
+     ],
+     [
+      "Lou",
+      "Bir daha elini görürsem kırarım."
+     ]
+    ]
+   },
+   "maya": -1,
+   "gives": "lou_makbuz",
+   "set_flag": [
+    "lou_gitti",
+    "lou_soyuldu"
+   ],
+   "lines": [
+    [
+     "",
+     "Maya Lou'ya Delancey'nin bütün tek yönlü sokaklarını sordu. Zarf benim cebime geçti."
+    ],
+    [
+     "Lou",
+     "Walter öğlen gelsin. Yoksa Bay Moretti kendisi gelir.",
+     "exit:lou"
+    ],
+    [
+     "Maya",
+     "Bir tahsildarı soydun, Penn. Ben de yol tarifi verdim. Bunu kimseye anlatmıyoruz."
+    ]
+   ]
+  },
+  {
+   "text": "Frankie'yi oyala, defterinden sayfayı alayım",
+   "room": "pist",
+   "requires": [
+    "flag:frankie_tehdit",
+    "!clue:tahsilat_listesi"
+   ],
+   "pre_lines": [
+    [
+     "Oscar",
+     "Cole, rozetin onu kızdırdı. Şimdi de bir köpek sor. Hangisi kazanır de."
+    ],
+    [
+     "Maya",
+     "Sen ciddisin."
+    ]
+   ],
+   "sleight": {
+    "title": "El çabukluğu: Frankie'nin defteri",
+    "fail_lines": [
+     [
+      "Frankie",
+      "Valentino. O el benim defterimde ne arıyor?"
+     ],
+     [
+      "Oscar",
+      "Sayfa çeviriyordum. Eski alışkanlık."
+     ]
+    ]
+   },
+   "maya": 0,
+   "gives": "tahsilat_listesi",
+   "lines": [
+    [
+     "",
+     "Frankie köpekleri anlatırken defterinden bir sayfa koptu. Sessizce. Benim avucuma."
+    ],
+    [
+     "Maya",
+     "Rozet kapıyı kapattı, sen pencereden girdin."
+    ]
+   ]
   }
  ],
  "maya_use": {
@@ -4402,6 +4670,41 @@
   },
   {
    "until": [
+    "clue:tahsilat_listesi"
+   ],
+   "requires": [
+    "flag:frankie_tehdit"
+   ],
+   "h1": "Rozetim Frankie'nin ağzını kapattı. Ama defteri hâlâ cebinde.",
+   "h2": "Bana tıkla, 'Frankie'yi oyala' de. Çubuk sarıdayken bas.",
+   "room": "pist"
+  },
+  {
+   "until": [
+    "clue:tahsilat_listesi"
+   ],
+   "requires": [
+    "flag:frankie_karar",
+    "!flag:frankie_tehdit"
+   ],
+   "h1": "Frankie artık konuşur. Moretti'ye borcu olan başkalarını sor.",
+   "h2": "Frankie ile konuş, 'Moretti'ye borcu olan başka kim var?' diye sor.",
+   "room": "pist"
+  },
+  {
+   "until": [
+    "clue:kulube_ahize"
+   ],
+   "requires": [
+    "flag:kulube_bakildi",
+    "flag:polis_resmi"
+   ],
+   "h1": "Telefon ekibi kulübeyi taradı. Bana sor.",
+   "h2": "Bana tıkla, 'Telefon ekibine sor' de.",
+   "room": "bakkal_onu"
+  },
+  {
+   "until": [
     "flag:pressed:stan"
    ],
    "requires": [
@@ -4417,7 +4720,8 @@
     "clue:jeton|flag:kulube_arandi"
    ],
    "requires": [
-    "flag:kulube_bakildi"
+    "flag:kulube_bakildi",
+    "flag:polis_gizli"
    ],
    "h1": "Kulübe jeton istiyor. Senin cebin boş ama sen sihirbazsın, değil mi?",
    "h2": "Bana tıkla, 'Kulağından jeton çıkar' de. Çubuk sarıdayken bas.",
