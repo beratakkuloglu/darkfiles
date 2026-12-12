@@ -1592,7 +1592,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme", "kapi_gum", "cep_telefon", "kart_dusme"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme", "kapi_gum", "cep_telefon", "kart_dusme", "jeton", "hat_zil"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -1689,7 +1689,7 @@ func _stop_sfx(n: String) -> void:
 
 
 ## Henüz gelmemiş sesin yerine çalan yakın ses (dosya gelince kendisi çalar).
-const SFX_FALLBACK := {"cep_telefon": "telefon_zil", "kart_dusme": "kart"}
+const SFX_FALLBACK := {"cep_telefon": "telefon_zil", "kart_dusme": "kart", "jeton": "anahtar", "hat_zil": "telefon_zil"}
 
 
 func _sfx(n: String) -> void:
@@ -1925,7 +1925,6 @@ func _elevator_board(o: Dictionary, done: Callable) -> void:
 		return
 	busy = true
 	var cx := r.position.x + r.size.x / 2.0
-	var shade := Color(1, 1, 1)
 	var maya_in := maya != null and maya.visible
 	(d["inside"] as Control).visible = true
 	var tw := create_tween()
@@ -1933,22 +1932,21 @@ func _elevator_board(o: Dictionary, done: Callable) -> void:
 	tw.tween_interval(0.05)
 	tw.tween_callback(func(): _elevator_slide(d, true, 0.5))
 	tw.tween_interval(0.5)
-	# Önce Maya biner, ardından Oscar.
+	# Sırayla binerler (Berat: yan yana dururken kapının dışına taşıp titriyorlardı): önce Maya kapının
+	# ortasına yürüyüp içeri, arkaya geçer (görünmez olur), sonra Oscar kapının ortasına girer.
 	if maya_in:
-		tw.tween_callback(func(): maya_go(cx - 5.0, 1.3, Callable()))
-	var walk_t := absf(player.position.x - (cx + 4.0)) / SPEED
+		var maya_t := absf(maya_x - cx) / (SPEED * 1.3)
+		tw.tween_callback(func(): maya_go(cx, 1.3, Callable()))
+		tw.tween_interval(maxf(0.1, maya_t))
+		tw.tween_property(maya, "modulate:a", 0.0, 0.2)
+	var walk_t := absf(player.position.x - cx) / SPEED
 	tw.tween_callback(func():
 		player_walking_script = true
 		_face(cx - player.position.x))
-	tw.tween_property(player, "position:x", cx + 4.0, maxf(0.15, walk_t))
+	tw.tween_property(player, "position:x", cx, maxf(0.15, walk_t))
 	tw.tween_callback(func():
 		player_walking_script = false
 		_face(1.0))
-	if maya_in:
-		tw.tween_interval(maxf(0.0, absf(maya_x - (cx - 5.0)) / (SPEED * 1.3) - walk_t))
-	tw.tween_property(player, "modulate", shade, 0.25)
-	if maya_in:
-		tw.parallel().tween_property(maya, "modulate", shade, 0.25)
 	tw.tween_interval(0.2)
 	tw.tween_callback(func():
 		_sfx("asansor")
@@ -1986,11 +1984,11 @@ func _elevator_prepare() -> Dictionary:
 	d["cx"] = cx
 	d["maya_in"] = maya != null and maya.visible
 	(d["inside"] as Control).visible = true
-	player.position.x = cx + 4.0
+	player.position.x = cx
 	player.modulate = Color(1, 1, 1, 0)
 	if bool(d["maya_in"]):
-		maya_x = cx - 5.0
-		maya_go(cx - 5.0, 1.3, Callable())
+		maya_x = cx
+		maya_go(cx, 1.3, Callable())
 		maya.modulate = Color(1, 1, 1, 0)
 	return d
 
@@ -2005,19 +2003,20 @@ func _elevator_open(d: Dictionary, done: Callable) -> void:
 	tw.tween_callback(func():
 		_sfx("asansor")
 		player.modulate = shade
-		if maya_in:
-			maya.modulate = shade
 		_elevator_slide(d, true, 0.55))
 	tw.tween_interval(0.6)
 	tw.tween_property(player, "modulate", Color(1, 1, 1, 1), 0.2)
-	if maya_in:
-		tw.parallel().tween_property(maya, "modulate", Color(1, 1, 1, 1), 0.2)
 	tw.tween_callback(func():
 		player_walking_script = true
-		_face(out_x - player.position.x)
-		if maya_in:
-			maya_follow())
-	tw.tween_property(player, "position:x", out_x, maxf(0.2, absf(out_x - player.position.x) / SPEED))
+		_face(out_x - player.position.x))
+	# Önce Oscar çıkar; kapıdan bir adım uzaklaşınca Maya içeriden belirip peşinden gelir.
+	var out_t := maxf(0.2, absf(out_x - player.position.x) / SPEED)
+	tw.tween_property(player, "position:x", out_x, out_t)
+	if maya_in:
+		tw.parallel().tween_callback(func():
+			maya.modulate = Color(1, 1, 1, 0)
+			maya.create_tween().tween_property(maya, "modulate", Color(1, 1, 1, 1), 0.2)
+			maya_follow()).set_delay(minf(0.45, out_t * 0.6))
 	tw.tween_callback(func():
 		player_walking_script = false
 		_elevator_slide(d, false, 0.5))
@@ -4550,6 +4549,11 @@ func _filter_lines(lines: Array) -> Array:
 func _offer_choices(chs: Array, done: Callable) -> void:
 	_clear_choices()
 	busy = true
+	# Seçeneklerin hepsi köpek yarışıysa ("race") yazı listesi yerine resimli seçim paneli açılır.
+	var race_chs: Array = chs.filter(func(ch): return (ch as Dictionary).has("race") and (not (ch as Dictionary).has("requires") or _cond_ok(ch["requires"])))
+	if not race_chs.is_empty() and race_chs.size() == chs.size():
+		_open_dog_pick(race_chs, done)
+		return
 	dialog_panel.visible = true
 	for ch in chs:
 		var c: Dictionary = ch
@@ -6094,6 +6098,65 @@ func _show_card(art: String, lines: Array, flip_at: int, done: Callable) -> void
 					card_glow_tw.kill()
 				if rest.is_empty() and done.is_valid():
 					done.call())))
+
+
+## Köpek seçimi: her köpek bir satır; solda resmi, sağda adı ve özellikleri 1-5 yeşil kutularla.
+## Satıra tıklanınca o seçeneğin eylemi çalışır (yarış ve sonuç).
+func _open_dog_pick(chs: Array, done: Callable) -> void:
+	var dogs: Dictionary = {}
+	for dg in (data.get("race", {}) as Dictionary).get("dogs", []):
+		dogs[str(dg["id"])] = dg
+	dialog_panel.visible = false
+	_hide_big_portraits()
+	var layer := _puzzle_layer()
+	var row_h := 74.0
+	var pw := 400.0
+	var ph := 46.0 + row_h * chs.size()
+	var box := _puzzle_box(layer, pw, ph)
+	_puzzle_label(box, Vector2(14, 8), str((data.get("race", {}) as Dictionary).get("pick_title", "Hangi köpeğe oynuyorsun?")), 15, C_YELLOW)
+	var green := Color("#5fa84a")
+	var empty := Color("#3a3026")
+	for i in chs.size():
+		var c: Dictionary = chs[i]
+		var dg: Dictionary = dogs.get(str(c["race"]), {})
+		var y := 38.0 + i * row_h
+		var row := _child_rect(box, Vector2(10, y), Vector2(pw - 20, row_h - 6), Color("#2a2018"))
+		# Fotoğraf: krem çerçeve içinde iki kat büyük, piksel keskin.
+		_child_rect(row, Vector2(6, 6), Vector2(62, 56), Color("#efe6cf"))
+		_child_rect(row, Vector2(9, 9), Vector2(56, 50), Color("#b88f5a"))
+		var tex := _art("ui/dog_" + str(c["race"]))
+		if tex:
+			var t := _child_tex(row, Vector2(9, 9), tex)
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			t.size = Vector2(56, 50)
+		_puzzle_label(row, Vector2(80, 4), str(dg.get("name", c["text"])), 14, C_YELLOW)
+		var st: Dictionary = dg.get("stats", {})
+		var sy := 26.0
+		for key in st.keys():
+			_puzzle_label(row, Vector2(80, sy - 4), str(key), 10, C_PALE)
+			for b in 5:
+				var on := b < int(st[key])
+				_child_rect(row, Vector2(176 + b * 14, sy), Vector2(11, 9), Color("#1a120c"))
+				_child_rect(row, Vector2(177 + b * 14, sy + 1), Vector2(9, 7), green if on else empty)
+			sy += 13.0
+		var btn := Button.new()
+		btn.flat = true
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.position = Vector2.ZERO
+		btn.size = row.size
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(btn)
+		btn.mouse_entered.connect(func(): row.color = Color("#3d2e20"))
+		btn.mouse_exited.connect(func(): row.color = Color("#2a2018"))
+		btn.pressed.connect(func():
+			_sfx("click")
+			layer.queue_free()
+			dialog_panel.visible = true
+			used_item = ""
+			_run_action(c, done))
 
 
 ## Küçük köpek yarışı: data "race" = {title, dogs:[{id, name, stats:{Hız,Güç,Dayanıklılık}, pace:[4 hız]}]}.
