@@ -16,7 +16,8 @@
   "nina": "vivian",
   "ray": "gus",
   "lorraine": "rosa",
-  "teddy": "toby"
+  "teddy": "toby",
+  "ruby": "vivian"
  },
  "cutscene": [
   {
@@ -1411,6 +1412,11 @@
      ]
     },
     {
+     "type": "npc",
+     "dialogue": "ruby",
+     "x": 272
+    },
+    {
      "type": "look",
      "name": "Tezgahtaki gazete",
      "x": 120,
@@ -1519,6 +1525,29 @@
   }
  },
  "clues": {
+  "ruby_bant": {
+   "name": "Ruby'nin bandı",
+   "short": "Ruby'nin bandı",
+   "item": true,
+   "desc": "Ruby Sloane dün geceki 23:00 yayınını evinde kaydetmiş. Çığlığın arkasında tık tık bir duvar saati var.",
+   "comment": "Stüdyo ses yalıtımlı, saat yok. Kontrol odasının duvarında var. Çığlık camın öbür tarafından gelmiş.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Kaset. Etiket: 'SID 23:00 - R.S.'"
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "text": "Ruby'nin notu: 'Çığlıkta saat sesi var. Neden?'"
+     }
+    ]
+   }
+  },
   "kahve": {
    "name": "Sid'in kahvesi",
    "desc": "Stüdyo masasında. Üstü kaymak bağlamış. En az bir saattir soğuk.",
@@ -1914,9 +1943,144 @@
   "Lorraine": "lorraine",
   "Teddy": "teddy",
   "Sid": "oscar",
-  "Riley": "polis1"
+  "Riley": "polis1",
+  "Ruby": "ruby"
  },
  "dialogues": {
+  "ruby": {
+   "name": "Ruby Sloane",
+   "art": "ruby",
+   "intro": [
+    [
+     "",
+     "Köşe masada bir kadın kulaklıkla teyp dinliyordu. Önünde not defteri, yanında soğumuş kahve."
+    ],
+    [
+     "Ruby",
+     "Ruby Sloane, WRVN. Rakip istasyon. Sid'i herkes dinlerdi. Ben bir de kaydederdim."
+    ],
+    [
+     "Oscar",
+     "Her gece mi?"
+    ],
+    [
+     "Ruby",
+     "Her gece. Rakibini tanımak istiyorsan onu uyurken dinlersin."
+    ]
+   ],
+   "claim": "Dün gecenin bandı bende, Penn. Bedava değil.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Bandında ne var?",
+     "hide_if_flag": "ruby_karar",
+     "lines": [
+      [
+       "Ruby",
+       "23:00 yayını, baştan sona. Silah, çığlık, cızırtı. Sizin kayıtta duymadığınız bir şey daha."
+      ],
+      [
+       "Maya",
+       "Ne istiyorsun?"
+      ],
+      [
+       "Ruby",
+       "Özel röportaj. Katili ilk ben duyururum. Sizin adınız da geçer."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Tamam. Haber senin.",
+       "set_flag": [
+        "ruby_soz",
+        "ruby_karar"
+       ],
+       "maya": -1,
+       "gives": "ruby_bant",
+       "lines": [
+        [
+         "Ruby",
+         "Akıllı adam. Dinleyin: çığlığın arkasında bir duvar saati tıkırdıyor."
+        ],
+        [
+         "Ruby",
+         "Stüdyo ses yalıtımlı, orada saat yok. Ben olsam kontrol odasına bakardım."
+        ],
+        [
+         "Maya",
+         "Bir gazeteciye vaka sattın, Penn."
+        ],
+        [
+         "Oscar",
+         "Bir bant aldım. Bedelini sonra öderim."
+        ]
+       ]
+      },
+      {
+       "text": "Maya, delil saklamanın cezasını anlat.",
+       "set_flag": [
+        "ruby_korku",
+        "ruby_karar"
+       ],
+       "maya": 1,
+       "lines": [
+        [
+         "Maya",
+         "Delil karartma, Bayan Sloane. Bant bizimle gelir ya da siz bizimle gelirsiniz."
+        ],
+        [
+         "Ruby",
+         "Bant mı? Hangi bant? Dün gece teybim bozuktu."
+        ],
+        [
+         "",
+         "Teybi çantasına soktu. O bandı bir daha görmeyecektik."
+        ],
+        [
+         "Ruby",
+         "Teddy Marsh'a selam söyleyin. Yarın onu yazacağım. Sizi de."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Sid'i tanır mıydın?",
+     "lines": [
+      [
+       "Ruby",
+       "İki kere iş teklif ettim. İkisinde de güldü. 'Benim programım bir kişilik değil' dedi."
+      ],
+      [
+       "Oscar",
+       "Kimi kastediyordu?"
+      ],
+      [
+       "Ruby",
+       "Sormadım. Gazeteciler de bazen yanlış soruyu sorar."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "giris_defteri": {
+     "lines": [
+      [
+       "Ruby",
+       "Lorraine on dakikada çıkmış. O kadın Sid'e on dakikadan fazla katlanamazdı zaten."
+      ]
+     ]
+    },
+    "bant_makinesi": {
+     "lines": [
+      [
+       "Ruby",
+       "Sizin kayıt istasyonun kendi bandı. Benimki evden. İkisini yan yana dinleyin."
+      ]
+     ]
+    }
+   }
+  },
   "sef": {
    "name": "Şef Calloway",
    "intro": [
@@ -2346,6 +2510,25 @@
    "claim": "Binaya hiç girmedim. O not da benim değil.",
    "can_press": true,
    "topics": [
+    {
+     "q": "Ruby Sloane sizi de yazacakmış.",
+     "requires_flag": "ruby_korku",
+     "set_flag": "teddy_ruby",
+     "lines": [
+      [
+       "Teddy",
+       "Ruby mi? O akbaba Sid'i de yazdı, beni de yazar. Bandını mı saklıyor? Tipik."
+      ],
+      [
+       "Teddy",
+       "Siz onu korkuttunuz, Oscar Bey. Kimse onu korkutamaz. Size bir program borçluyum."
+      ],
+      [
+       "Maya",
+       "Bunu not alıyorum, Teddy. Radyocu sözü."
+      ]
+     ]
+    },
     {
      "q": "Sid'in koltuğunu istiyordunuz.",
      "lines": [
@@ -3198,12 +3381,18 @@
      ]
     ],
     "answers": [
-     "giris_defteri"
+     "giris_defteri",
+     "ruby_bant"
     ],
     "hit_lines": [
      [
       "Maya",
       "Giriş defteri, Bayan Voss. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada çığlık atabilecek tek kadın sizdiniz."
+     ],
+     [
+      "Oscar",
+      "Ruby Sloane'un bandında çığlığın arkasında bir saat tıkırdıyor. Stüdyoda saat yok. Sizin odanızda var.",
+      "if:flag:ruby_soz"
      ],
      [
       "Nina",
@@ -3492,7 +3681,10 @@
   ],
   "carry_flags": [
    "zarf_calindi",
-   "radyo_tamir"
+   "radyo_tamir",
+   "ruby_soz",
+   "ruby_korku",
+   "teddy_ruby"
   ]
  },
  "music": "vaka2",

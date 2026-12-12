@@ -168,7 +168,7 @@ def check(path):
                 run_sp, run = sp, 1
 
     for f, where in sorted(read_flags.items()):
-        if f in set_flags or f in KALICI_KILIT or f in ENGINE_FLAGS or f.startswith(ENGINE_PREFIX):
+        if f in set_flags or f in carried or f in KALICI_KILIT or f in ENGINE_FLAGS or f.startswith(ENGINE_PREFIX):
             continue
         # vaka arası taşınan bayraklar (önceki vakadan gelir)
         if f.startswith(("maya_", "rusvet", "benny_", "polis_", "stan_", "frankie_", "radyo_")) and f in carried:

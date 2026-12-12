@@ -3325,6 +3325,15 @@
   "reward": 0,
   "fixed_pay": 450,
   "pay_text": "Bu vakanın ücreti yok. Oscar bedava çalıştı.\nBayan Kowalski bir aylık kirayı sildi: -$450",
+  "pay_override": [
+   {
+    "when": [
+     "flag:ruby_soz"
+    ],
+    "pay": 0,
+    "text": "Bu vakanın ücreti yok. Oscar bedava çalıştı.\nBayan Kowalski kirayı silmedi. Torununun adını radyodan duydu."
+   }
+  ],
   "stay_label": "Mahallede dolaş",
   "stay_room": [
    "bakkal",
@@ -3729,13 +3738,24 @@
      "Kiranı yine de istiyorum."
     ],
     [
+     "",
+     "Mutfaktaki radyoda WRVN çalıyordu. Ruby Sloane: 'Kayıp çocuk Benny Kowalski, danışman Oscar Penn'in kaynaklarına göre...'",
+     "if:flag:ruby_soz"
+    ],
+    [
+     "Kowalski",
+     "Torunumun adını radyodan duydum, Penn. Senin kaynaklarından. Kiranı silmiyorum.",
+     "if:flag:ruby_soz"
+    ],
+    [
      "Kowalski",
      "Polis yok demiştim. Sen yine de getirdin. Haklıydın. Bunu sana bir daha söylemeyeceğim.",
      "if:flag:polis_resmi"
     ],
     [
      "Kowalski",
-     "Bir aylık kiranı sildim. Bir ay, Penn. Üç değil."
+     "Bir aylık kiranı sildim. Bir ay, Penn. Üç değil.",
+     "if:!flag:ruby_soz"
     ],
     [
      "",

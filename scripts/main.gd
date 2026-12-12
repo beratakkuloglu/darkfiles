@@ -6360,6 +6360,13 @@ func _win() -> void:
 	var pay := maxi(150, base - cut_show - cut_acc - cut_press + bonus)
 	if fin.has("fixed_pay"):
 		pay = int(fin["fixed_pay"])
+	# "pay_override": [{"when": [şart], "pay": n, "text": "..."}]: önceki vakadaki bir seçim ödemeyi değiştirir (V3 Ruby).
+	var pay_text := str(fin.get("pay_text", ""))
+	for po in fin.get("pay_override", []):
+		if _cond_ok(po.get("when", [])):
+			pay = int(po.get("pay", pay))
+			pay_text = str(po.get("text", pay_text))
+			break
 	debt -= pay
 	_update_debt()
 	_save_progress()
@@ -6369,8 +6376,8 @@ func _win() -> void:
 	busy = true
 	dialog_panel.visible = true
 	var t := "Şef Calloway'in raporu\n"
-	if fin.has("pay_text"):
-		t = str(fin["pay_text"]) + "\nKalan borç: $" + str(debt)
+	if pay_text != "":
+		t = pay_text + "\nKalan borç: $" + str(debt)
 	if not fin.has("pay_text"):
 		t += "Vaka ücreti: $" + str(base) + "\n"
 		t += "Yersiz kanıt gösterme (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
