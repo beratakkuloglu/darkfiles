@@ -57,7 +57,7 @@
   ],
   [
    "Oscar",
-   "...Bunu niye gösterdim, ben de bilmiyorum."
+   "Bunu niye gösterdim, ben de bilmiyorum."
   ],
   [
    "Maya",
@@ -292,7 +292,7 @@
       ],
       [
        "Oscar",
-       "Yani... ben de yapardım. 1996'da. Kaybolan Kuş. Kuşun yerine yakut koymuşlar, o kadar."
+       "Yani ben de yapardım. 1996'da. Kaybolan Kuş. Kuşun yerine yakut koymuşlar, o kadar."
       ],
       [
        "Maya",
@@ -512,7 +512,7 @@
      "lines": [
       [
        "Oscar",
-       "Gus. Gus? ...Horluyor. On beş yıllık bir horlama bu."
+       "Gus. Gus? Horluyor. On beş yıllık bir horlama bu."
       ],
       [
        "Maya",
@@ -547,7 +547,7 @@
         ],
         [
          "Gus",
-         "HAH! Hırsız! Yangın! ...Ne oluyor?",
+         "HAH! Hırsız! Yangın! Ne oluyor?",
          "hop:gus_sit"
         ],
         [
@@ -1945,7 +1945,7 @@
    "enter_lines": [
     [
      "Maya",
-     "Müzenin arkası. Personel girişi, çöp, bir de... biri var."
+     "Müzenin arkası. Personel girişi, çöp. Bir de biri var."
     ],
     [
      "Oscar",
@@ -2195,7 +2195,7 @@
   "afis": {
    "name": "Eski gösteri afişi",
    "desc": "'Büyük Valentino' afişi, Oscar'ın eski sahne adı. Köşede Vesper & Co. damgası var. Oscar bunu kimseye söylemiyor.",
-   "comment": "...Bunu sonra düşüneceğim.",
+   "comment": "Bunu sonra düşüneceğim.",
    "inspect": {
     "front": [
      {
@@ -2539,7 +2539,7 @@
      "lines": [
       [
        "Toby",
-       "O benim değil... Tamam, benim. Amcam dolabı kilitlemeyi unutmuş."
+       "O benim değil. Tamam, benim. Amcam dolabı kilitlemeyi unutmuş."
       ]
      ]
     },
@@ -2547,7 +2547,7 @@
      "lines": [
       [
        "Toby",
-       "Vay. Yakut! Bulmuşsunuz! ...Neden kimse sevinmiyor?"
+       "Vay. Yakut! Bulmuşsunuz! Neden kimse sevinmiyor?"
       ]
      ]
     },
@@ -2583,7 +2583,7 @@
      "lines": [
       [
        "Toby",
-       "Gördünüz mü? Dışarıdaydım! ...Kusmam ilk defa işe yaradı."
+       "Gördünüz mü? Dışarıdaydım! Kusmam ilk defa işe yaradı."
       ],
       [
        "Maya",
@@ -2654,7 +2654,7 @@
      ],
      [
       "Gus",
-      "...Uyuyakaldım. Kahveden sonra başım döndü. Kimseye söylemeyin, işimden olurum."
+      "Uyuyakaldım. Kahveden sonra başım döndü. Kimseye söylemeyin, işimden olurum."
      ],
      [
       "Maya",
@@ -2746,7 +2746,7 @@
      "lines": [
       [
        "Vivian",
-       "...Benim. Vitrinin önündeydim. Fotoğraf çekiyordum."
+       "Benim. Vitrinin önündeydim. Fotoğraf çekiyordum."
       ],
       [
        "Oscar",
@@ -2758,7 +2758,7 @@
       ],
       [
        "Vivian",
-       "Siz beni görmediniz, ben de sizi görmedim. Karşılığında... diyelim ki üç yüz dolar."
+       "Siz beni görmediniz, ben de sizi görmedim. Karşılığında, diyelim ki, üç yüz dolar."
       ]
      ],
      "choices": [
@@ -2844,7 +2844,7 @@
       ],
       [
        "Felix",
-       "Ne iş olduğunu soracaksanız... burada değil. Harold'ın yeğeni kulak kabartıyor."
+       "Ne iş olduğunu soracaksanız, burada değil. Harold'ın yeğeni kulak kabartıyor."
       ]
      ]
     }
@@ -3019,7 +3019,7 @@
      ],
      [
       "Harold",
-      "Yeğenimi suçlamak istemem, Penn. Ama sorarsanız... sorun."
+      "Yeğenimi suçlamak istemem, Penn. Ama sorarsanız, sorun."
      ],
      [
       "Maya",
@@ -3058,7 +3058,7 @@
       ],
       [
        "Harold",
-       "...Avukatımı arayacağım."
+       "Avukatımı arayacağım."
       ]
      ]
     }
@@ -3078,7 +3078,7 @@
     ],
     [
      "Harold",
-     "...Ne?"
+     "Ne?"
     ]
    ],
    "claim": "Galadaki taş gerçekti. Sigorta şirketi de öyle diyor.",
@@ -3163,7 +3163,7 @@
    "intro": [
     [
      "Harold",
-     "...Bir dakika. Portrem neden yamuk?"
+     "Bir dakika. Portrem neden yamuk?"
     ],
     [
      "Oscar",
@@ -3206,7 +3206,7 @@
     ],
     [
      "Leo",
-     "...Yakut fotoğrafı mı? Çekeriz. Işığı iyi ayarlarsak kırmızı çok güzel çıkar."
+     "Yakut fotoğrafı mı? Çekeriz. Işığı iyi ayarlarsak kırmızı çok güzel çıkar."
     ]
    ],
    "claim": "Ben fotoğrafçıyım. Taşla taşçı ilgilenir.",
@@ -3231,7 +3231,7 @@
      "lines": [
       [
        "Leo",
-       "'L.' herkes olabilir. Lucy, Larry, Lassie..."
+       "'L.' herkes olabilir. Lucy, Larry, Lassie."
       ],
       [
        "Oscar",
@@ -3531,7 +3531,7 @@
    ],
    [
     "Maya",
-    "Ama Vivian'ın parasını almadığın için... biraz.",
+    "Ama Vivian'ın parasını almadığın için, biraz.",
     "if:flag:rusvet_red"
    ]
   ],
@@ -3539,31 +3539,31 @@
    "harold": [
     [
      "Harold",
-     "Ben bu müzenin müdürüyüm! ...Peki. Ama bu aileme yapılmış bir hakarettir."
+     "Ben bu müzenin müdürüyüm! Peki. Ama bu aileme yapılmış bir hakarettir."
     ]
    ],
    "toby": [
     [
      "Toby",
-     "Ne? Ben mi? Amcam bunu duyarsa... Tamam, tamam, geliyorum."
+     "Ne? Ben mi? Amcam bunu duyarsa. Tamam, tamam, geliyorum."
     ]
    ],
    "vivian": [
     [
      "Vivian",
-     "Kelepçe takmayı bir deneyin de görelim. ...Şaka. Gelirim. Ama arabada sigara içerim."
+     "Kelepçe takmayı bir deneyin de görelim. Şaka. Gelirim. Ama arabada sigara içerim."
     ]
    ],
    "gus": [
     [
      "Gus",
-     "Nöbetim bitmedi ki! ...Peki burayı kim bekleyecek? Tamam, geliyorum."
+     "Nöbetim bitmedi ki! Peki burayı kim bekleyecek? Tamam, geliyorum."
     ]
    ],
    "felix": [
     [
      "Felix",
-     "Kırk bir yıl sonra kelepçeyle mi çıkacağım buradan? ...Peki. Eldivenlerimi takabilir miyim bari?"
+     "Kırk bir yıl sonra kelepçeyle mi çıkacağım buradan? Peki. Eldivenlerimi takabilir miyim bari?"
     ]
    ]
   },
@@ -3882,7 +3882,7 @@
      "lines": [
       [
        "Gus",
-       "...Toby getirdi. Patronun fincanında. Hayatımda ilk kez o çocuktan kahve gördüm."
+       "Toby getirdi. Patronun fincanında. Hayatımda ilk kez o çocuktan kahve gördüm."
       ],
       [
        "Oscar",
@@ -3963,7 +3963,7 @@
       ],
       [
        "Oscar",
-       "...Eski alışkanlık. Al."
+       "Eski alışkanlık. Al."
       ],
       [
        "Maya",
@@ -4159,7 +4159,7 @@
       ],
       [
        "Oscar",
-       "...Eski alışkanlık."
+       "Eski alışkanlık."
       ]
      ],
      "maya": 0
@@ -4227,7 +4227,7 @@
       ],
       [
        "Oscar",
-       "...Bunu bir daha söyle."
+       "Bunu bir daha söyle."
       ],
       [
        "Maya",
@@ -4272,7 +4272,7 @@
   ],
   [
    "Oscar",
-   "...Tamam. Yanlış kart."
+   "Tamam. Yanlış kart."
   ]
  ],
  "vesper_wall_later": {
@@ -4435,7 +4435,7 @@
   "afis": {
    "name": "Eski gösteri afişi",
    "desc": "'Büyük Valentino' afişi: Oscar'ın eski sahne adı. Köşede Vesper & Co. damgası. Oscar bunu kimseye söylemiyor.",
-   "comment": "...Bunu sonra düşüneceğim.",
+   "comment": "Bunu sonra düşüneceğim.",
    "inspect": {
     "front": [
      {
@@ -4659,7 +4659,7 @@
     ],
     [
      "Harold",
-     "Sigorta mı? Şey... standart. Neden soruyorsunuz?"
+     "Sigorta mı? Şey, standart. Neden soruyorsunuz?"
     ]
    ],
    "sleight": {
@@ -4675,7 +4675,7 @@
      ],
      [
       "Maya",
-      "Harold Bey, sigortanın tarihine dönelim..."
+      "Harold Bey, sigortanın tarihine dönelim."
      ]
     ],
     "hits": 2

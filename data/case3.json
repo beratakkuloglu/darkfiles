@@ -53,7 +53,7 @@
   ],
   [
    "Oscar",
-   "...Bunu niye gösterdim, ben de bilmiyorum."
+   "Bunu niye gösterdim, ben de bilmiyorum."
   ],
   [
    "Maya",
@@ -106,7 +106,7 @@
   ],
   [
    "Oscar",
-   "...Tamam. Yanlış kart."
+   "Tamam. Yanlış kart."
   ]
  ],
  "room_lock_line": [
@@ -920,7 +920,7 @@
      "lines_after": [
       [
        "Oscar",
-       "Tekrar ara tuşu jeton istiyor. Bende jeton yok. Maya'da... belki."
+       "Tekrar ara tuşu jeton istiyor. Bende jeton yok. Maya'da belki vardır."
       ]
      ],
      "use_wrong": [
@@ -1251,7 +1251,7 @@
        ],
        [
         "Stan",
-        "Walter! Seni...",
+        "Walter! Sen miydin?",
         "if:flag:stan_soyledi"
        ],
        [
@@ -2011,7 +2011,7 @@
     ],
     [
      "Memur Park",
-     "...Kusura bakmayın. Bulun çocuğu."
+     "Kusura bakmayın. Bulun çocuğu."
     ]
    ],
    "claim": "Kahve makinesi hâlâ bozuk. Sizin bakkalınki gibi.",
@@ -2121,7 +2121,7 @@
      ],
      [
       "Hale",
-      "...Biliyordum. Bir ay oldu. Teneffüste pist sonuçlarını dinliyordu."
+      "Biliyordum. Bir ay oldu. Teneffüste pist sonuçlarını dinliyordu."
      ],
      [
       "Oscar",
@@ -2129,7 +2129,7 @@
      ],
      [
       "Hale",
-      "Takım eyalet finalinde. 'Kumarbaz öğrenci' manşeti... Kendi kendine çözeceğini düşündüm. Akıllı çocuk."
+      "Takım eyalet finalinde. 'Kumarbaz öğrenci' manşeti istemedim. Kendi kendine çözeceğini düşündüm. Akıllı çocuk."
      ],
      [
       "Hale",
@@ -2384,7 +2384,7 @@
     ],
     [
      "Stan",
-     "...Ne?"
+     "Ne?"
     ],
     [
      "",
@@ -2525,10 +2525,10 @@
     ],
     [
      "Walter",
-     "Benny... Allah korusun. Dokuzdan beri hamur yoğurup mahalleyi doyuruyorum. Başka ne yapayım bilmiyorum."
+     "Benny mi? Allah korusun. Dokuzdan beri hamur yoğurup mahalleyi doyuruyorum. Başka ne yapayım bilmiyorum."
     ]
    ],
-   "claim": "Benny bu hafta hiç uğramadı. Okul, kulüp... O çocuğun vakti mi var?",
+   "claim": "Benny bu hafta hiç uğramadı. Okul, kulüp. O çocuğun vakti mi var?",
    "can_press": true,
    "topics": [
     {
@@ -2633,7 +2633,7 @@
      ],
      [
       "Walter",
-      "Geçen salı sakız aldı. O kadar. O taşı... rüzgar getirmiştir."
+      "Geçen salı sakız aldı. O kadar. O taşı da rüzgar getirmiştir."
      ],
      [
       "Oscar",
@@ -2793,7 +2793,7 @@
    "lines": [
     [
      "Hale",
-     "O çanta... Benny'nin mi? Çöpte mi buldunuz?"
+     "O çanta Benny'nin mi? Çöpte mi buldunuz?"
     ]
    ],
    "choices": [
@@ -2802,7 +2802,7 @@
      "lines": [
       [
        "Hale",
-       "...Önce bir oturayım."
+       "Önce bir oturayım."
       ]
      ]
     },
@@ -2876,7 +2876,7 @@
      "reply": [
       [
        "Maya",
-       "Evet. Yanımda. Temiz. ...Annem."
+       "Evet. Yanımda. Temiz. Annem."
       ],
       [
        "Oscar",
@@ -2910,7 +2910,7 @@
       ],
       [
        "Oscar",
-       "...Abbott. Galiba."
+       "Abbott. Galiba."
       ]
      ]
     },
@@ -2987,7 +2987,7 @@
       ],
       [
        "Maya",
-       "...On dakika. Sonra uyandır."
+       "On dakika. Sonra uyandır."
       ]
      ]
     },
@@ -3196,7 +3196,7 @@
     ],
     [
      "Kowalski",
-     "Penn. Bulursan... kiranı konuşuruz. Bulursan."
+     "Penn. Bulursan kiranı konuşuruz. Bulursan."
     ],
     [
      "Oscar",
@@ -3230,7 +3230,7 @@
     ],
     [
      "Maya",
-     "Santralde eski bir arkadaşım var. ...Delancey ile 4. Cadde. Bir kulübe.",
+     "Santralde eski bir arkadaşım var. Delancey ile 4. Cadde. Bir kulübe.",
      "if:flag:polis_gizli"
     ],
     [
@@ -3398,13 +3398,13 @@
    "stan": [
     [
      "Stan",
-     "Oğlum kayıp ve beni mi götürüyorsunuz? ...Götürün. Fark etmez."
+     "Oğlum kayıp ve beni mi götürüyorsunuz? Götürün. Fark etmez."
     ]
    ],
    "hale": [
     [
      "Hale",
-     "Okulun adı... Peki. Paltomu alayım."
+     "Okulun adı lekelenecek. Peki. Paltomu alayım."
     ]
    ]
   },
@@ -3496,7 +3496,7 @@
      "lines": [
       [
        "Benny",
-       "...Biliyordum öyle diyeceğinizi. Siz de onun tarafındasınız."
+       "Biliyordum öyle diyeceğinizi. Siz de onun tarafındasınız."
       ],
       [
        "Oscar",
@@ -4130,7 +4130,7 @@
    "lines": [
     [
      "Maya",
-     "Yarısını ver. ...Tarçın. Ahizedeki koku bu."
+     "Yarısını ver. Tarçın. Ahizedeki koku bu."
     ]
    ]
   }

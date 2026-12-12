@@ -85,7 +85,7 @@
   ],
   [
    "Oscar",
-   "...Bunu niye gösterdim, ben de bilmiyorum."
+   "Bunu niye gösterdim, ben de bilmiyorum."
   ],
   [
    "Maya",
@@ -142,7 +142,7 @@
   ],
   [
    "Oscar",
-   "...Tamam. Yanlış kart."
+   "Tamam. Yanlış kart."
   ]
  ],
  "room_lock_line": [
@@ -2316,7 +2316,7 @@
    "intro": [
     [
      "Teddy",
-     "...ve Ravenport, dün gece hepimiz bir sesimizi kaybettik. Reklamlar."
+     "Ve Ravenport, dün gece hepimiz bir sesimizi kaybettik. Reklamlar."
     ],
     [
      "Teddy",
@@ -2360,7 +2360,7 @@
      "lines": [
       [
        "Teddy",
-       "Hangi şişe? ...Tamam, benim. Sid'e barış teklifi. Programda söylersem biterim."
+       "Hangi şişe? Tamam, benim. Sid'e barış teklifi. Programda söylersem biterim."
       ],
       [
        "Teddy",
@@ -2375,7 +2375,7 @@
      "lines": [
       [
        "Teddy",
-       "'Bu koltuk benim olacak.' ...Evet, bunu söylerim. Ama böyle yazmam."
+       "'Bu koltuk benim olacak.' Evet, bunu söylerim. Ama böyle yazmam."
       ],
       [
        "Oscar",
@@ -2867,7 +2867,7 @@
    "lines": [
     [
      "Maya",
-     "Ray yapıyorsa çok kötü yapıyor. Silahı kendi kutusuna koyan katil..."
+     "Ray yapıyorsa çok kötü yapıyor. Silahı kendi kutusuna koyan katil mi olur?"
     ]
    ],
    "choices": [
@@ -3120,7 +3120,7 @@
    "lorraine": [
     [
      "Lorraine",
-     "Vardiyam bitmedi. ...Peki, ama kahvenin parasını FCD öder."
+     "Vardiyam bitmedi. Peki, ama kahvenin parasını FCD öder."
     ]
    ],
    "teddy": [
@@ -3331,7 +3331,7 @@
     ],
     [
      "Maya",
-     "...Jamie'nin taktığı gün de bu şarkı çalıyordu.",
+     "Jamie'nin taktığı gün de bu şarkı çalıyordu.",
      "if:flag:radyo_tamir"
     ],
     [
