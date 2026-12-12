@@ -2668,14 +2668,14 @@
      ],
      [
       "Gus",
-      "Yorgunluk, sihirbaz bey. Yirmi iki yıllık yorgunluk."
+      "Yorgunluk, sihirbaz bey. On beş yılın yorgunluğu. Hııh. Pardon, esnedim."
      ]
     ]
    },
    "angry_lines": [
     [
      "Gus",
-     "Ben yirmi iki yıldır buradayım, sihirbaz bey. Siz dün geldiniz."
+     "Ben on beş yıldır buradayım, sihirbaz bey. Siz dün geldiniz."
     ]
    ],
    "angry_claim": "Ekranlara bakıyorum. Siz de bakın, ama sessizce.",
@@ -3487,7 +3487,7 @@
    "gus": [
     [
      "Gus",
-     "Ben uyuyordum!"
+     "Ben uyuyordum. Hâlâ da biraz uyuyorum."
     ],
     [
      "Maya",
@@ -3557,7 +3557,7 @@
    "gus": [
     [
      "Gus",
-     "Nöbetim bitmedi ki! Peki burayı kim bekleyecek? Tamam, geliyorum."
+     "Nöbetim bitmedi ki. Burayı kim bekleyecek? Peki. Ayakkabımı bulayım, geliyorum."
     ]
    ],
    "felix": [
@@ -3873,7 +3873,7 @@
    "lines": [
     [
      "Gus",
-     "Hey! O fincanı niye aldınız? Kahvemi de mi içemeyeceğim?"
+     "O fincanı niye aldınız? Kahvemi de mi içemeyeceğim artık?"
     ]
    ],
    "choices": [
@@ -3882,7 +3882,7 @@
      "lines": [
       [
        "Gus",
-       "Toby getirdi. Patronun fincanında. Hayatımda ilk kez o çocuktan kahve gördüm."
+       "Toby. Patronun fincanında. Çocuk kahve getirdi diye sevinmiştim. Yazık bana."
       ],
       [
        "Oscar",
