@@ -1371,11 +1371,15 @@ func _start_game() -> void:
 	_set_world_visible(false)   # menü sönerken arkadaki ofis (oturan Oscar) görünmesin; ofis açılış sahnesinde belirir
 	_load_story()
 	maya_bag_base = maya_bag
+	# "start_flags": vaka ofiste değil olay yerinde başlıyorsa (V2 radyo önü) atlanan açılışın bayrakları.
+	for fl in data.get("start_flags", []):
+		flags[str(fl)] = true
+	var opener: Callable = _office_intro if str(data["start_room"]) == "oscar_ofis" else _cold_open
 	var tw := create_tween()
 	tw.tween_property(menu_panel, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(func():
 		menu_panel.visible = false
-		_play_cutscene(data.get("cutscene", []), _office_intro))
+		_play_cutscene(data.get("cutscene", []), opener))
 
 
 # ================================================================ açılış sahnesi
@@ -2201,6 +2205,24 @@ func _office_intro() -> void:
 		maya.create_tween().tween_property(maya, "modulate:a", 1.0, 0.3)
 		_sfx("door")
 		maya_go(door - 70.0, 1.0, _office_talk))
+
+
+## Olay yerinde açılış (V2): ekran açılır, Maya yanımızda, mekanın enter_lines satırları oynar.
+func _cold_open() -> void:
+	busy = true
+	fade_rect.color.a = 1.0
+	_set_world_visible(true)
+	if maya and not flags.has("maya_away"):
+		maya_x = clampf(player.position.x - 40.0, walk_min, walk_max)
+		maya.visible = true
+		maya.modulate.a = 1.0
+	_face(1.0)
+	camera.reset_smoothing()
+	var tw := create_tween()
+	tw.tween_property(fade_rect, "color:a", 0.0, 2.0).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func():
+		busy = false
+		_play_enter_lines())
 
 
 func _office_talk() -> void:

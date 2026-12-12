@@ -14,10 +14,6 @@
  },
  "cutscene": [
   {
-   "style": "note",
-   "text": "Hangi soruyu sorduğun, kime ne gösterdiğin, kimi suçladığın... Hepsi hikayeyi değiştirir."
-  },
-  {
    "art": "cutscene/kowalski_kapi",
    "art_alt": "cutscene/kowalski",
    "text": "Gece Yayını'ndan üç hafta sonra. Kira yine gecikmişti."

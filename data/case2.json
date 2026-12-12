@@ -1,7 +1,17 @@
 {
  "case_name": "Vaka 2: Gece Yayını",
- "start_room": "oscar_ofis",
- "start_x": 117,
+ "start_room": "radyo_onu",
+ "start_x": 140,
+ "start_flags": [
+  "ofis_done",
+  "koridor_done",
+  "visited:koridor",
+  "visited:fcd",
+  "visited:oscar_ofis",
+  "seen_sef",
+  "seen_park",
+  "briefed"
+ ],
  "art_fallback": {
   "nina": "vivian",
   "ray": "gus",
@@ -9,10 +19,6 @@
   "teddy": "toby"
  },
  "cutscene": [
-  {
-   "style": "note",
-   "text": "Hangi soruyu sorduğun, kime ne gösterdiğin, kimi suçladığın... Hepsi hikayeyi değiştirir."
-  },
   {
    "art": "cutscene/kowalski",
    "text": "Kızıl Göz'den bir hafta sonra. Kira ödendi. Bayan Kowalski bana ilk kez gülümsedi.",
@@ -49,6 +55,15 @@
   {
    "text": "Sonra cızırtı. Sonra hiçbir şey.",
    "radio": true
+  },
+  {
+   "sfx": "telefon_zil",
+   "text": "Üç dakika sonra telefon çaldı. Calloway: 'Radyo binası, Penn. Cole seni aşağıda bekliyor.'",
+   "radio": false
+  },
+  {
+   "text": "Ceketimi aldım. On beş dakika sonra Mercer'in öbür ucundaydık.",
+   "ambient": "amb_yagmur"
   }
  ],
  "wrong_quips": [

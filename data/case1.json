@@ -8,42 +8,29 @@
    "text": "Hangi soruyu sorduğun, kime ne gösterdiğin, kimi suçladığın... Hepsi hikayeyi değiştirir."
   },
   {
-   "art": "drive/sky",
-   "text": "Ravenport, 2003. Yağmur yağıyor. Burada zaten hep yağar.",
-   "ambient": "amb_yagmur"
-  },
-  {
    "art": "cutscene/sahne_parlak",
-   "text": "Beş yıl önce bütün şehir adımı bağırıyordu. Büyük Valentino. Evet, o benim.",
+   "text": "Ravenport, 2003. Beş yıl önce bütün şehir adımı bağırıyordu: Büyük Valentino. Evet, o benim.",
    "ambient": "amb_tiyatro"
   },
   {
-   "text": "Sahnede yalnız değildim. Danny Rourke, çocukluk arkadaşım. Numaraları o kurardı, alkışı ben toplardım.",
-   "art": "cutscene/danny_oscar"
+   "art": "cutscene/danny_oscar",
+   "text": "Numaraları çocukluk arkadaşım Danny Rourke kurardı, alkışı ben toplardım. Son numaramda Danny sahnede kayboldu."
   },
   {
-   "art": "cutscene/sahne",
-   "text": "Sonra son numaramda bir şey ters gitti. Danny sahnede kayboldu ve bir daha ortaya çıkmadı.",
-   "ambient": ""
-  },
-  {
-   "text": "Kanalı üç gün taradılar. Ceset çıkmadı. Gazeteler 'kaza' yazdı. O geceden sonra da kimse bilet almadı.",
    "art": "cutscene/kanal",
+   "text": "Kanalı üç gün taradılar. Ceset çıkmadı. Gazeteler 'kaza' yazdı. Kimse bir daha bilet almadı.",
    "ambient": "amb_arama|amb_yagmur"
   },
   {
-   "ambient": "",
    "art": "cutscene/borc",
-   "text": "Tiyatro beni mahkemeye verdi. Hâlâ 12.480 dolar borçluyum. Danny'ye olan borcumu ise hiçbir rakam kapatmaz."
-  },
-  {
-   "text": "Hâlâ iyi olduğum tek şey insanların ellerini okumak. FCD beni bu yüzden aldı. Bir haftadır oradayım, daha hiçbir şey çözemedim.",
-   "art": "cutscene/fcd_ise_alim"
+   "text": "Tiyatro beni mahkemeye verdi. Hâlâ 12.480 dolar borçluyum. Danny'ye olan borcumu ise hiçbir rakam kapatmaz.",
+   "ambient": ""
   },
   {
    "art": "cutscene/oscar_kahve",
    "art_alt": "rooms/oscar_ofis",
-   "text": "O gece büroda buz gibi olmuş kahvemi içiyordum."
+   "text": "Bir haftadır FCD'de el okuyan danışmanım. O gece büroda buz gibi olmuş kahvemi içiyordum.",
+   "ambient": "amb_yagmur"
   },
   {
    "art": "rooms/muze_onu",
