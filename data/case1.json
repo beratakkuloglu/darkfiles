@@ -2412,7 +2412,7 @@
  "dialogues": {
   "rosa": {
    "name": "Rosa",
-   "art": "rosa",
+   "art": "rosa_temizlikci",
    "intro": [
     [
      "",
@@ -5494,8 +5494,5 @@
     "flag:vaka_kapandi"
    ]
   }
- ],
- "art_fallback": {
-  "dooley": "stan"
- }
+ ]
 }
