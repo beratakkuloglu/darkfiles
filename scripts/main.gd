@@ -1133,6 +1133,7 @@ func _save_game() -> void:
 	var st := _save_state()
 	if st.is_empty():
 		return
+	_slot_meta(st)
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(st))
@@ -1140,13 +1141,20 @@ func _save_game() -> void:
 
 # ================================================================ kayıt yuvaları
 
+## Kayıt ekranı (Arkham City "Select Saved Game" düzeni): solda yuva kartları
+## (kapak, vaka, mekan, saat, tarih, ilerleme), sağda seçili yuvanın mekanı büyük,
+## altta tuş ipuçları. En üst kart otomatik kayıt (sadece yüklenir).
 const SLOT_COUNT := 3
 var slots_panel: Control
-var slots_box: VBoxContainer
+var slots_box: Control
+var slot_sel := 0
+var slot_art: TextureRect
+var slot_status: Label
+var slot_confirm := -1
 
 
 func _slot_path(i: int) -> String:
-	return "user://yuva_%d.json" % i
+	return SAVE_PATH if i < 0 else "user://yuva_%d.json" % i
 
 
 func _read_slot(i: int) -> Dictionary:
@@ -1157,30 +1165,130 @@ func _read_slot(i: int) -> Dictionary:
 	return st if typeof(st) == TYPE_DICTIONARY else {}
 
 
-func _slot_label(i: int, st: Dictionary) -> String:
-	if st.is_empty():
-		return "Yuva %d   ·   boş" % (i + 1)
-	var room_name := str(st.get("room_name", st.get("room", "")))
-	return "Yuva %d   ·   %s   ·   %s   ·   %s" % [i + 1, str(st.get("case_name", "Vaka %d" % int(st.get("case", 1)))), room_name, str(st.get("time", ""))]
+## Kartta görünen bilgiler kayda yazılır (eski kayıtlarda yoksa kart boş bırakır).
+func _slot_meta(st: Dictionary) -> void:
+	st["time"] = Time.get_datetime_string_from_system(false, true).substr(0, 16)
+	st["case_name"] = str(data.get("case_name", "Vaka %d" % case_no))
+	st["room_name"] = str(data["rooms"][room_id].get("name", room_id))
+	var total := (data.get("clues", {}) as Dictionary).size() + (data.get("deductions", []) as Array).size()
+	var have := clues.size() + deductions.size()
+	st["progress"] = clampi(int(round(100.0 * have / max(total, 1))), 0, 99)
+
+
+## Yuva listesi: -1 otomatik kayıt (varsa), sonra 0..SLOT_COUNT-1.
+func _slot_ids() -> Array:
+	var ids := []
+	if FileAccess.file_exists(SAVE_PATH):
+		ids.append(-1)
+	for i in SLOT_COUNT:
+		ids.append(i)
+	return ids
+
+
+func _slot_room_tex(st: Dictionary) -> Texture2D:
+	var rid := str(st.get("room", ""))
+	var dt := str(st.get("day_time", "gece"))
+	var t: Texture2D = null
+	if rid != "":
+		t = _art("rooms/" + rid + "_" + dt)
+		if t == null and dt in ["sabah", "ogle"]:
+			t = _art("rooms/" + rid + "_gunduz")
+		if t == null:
+			t = _art("rooms/" + rid)
+	if t == null:
+		t = _art("ui/case%d_cover" % int(st.get("case", 1)))
+	return t
 
 
 ## Ana menüde sadece yükleme; oyun içinde (duraklatma menüsü) kaydet + yükle.
 func open_slots() -> void:
 	if slots_panel == null:
-		var o := _overlay("KAYITLI OYUNLAR")
-		slots_panel = o[0]
-		var outer: VBoxContainer = o[1]
-		var panel := outer.get_parent() as Control
-		panel.custom_minimum_size = Vector2(380, 0)
-		panel.position = Vector2(VIEW_W / 2.0 - 190, 50)
-		slots_box = VBoxContainer.new()
-		slots_box.add_theme_constant_override("separation", 6)
-		outer.add_child(slots_box)
-		_menu_btn(outer, "Geri [Esc]", _close_slots)
+		_build_slots()
 	_sfx("click")
+	slot_sel = 0
+	slot_confirm = -1
+	# Arkadaki menü düğmesi odakta kalırsa Enter/oklar onu tetikler.
+	get_viewport().gui_release_focus()
 	_refresh_slots()
 	slots_panel.visible = true
 	ui_root.move_child(slots_panel, ui_root.get_child_count() - 1)
+
+
+func _build_slots() -> void:
+	slots_panel = Control.new()
+	slots_panel.size = Vector2(VIEW_W, VIEW_H)
+	slots_panel.clip_contents = true
+	slots_panel.visible = false
+	ui_root.add_child(slots_panel)
+	_child_rect(slots_panel, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), C_BLACK)
+	# Sağda seçili yuvanın mekanı; sola doğru karanlığa erir.
+	slot_art = TextureRect.new()
+	slot_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	slot_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	slot_art.position = Vector2(250, 0)
+	slot_art.size = Vector2(VIEW_W - 250, VIEW_H)
+	slot_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slots_panel.add_child(slot_art)
+	var g := Gradient.new()
+	g.set_color(0, C_BLACK)
+	g.set_color(1, Color(C_BLACK, 0.0))
+	g.add_point(0.35, Color(C_BLACK, 0.85))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 64
+	gt.height = 4
+	var fade := TextureRect.new()
+	fade.texture = gt
+	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	fade.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	fade.position = Vector2(250, 0)
+	fade.size = Vector2(260, VIEW_H)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slots_panel.add_child(fade)
+	# Alt şerit
+	_child_rect(slots_panel, Vector2(0, VIEW_H - 30), Vector2(VIEW_W, 30), Color(0.02, 0.015, 0.01, 0.92))
+	_child_rect(slots_panel, Vector2(0, VIEW_H - 30), Vector2(VIEW_W, 1), C_BROWN)
+	var head := Label.new()
+	head.text = "KAYITLI OYUNLAR"
+	head.position = Vector2(26, 16)
+	var tf := _title_font()
+	if tf:
+		head.add_theme_font_override("font", tf)
+	head.add_theme_font_size_override("font_size", 24)
+	head.add_theme_color_override("font_color", C_YELLOW)
+	head.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	head.add_theme_constant_override("shadow_offset_x", 2)
+	head.add_theme_constant_override("shadow_offset_y", 2)
+	slots_panel.add_child(head)
+	_child_rect(slots_panel, Vector2(28, 46), Vector2(150, 2), C_YELLOW)
+	slots_box = Control.new()
+	slots_box.position = Vector2(24, 60)
+	slots_box.size = Vector2(300, 240)
+	slots_panel.add_child(slots_box)
+	slot_status = Label.new()
+	slot_status.position = Vector2(14, VIEW_H - 23)
+	slot_status.size = Vector2(300, 16)
+	slot_status.add_theme_font_size_override("font_size", 9)
+	slot_status.add_theme_color_override("font_color", C_LIGHT)
+	slots_panel.add_child(slot_status)
+	var keys := HBoxContainer.new()
+	keys.add_theme_constant_override("separation", 10)
+	keys.position = Vector2(VIEW_W - 290, VIEW_H - 27)
+	keys.size = Vector2(280, 24)
+	keys.alignment = BoxContainer.ALIGNMENT_END
+	slots_panel.add_child(keys)
+	for kd in [["enter", "Yükle", "load"], ["s", "Kaydet", "save"], ["esc", "Geri", "back"]]:
+		var b := Button.new()
+		b.text = kd[1]
+		b.name = "key_" + kd[2]
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 10)
+		_keycap_button(b, kd[0])
+		var act: String = kd[2]
+		b.pressed.connect(func(): _slot_action(act))
+		keys.add_child(b)
 
 
 func _close_slots() -> void:
@@ -1188,56 +1296,150 @@ func _close_slots() -> void:
 		slots_panel.visible = false
 
 
+func _slot_card(parent: Control, y: float, id: int, st: Dictionary, selected: bool) -> void:
+	var w := 300.0
+	var h := 50.0
+	var card := _child_rect(parent, Vector2(0, y), Vector2(w, h), C_YELLOW if selected else Color("#3a2a1c"))
+	var inner := _child_rect(card, Vector2(1, 1) * (2 if selected else 1), Vector2(w, h) - Vector2(2, 2) * (2 if selected else 1), Color("#2a1d13") if selected else Color(0.07, 0.05, 0.035, 0.92))
+	var tag := "OTOMATİK KAYIT" if id < 0 else "YUVA %d" % (id + 1)
+	_puzzle_label(inner, Vector2(82, 2), tag, 8, C_LIGHT)
+	if st.is_empty():
+		_child_rect(inner, Vector2(8, 7), Vector2(66, 34), Color("#1a120c"))
+		_puzzle_label(inner, Vector2(82, 16), "Boş", 13, C_BROWN)
+	else:
+		_child_rect(inner, Vector2(7, 6), Vector2(68, 36), Color("#efe6cf"))
+		var cov := _art("ui/case%d_cover" % int(st.get("case", 1)))
+		if cov:
+			var t := _child_tex(inner, Vector2(8, 7), cov)
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			t.size = Vector2(66, 34)
+		var cname := str(st.get("case_name", "Vaka %d" % int(st.get("case", 1))))
+		if cname.find(":") != -1:
+			cname = cname.substr(cname.find(":") + 1).strip_edges()
+		_puzzle_label(inner, Vector2(82, 11), cname.to_upper(), 13, C_YELLOW if selected else C_PALE)
+		var where := str(st.get("room_name", ""))
+		var dn := str(DAY_NAMES.get(str(st.get("day_time", "")), ""))
+		if dn != "":
+			where = (where + "  ·  " + dn) if where != "" else dn
+		_puzzle_label(inner, Vector2(82, 31), where, 9, C_PALE)
+		var when := str(st.get("time", "")).replace("T", " ")
+		var tl := _puzzle_label(inner, Vector2(w - 112, 2), when, 8, C_LIGHT)
+		tl.size = Vector2(104, 12)
+		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		if st.has("progress"):
+			var pl := _puzzle_label(inner, Vector2(w - 72, 22), "%%%d" % int(st["progress"]), 16, C_YELLOW if selected else C_PALE)
+			pl.size = Vector2(64, 20)
+			pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var btn := Button.new()
+	btn.flat = true
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.size = Vector2(w, h)
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	card.add_child(btn)
+	var idx := _slot_ids().find(id)
+	btn.pressed.connect(func():
+		if slot_sel == idx:
+			_slot_action("load")
+		else:
+			slot_sel = idx
+			slot_confirm = -1
+			_sfx("click")
+			_refresh_slots())
+
+
 func _refresh_slots() -> void:
 	for c in slots_box.get_children():
 		c.queue_free()
-	var can_save := not in_menu and not _save_state().is_empty()
-	for i in SLOT_COUNT:
-		var st := _read_slot(i)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		slots_box.add_child(row)
-		var lb := Label.new()
-		lb.text = _slot_label(i, st)
-		lb.custom_minimum_size = Vector2(250, 0)
-		lb.clip_text = true
-		lb.add_theme_font_size_override("font_size", 9)
-		lb.add_theme_color_override("font_color", C_PALE if not st.is_empty() else C_LIGHT)
-		row.add_child(lb)
-		if not in_menu:
-			var sb := Button.new()
-			sb.text = "Kaydet"
-			sb.add_theme_font_size_override("font_size", 9)
-			sb.disabled = not can_save
-			sb.pressed.connect(_save_slot.bind(i))
-			row.add_child(sb)
-		var ld := Button.new()
-		ld.text = "Yükle"
-		ld.add_theme_font_size_override("font_size", 9)
-		ld.disabled = st.is_empty()
-		ld.pressed.connect(_load_slot.bind(i))
-		row.add_child(ld)
-	if not in_menu and not can_save:
-		var hint := Label.new()
-		hint.text = "Burada kayıt alınamıyor (sorgu, ara sahne ya da vaka sonu)."
-		hint.add_theme_font_size_override("font_size", 8)
-		hint.add_theme_color_override("font_color", C_LIGHT)
-		slots_box.add_child(hint)
+	var ids := _slot_ids()
+	slot_sel = clampi(slot_sel, 0, ids.size() - 1)
+	var y := 0.0
+	for k in ids.size():
+		_slot_card(slots_box, y, ids[k], _read_slot(ids[k]), k == slot_sel)
+		y += 56.0
+	var cur: int = ids[slot_sel]
+	var st := _read_slot(cur)
+	var tex := _slot_room_tex(st) if not st.is_empty() else _art("ui/case%d_cover" % case_no)
+	if tex != slot_art.texture:
+		slot_art.texture = tex
+		slot_art.modulate.a = 0.0
+		slot_art.create_tween().tween_property(slot_art, "modulate:a", 1.0, 0.35)
+	var can_save := not in_menu and cur >= 0 and not _save_state().is_empty()
+	var kb := slots_panel.find_child("key_save", true, false) as Button
+	if kb:
+		kb.visible = not in_menu
+		kb.disabled = not can_save
+	var lb := slots_panel.find_child("key_load", true, false) as Button
+	if lb:
+		lb.disabled = st.is_empty()
+	if slot_confirm == cur:
+		slot_status.text = "Bu yuva dolu. Üstüne yazmak için bir daha Kaydet."
+		slot_status.add_theme_color_override("font_color", C_YELLOW)
+	elif not in_menu and cur >= 0 and _save_state().is_empty():
+		slot_status.text = "Burada kayıt alınamıyor (sorgu, ara sahne ya da vaka sonu)."
+		slot_status.add_theme_color_override("font_color", C_LIGHT)
+	elif not in_menu and cur < 0:
+		slot_status.text = "Otomatik kayıt kendiliğinden alınır, sadece yüklenir."
+		slot_status.add_theme_color_override("font_color", C_LIGHT)
+	else:
+		slot_status.text = ""
+
+
+func _slot_action(act: String) -> void:
+	var ids := _slot_ids()
+	var cur: int = ids[clampi(slot_sel, 0, ids.size() - 1)]
+	match act:
+		"back":
+			_sfx("click")
+			_close_slots()
+		"load":
+			_load_slot(cur)
+		"save":
+			if in_menu or cur < 0:
+				return
+			if FileAccess.file_exists(_slot_path(cur)) and slot_confirm != cur:
+				slot_confirm = cur
+				_sfx("click")
+				_refresh_slots()
+				return
+			slot_confirm = -1
+			_save_slot(cur)
+
+
+## Kayıt ekranı açıkken klavye: yukarı/aşağı seç, Enter yükle, S kaydet.
+func _slots_key(key: InputEventKey) -> void:
+	var n := _slot_ids().size()
+	match key.keycode:
+		KEY_UP, KEY_W:
+			slot_sel = (slot_sel - 1 + n) % n
+			slot_confirm = -1
+			_sfx("click")
+			_refresh_slots()
+		KEY_DOWN:
+			slot_sel = (slot_sel + 1) % n
+			slot_confirm = -1
+			_sfx("click")
+			_refresh_slots()
+		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+			_slot_action("load")
+		KEY_S:
+			_slot_action("save")
 
 
 func _save_slot(i: int) -> void:
 	var st := _save_state()
 	if st.is_empty():
 		return
-	st["time"] = Time.get_datetime_string_from_system(false, true).substr(0, 16)
-	st["case_name"] = str(data.get("case_name", "Vaka %d" % case_no))
-	st["room_name"] = str(data["rooms"][room_id].get("name", room_id))
+	_slot_meta(st)
 	var f := FileAccess.open(_slot_path(i), FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(st))
 		f.close()
 	_sfx("kagit")
 	_refresh_slots()
+	slot_status.text = "Kaydedildi."
+	slot_status.add_theme_color_override("font_color", C_YELLOW)
 
 
 ## Yuvayı otomatik kaydın yerine koyup o vakayla oyunu yeniden açar (Devam Et gibi).
@@ -1246,11 +1448,12 @@ func _load_slot(i: int) -> void:
 	if st.is_empty():
 		return
 	_sfx("click")
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:
-		return
-	f.store_string(JSON.stringify(st))
-	f.close()
+	if i >= 0:
+		var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+		if f == null:
+			return
+		f.store_string(JSON.stringify(st))
+		f.close()
 	Engine.set_meta("case_no", int(st.get("case", 1)))
 	Engine.set_meta("autocontinue", true)
 	get_tree().paused = false
@@ -4023,6 +4226,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_apply_settings()
 			_save_settings()
 			return
+		if slots_panel and slots_panel.visible:
+			_slots_key(key)
+			return
 		if paused or settings_panel.visible or (controls_panel and controls_panel.visible) or (slots_panel and slots_panel.visible):
 			return
 		if inspect_panel.visible:
@@ -6529,16 +6735,96 @@ func _menu_btn(box: Control, text: String, cb: Callable) -> void:
 	box.add_child(b)
 
 
+var pause_info: Control
+
+
+## Duraklatma: oyun arkada kararır, solda büyük menü, sağ altta vaka kartı (mekan, saat, ilerleme, hedef).
 func _build_pause() -> void:
-	var o := _overlay("DURAKLATILDI")
-	pause_panel = o[0]
-	var box: VBoxContainer = o[1]
-	_menu_btn(box, "Devam et", close_pause)
-	_menu_btn(box, "Kaydet / Yükle", open_slots)
-	_menu_btn(box, "Ayarlar", open_settings)
-	_menu_btn(box, "Kontroller", open_controls)
-	_menu_btn(box, "Ana menüye dön", func(): get_tree().reload_current_scene())
-	_menu_btn(box, "Oyundan çık", func(): get_tree().quit())
+	pause_panel = Control.new()
+	pause_panel.size = Vector2(VIEW_W, VIEW_H)
+	pause_panel.visible = false
+	ui_root.add_child(pause_panel)
+	var g := Gradient.new()
+	g.set_color(0, Color(C_BLACK, 0.94))
+	g.set_color(1, Color(C_BLACK, 0.7))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 64
+	gt.height = 4
+	var shade := TextureRect.new()
+	shade.texture = gt
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	shade.size = Vector2(VIEW_W, VIEW_H)
+	pause_panel.add_child(shade)
+	var head := Label.new()
+	head.text = "DURAKLATILDI"
+	head.position = Vector2(26, 16)
+	var tf := _title_font()
+	if tf:
+		head.add_theme_font_override("font", tf)
+	head.add_theme_font_size_override("font_size", 24)
+	head.add_theme_color_override("font_color", C_YELLOW)
+	pause_panel.add_child(head)
+	_child_rect(pause_panel, Vector2(28, 46), Vector2(150, 2), C_YELLOW)
+	var box := VBoxContainer.new()
+	box.position = Vector2(22, 66)
+	box.add_theme_constant_override("separation", 6)
+	pause_panel.add_child(box)
+	_menu_item(box, "Devam et", true, close_pause)
+	_menu_item(box, "Kaydet / Yükle", false, open_slots)
+	_menu_item(box, "Ayarlar", false, open_settings)
+	_menu_item(box, "Kontroller", false, open_controls)
+	_menu_item(box, "Ana menüye dön", false, func(): get_tree().reload_current_scene())
+	_menu_item(box, "Oyundan çık", false, func(): get_tree().quit())
+	pause_info = Control.new()
+	pause_info.position = Vector2(VIEW_W - 262, VIEW_H - 118)
+	pause_info.size = Vector2(246, 102)
+	pause_panel.add_child(pause_info)
+
+
+func _refresh_pause_info() -> void:
+	for c in pause_info.get_children():
+		c.queue_free()
+	var w := pause_info.size.x
+	var h := pause_info.size.y
+	var card := _child_rect(pause_info, Vector2.ZERO, Vector2(w, h), Color("#3a2a1c"))
+	var inner := _child_rect(card, Vector2(1, 1), Vector2(w - 2, h - 2), Color(0.07, 0.05, 0.035, 0.95))
+	var cov := _art("ui/case%d_cover" % case_no)
+	if cov:
+		_child_rect(inner, Vector2(7, 7), Vector2(82, 48), Color("#efe6cf"))
+		var t := _child_tex(inner, Vector2(8, 8), cov)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		t.size = Vector2(80, 46)
+	var cname := str(data.get("case_name", "Vaka %d" % case_no))
+	_puzzle_label(inner, Vector2(98, 4), cname.substr(0, cname.find(":")) if cname.find(":") != -1 else "", 8, C_LIGHT)
+	_puzzle_label(inner, Vector2(98, 14), (cname.substr(cname.find(":") + 1).strip_edges() if cname.find(":") != -1 else cname).to_upper(), 13, C_YELLOW)
+	var where := str(data["rooms"].get(room_id, {}).get("name", "")) if room_id != "" else ""
+	var dn := str(DAY_NAMES.get(day_time, ""))
+	_puzzle_label(inner, Vector2(98, 33), where + ("  ·  " + dn if dn != "" and where != "" else dn), 9, C_PALE)
+	var total := (data.get("clues", {}) as Dictionary).size() + (data.get("deductions", []) as Array).size()
+	var pct := clampi(int(round(100.0 * (clues.size() + deductions.size()) / max(total, 1))), 0, 99)
+	var pl := _puzzle_label(inner, Vector2(w - 70, 2), "%%%d" % pct, 16, C_YELLOW)
+	pl.size = Vector2(62, 20)
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var step := ""
+	for gg in data.get("goals", []):
+		var gd: Dictionary = gg
+		if not _cond_ok(gd.get("requires", [])):
+			continue
+		if _cond_ok(gd.get("until", [])) and not (gd.get("until", []) as Array).is_empty():
+			continue
+		step = str(gd["text"])
+		break
+	if step != "":
+		_child_rect(inner, Vector2(7, 61), Vector2(w - 16, 1), C_BROWN)
+		_puzzle_label(inner, Vector2(8, 64), "HEDEF", 8, C_LIGHT)
+		var gl := _puzzle_label(inner, Vector2(8, 74), step, 9, C_PALE)
+		gl.size = Vector2(w - 18, 24)
+		gl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _build_settings() -> void:
@@ -6720,6 +7006,7 @@ func open_pause() -> void:
 	busy = true
 	target_x = -1.0
 	pending_action = Callable()
+	_refresh_pause_info()
 	pause_panel.visible = true
 
 
