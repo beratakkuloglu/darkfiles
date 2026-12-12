@@ -257,6 +257,24 @@
      "h": 4
     },
     {
+     "type": "clue",
+     "id": "madalyon",
+     "x": 236,
+     "y": 1,
+     "w": 5,
+     "h": 6,
+     "hidden": true,
+     "requires_flag": "rosa_kayip"
+    },
+    {
+     "type": "npc",
+     "dialogue": "rosa",
+     "x": 62,
+     "hide_if_flag": [
+      "gun2"
+     ]
+    },
+    {
      "type": "npc",
      "dialogue": "vivian",
      "x": 96,
@@ -1997,6 +2015,51 @@
   }
  },
  "clues": {
+  "ilac_kutusu": {
+   "name": "İlaç kutusu",
+   "short": "İlaç kutusu",
+   "desc": "Rosa, Harold'ın ofis çöpünden çıkardı. Güçlü bir uyku ilacı. Reçete Harold Finch-Moore adına.",
+   "comment": "Adam ilacını kendi çöpüne atmış. Kimse temizlikçinin çöpe baktığını düşünmez.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.55,
+      "y": 0.4,
+      "text": "Uyku ilacı. Kutu boş."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.45,
+      "text": "Reçete: H. Finch-Moore. Tarih: dün."
+     }
+    ]
+   }
+  },
+  "madalyon": {
+   "name": "Rosa'nın madalyonu",
+   "short": "Madalyon",
+   "item": true,
+   "desc": "Salonda, vitrinin dibindeki halının kenarında. İçinde yaşlı bir adamın fotoğrafı.",
+   "comment": "Bunu kaybeden biri bu gece başka hiçbir şeyi düşünemez.",
+   "inspect": {
+    "front": [
+     {
+      "x": 0.5,
+      "y": 0.55,
+      "text": "Pirinç, eski. Kapağında bir haç."
+     }
+    ],
+    "back": [
+     {
+      "x": 0.5,
+      "y": 0.6,
+      "text": "İçinde bir fotoğraf: 'Tomás, 1961'."
+     }
+    ]
+   }
+  },
   "kamera": {
    "name": "Kamera kaydı",
    "desc": "Işıklar dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
@@ -2347,6 +2410,192 @@
   }
  ],
  "dialogues": {
+  "rosa": {
+   "name": "Rosa",
+   "art": "rosa",
+   "intro": [
+    [
+     "",
+     "Elinde paspas olan bir kadın, vitrinlerden uzak durmaya çalışıyordu."
+    ],
+    [
+     "Rosa",
+     "Ben temizlikçiyim, señor. Bir şey görmedim. Sadece yerleri silerim."
+    ],
+    [
+     "Oscar",
+     "Kimse bir şey görmedin mi diye sormadı ki."
+    ]
+   ],
+   "claim": "Her akşam dokuzda Harold Bey'in ofisini silerim. Sonra salona geçerim. Hepsi bu.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Bir şey mi arıyorsun?",
+     "set_flag": "rosa_kayip",
+     "lines": [
+      [
+       "Rosa",
+       "Madalyonum. Kocamın fotoğrafı içinde. Salonu silerken düştü, vitrinlerin oraya."
+      ],
+      [
+       "Rosa",
+       "Polisler yere basmamı yasakladı. Belki ayakkabılarının altında kaldı."
+      ],
+      [
+       "",
+       "Bir eli hep boynundaydı. Orada olması gereken bir şeyi yokluyordu."
+      ]
+     ]
+    },
+    {
+     "q": "Bu gece Harold Bey'in ofisine girdin mi?",
+     "hide_if_flag": "rosa_karar",
+     "lines": [
+      [
+       "Rosa",
+       "Dokuzda girdim. Sildim, çıktım."
+      ],
+      [
+       "Maya",
+       "Penn, bırak ben konuşayım. Rozeti görünce herkes hatırlar."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Konuş, Maya. Rozetini göster.",
+       "set_flag": [
+        "rosa_korku",
+        "rosa_karar"
+       ],
+       "maya": -1,
+       "maya_text": "Maya bunu hatırlayacak.",
+       "lines": [
+        [
+         "Maya",
+         "FCD, Rosa. Gördüğün her şeyi anlat. Şimdi."
+        ],
+        [
+         "Rosa",
+         "Ben bir şey görmedim! Harold Bey bütün gece holdeydi. Yemin ederim."
+        ],
+        [
+         "",
+         "Kadının elleri titriyordu. Gördüğünü artık hiçbirimize söylemezdi."
+        ],
+        [
+         "Maya",
+         "Korkuttum, değil mi?"
+        ],
+        [
+         "Oscar",
+         "Korkan insan yalan söyler, Maya. Bunu sahnede öğrendim."
+        ]
+       ]
+      },
+      {
+       "text": "Dur, Maya. Başka bir yolu var.",
+       "lines": [
+        [
+         "Oscar",
+         "Kadın korkuyor. Korkan insan yalan söyler."
+        ],
+        [
+         "Maya",
+         "Peki, sihirbaz. Göster numaranı."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "show": {
+    "madalyon": {
+     "lines": [
+      [
+       "Rosa",
+       "¡Dios mío! Tomás!"
+      ],
+      [
+       "",
+       "Madalyonu iki eliyle aldı, öptü, boynuna taktı."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Bu gece ofiste ne gördün, Rosa?",
+       "requires": [
+        "!flag:rosa_korku"
+       ],
+       "consume": true,
+       "set_flag": [
+        "rosa_dost",
+        "rosa_karar"
+       ],
+       "maya": 1,
+       "gives": "ilac_kutusu",
+       "lines": [
+        [
+         "Rosa",
+         "Dokuz buçuğa doğru ofisin kapısındaydım. Harold Bey bir kartla girdi. Bana 'sen bir şey görmedin' dedi."
+        ],
+        [
+         "Rosa",
+         "Daha önce de çöpüne bir kutu atmıştı. Ben çöpleri toplarım, señor. Atmadım. Önlüğümde."
+        ],
+        [
+         "",
+         "Önlüğünün cebinden boş bir ilaç kutusu çıkardı."
+        ],
+        [
+         "Maya",
+         "Bunu madalyon için mi anlattı, Penn?"
+        ],
+        [
+         "Oscar",
+         "Hayır. Onu dinleyen ilk kişi olduğumuz için."
+        ]
+       ]
+      },
+      {
+       "text": "Al, senin.",
+       "requires": [
+        "flag:rosa_korku"
+       ],
+       "consume": true,
+       "lines": [
+        [
+         "Rosa",
+         "Gracias, señor. Ama başka bir şey söyleyemem. Hanımefendi beni korkuttu."
+        ]
+       ]
+      }
+     ],
+     "again_lines": [
+      [
+       "Rosa",
+       "Tomás artık boynumda. Teşekkürler, señor."
+      ]
+     ]
+    },
+    "kart": {
+     "lines": [
+      [
+       "Rosa",
+       "Kartım yok. Harold Bey kapıyı bana kendisi açar."
+      ]
+     ]
+    },
+    "fincan": {
+     "lines": [
+      [
+       "Rosa",
+       "Harold Bey'in fincanı. Onu ben yıkarım. Bu gece mutfakta değildi."
+      ]
+     ]
+    }
+   }
+  },
   "sef": {
    "name": "Şef Calloway",
    "intro": [
@@ -3444,12 +3693,18 @@
      ]
     ],
     "answers": [
-     "fincan"
+     "fincan",
+     "ilac_kutusu"
     ],
     "hit_lines": [
      [
       "Oscar",
       "Kahve BOSS yazan fincanda gitti, Harold Bey. Toby'ye 'Gus'a götür, uzun gece olacak' diyen de sizdiniz."
+     ],
+     [
+      "Oscar",
+      "Rosa ilacın kutusunu çöpünüzden çıkardı. Reçete sizin adınıza.",
+      "if:flag:rosa_dost"
      ]
     ],
     "miss_lines": [
@@ -3805,7 +4060,8 @@
   ],
   "carry_flags": [
    "rusvet_alindi",
-   "rusvet_red"
+   "rusvet_red",
+   "rosa_dost"
   ]
  },
  "speakers": {
@@ -3823,7 +4079,8 @@
   "Riley": "polis1",
   "Alvarez": "polis2",
   "Leo": "leo",
-  "Dooley": "dooley"
+  "Dooley": "dooley",
+  "Rosa": "rosa"
  },
  "scenes": {
   "ofis": [
