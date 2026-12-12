@@ -20,7 +20,7 @@
   {
    "art": "cutscene/kowalski_kapi",
    "art_alt": "cutscene/kowalski",
-   "text": "Gece Yayını'ndan üç gün sonra. Kira yine gecikmişti."
+   "text": "Gece Yayını'ndan üç hafta sonra. Kira yine gecikmişti."
   },
   {
    "art": "cutscene/kowalski_kapi",
@@ -439,7 +439,7 @@
    "enter_lines": [
     [
      "Oscar",
-     "Otuz yıldır kira ödediğim kadının evine ilk defa giriyorum."
+     "Yirmi iki yıldır kira ödediğim kadının evine ilk defa giriyorum."
     ],
     [
      "Maya",
@@ -1757,7 +1757,7 @@
   },
   "tahsilat_listesi": {
    "name": "Tahsilat listesi",
-   "desc": "Moretti'nin borçluları, Frankie'nin defterinden yırtılmış. Benny K. 300. W. Abbott 11.000, vade: yarın. Birkaç isim daha.",
+   "desc": "Moretti'nin borçluları, Frankie'nin defterinden yırtılmış. Benny K. 300. W. Abbott 11.000, vade: cuma. Birkaç isim daha.",
    "short": "Liste",
    "inspect": {
     "front": [
@@ -1933,7 +1933,7 @@
     "tahsilat_listesi",
     "fidye_notu"
    ],
-   "text": "Fidye neredeyse tam Walter'ın borcu kadar. Vadesi bugün.",
+   "text": "Fidye neredeyse tam Walter'ın borcu kadar. Vadesi cuma, yani bugün.",
    "where": "Frankie'nin listesine ve fidye notuna bak."
   },
   {
@@ -4401,7 +4401,7 @@
    "requires": [
     "clue:tahsilat_listesi"
    ],
-   "h1": "Fidye 12.000 dolar. Tahsilat listesinde W. Abbott'ın 11.000 dolarlık borcu var, vadesi yarın. Kanıt tahtasında ikisini bağla.",
+   "h1": "Fidye 12.000 dolar. Tahsilat listesinde W. Abbott'ın 11.000 dolarlık borcu var, vadesi cuma. Kanıt tahtasında ikisini bağla.",
    "h2": "Tahtada tahsilat listesini fidye notuyla bağla."
   },
   {
