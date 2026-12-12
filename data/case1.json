@@ -2148,7 +2148,7 @@
    "name": "Harold'ın anahtarlığı",
    "short": "Anahtarlık",
    "item": true,
-   "desc": "Harold'ın cebinden. Ofisin ve bodrumun anahtarı, bir de ucu süslü, eski tip küçük bir anahtar.",
+   "desc": "Harold'ın cebinden. Ofisin ve bodrumun anahtarı, ucu süslü eski tip küçük bir anahtar. Halkada bir de manyetik kart asılı: YEDEK #2.",
    "comment": "Eski alışkanlık. Maya görmedi. Yani görmemiş gibi yaptı.",
    "sets_flag": "anahtar_var",
    "inspect": {
@@ -2156,7 +2156,7 @@
      {
       "x": 0.4,
       "y": 0.45,
-      "text": "Ofis ve bodrum anahtarı."
+      "text": "Ofis ve bodrum anahtarı. Yanında bir kart: YEDEK #2. Toby'de olması gereken kart."
      }
     ],
     "back": [
@@ -2323,7 +2323,12 @@
     "kart",
     "tanik"
    ],
-   "text": "Işıklar sönerken Toby otoparktaydı. Yedek kart da kahve de Harold'dan çıktı.",
+   "requires": [
+    "clue:anahtar",
+    "clue:fincan"
+   ],
+   "not_yet": "Oscar: Toby dışarıdaysa kartı kim kullandı? Önce Harold'ın ceplerine bakmak lazım.",
+   "text": "Işıklar sönerken Toby otoparktaydı. YEDEK #2 Harold'ın anahtarlığında. BOSS fincanı da onun. Kart da kahve de Harold'dan çıktı.",
    "where": "Kart kaydı ve Toby'yi ışıklar sönerken gören tanık (müzenin arka otoparkı)."
   },
   {
