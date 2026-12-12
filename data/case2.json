@@ -208,7 +208,7 @@
      "lines": [
       [
        "",
-       "Bayan Kowalski'den yeni bir not: 'Bay Penn, kira için teşekkürler. Gelecek ay da böyle olsun.'"
+       "Bayan Kowalski'den yeni bir not: 'Penn, kira için teşekkürler. Gelecek ay da böyle olsun.'"
       ],
       [
        "",
@@ -883,7 +883,7 @@
        ],
        [
         "Nina",
-        "Keyfini çıkarın, Bay Penn. Sid'in en iyi bölümü."
+        "Keyfini çıkarın, Oscar Bey. Sid'in en iyi bölümü."
        ],
        [
         "Nina",
@@ -938,7 +938,7 @@
        ],
        [
         "Nina",
-        "Bay Penn. Sesiniz yayında çok iyi çıktı. Sid'den iyi."
+        "Oscar Bey. Sesiniz yayında çok iyi çıktı. Sid'den iyi."
        ],
        [
         "Oscar",
@@ -1257,7 +1257,7 @@
        ],
        [
         "Nina",
-        "Sid'in son bandını dinlemek ister misiniz, Bay Penn? Stüdyoda. Sizi bekliyor olacağım.",
+        "Sid'in son bandını dinlemek ister misiniz, Oscar Bey? Stüdyoda. Sizi bekliyor olacağım.",
         "exit:nina_kapi"
        ]
       ],
@@ -2412,7 +2412,7 @@
       ],
       [
        "Nina",
-       "Bir radyoda herkes arkadadır, Bay Penn. Bir kişi hariç."
+       "Bir radyoda herkes arkadadır, Oscar Bey. Bir kişi hariç."
       ]
      ]
     },
@@ -2629,7 +2629,7 @@
    "intro": [
     [
      "Nina",
-     "Stüdyoda, Bay Penn. Sizi bekliyorum."
+     "Stüdyoda, Oscar Bey. Sizi bekliyorum."
     ]
    ],
    "claim": "Stüdyoda bekliyorum.",
@@ -2640,7 +2640,7 @@
    "intro": [
     [
      "Nina",
-     "Bant masada. Dinleyin, Bay Penn."
+     "Bant masada. Dinleyin, Oscar Bey."
     ]
    ],
    "claim": "Bant masada.",
