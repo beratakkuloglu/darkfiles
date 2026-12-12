@@ -6124,12 +6124,15 @@ func _open_dog_pick(chs: Array, done: Callable) -> void:
 		# Fotoğraf: krem çerçeve içinde iki kat büyük, piksel keskin.
 		_child_rect(row, Vector2(6, 6), Vector2(62, 56), Color("#efe6cf"))
 		_child_rect(row, Vector2(9, 9), Vector2(56, 50), Color("#b88f5a"))
-		var tex := _art("ui/dog_" + str(c["race"]))
+		# Seçim panelinde büyük portre (ui/dog_<id>_foto), yoksa pistteki küçük çizim.
+		var tex := _art("ui/dog_" + str(c["race"]) + "_foto")
+		if tex == null:
+			tex = _art("ui/dog_" + str(c["race"]))
 		if tex:
 			var t := _child_tex(row, Vector2(9, 9), tex)
 			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			t.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if tex.get_width() > 168 else CanvasItem.TEXTURE_FILTER_NEAREST
 			t.size = Vector2(56, 50)
 		_puzzle_label(row, Vector2(80, 4), str(dg.get("name", c["text"])), 14, C_YELLOW)
 		var st: Dictionary = dg.get("stats", {})
