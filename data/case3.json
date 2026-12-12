@@ -169,7 +169,7 @@
       ],
       [
        "",
-       "Kenarına Oscar el yazısıyla not düşmüş: 'Kaza değildi.'"
+       "Kenarına kendi el yazımla not düşmüşüm: 'Kaza değildi.'"
       ],
       [
        "Oscar",
@@ -589,6 +589,12 @@
    ]
   },
   "benny_oda": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Duvarda satranç ustalarının posterleri, yatağın altında bir köpek yarışı programı. On beş yaşında iki ayrı çocuk."
+    ]
+   ],
    "name": "Benny'nin Odası",
    "place": "Ravenport",
    "width": 344,
@@ -936,7 +942,7 @@
        "lines": [
         [
          "",
-         "Jeton düştü. Oscar 'tekrar ara'ya basıyor.",
+         "Jeton düştü. 'Tekrar ara'ya bastım.",
          "sfx:jeton"
         ],
         [
@@ -1208,7 +1214,7 @@
        ],
        [
         "",
-        "İçerisi dumanla dolu. Köşede bir ısıtıcı kıvılcım saçıyor. Bir battaniye yığını öksürüyor."
+        "İçerisi dumanla doluydu. Köşede bir ısıtıcı kıvılcım saçıyordu. Bir battaniye yığını öksürdü."
        ]
       ],
       "danger": "depo_duman",
@@ -1264,7 +1270,7 @@
        ],
        [
         "",
-        "Walter tezgahın arkasında, önlüğünü iki eliyle sıkıyor. Kaçmıyor."
+        "Walter tezgahın arkasındaydı, önlüğünü iki eliyle sıkıyordu. Kaçmadı."
        ],
        [
         "Maya",
@@ -2297,7 +2303,7 @@
         ],
         [
          "",
-         "Tabelada üç köpeğin kartı asılı. Pist çamur içinde, koşu uzun."
+         "Tabelada üç köpeğin kartı asılıydı. Pist çamur içindeydi, koşu uzundu."
         ],
         [
          "Maya",
@@ -3463,7 +3469,7 @@
    "lines": [
     [
      "",
-     "FCD'nin önünde. Benny battaniyeye sarılı, ninesini bekliyor."
+     "FCD'nin önü. Benny battaniyeye sarılmış, ninesini bekliyordu."
     ],
     [
      "Benny",
@@ -3627,12 +3633,12 @@
    "lines": [
     [
      "",
-     "Kowalski'nin evi, sabah. Benny mutfakta, ninesi ona çorba içiriyor.",
+     "Kowalski'nin evi, sabah. Benny mutfaktaydı, ninesi ona zorla çorba içiriyordu.",
      "if:!flag:gec_kaldi"
     ],
     [
      "",
-     "Hastane koridoru, sabah. Kowalski bir sandalyede oturuyor, elinde Benny'nin atı. Doktor 'iyi olacak' dedi. İki kere.",
+     "Hastane koridoru, sabah. Kowalski bir sandalyede oturuyordu, elinde Benny'nin atı. Doktor 'iyi olacak' dedi. İki kere.",
      "if:flag:gec_kaldi"
     ],
     [
@@ -4085,7 +4091,7 @@
    "lines": [
     [
      "",
-     "Oscar Maya'nın kulağının arkasından pirinç bir jeton çıkarıyor."
+     "Maya'nın kulağının arkasından pirinç bir jeton çıkardım."
     ],
     [
      "Maya",
@@ -4130,7 +4136,7 @@
    "lines": [
     [
      "",
-     "Oscar fidye notunun yırtık kenarını rulonun ucuna yaslıyor."
+     "Fidye notunun yırtık kenarını rulonun ucuna yasladım."
     ],
     [
      "Oscar",

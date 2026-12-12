@@ -186,7 +186,7 @@
       ],
       [
        "",
-       "Kenarına Oscar el yazısıyla not düşmüş: 'Kaza değildi.'"
+       "Kenarına kendi el yazımla not düşmüşüm: 'Kaza değildi.'"
       ],
       [
        "Oscar",
@@ -459,6 +459,12 @@
    ]
   },
   "fcd": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Gece yarısı FCD. Masaların yarısında radyo açık, hepsinde aynı cızırtı."
+    ]
+   ],
    "name": "Bullpen",
    "width": 344,
    "floor_y": 181,
@@ -658,12 +664,12 @@
        "lines": [
         [
          "",
-         "Anahtar dönüyor. Çekmecede makara kutuları, hepsinde Ray'in etiketi.",
+         "Anahtar döndü. Çekmecede makara kutuları vardı, hepsinde Ray'in etiketi.",
          "sfx:anahtar"
         ],
         [
          "",
-         "Birinin içinde makara yok. Bir tabanca var."
+         "Birinin içinde makara yoktu. Bir tabanca vardı."
         ],
         [
          "Maya",
@@ -892,7 +898,7 @@
        ],
        [
         "",
-        "Arkanda kapı ağır ağır kapanıyor. Kauçuk sızlar. Kilit sesi.",
+        "Arkamda kapı ağır ağır kapandı. Kauçuk inledi. Sonra kilit sesi.",
         "sfx:kilitli"
        ]
       ],
@@ -901,7 +907,7 @@
       "lines": [
        [
         "",
-        "Kapı açılıyor. Maya nefes nefese, elinde Ray'in anahtarlığı."
+        "Kapı açıldı. Maya nefes nefeseydi, elinde Ray'in anahtarlığı."
        ],
        [
         "Maya",
@@ -1023,7 +1029,7 @@
        "pre_lines": [
         [
          "",
-         "Oscar makarayı takıyor.",
+         "Makarayı taktım.",
          "sfx:bant_tak"
         ]
        ],
@@ -1243,7 +1249,7 @@
       "lines": [
        [
         "",
-        "Klik. Çekmecede bir deste mektup taslağı. Hepsi 'Sevgili Sid' diye başlıyor. Altında Sid'in espri defteri, Nina'nın el yazısıyla.",
+        "Klik. Çekmecede bir deste mektup taslağı vardı. Hepsi 'Sevgili Sid' diye başlıyordu. Altında Sid'in espri defteri, Nina'nın el yazısıyla.",
         "sfx:anahtar"
        ],
        [
@@ -1253,7 +1259,7 @@
        ],
        [
         "",
-        "Nina kapıda duruyor. Sakin. Fazla sakin."
+        "Nina kapıda duruyordu. Sakin. Fazla sakin."
        ],
        [
         "Nina",
@@ -1462,6 +1468,12 @@
    ]
   },
   "diner_onu": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Neon tabelanın yarısı yanıyor. İçeriden kahve kokusu yağmura taşıyor."
+    ]
+   ],
    "name": "Lorraine'in Kafesi",
    "place": "Mercer Caddesi",
    "width": 344,
@@ -2044,7 +2056,7 @@
        "lines": [
         [
          "",
-         "Ray şişeyi bağrına basıyor. Arşiv anahtarı artık Oscar'ın cebinde."
+         "Ray şişeyi bağrına bastı. Arşiv anahtarı artık benim cebimdeydi."
         ],
         [
          "Ray",
@@ -2105,7 +2117,7 @@
      "lines": [
       [
        "",
-       "Ray şişeyi bağrına basıyor. Arşiv anahtarı artık Oscar'ın cebinde."
+       "Ray şişeyi bağrına bastı. Arşiv anahtarı artık benim cebimdeydi."
       ],
       [
        "Ray",
@@ -2558,7 +2570,7 @@
        "lines": [
         [
          "",
-         "Zarf ceketin iç cebinde. Lorraine'in çantasında şimdi bir tatlı menüsü var."
+         "Zarf ceketimin iç cebindeydi. Lorraine'in çantasında artık bir tatlı menüsü vardı."
         ],
         [
          "Maya",
@@ -3139,7 +3151,7 @@
    ],
    [
     "",
-    "Oscar zarfı açıyor. Yeni bir sözleşme sayfası. Yapımcı: Nina Voss. Altında Sid'in el yazısı."
+    "Zarfı açtım. Yeni bir sözleşme sayfası. Yapımcı: Nina Voss. Altında Sid'in el yazısı."
    ],
    [
     "Nina",

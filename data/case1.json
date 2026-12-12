@@ -213,6 +213,12 @@
    ]
   },
   "salon": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Boş bir vitrin, yarım kalmış şampanyalar, yerde ezilmiş bir program. Gala bitmemiş. Herkes sadece susmuş."
+    ]
+   ],
    "name": "Jewel Gallery",
    "width": 344,
    "bg": "#21170f",
@@ -330,7 +336,7 @@
       "lines": [
        [
         "",
-        "Oscar vitrinin tabanının köşesine parmağıyla bastırıyor. Klik. Taban bir parmak aşağı iniyor."
+        "Tabanın köşesine parmağımla bastırdım. Klik. Taban bir parmak aşağı indi. Yedi yıl sahnede yaptığım hareketin ta kendisi."
        ],
        [
         "Oscar",
@@ -444,7 +450,7 @@
       "lines": [
        [
         "",
-        "Ekran açılıyor. Salon kamerası, gala gecesi."
+        "Ekran titreyerek açıldı. Salon kamerası, gala gecesi."
        ],
        [
         "Oscar",
@@ -533,7 +539,7 @@
      "lines_after": [
       [
        "",
-       "Gus horluyor. Ekranlar da onunla birlikte uyukluyor."
+       "Gus horluyordu. Ekranlar da onunla birlikte uyukluyordu."
       ]
      ],
      "use_wrong": [
@@ -548,7 +554,7 @@
        "lines": [
         [
          "",
-         "Oscar kovayı Gus'ın ensesinden aşağı boşaltıyor. Şlap.",
+         "Kovayı Gus'ın ensesinden aşağı boşalttım. Şlap. Özrü sonraya bıraktım.",
          "sfx:su_dokme",
          "splash:gus_sit"
         ],
@@ -618,6 +624,12 @@
    ]
   },
   "ofis": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Deri koltuk, puro kokusu, ağır perdeler. Bir müdürün odası. Ya da müdür gibi görünmek isteyen birinin."
+    ]
+   ],
    "name": "Director's Office",
    "width": 344,
    "bg": "#2b1d14",
@@ -691,6 +703,12 @@
    ]
   },
   "depo": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Rutubet, toz, üst üste yığılmış çerçeveler. Yukarıdan buraya bir şey düşse sesini kimse duymazdı."
+    ]
+   ],
    "name": "Basement Storage",
    "width": 344,
    "bg": "#140f0a",
@@ -740,7 +758,7 @@
        "lines": [
         [
          "",
-         "Anahtarlıktaki küçük, dişleri eski usul anahtar kilide oturuyor. Klik.",
+         "Anahtarlıktaki küçük, eski usul anahtar kilide oturdu. Klik.",
          "sfx:anahtar"
         ],
         [
@@ -823,6 +841,12 @@
    ]
   },
   "fcd": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Daktilo sesi, telefon zili, bayat kahve. Bir haftadır buradayım. Hâlâ kimse adımı doğru söylemiyor."
+    ]
+   ],
    "name": "Bullpen",
    "width": 344,
    "floor_y": 181,
@@ -920,7 +944,7 @@
       ],
       [
        "",
-       "Kenarına Oscar el yazısıyla not düşmüş: 'Kaza değildi.'"
+       "Kenarına kendi el yazımla not düşmüşüm: 'Kaza değildi.'"
       ],
       [
        "Oscar",
@@ -1501,7 +1525,7 @@
       "lines": [
        [
         "",
-        "Oscar dedeyi duvardan indirip yere yaslıyor. Dört rakam. Tık. Kasa açılıyor."
+        "Dedeyi duvardan indirip yere yasladım. Dört rakam. Tık. Kasa açıldı."
        ],
        [
         "Oscar",
@@ -1512,7 +1536,7 @@
       "after_lines": [
        [
         "",
-        "Oscar portreyi yerine asıyor."
+        "Portreyi yerine astım. Dede bana hâlâ kızgın bakıyordu."
        ],
        [
         "Oscar",
@@ -1630,7 +1654,7 @@
      "lines": [
       [
        "",
-       "Arabanın kapısı kilitli değil. Harold her şeyi kilitler ama arabasını unutmuş."
+       "Arabanın kapısı kilitli değildi. Harold her şeyi kilitler, arabasını unutmuş."
       ],
       [
        "Oscar",
@@ -1660,7 +1684,7 @@
      "lines": [
       [
        "",
-       "Anahtar kilitte dönüyor, bagaj kapağı ağır ağır kalkıyor."
+       "Anahtar kilitte döndü, bagaj kapağı ağır ağır kalktı."
       ]
      ]
     },
@@ -1681,6 +1705,12 @@
    ]
   },
   "leo_dukkan": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Kimyasal kokusu, kırmızı bir lamba, duvarda gülümseyen yabancılar. Fotoğrafçılar insanların en iyi anını satar."
+    ]
+   ],
    "name": "Brandt Photo",
    "place": "Ravenport",
    "width": 344,
@@ -1744,6 +1774,12 @@
    ]
   },
   "felix_atolye": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Kırk yıllık toz, sıra sıra büyüteç, tek bir lamba. Burada zaman da cilalanıyor gibi."
+    ]
+   ],
    "name": "Moreau Workshop",
    "place": "Ravenport",
    "width": 344,
@@ -1788,6 +1824,12 @@
    ]
   },
   "sigorta_ofis": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Halı, saksı, her masada aynı gülümseme. Sigortacılar kötü haberi hep güler yüzle verir."
+    ]
+   ],
    "name": "Crane Insurance",
    "place": "Ravenport",
    "width": 344,
@@ -2764,7 +2806,7 @@
         ],
         [
          "",
-         "Maya bir an gülümsüyor. Sonra hemen vazgeçiyor."
+         "Maya bir an gülümsedi. Sonra hemen vazgeçti."
         ]
        ]
       }
@@ -3205,7 +3247,7 @@
       ],
       [
        "",
-       "Leo bir an bakıyor. Sonra tezgâhın altına uzanıyor."
+       "Leo bir an baktı. Sonra tezgâhın altına uzandı."
       ]
      ],
      "choices": [
@@ -3942,7 +3984,7 @@
      "reply": [
       [
        "",
-       "Oscar kalemi Maya'nın kulağının arkasından çıkarıyor."
+       "Kalemi Maya'nın kulağının arkasından çıkardım."
       ],
       [
        "Maya",
@@ -4466,7 +4508,7 @@
    "lines": [
     [
      "",
-     "Oscar taşı büyüteçle ışığa tutuyor."
+     "Taşı büyüteçle ışığa tuttum."
     ],
     [
      "Oscar",
@@ -4653,7 +4695,7 @@
    "lines": [
     [
      "",
-     "Anahtarlık Harold'ın cebinden Oscar'ın avucuna geçiyor. Harold hâlâ terliyor."
+     "Anahtarlık Harold'ın cebinden avucuma geçti. Harold hâlâ terliyordu. Ellerim unutmamış."
     ],
     [
      "Maya",
