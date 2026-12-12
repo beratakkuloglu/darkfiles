@@ -594,7 +594,28 @@
      "x": 226,
      "requires_flag": "gus_uyandi",
      "idle": "gus_nervous",
+     "idle_pause": 2.5,
+     "hide_if_flag": [
+      "harold_itiraf"
+     ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "gus2",
+     "art": "gus",
+     "x": 262,
+     "requires_flag": "harold_itiraf",
+     "idle": "gus_nervous",
      "idle_pause": 2.5
+    },
+    {
+     "type": "clue",
+     "id": "cop_kahve",
+     "x": 226,
+     "y": 0,
+     "w": 12,
+     "h": 16,
+     "requires_flag": "harold_itiraf"
     },
     {
      "type": "door",
@@ -864,7 +885,12 @@
      "spawn_x": 600,
      "w": 30,
      "h": 46,
-     "panel": [16, 135, 30, 43],
+     "panel": [
+      16,
+      135,
+      30,
+      43
+     ],
      "label": "Elevator",
      "y": -2,
      "sfx": "asansor"
@@ -1185,7 +1211,12 @@
      "spawn_x": 40,
      "w": 40,
      "h": 68,
-     "panel": [609, 112, 40, 56],
+     "panel": [
+      609,
+      112,
+      40,
+      56
+     ],
      "label": "Elevator",
      "y": 0,
      "scene": "asansor",
@@ -1594,7 +1625,7 @@
      "x": 252,
      "requires_flag": "kasa_acik",
      "hide_if_flag": [
-      "vaka_kapandi"
+      "harold_itiraf"
      ]
     },
     {
@@ -2062,13 +2093,13 @@
   },
   "kamera": {
    "name": "Kamera kaydı",
-   "desc": "Işıklar dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
+   "desc": "Kürsüde Harold kadeh kaldırıyor. Işıklar dört saniye sönüyor. Işık gelince vitrin kapalı ama yakut yok. Kimse vitrine dokunmamış.",
    "inspect": {
     "front": [
      {
       "x": 0.28,
       "y": 0.16,
-      "text": "Işıklar sönüyor."
+      "text": "Kürsüde Harold kadeh kaldırıyor. Işıklar sönüyor."
      },
      {
       "x": 0.72,
@@ -2364,6 +2395,24 @@
    "short": "Tanık",
    "desc": "Arka otoparktaki Dooley: ışıklar sönerken Toby dışarıdaydı, çöpün yanında kusuyordu.",
    "comment": "Bir sarhoşun tanığı bir serseri. Mahkemede güler geçerler. Bana yeter."
+  },
+  "harold_ifade": {
+   "name": "Harold'ın ifadesi",
+   "short": "Harold'ın ifadesi",
+   "desc": "Harold sorguda: 'Işıklar söndüğünde kürsüdeydim. Gala gecelerinde anahtarlığım Gus'ta durur, kapıları o açar. Konuşmadan sonra masasından geri aldım, adam horluyordu.'",
+   "comment": "Yalancı bir adamın doğru söylediği tek cümle. Kamera da onun tarafında."
+  },
+  "cop_kahve": {
+   "name": "Gus'ın çöp kovası",
+   "short": "Çöp kovası",
+   "desc": "Gus'ın sandalyesinin dibindeki teneke kova. Dibinde bir göl soğuk kahve, üstünde ıslak peçeteler.",
+   "comment": "Kahveyi içen adamın çöpü kahve kokmaz. Döken adamınki kokar."
+  },
+  "fener": {
+   "name": "Dooley'nin ikinci ifadesi",
+   "short": "Bodrumdaki fener",
+   "desc": "Dooley: ışıklar sönünce müzenin yer hizasındaki bodrum penceresinde bir fener yandı. Işıklar gelince söndü.",
+   "comment": "Taş aşağı düşerken aşağıda biri bekliyormuş. Elinde feneriyle."
   }
  },
  "deductions": [
@@ -2407,6 +2456,33 @@
    ],
    "text": "Yakut vitrinden çıkmadı. Aşağı düştü.",
    "where": "Kamera kaydı ve vitrinin tabanı."
+  },
+  {
+   "id": "d_anahtarlik",
+   "pair": [
+    "harold_ifade",
+    "kart"
+   ],
+   "text": "Işıklar söndüğünde Harold kürsüdeydi. Anahtarlık, YEDEK #2 ile birlikte, o gece Gus'taydı. Ofise kartla giren Gus'tu.",
+   "where": "Harold'ın ifadesi ve kart kaydı."
+  },
+  {
+   "id": "d_uyumadi",
+   "pair": [
+    "fincan",
+    "cop_kahve"
+   ],
+   "text": "Gus kahveyi içmedi, çöpe döktü. İlaç fincanın dibinde kaldı. Uyuyor numarası yaptı.",
+   "where": "Gus'ın fincanı ve güvenlik odasında masasının dibi."
+  },
+  {
+   "id": "d_bodrum",
+   "pair": [
+    "fener",
+    "taban"
+   ],
+   "text": "Taban döndü, taş oluktan bodruma düştü. Aşağıda feneriyle biri onu bekliyordu.",
+   "where": "Vitrinin sahte tabanı ve arka otoparktaki Dooley'nin gördüğü ışık."
   }
  ],
  "dialogues": {
@@ -2869,6 +2945,10 @@
        "Toby getirdi. Patronun BOSS yazan fincanında. O çocuk hayatında ilk kez bana bir şey getirdi."
       ],
       [
+       "Gus",
+       "Ben de bütün akşam kapı açıp kapamaktan yorulmuştum. Gala gecelerinde patronun anahtarlığı bende durur."
+      ],
+      [
        "Oscar",
        "İlk kez. Hem de en uzun gecede."
       ]
@@ -3077,6 +3157,14 @@
       [
        "Felix",
        "Galadan önce cama tıklattım, alışkanlık. Çınlamadı, guruldadı. Altı boş bir kutu gibi."
+      ],
+      [
+       "Maya",
+       "Camı kim siler?"
+      ],
+      [
+       "Felix",
+       "Gus. On beş yıldır, her pazartesi. Zavallı adam o vitrinin içini benden iyi bilir."
       ],
       [
        "Oscar",
@@ -3515,6 +3603,14 @@
          "Harold sattı, ben aldım! Üç ay önce! Peşin ödedim!"
         ],
         [
+         "Leo",
+         "Bu sabah biri daha aradı! Uykulu sesli bir ihtiyar, 'kırmızı bir taşım var' dedi. Bu şehirde herkes bana yakut satıyor!"
+        ],
+        [
+         "Oscar",
+         "Herkes değil, Leo. Biri gerçeğini sattı. Biri de sahtesini satmaya çalışıyor."
+        ],
+        [
          "Maya",
          "Bunu FCD'de anlatırsın. Riley yolda."
         ],
@@ -3626,6 +3722,29 @@
        "Beş dolarlık görmedim."
       ]
      ]
+    },
+    {
+     "q": "Işıklar sönükken müzede başka ışık gördün mü?",
+     "requires_flag": "harold_itiraf",
+     "gives_clue": "fener",
+     "lines": [
+      [
+       "Dooley",
+       "Gördüm. Şurada, yer hizasındaki küçük pencere. Bodrumun penceresi."
+      ],
+      [
+       "Dooley",
+       "Işıklar söner sönmez orada bir fener yandı. Işıklar gelince o da söndü. Biri aşağıda bir şey arıyordu."
+      ],
+      [
+       "Oscar",
+       "Bunu dün niye söylemedin?"
+      ],
+      [
+       "Dooley",
+       "Dün çocuğu sordun, şık ceket. Ben de çocuğu anlattım."
+      ]
+     ]
     }
    ],
    "show": {
@@ -3646,15 +3765,151 @@
      ]
     }
    }
+  },
+  "gus2": {
+   "name": "Gus Bailey",
+   "art": "gus",
+   "intro": [
+    [
+     "Gus",
+     "Sihirbaz bey. Harold Bey'i almışlar, duydum. Kahveme ilaç koymuş, öyle mi?"
+    ],
+    [
+     "Oscar",
+     "Öyle. Senin de bütün gece uyuduğunu söylüyor."
+    ],
+    [
+     "Gus",
+     "Uyudum tabii. Ben hep uyurum. Peanut'tan öğrendim."
+    ]
+   ],
+   "claim": "Bütün gece uyudum. O ilaç beni yere serdi.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Gala gecesi anahtarlık kimdeydi?",
+     "set_flag": "gus_anahtar",
+     "lines": [
+      [
+       "Gus",
+       "Bendeydi. On beş yıldır gala gecelerinde hep bende olur."
+      ],
+      [
+       "Gus",
+       "Patron konuşmasından sonra almış galiba. Ben uyuyordum, görmedim."
+      ],
+      [
+       "Maya",
+       "Galiba."
+      ]
+     ]
+    },
+    {
+     "q": "Kızıl Göz'ün vitrinine kim bakar?",
+     "lines": [
+      [
+       "Gus",
+       "Camını ben silerim. Altına bakmam, sihirbaz bey. Altında ne olur ki?"
+      ],
+      [
+       "Oscar",
+       "Benim eski mesleğimde her şey altında olur, Gus."
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "tik": "gus_tik",
+    "needs": "cop_kahve",
+    "press_lines": [
+     [
+      "Oscar",
+      "Çöp kovan kahve kokuyor, Gus. İlacın hepsi de fincanın dibinde duruyor."
+     ],
+     [
+      "Oscar",
+      "Kahveyi içmemişsin. Dökmüşsün."
+     ],
+     [
+      "Gus",
+      "Acıydı! Patronun kahvesi hep acıdır. Döktüm, sonra yine uyudum. Yaşlıyım, uyurum."
+     ],
+     [
+      "Maya",
+      "Buz suyuyla uyanan biri için çok derin bir uyku, Gus."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Bugün hiç esnemiyorsun, Gus."
+     ],
+     [
+      "Gus",
+      "Dün yeterince uyudum, sihirbaz bey."
+     ]
+    ]
+   },
+   "angry_lines": [
+    [
+     "Gus",
+     "On beş yıl bu odada oturdum. Bir sabah da rahat bırakın."
+    ]
+   ],
+   "angry_claim": "Ekranlara bakıyorum. Siz de bakın, ama sessizce.",
+   "angry_lock": 0,
+   "show": {
+    "fener": {
+     "lines": [
+      [
+       "Gus",
+       "Bodrumda fener mi? Fareler yakmıştır. Bu binada fareler bile benden çok çalışır."
+      ],
+      [
+       "Oscar",
+       "Farelerin feneri olmaz, Gus."
+      ]
+     ]
+    },
+    "harold_ifade": {
+     "lines": [
+      [
+       "Gus",
+       "Patron ne derse desin. Kendi taşını satan adam."
+      ],
+      [
+       "Oscar",
+       "Doğru. Ama ışıklar söndüğünde kürsüdeydi. Kamera da öyle diyor."
+      ]
+     ]
+    },
+    "kedi_foto": {
+     "lines": [
+      [
+       "Gus",
+       "Peanut. Akşam mamasını kim verecek, onu düşünüyorum."
+      ],
+      [
+       "Maya",
+       "Neden biri vermek zorunda kalsın, Gus?"
+      ],
+      [
+       "Gus",
+       "...Öyle dedim işte."
+      ]
+     ]
+    }
+   }
   }
  },
  "final": {
   "required": [
-   "d_uyutma",
-   "d_satildi",
-   "d_sigorta"
+   "d_anahtarlik",
+   "d_uyumadi",
+   "d_bodrum"
   ],
-  "culprit": "harold",
+  "culprit": "gus",
   "reward": 900,
   "suspects": [
    [
@@ -3681,116 +3936,133 @@
   "objection_intro": [
    [
     "Maya",
-    "Harold Bey, ilaçlı kahveyi kendi fincanınızda Toby'nin eline verip Gus'a yolladınız."
+    "Gus Bailey. Gala gecesi patronun anahtarlığı sendeydi."
    ]
   ],
   "objections": [
    {
     "lines": [
      [
-      "Harold",
-      "Kahveyi Toby götürdü. Benim ne ilgim var?"
+      "Gus",
+      "Ben uyuyordum! İlaçlıydım, fincan ortada."
      ]
     ],
     "answers": [
-     "fincan",
-     "ilac_kutusu"
+     "cop_kahve"
     ],
     "hit_lines": [
      [
       "Oscar",
-      "Kahve BOSS yazan fincanda gitti, Harold Bey. Toby'ye 'Gus'a götür, uzun gece olacak' diyen de sizdiniz."
+      "İlacın hepsi fincanın dibinde, Gus. Kahve de çöp kovanda. İçmedin, döktün."
      ],
      [
       "Oscar",
-      "Rosa ilacın kutusunu çöpünüzden çıkardı. Reçete sizin adınıza.",
-      "if:flag:rosa_dost"
+      "Horlaman da iyiydi. Ben sahnede yedi yıl aynı gülümsemeyle durdum. Tanırım."
      ]
     ],
     "miss_lines": [
      [
-      "Harold",
-      "Bunun kahveyle ne ilgisi var?"
+      "Gus",
+      "Bununla mı uyanık olduğumu kanıtlayacaksınız?"
      ]
     ],
-    "hint": "Penn, Gus'ın masasındaki fincanda ne yazıyordu?"
+    "hint": "Penn, Gus'ın masasının dibindeki kova neden kahve kokuyordu?"
    },
    {
     "lines": [
      [
-      "Harold",
-      "Işıkları Toby söndürdü. Yedek kart ondaydı, kayıt da ortada."
+      "Gus",
+      "Ofise kim girdi, bilmem. Kart Toby'deydi, herkes biliyor."
      ]
     ],
     "answers": [
-     "anahtar",
-     "tanik"
+     "harold_ifade",
+     "anahtar"
     ],
     "hit_lines": [
      [
       "Oscar",
-      "YEDEK #2 sizin anahtarlığınızda asılıydı, Harold Bey."
-     ],
-     [
-      "Oscar",
-      "Sonra yedek kartı yeğeninizden geri alıp odanıza girdiniz, ışığı söndürdünüz. Dört saniye. Taban döndü, taş bodruma düştü."
+      "YEDEK #2 Harold'ın anahtarlığında, Gus. Anahtarlık da gala gecelerinde sende."
      ],
      [
       "Maya",
-      "Suçu da Toby'ye atacaktınız. Ama Toby o sırada otoparkta kusuyordu."
+      "Harold o sırada kürsüdeydi. İki yüz kişi gördü, kamera da."
      ]
     ],
     "miss_lines": [
      [
-      "Harold",
-      "Kart kaydı Toby'yi gösteriyor. Siz neyi gösteriyorsunuz?"
+      "Gus",
+      "Toby'ye sorun. Ben ekranlara bakarım."
      ]
     ],
-    "hint": "Kart kimdeydi, Penn? Harold'ın anahtarlığına bak. Ya da otopark tanığına."
+    "hint": "Gala gecesi Harold'ın anahtarlığı kimdeydi, Penn?"
    },
    {
     "lines": [
      [
-      "Harold",
-      "Neden kendi müzemi soyayım? Kızıl Göz bu binanın kalbi!"
+      "Gus",
+      "Ben o vitrinin içini bile bilmem. Taş camdan geçip uçtu mu?"
      ]
     ],
     "answers": [
-     "makbuz",
-     "cam_yakut",
-     "sigorta"
+     "taban",
+     "fener"
     ],
     "hit_lines": [
      [
-      "Maya",
-      "Ama o taş camdı. Gerçeğini üç ay önce Leo'ya satmıştınız."
+      "Oscar",
+      "Uçmadı. Tabanı aşağı döndü, taş oluktan bodruma düştü."
      ],
      [
-      "Oscar",
-      "Vivian taşa yakından bakmak istiyordu. Er geç biri bakacaktı. Siz de sahteyi 'kaybettirip' sigortadan gerçeğin parasını alacaktınız."
+      "Maya",
+      "Aşağıda da biri fenerle bekliyordu. Dooley gördü. Felix de söyledi: o vitrinin içini en iyi sen bilirsin."
      ]
     ],
     "miss_lines": [
      [
-      "Harold",
-      "Kalbi diyorum, Penn. Siz bana başka şey gösteriyorsunuz."
+      "Gus",
+      "Vitrinin camını silerim, o kadar."
      ]
     ],
-    "hint": "Bodrumdaki taş gerçek miydi, Penn? Bir de Leo'nun makbuzu var."
+    "hint": "Taş nereye düştü, Penn? Aşağıda kim bekliyordu?"
    }
   ],
   "lines": [
    [
-    "Harold",
-    "Müze batıyordu. Dedemin müzesi. Bir taş, iki yıl açık kapı demekti."
+    "Gus",
+    "On beş yıl, sihirbaz bey. Ne emekli maaşı var ne sigorta. Peanut'un ilacı ayda kırk dolar."
+   ],
+   [
+    "Gus",
+    "Kahve acıydı. Patronun fincanında, patronun yeğeni getirdi. Anladım ki patron bu gece kendi taşını çalacak."
+   ],
+   [
+    "Gus",
+    "Ben de ondan önce davrandım. Vitrinin altını on beş yıldır ben yağlarım."
    ],
    [
     "Oscar",
-    "Ben bu numarayı yedi yıl yaptım, Harold Bey. Seyirci her seferinde alkışladı. Ama ben kuşu hep geri getirirdim."
+    "Çaldığın taş camdı, Gus. Gerçeğini Harold üç ay önce Leo'ya satmıştı."
+   ],
+   [
+    "Gus",
+    "...Cam mı? On beş yıl bir cama mı baktım ben?"
+   ],
+   [
+    "Oscar",
+    "Ben de yedi yıl sahte bir kuşla alkış aldım. Seyirci inanmak ister. Bekçi de."
    ],
    [
     "Maya",
-    "Harold Finch-Moore, tutuklusunuz. Susma hakkınız var. Söylediğiniz her şey aleyhinize kullanılabilir."
+    "Gus Bailey, hırsızlıktan tutuklusunuz. Susma hakkınız var. Söylediğiniz her şey aleyhinize kullanılabilir."
+   ],
+   [
+    "Gus",
+    "Peanut'a akşam mamasını kim verecek?"
+   ],
+   [
+    "Maya",
+    "Ben veririm, Gus."
    ]
   ],
   "wrong": {
@@ -3821,7 +4093,7 @@
     ],
     [
      "Maya",
-     "Uyuyan adam yakut çalamaz, Penn."
+     "Elimizde ne var, Penn? Bir horlama."
     ]
    ],
    "felix": [
@@ -3832,6 +4104,12 @@
     [
      "Maya",
      "Bir daha düşün, Penn."
+    ]
+   ],
+   "harold": [
+    [
+     "Harold",
+     "Ben zaten tutukluyum, Penn. İki kere mi tutuklayacaksınız?"
     ]
    ]
   },
@@ -3887,7 +4165,7 @@
    "gus": [
     [
      "Gus",
-     "Nöbetim bitmedi ki. Burayı kim bekleyecek? Peki. Ayakkabımı bulayım, geliyorum."
+     "Nöbetim bitmedi ki. Burayı kim bekleyecek? ...Peki. Peanut'un fotoğrafını alayım, geliyorum."
     ]
    ],
    "felix": [
@@ -4062,7 +4340,175 @@
    "rusvet_alindi",
    "rusvet_red",
    "rosa_dost"
-  ]
+  ],
+  "decoy": {
+   "id": "harold",
+   "flag": "harold_itiraf",
+   "gives": "harold_ifade",
+   "required": [
+    "d_uyutma",
+    "d_satildi",
+    "d_sigorta"
+   ],
+   "objection_intro": [
+    [
+     "Maya",
+     "Harold Bey, ilaçlı kahveyi kendi fincanınızda Toby'nin eline verip Gus'a yolladınız."
+    ]
+   ],
+   "objections": [
+    {
+     "lines": [
+      [
+       "Harold",
+       "Kahveyi Toby götürdü. Benim ne ilgim var?"
+      ]
+     ],
+     "answers": [
+      "fincan",
+      "ilac_kutusu"
+     ],
+     "hit_lines": [
+      [
+       "Oscar",
+       "Kahve BOSS yazan fincanda gitti, Harold Bey. Toby'ye 'Gus'a götür, uzun gece olacak' diyen de sizdiniz."
+      ],
+      [
+       "Oscar",
+       "Rosa ilacın kutusunu çöpünüzden çıkardı. Reçete sizin adınıza.",
+       "if:flag:rosa_dost"
+      ]
+     ],
+     "miss_lines": [
+      [
+       "Harold",
+       "Bunun kahveyle ne ilgisi var?"
+      ]
+     ],
+     "hint": "Penn, Gus'ın masasındaki fincanda ne yazıyordu?"
+    },
+    {
+     "lines": [
+      [
+       "Harold",
+       "Işıkları Toby söndürdü. Yedek kart ondaydı, kayıt da ortada."
+      ]
+     ],
+     "answers": [
+      "tanik",
+      "anahtar"
+     ],
+     "hit_lines": [
+      [
+       "Oscar",
+       "Işıklar söndüğünde Toby otoparkta kusuyordu, Harold Bey. Bir tanığımız var."
+      ],
+      [
+       "Maya",
+       "YEDEK #2 de sizin anahtarlığınızdan çıktı. Suçu yeğeninize atacaktınız."
+      ]
+     ],
+     "miss_lines": [
+      [
+       "Harold",
+       "Kart kaydı Toby'yi gösteriyor. Siz neyi gösteriyorsunuz?"
+      ]
+     ],
+     "hint": "Işıklar söndüğünde Toby neredeydi, Penn? Bir de yedek kart kimin anahtarlığında çıktı?"
+    },
+    {
+     "lines": [
+      [
+       "Harold",
+       "Neden kendi müzemi soyayım? Kızıl Göz bu binanın kalbi!"
+      ]
+     ],
+     "answers": [
+      "makbuz",
+      "cam_yakut",
+      "sigorta"
+     ],
+     "hit_lines": [
+      [
+       "Maya",
+       "Ama o taş camdı. Gerçeğini üç ay önce Leo'ya satmıştınız."
+      ],
+      [
+       "Oscar",
+       "Vivian taşa yakından bakmak istiyordu. Er geç biri bakacaktı. Siz de sahteyi 'kaybettirip' sigortadan gerçeğin parasını alacaktınız."
+      ]
+     ],
+     "miss_lines": [
+      [
+       "Harold",
+       "Kalbi diyorum, Penn. Siz bana başka şey gösteriyorsunuz."
+      ]
+     ],
+     "hint": "Bodrumdaki taş gerçek miydi, Penn? Bir de Leo'nun makbuzu var."
+    }
+   ],
+   "lines": [
+    [
+     "Harold",
+     "Tamam! Tamam. Taşı Leo'ya sattım. Müze batıyordu, dedemin müzesi."
+    ],
+    [
+     "Harold",
+     "Gus'ın kahvesine ilacı ben koydum. Gece yarısı herkes gidince vitrini kendim açacaktım. Suç Toby'ye kalacaktı, sigorta da parayı ödeyecekti."
+    ],
+    [
+     "Harold",
+     "Ama vitrini ben açmadım, Penn! Işıklar söndüğünde kürsüdeydim. Elimde kadeh, iki yüz kişinin önünde."
+    ],
+    [
+     "Oscar",
+     "Kamera kaydı. Kürsüde kadeh kaldıran adam."
+    ],
+    [
+     "Maya",
+     "Ofise yedek kartla biri girdi ama. Sizin anahtarlığınızdaki kartla."
+    ],
+    [
+     "Harold",
+     "Gala gecelerinde anahtarlığım Gus'ta durur, kapıları o açar. Konuşmadan sonra masasından geri aldım. Adam horluyordu, planım işliyor sandım."
+    ],
+    [
+     "Harold",
+     "Biri benim numaramı benden önce yaptı."
+    ],
+    [
+     "Maya",
+     "Harold Finch-Moore, sigorta dolandırıcılığından ve bir bekçiyi ilaçlamaktan tutuklusunuz. Susma hakkınız var."
+    ]
+   ],
+   "after": [
+    {
+     "art": "rooms/sokak",
+     "text": "Harold'ı nezarete indirdiler. Şef Calloway elimi sıktı, dosyayı kapatmak istedi."
+    },
+    {
+     "text": "Kapatmadım. Benim eski numaramı sahneye benden önce biri çıkarmıştı. Ve o el hâlâ dışarıdaydı."
+    }
+   ],
+   "goto": [
+    "fcd",
+    200
+   ],
+   "after_lines": [
+    [
+     "Maya",
+     "Harold yalancı, Penn. Ama kürsüde olduğu doğru. Kayıtta gördük."
+    ],
+    [
+     "Oscar",
+     "O zaman kartı başka biri kullandı. Gala gecesi anahtarlık kimdeydi?"
+    ],
+    [
+     "Maya",
+     "Müzeye dönüyoruz."
+    ]
+   ]
+  }
  },
  "speakers": {
   "Oscar": "oscar",
@@ -5488,7 +5934,58 @@
   {
    "text": "Harold'ın evine dön, onu FCD'ye çağır",
    "requires": [
-    "clue:yakut"
+    "ded:d_uyutma",
+    "ded:d_satildi",
+    "ded:d_sigorta"
+   ],
+   "until": [
+    "flag:harold_itiraf"
+   ]
+  },
+  {
+   "text": "Müzeye dön, Gus'a sor: gala gecesi anahtarlık kimdeydi?",
+   "requires": [
+    "flag:harold_itiraf"
+   ],
+   "until": [
+    "flag:gus_anahtar"
+   ]
+  },
+  {
+   "text": "Güvenlik odasında Gus'ın masasının çevresine bak",
+   "requires": [
+    "flag:harold_itiraf"
+   ],
+   "until": [
+    "clue:cop_kahve"
+   ]
+  },
+  {
+   "text": "Arka otoparktaki Dooley'ye sor: ışıklar sönükken başka ışık var mıydı?",
+   "requires": [
+    "flag:harold_itiraf"
+   ],
+   "until": [
+    "clue:fener"
+   ]
+  },
+  {
+   "text": "Kanıt tahtasında yeni bağlantıları kur",
+   "requires": [
+    "flag:harold_itiraf"
+   ],
+   "until": [
+    "ded:d_anahtarlik",
+    "ded:d_uyumadi",
+    "ded:d_bodrum"
+   ]
+  },
+  {
+   "text": "Asıl hırsızı FCD'ye çağır",
+   "requires": [
+    "ded:d_anahtarlik",
+    "ded:d_uyumadi",
+    "ded:d_bodrum"
    ],
    "until": [
     "flag:vaka_kapandi"

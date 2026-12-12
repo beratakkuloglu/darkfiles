@@ -75,7 +75,9 @@ def check(path):
         if isinstance(o, dict):
             for key in ("set_flag", "set_flag_after", "flag", "wrong_flag", "intro_flag", "sets_flag", "hint_flag"):
                 v = o.get(key)
-                if key == "flag" and not p.endswith(("phases]", "phases")) and "/phases[" not in p + "]":
+                if key == "flag" and p.endswith("/decoy"):
+                    pass   # final "decoy" bayrağı (sorgu bitince konur)
+                elif key == "flag" and not p.endswith(("phases]", "phases")) and "/phases[" not in p + "]":
                     # "flag" sadece fazlarda bayrak koyar
                     if "/phases[" not in p:
                         continue

@@ -3409,7 +3409,7 @@ func _update_goals() -> void:
 			if not flags.has(str(ph["flag"])) and ph.has("hint"):
 				items.append(str(ph["hint"]))
 				break
-	var req: Array = data.get("final", {}).get("required", [])
+	var req: Array = _cur_required()
 	if not req.is_empty() and not data.has("goals"):
 		var all_done := true
 		for r in req:
@@ -4704,7 +4704,7 @@ func _hint_text() -> String:
 			if _cond_ok(ph.get("hint_if", [])):
 				return "Maya: " + str(ph["hint"])
 			break
-	var req: Array = data["final"]["required"]
+	var req: Array = _cur_required()
 	var ready_list := _ready_pairs()
 	var pick: Dictionary = {}
 	for d in ready_list:
@@ -5247,7 +5247,7 @@ func _npc_menu() -> void:
 			b.modulate = Color(0.55, 0.55, 0.55)
 	_add_choice("Kanıt göster", func(): open_notebook("show"))
 	var base := current_npc.rstrip("0123456789")
-	if _final_ready() and _is_suspect(base):
+	if _final_ready() and _is_suspect(base) and _summon_ok(base):
 		var sb := _add_choice("Bizimle FCD'ye geliyorsun. (Suçla)", _summon_gate.bind(base))
 		sb.add_theme_color_override("font_color", C_YELLOW)
 	_add_choice("Ayrıl", _close_dialog)
@@ -5375,7 +5375,7 @@ func _fill_notebook(info: String) -> void:
 	notebook_inspect_btn.visible = false
 	use_button.visible = false
 	combine_button.visible = false
-	var req: Array = data["final"]["required"]
+	var req: Array = _cur_required()
 	var done := 0
 	for rid in req:
 		if deductions.has(rid):
@@ -5655,8 +5655,63 @@ func _try_link(a: String, b: String) -> String:
 	return "Oscar: " + str(q[randi() % q.size()])
 
 
+## "decoy": finalden önce sorguya çekilen bariz suçlu (V1 Harold). Sorgusu oynanır, itiraf eder,
+## ters köşe gelir; sonra asıl suçlunun "required" listesi devreye girer. Bayrak konunca biter.
+func _decoy() -> Dictionary:
+	var dc: Dictionary = data.get("final", {}).get("decoy", {})
+	if dc.is_empty() or flags.has(str(dc.get("flag", "decoy_done"))):
+		return {}
+	return dc
+
+
+func _cur_required() -> Array:
+	var dc := _decoy()
+	if not dc.is_empty():
+		return dc.get("required", [])
+	return data.get("final", {}).get("required", [])
+
+
+## Bu kişi şimdi FCD'ye çağrılabilir mi? Decoy açıkken sadece decoy, sonra decoy hariç herkes.
+func _summon_ok(base: String) -> bool:
+	var dc := _decoy()
+	if not dc.is_empty():
+		return base == str(dc["id"])
+	var all_dc: Dictionary = data.get("final", {}).get("decoy", {})
+	return all_dc.is_empty() or base != str(all_dc["id"])
+
+
+func _accuse_decoy(dc: Dictionary) -> void:
+	obj_list = dc.get("objections", [])
+	obj_i = 0
+	obj_miss = 0
+	play_lines(dc.get("objection_intro", []), func(): _next_objection(func():
+		play_lines(dc.get("lines", []), func():
+			_close_dialog()
+			flags[str(dc.get("flag", "decoy_done"))] = true
+			summoned = ""
+			final_hint_shown = false
+			_save_game()
+			busy = true
+			var goto: Array = dc.get("goto", [return_room, return_x])
+			var tw := create_tween()
+			tw.tween_property(fade_rect, "color:a", 1.0, 0.6)
+			tw.tween_callback(func():
+				fade_rect.color.a = 0.0
+				_play_cutscene(dc.get("after", []), func():
+					load_room(str(goto[0]), float(goto[1]))
+					var t2 := create_tween()
+					t2.tween_property(fade_rect, "color:a", 0.0, 0.8)
+					t2.tween_callback(func():
+						var after_l: Array = dc.get("after_lines", [])
+						var gv := str(dc.get("gives", ""))
+						if gv != "":
+							give_clue(gv, func(): play_lines(after_l, _close_dialog))
+						else:
+							play_lines(after_l, _close_dialog)))))))
+
+
 func _final_ready() -> bool:
-	for id in data["final"]["required"]:
+	for id in _cur_required():
 		if not deductions.has(id):
 			return false
 	return true
@@ -5726,6 +5781,10 @@ func _summon(id: String) -> void:
 func _accuse(id: String) -> void:
 	accuse_panel.visible = false
 	var fin: Dictionary = data["final"]
+	var dc := _decoy()
+	if not dc.is_empty() and id == str(dc["id"]):
+		_accuse_decoy(dc)
+		return
 	if id == str(fin["culprit"]):
 		# "objections": şüpheli itiraz eder, oyuncu doğru kanıtı seçip çürütür (oynanır final sorgusu).
 		obj_list = fin.get("objections", [])
