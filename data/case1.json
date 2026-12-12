@@ -3429,27 +3429,102 @@
     "Felix Moreau"
    ]
   ],
-  "lines": [
+  "objection_intro": [
    [
     "Maya",
     "Harold Bey, ilaçlı kahveyi kendi fincanınızda Toby'nin eline verip Gus'a yolladınız."
-   ],
-   [
-    "Oscar",
-    "Sonra yedek kartı yeğeninizden geri alıp odanıza girdiniz, ışığı söndürdünüz. Dört saniye. Taban döndü, taş bodruma düştü."
-   ],
-   [
-    "Maya",
-    "Suçu da Toby'ye atacaktınız. Ama Toby o sırada otoparkta kusuyordu."
-   ],
-   [
-    "Maya",
-    "Ama o taş camdı. Gerçeğini üç ay önce Leo'ya satmıştınız."
-   ],
-   [
-    "Oscar",
-    "Vivian taşa yakından bakmak istiyordu. Er geç biri bakacaktı. Siz de sahteyi 'kaybettirip' sigortadan gerçeğin parasını alacaktınız."
-   ],
+   ]
+  ],
+  "objections": [
+   {
+    "lines": [
+     [
+      "Harold",
+      "Kahveyi Toby götürdü. Benim ne ilgim var?"
+     ]
+    ],
+    "answers": [
+     "fincan"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Kahve BOSS yazan fincanda gitti, Harold Bey. Toby'ye 'Gus'a götür, uzun gece olacak' diyen de sizdiniz."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Harold",
+      "Bunun kahveyle ne ilgisi var?"
+     ]
+    ],
+    "hint": "Penn, Gus'ın masasındaki fincanda ne yazıyordu?"
+   },
+   {
+    "lines": [
+     [
+      "Harold",
+      "Işıkları Toby söndürdü. Yedek kart ondaydı, kayıt da ortada."
+     ]
+    ],
+    "answers": [
+     "anahtar",
+     "tanik"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "YEDEK #2 sizin anahtarlığınızda asılıydı, Harold Bey."
+     ],
+     [
+      "Oscar",
+      "Sonra yedek kartı yeğeninizden geri alıp odanıza girdiniz, ışığı söndürdünüz. Dört saniye. Taban döndü, taş bodruma düştü."
+     ],
+     [
+      "Maya",
+      "Suçu da Toby'ye atacaktınız. Ama Toby o sırada otoparkta kusuyordu."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Harold",
+      "Kart kaydı Toby'yi gösteriyor. Siz neyi gösteriyorsunuz?"
+     ]
+    ],
+    "hint": "Kart kimdeydi, Penn? Harold'ın anahtarlığına bak. Ya da otopark tanığına."
+   },
+   {
+    "lines": [
+     [
+      "Harold",
+      "Neden kendi müzemi soyayım? Kızıl Göz bu binanın kalbi!"
+     ]
+    ],
+    "answers": [
+     "makbuz",
+     "cam_yakut",
+     "sigorta"
+    ],
+    "hit_lines": [
+     [
+      "Maya",
+      "Ama o taş camdı. Gerçeğini üç ay önce Leo'ya satmıştınız."
+     ],
+     [
+      "Oscar",
+      "Vivian taşa yakından bakmak istiyordu. Er geç biri bakacaktı. Siz de sahteyi 'kaybettirip' sigortadan gerçeğin parasını alacaktınız."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Harold",
+      "Kalbi diyorum, Penn. Siz bana başka şey gösteriyorsunuz."
+     ]
+    ],
+    "hint": "Bodrumdaki taş gerçek miydi, Penn? Bir de Leo'nun makbuzu var."
+   }
+  ],
+  "lines": [
    [
     "Harold",
     "Müze batıyordu. Dedemin müzesi. Bir taş, iki yıl açık kapı demekti."

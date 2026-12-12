@@ -3416,7 +3416,7 @@
     ]
    ]
   },
-  "lines": [
+  "objection_intro": [
    [
     "Maya",
     "Kayıt başladı. Bay Abbott, dün okuldan sonra Benny Kowalski'yi deponuza kilitlediniz."
@@ -3424,27 +3424,89 @@
    [
     "Walter",
     "Avukat istemiyorum. Kahve istiyorum. Burada kahve var mı?"
-   ],
-   [
-    "Oscar",
-    "Not senin kasa rulondan, Walter. Mavi çizgi, delikli kenar. Arkasındaki soluk baskı bile duruyor."
-   ],
-   [
-    "Walter",
-    "Mahallede kasası olan bir ben miyim?"
-   ],
-   [
-    "Oscar",
-    "Kulübenin ahizesinde un ve tarçın vardı. Bu gece bana uzattığın çörekte de."
-   ],
-   [
-    "Walter",
-    "..."
-   ],
-   [
-    "Oscar",
-    "Moretti'ye 11.000 borçlusun. Vadesi bugün. Fidye 12.000. Bin doları ne için istedin? Faiz mi?"
-   ],
+   ]
+  ],
+  "objections": [
+   {
+    "lines": [
+     [
+      "Walter",
+      "Bir kağıt parçası, Oscar Bey. O notu bu mahallede herkes yazabilir."
+     ]
+    ],
+    "answers": [
+     "fis_rulosu",
+     "fidye_notu"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Not senin kasa rulondan, Walter. Mavi çizgi, delikli kenar. Arkasındaki soluk baskı bile duruyor."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Walter",
+      "Bu mu? Bununla mı beni yaktın?"
+     ]
+    ],
+    "hint": "Notun kağıdı, Penn. Bakkaldaki kasa rulosuna benziyordu."
+   },
+   {
+    "lines": [
+     [
+      "Walter",
+      "Mahallede kasası olan bir ben miyim?"
+     ]
+    ],
+    "answers": [
+     "kulube_ahize",
+     "corek"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Kulübenin ahizesinde un ve tarçın vardı. Bu gece bana uzattığın çörekte de."
+     ],
+     [
+      "Walter",
+      "..."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Walter",
+      "Kasası olan herkesi mi topluyorsun?"
+     ]
+    ],
+    "hint": "Kulübedeki ahizede bir koku vardı, Penn. Çörekte de."
+   },
+   {
+    "lines": [
+     [
+      "Walter",
+      "Neden yapayım? O çocuğu bebekliğinden beri tanırım."
+     ]
+    ],
+    "answers": [
+     "tahsilat_listesi"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Moretti'ye 11.000 borçlusun. Vadesi bugün. Fidye 12.000. Bin doları ne için istedin? Faiz mi?"
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Walter",
+      "Neden diye sordum, Oscar Bey. Ne diye değil."
+     ]
+    ],
+    "hint": "Frankie'nin listesi, Penn. Walter'ın adı vardı."
+   }
+  ],
+  "lines": [
    [
     "Walter",
     "Yeni ısıtıcı. Bin dolar. Benny'yi üşütmemek için."

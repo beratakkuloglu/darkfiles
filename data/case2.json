@@ -3150,35 +3150,103 @@
     ]
    ]
   },
-  "lines": [
+  "objection_intro": [
    [
     "Maya",
     "Kayıt başladı. Bayan Voss, dün gece 23:00'te bütün şehir Sid'in vurulduğunu duydu."
-   ],
-   [
-    "Oscar",
-    "Ama Sid 22:00'de ölmüştü. Kahvesi bir saattir soğuktu."
-   ],
-   [
-    "Oscar",
-    "Sahnede buna 'Kaybolan Adam' derdik. Seyirci adamın kaybolduğunu gördüğünü sanır. Adam çoktan perdenin arkasındadır."
-   ],
-   [
-    "Oscar",
-    "Sid'e yedek bir bölüm kaydettirdiniz. Sonuna arşivdeki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
-   ],
-   [
-    "Maya",
-    "Giriş defteri, Bayan Voss. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada çığlık atabilecek tek kadın sizdiniz."
-   ],
-   [
-    "Nina",
-    "Güzel hikaye. Radyoda tutardı."
-   ],
-   [
-    "Oscar",
-    "Tabancayı Ray'in dolabına koydunuz. Teddy'nin notunu kendi daktilonuzda yazdınız. Çekmecenizde de sekiz yıllık Gece Kuşu var."
-   ],
+   ]
+  ],
+  "objections": [
+   {
+    "lines": [
+     [
+      "Nina",
+      "Silahı 23:00'te herkes duydu. Ben o saatte kontrol odasındaydım. Camın arkasında, herkesin gözü önünde."
+     ]
+    ],
+    "answers": [
+     "otopsi",
+     "kahve"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Ama Sid 22:00'de ölmüştü. Kahvesi bir saattir soğuktu."
+     ],
+     [
+      "Oscar",
+      "Sahnede buna 'Kaybolan Adam' derdik. Seyirci adamın kaybolduğunu gördüğünü sanır. Adam çoktan perdenin arkasındadır."
+     ],
+     [
+      "Oscar",
+      "Sid'e yedek bir bölüm kaydettirdiniz. Sonuna arşivdeki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Nina",
+      "Sid'i 23:00'te bütün şehir duydu, Oscar Bey. Bununla mı geldiniz?"
+     ]
+    ],
+    "hint": "Otopsi Sid'in ne zaman öldüğünü söylüyordu, Penn?"
+   },
+   {
+    "lines": [
+     [
+      "Nina",
+      "Çığlığı ben mi attım? O gece binada başka kadınlar da vardı."
+     ]
+    ],
+    "answers": [
+     "giris_defteri"
+    ],
+    "hit_lines": [
+     [
+      "Maya",
+      "Giriş defteri, Bayan Voss. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada çığlık atabilecek tek kadın sizdiniz."
+     ],
+     [
+      "Nina",
+      "Güzel hikaye. Radyoda tutardı."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Nina",
+      "Sesimi tanıdınız mı yani? Tebrikler."
+     ]
+    ],
+    "hint": "Lobideki giriş defteri, Penn. Kim kaçta çıkmış?"
+   },
+   {
+    "lines": [
+     [
+      "Nina",
+      "Silah Ray'in dolabından çıktı. Not Teddy'nin kapısındaydı. Benim elimde ne var?"
+     ]
+    ],
+    "answers": [
+     "taslaklar",
+     "mektup",
+     "tehdit_notu",
+     "daktilo"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Tabancayı Ray'in dolabına koydunuz. Teddy'nin notunu kendi daktilonuzda yazdınız. Çekmecenizde de sekiz yıllık Gece Kuşu var."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Nina",
+      "Ray'e sorun. Teddy'ye sorun. Bana değil."
+     ]
+    ],
+    "hint": "Gece Kuşu mektupları, Penn. Çekmecedeki taslaklar kimin?"
+   }
+  ],
+  "lines": [
    [
     "Nina",
     "..."

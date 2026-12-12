@@ -100,7 +100,7 @@ def check(path):
                                 errs.append(f"{p}: olmayan bağlantı '{val}'")
                             elif k in ("visited", "here") and val not in rooms:
                                 errs.append(f"{p}: olmayan oda '{val}'")
-            for key in ("gives", "gives_clue", "needs", "reveal_item", "requires_clue"):
+            for key in ("gives", "gives_clue", "needs", "reveal_item", "requires_clue", "answers"):
                 v = o.get(key)
                 for c in (v if isinstance(v, list) else [v]):
                     if isinstance(c, str) and c and c not in clues:

@@ -110,6 +110,10 @@ var maya_chat_cool := 20.0     # iki sohbet arası bekleme
 # Ajan Maya Cole: Oscar'ı arkasından takip eder; tıklayınca ipucu verir.
 var maya: TextureRect
 var maya_x: float = 0.0
+var obj_list: Array = []   # final sorgusu itirazları
+var obj_i: int = 0
+var obj_miss: int = 0
+var obj_done: Callable = Callable()
 var maya_walk: Array = []
 var maya_idle: Array = []
 var maya_moving: bool = false
@@ -5128,6 +5132,8 @@ func _fill_notebook(info: String) -> void:
 			notebook_title.text = "KANIT TAHTASI  (bağlanacak iki kanıtı seç)"
 		"combine":
 			notebook_title.text = "BİRLEŞTİR  (ikinci eşyayı seç)"
+		"objection":
+			notebook_title.text = "İTİRAZ  (çürütecek kanıtı seç)"
 		_:
 			notebook_title.text = "KANIT TAHTASI  (" + str(clues.keys().filter(func(i): return not bool(data["clues"][i].get("item", false))).size()) + " kanıt)"
 	var shows: Dictionary = {}
@@ -5376,6 +5382,11 @@ func _on_clue_pressed(id: String) -> void:
 			dialog_panel.visible = true
 			select_mode = ""
 			_show_clue(id)
+		"objection":
+			notebook_panel.visible = false
+			dialog_panel.visible = true
+			select_mode = ""
+			_objection_pick(id)
 		"link":
 			if link_first == "":
 				link_first = id
@@ -5446,6 +5457,8 @@ func _final_ready() -> bool:
 
 
 func _close_notebook() -> void:
+	if select_mode == "objection":
+		return   # sorguda itiraz çürütülmeden defter kapanmaz
 	notebook_panel.visible = false
 	if select_mode == "show":
 		select_mode = ""
@@ -5508,47 +5521,93 @@ func _accuse(id: String) -> void:
 	accuse_panel.visible = false
 	var fin: Dictionary = data["final"]
 	if id == str(fin["culprit"]):
-		play_lines(fin["lines"], func():
-			_close_dialog()
-			if fin.has("reveal_item") and fin.has("chest_room"):
-				# Sandığı oyuncu kendisi açsın: bodruma gidilir, sandık parlar.
-				flags["sandik_bekliyor"] = true
-				summoned = ""
-				go_room(str(fin["chest_room"]), float(fin.get("chest_spawn_x", 120)))
-			elif fin.has("reveal_item"):
-				open_inspect(str(fin["reveal_item"]), func(): play_lines(_reveal_lines(), _epilogue))
-			elif fin.has("choice"):
-				# Final kararı (ör. Vaka 3 Benny'nin sırrı): satırlar, seçim, sonra epilog.
-				var fc: Dictionary = fin["choice"]
-				# "art": karar sahnesi tam ekran resmin üstünde (V3: FCD önünde Benny), seçimler de onun üstünde.
-				var fart: Texture2D = _art(str(fc.get("art", ""))) if fc.has("art") else null
-				if fart != null:
-					_full_img_show(fart)
-				play_lines(fc.get("lines", []), func(): _offer_choices(fc.get("choices", []), func():
-					if fart != null:
-						_full_img_hide()
-					_epilogue()))
-			else:
-				_epilogue())
+		# "objections": şüpheli itiraz eder, oyuncu doğru kanıtı seçip çürütür (oynanır final sorgusu).
+		obj_list = fin.get("objections", [])
+		obj_i = 0
+		obj_miss = 0
+		play_lines(fin.get("objection_intro", []), func(): _next_objection(func(): _accuse_tail(fin)))
 	else:
-		wrong_accuse += 1
-		if fin.has("wrong_flag"):
-			flags[str(fin["wrong_flag"])] = true
-		_sfx("wrong")
-		var lines: Array = (fin["wrong"].get(id, []) as Array).duplicate()
-		lines.append(_pick_quip("accuse_quips"))
-		play_lines(lines, func():
-			_close_dialog()
+		_accuse_wrong(id, fin)
+
+
+func _accuse_tail(fin: Dictionary) -> void:
+	play_lines(fin["lines"], func():
+		_close_dialog()
+		if fin.has("reveal_item") and fin.has("chest_room"):
+			# Sandığı oyuncu kendisi açsın: bodruma gidilir, sandık parlar.
+			flags["sandik_bekliyor"] = true
 			summoned = ""
-			# Yanlış suçlamanın ardından: şüphelinin kendi sahnesi, sonra arabayla müzeye dönüş.
-			var cards: Array = (fin.get("wrong_after", {}).get(id, []) as Array).duplicate()
-			cards.append_array(fin.get("wrong_return", []))
-			busy = true
-			var tw := create_tween()
-			tw.tween_property(fade_rect, "color:a", 1.0, 0.5)
-			tw.tween_callback(func():
-				fade_rect.color.a = 0.0
-				_play_cutscene(cards, func(): go_room(return_room, return_x))))
+			go_room(str(fin["chest_room"]), float(fin.get("chest_spawn_x", 120)))
+		elif fin.has("reveal_item"):
+			open_inspect(str(fin["reveal_item"]), func(): play_lines(_reveal_lines(), _epilogue))
+		elif fin.has("choice"):
+			# Final kararı (ör. Vaka 3 Benny'nin sırrı): satırlar, seçim, sonra epilog.
+			var fc: Dictionary = fin["choice"]
+			# "art": karar sahnesi tam ekran resmin üstünde (V3: FCD önünde Benny), seçimler de onun üstünde.
+			var fart: Texture2D = _art(str(fc.get("art", ""))) if fc.has("art") else null
+			if fart != null:
+				_full_img_show(fart)
+			play_lines(fc.get("lines", []), func(): _offer_choices(fc.get("choices", []), func():
+				if fart != null:
+					_full_img_hide()
+				_epilogue()))
+		else:
+			_epilogue())
+
+
+func _accuse_wrong(id: String, fin: Dictionary) -> void:
+	wrong_accuse += 1
+	if fin.has("wrong_flag"):
+		flags[str(fin["wrong_flag"])] = true
+	_sfx("wrong")
+	var lines: Array = (fin["wrong"].get(id, []) as Array).duplicate()
+	lines.append(_pick_quip("accuse_quips"))
+	play_lines(lines, func():
+		_close_dialog()
+		summoned = ""
+		# Yanlış suçlamanın ardından: şüphelinin kendi sahnesi, sonra arabayla müzeye dönüş.
+		var cards: Array = (fin.get("wrong_after", {}).get(id, []) as Array).duplicate()
+		cards.append_array(fin.get("wrong_return", []))
+		busy = true
+		var tw := create_tween()
+		tw.tween_property(fade_rect, "color:a", 1.0, 0.5)
+		tw.tween_callback(func():
+			fade_rect.color.a = 0.0
+			_play_cutscene(cards, func(): go_room(return_room, return_x))))
+
+
+## Final sorgusu: sıradaki itiraz; satırlar biter, defter "itiraz" kipinde açılır.
+func _next_objection(done: Callable) -> void:
+	if obj_i >= obj_list.size():
+		obj_done = Callable()
+		done.call()
+		return
+	obj_done = done
+	var o: Dictionary = obj_list[obj_i]
+	play_lines(o.get("lines", []), func(): _open_objection_pick())
+
+
+func _open_objection_pick() -> void:
+	var o: Dictionary = obj_list[obj_i]
+	open_notebook("objection")
+	_fill_notebook(str(o.get("prompt", "İtirazı hangi kanıtla çürüteceksin?")))
+
+
+func _objection_pick(id: String) -> void:
+	var o: Dictionary = obj_list[obj_i]
+	if (o.get("answers", []) as Array).has(id):
+		_sfx("deduce")
+		obj_i += 1
+		obj_miss = 0
+		var d := obj_done
+		play_lines(o.get("hit_lines", []), func(): _next_objection(d))
+		return
+	obj_miss += 1
+	_sfx("wrong")
+	var lines: Array = (o.get("miss_lines", [["", "Yanlış kanıt. Karşımdaki rahatladı."]]) as Array).duplicate()
+	if obj_miss >= 2 and o.has("hint"):
+		lines.append(["Maya", str(o["hint"])])
+	play_lines(lines, func(): _open_objection_pick())
 
 
 ## Final: bodrumdaki sandık açılır, yakut incelenir, kapanış satırları ve epilog.
