@@ -31,7 +31,8 @@
   "items/zarflar": "items/zarf",
   "items/vitrin_parcasi": "items/plan",
   "items/kanca_sopa": "items/kol1",
-  "items/maymuncuk": "items/anahtar"
+  "items/maymuncuk": "items/anahtar",
+  "items/pell_ajanda": "items/ajanda"
  },
  "cutscene": [
   {
@@ -925,7 +926,7 @@
     },
     {
      "type": "clue",
-     "id": "ajanda",
+     "id": "pell_ajanda",
      "x": 180,
      "y": 22,
      "w": 10,
@@ -1378,7 +1379,7 @@
   "onluk": {
    "name": "Törpülü onluk",
    "short": "Onluk",
-   "desc": "Ön kapının eşiğinde, dışarıdan içeri yuvarlanmış bir on sent. Kenarları törpülenmiş.",
+   "desc": "Ön kapının eşiğinde, dışarıdan içeri yuvarlanmış bir on sentlik. Kenarları törpülenmiş.",
    "comment": "Kenarı törpülü onluk. Frankie Russo'nun uğuru. Cebinden hiç çıkarmaz."
   },
   "viski": {
@@ -1393,7 +1394,7 @@
    "desc": "Dükkanın kırık arka penceresinin pervazında mavi bir toz. Terzi tebeşiri.",
    "comment": "Pencereden giren biri dikiş biliyor."
   },
-  "ajanda": {
+  "pell_ajanda": {
    "name": "Pell'in ajandası",
    "short": "Ajanda",
    "desc": "Son sayfada üç satır: 'V.R. 500', 'S.M. 2000', 'M.C. kardeş'. Altında: 'Tamamı. Depo.'",
@@ -1486,7 +1487,7 @@
    "id": "d_moretti",
    "pair": [
     "viski",
-    "ajanda"
+    "pell_ajanda"
    ],
    "text": "Depo geceleri Moretti'nin. Pell ona da şantaj yapıyordu: 'S.M. 2000'.",
    "where": "Sandıktaki viski ve Pell'in ajandası."
@@ -1494,7 +1495,7 @@
   {
    "id": "d_santaj",
    "pair": [
-    "ajanda",
+    "pell_ajanda",
     "rehin_defteri"
    ],
    "text": "'V.R.' Victor Rook. Pell ona 1999'da rehin bıraktığı bir yüzükle şantaj yapıyordu.",
@@ -1836,7 +1837,7 @@
     }
    ],
    "show": {
-    "ajanda": {
+    "pell_ajanda": {
      "lines": [
       [
        "Eli",
@@ -2403,7 +2404,7 @@
       ]
      ]
     },
-    "ajanda": {
+    "pell_ajanda": {
      "lines": [
       [
        "Moretti",
@@ -2846,7 +2847,7 @@
    ],
    "requires": [
     "clue:tommy_ifadesi",
-    "clue:ajanda"
+    "clue:pell_ajanda"
    ],
    "lines": [
     [
@@ -3728,7 +3729,7 @@
    "text": "Kanıt tahtası: depo kimin?",
    "requires": [
     "clue:viski",
-    "clue:ajanda"
+    "clue:pell_ajanda"
    ],
    "until": [
     "ded:d_moretti"
@@ -3737,7 +3738,7 @@
   {
    "text": "Kanıt tahtası: V.R. kim?",
    "requires": [
-    "clue:ajanda",
+    "clue:pell_ajanda",
     "clue:rehin_defteri"
    ],
    "until": [
@@ -3926,7 +3927,7 @@
    ],
    "requires": [
     "clue:viski",
-    "clue:ajanda"
+    "clue:pell_ajanda"
    ],
    "h1": "Viskinin mührü ve ajandadaki S.M. Tahtada bağla.",
    "h2": "Tahtada viskiyi ajandayla bağla."
@@ -3936,7 +3937,7 @@
     "ded:d_santaj"
    ],
    "requires": [
-    "clue:ajanda",
+    "clue:pell_ajanda",
     "clue:rehin_defteri"
    ],
    "h1": "Ajandadaki V.R. ve rehin defteri. Tahtada bağla.",
