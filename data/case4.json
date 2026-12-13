@@ -15,24 +15,7 @@
   "rooms/rehinci": "rooms/leo_dukkan",
   "rooms/pruitt": "rooms/kowalski_ev",
   "rooms/firin": "rooms/bakkal",
-  "rooms/firinonu": "rooms/bakkal_onu",
-  "items/kayma_izi": "items/oluk",
-  "items/kum_torbasi": "items/canta",
-  "items/kesik_ip": "items/kol2",
-  "items/zincir": "items/kilit",
-  "items/onluk": "items/makbuz",
-  "items/viski": "items/sise",
-  "items/tebesir": "items/ruj",
-  "items/rehin_defteri": "items/giris_defteri",
-  "items/yuzuk": "items/kupe",
-  "items/vardiya_karti": "items/kart",
-  "items/tommy_ifadesi": "items/gus_ifadesi",
-  "items/moretti_ifadesi": "items/gus_ifadesi",
-  "items/zarflar": "items/zarf",
-  "items/vitrin_parcasi": "items/plan",
-  "items/kanca_sopa": "items/kol1",
-  "items/maymuncuk": "items/anahtar",
-  "items/pell_ajanda": "items/ajanda"
+  "rooms/firinonu": "rooms/bakkal_onu"
  },
  "cutscene": [
   {
