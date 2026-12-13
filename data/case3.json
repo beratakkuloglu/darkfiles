@@ -2255,6 +2255,10 @@
       "Sevindim. Sevindim, Penn."
      ],
      [
+      "Hale",
+      "Babası geçen hafta okula geldi. Koridorda bağırdı. Benny o gün tahtaya hiç dokunmadı."
+     ],
+     [
       "Maya",
       "Not aldım. Hepsini."
      ]
@@ -3158,7 +3162,7 @@
     "mx": 190,
     "my": 130,
     "requires": [
-     "flag:gece"
+     "clue:hale_ifadesi"
     ],
     "hint": "Telefon kulübesi. Fidye araması buradan.",
     "emoji": "☎",
@@ -3186,7 +3190,7 @@
     "mx": 52,
     "my": 160,
     "requires": [
-     "flag:gece"
+     "clue:canta"
     ],
     "hint": "Gece koşuları. 'F' burada olabilir.",
     "emoji": "🐕",
@@ -3200,7 +3204,7 @@
     "mx": 232,
     "my": 152,
     "requires": [
-     "flag:gece"
+     "clue:hale_ifadesi"
     ],
     "hint": "Stan Kowalski. Altıncı oda.",
     "emoji": "🍺",
@@ -3346,28 +3350,45 @@
      "Bilmiyorum. Ama telefonu kapatırken bizden çok o korkuyordu."
     ],
     [
-     "Maya",
-     "Telsiz. İz bulundu: bir kulübe, Delancey ile 4. Cadde köşesi.",
-     "if:flag:polis_resmi"
-    ],
-    [
      "Kowalski",
      "Arkada bir zil vardı. Kapı zili gibi. Ding.",
      "if:flag:polis_gizli"
+    ]
+   ],
+   "msg": "Arabaya bin: harita açılır. Her yolculuk saati ilerletir.",
+   "hint": "Fidye notunu ve Benny'nin odasındaki defteri bul, Kowalski ile konuş."
+  },
+  {
+   "flag": "iz",
+   "requires": [
+    "clue:hale_ifadesi"
+   ],
+   "lines": [
+    [
+     "Maya",
+     "Telsiz. Fidye aramasının izi çıktı: bir kulübe, Delancey ile 4. Cadde.",
+     "if:flag:polis_resmi"
     ],
     [
      "Maya",
-     "Santralde eski bir arkadaşım var. Delancey ile 4. Cadde. Bir kulübe.",
+     "Santraldeki arkadaşım aradı. Fidye araması bir kulübeden: Delancey ile 4. Cadde.",
      "if:flag:polis_gizli"
     ],
     [
      "Maya",
      "Bunu bana borçlusun, Penn. Kiradan önce.",
      "if:flag:polis_gizli"
+    ],
+    [
+     "Oscar",
+     "Delancey. Walter'ın bakkalı orada. Benny 'önce bakkala uğrayacağım' demiş."
+    ],
+    [
+     "Maya",
+     "Bir de babası var. Harbor Pansiyonu, altıncı oda. Sırayla gidelim."
     ]
    ],
-   "msg": "Arabaya bin: harita açılır. Her yolculuk saati ilerletir.",
-   "hint": "Fidye notunu ve Benny'nin odasındaki defteri bul, Kowalski ile konuş."
+   "msg": "Haritada iki yer açıldı: Delancey'deki kulübe ve Harbor Pansiyonu."
   },
   {
    "flag": "safak",
@@ -4140,7 +4161,7 @@
   {
    "text": "Benny kime borçlu? Köpek pistinde o adamı bul",
    "requires": [
-    "flag:gece"
+    "clue:canta"
    ],
    "until": [
     "flag:seen_frankie"
@@ -4158,7 +4179,7 @@
   {
    "text": "Pansiyonda Benny'nin babasının ifadesini al",
    "requires": [
-    "flag:gece"
+    "clue:hale_ifadesi"
    ],
    "until": [
     "flag:seen_stan"
@@ -4167,7 +4188,7 @@
   {
    "text": "Fidyeci nereden aradı? Haritadan Delancey'deki kulübeye git",
    "requires": [
-    "flag:gece"
+    "clue:hale_ifadesi"
    ],
    "until": [
     "visited:bakkal_onu"
@@ -4176,7 +4197,7 @@
   {
    "text": "Bakkalın önündeki kulübeden son aranan numarayı tekrar ara",
    "requires": [
-    "flag:gece",
+    "clue:hale_ifadesi",
     "visited:bakkal_onu"
    ],
    "until": [

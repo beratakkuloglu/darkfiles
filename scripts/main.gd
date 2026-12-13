@@ -5255,7 +5255,7 @@ func _npc_menu() -> void:
 	_add_choice("Kanıt göster", func(): open_notebook("show"))
 	var base := current_npc.rstrip("0123456789")
 	if _final_ready() and _is_suspect(base) and _summon_ok(base):
-		var sb := _add_choice(str(data["final"].get("summon_label", "Bizimle FCD'ye geliyorsun. (Suçla)")), _summon_gate.bind(base))
+		var sb := _add_choice(("Sorgu odasına geçelim. (Suçla)" if room_id == "fcd" else str(data["final"].get("summon_label", "Bizimle FCD'ye geliyorsun. (Suçla)"))), _summon_gate.bind(base))
 		sb.add_theme_color_override("font_color", C_YELLOW)
 	_add_choice("Ayrıl", _close_dialog)
 	_layout_dialog()
@@ -5785,6 +5785,9 @@ func _summon(id: String) -> void:
 	var nm := str(data["dialogues"][id]["name"])
 	var lines: Array = [["Oscar", nm + ", bizimle FCD'ye gelmen gerekiyor. Birkaç sorumuz var."]]
 	lines.append_array(fin.get("summon", {}).get(id, [[nm, "Ne? Şimdi mi? ...Peki. Ama avukatımı arayacağım."]]))
+	if room_id == "fcd":
+		# Şüpheli zaten FCD'de (V2: Nina kelepçeli bekliyor): doğrudan sorgu odasına.
+		lines = [["Oscar", nm.get_slice(" ", 0) + ", sorgu odasına geçelim."]]
 	play_lines(lines, func():
 		_close_dialog()
 		summoned = id
@@ -8175,6 +8178,12 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 		if tx >= 0.0 and absf(tx - player.position.x) > 36.0:
 			var a2 := a.duplicate()
 			a2["_approached"] = true
+			# "far_lines": kişi uzaktaysa yürümeden önce bir espri (V1: Harold üç oda ötede).
+			if a.has("far_lines") and absf(tx - player.position.x) > 120.0 and not a.has("_far_done"):
+				a2["_far_done"] = true
+				a2.erase("_approached")
+				play_lines(_fill_lines(a["far_lines"]), func(): _run_action(a2, done))
+				return
 			_close_dialog()
 			busy = false
 			walk_to(tx - 30.0 * signf(tx - player.position.x), func():
@@ -9783,28 +9792,46 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 		return
 	busy = true
 	var n := cards.size()
+	# Kart: düz yazı ya da {"text": kısa yazı, "caption": sahnenin altındaki tek cümle}.
+	var ctext := func(i: int) -> String:
+		var c = cards[i]
+		return str(c.get("text", "")) if typeof(c) == TYPE_DICTIONARY else str(c)
+	var ccap := func(i: int) -> String:
+		var c = cards[i]
+		return str(c.get("caption", c.get("text", ""))) if typeof(c) == TYPE_DICTIONARY else str(c)
 	var layer := _puzzle_layer(0.8)
 	var pw := 600.0
 	var ph := 306.0
 	var box := _puzzle_box(layer, pw, ph, Color("#6e1a12"))
 	box.color = Color("#1c1310")
-	# Perde: üstte bordo saçak, iki yanda dikey perde şeritleri, altta sahne tahtası.
+	# Perde: üstte bordo saçak, iki yanda dikey perde şeritleri.
 	_child_rect(box, Vector2(0, 0), Vector2(pw, 14), Color("#6e1a12"))
 	for i in int(pw / 12.0):
 		_child_rect(box, Vector2(i * 12.0 + 3.0, 14), Vector2(6, 4), Color("#6e1a12"))
 	_child_rect(box, Vector2(0, 14), Vector2(10, ph - 14), Color("#57140e"))
 	_child_rect(box, Vector2(pw - 10, 14), Vector2(10, ph - 14), Color("#57140e"))
-	_child_rect(box, Vector2(10, ph - 46), Vector2(pw - 20, 2), Color("#5a3d26"))
 	_puzzle_label(box, Vector2(0, 1), "NUMARAYI YENİDEN KUR", 9, C_PALE, pw)
-	_puzzle_label(box, Vector2(0, 20), str(td.get("title", "")), 14, C_YELLOW, pw)
-	var status := _puzzle_label(box, Vector2(30, 40), str(td.get("sub", "Alttaki kartlara, olayların olduğu sırayla tıkla. Yanlış koyduğun kartı yukarıdan tıklayıp geri al.")), 9, C_LIGHT, pw - 60)
-	var gap := 10.0
-	var cw := minf(132.0, (pw - 40.0 - (n - 1) * gap) / n)
-	var x0 := (pw - (cw * n + gap * (n - 1))) / 2.0
-	var order: Array = range(n)
-	order.shuffle()
-	if n > 1 and order == range(n):
-		order.reverse()
+	_puzzle_label(box, Vector2(0, 18), str(td.get("title", "")), 13, C_YELLOW, pw)
+	# Solda sahne: "art" çizim kareleri (<art>_0 boş sahne, <art>_k k. kartın anı). Konan son kartın anı görünür.
+	var stage_pos := Vector2(24, 42)
+	var stage_sz := Vector2(220, 160)
+	_child_rect(box, stage_pos - Vector2(2, 2), stage_sz + Vector2(4, 4), Color("#8a6a3a"))
+	_child_rect(box, stage_pos, stage_sz, Color("#120c0a"))
+	var stage := TextureRect.new()
+	stage.position = stage_pos
+	stage.size = stage_sz
+	stage.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	stage.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(stage)
+	var art_base := str(td.get("art", ""))
+	var show_frame := func(f: int) -> void:
+		stage.texture = _art(art_base + "_" + str(f)) if art_base != "" else null
+	var caption := _puzzle_label(box, Vector2(stage_pos.x, stage_pos.y + stage_sz.y + 6), str(td.get("sub", "Kartları olduğu sırayla diz.")), 9, C_LIGHT, stage_sz.x)
+	# Sağda numaralı yuvalar: küçük, tek satırlık kutular.
+	var sx0 := 268.0
+	var sw := pw - sx0 - 24.0
 	var placed: Array = []
 	var slot_labels: Array = []
 	var slot_rects: Array = []
@@ -9813,20 +9840,27 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 	var refresh := func() -> void:
 		for i in n:
 			var filled := i < placed.size()
-			_set_label_text(slot_labels[i] as Label, str(cards[placed[i]]) if filled else "")
+			_set_label_text(slot_labels[i] as Label, ctext.call(int(placed[i])) if filled else "")
 			(slot_rects[i] as ColorRect).color = Color("#efe3c4") if filled else Color("#2c211b")
 		for pc in pool:
 			var used := placed.has(int((pc as Control).get_meta("ci")))
 			(pc as Control).modulate.a = 0.25 if used else 1.0
 			(pc as Control).set_meta("off", used)
+		if placed.is_empty():
+			show_frame.call(0)
+			_set_label_text(caption, str(td.get("sub", "Kartları olduğu sırayla diz.")))
+		else:
+			var last: int = placed[placed.size() - 1]
+			show_frame.call(last + 1)
+			_set_label_text(caption, ccap.call(last))
 		(go_btn[0] as Button).visible = placed.size() == n
-	# Yuvalar: kesik çerçeveli boş kart, köşede büyük sıra numarası.
+	var sh := 26.0
 	for i in n:
-		var sx := x0 + i * (cw + gap)
-		_child_rect(box, Vector2(sx - 1, 71), Vector2(cw + 2, 82), Color("#8a6a3a"))
-		var slot := _child_rect(box, Vector2(sx, 72), Vector2(cw, 80), Color("#2c211b"))
-		_puzzle_label(slot, Vector2(4, 2), str(i + 1), 13, Color("#b3261e"))
-		var lb := _puzzle_label(slot, Vector2(4, 18), "", 9, C_BLACK, cw - 8)
+		var sy := 46.0 + i * (sh + 8.0)
+		_child_rect(box, Vector2(sx0 - 1, sy - 1), Vector2(sw + 2, sh + 2), Color("#8a6a3a"))
+		var slot := _child_rect(box, Vector2(sx0, sy), Vector2(sw, sh), Color("#2c211b"))
+		_puzzle_label(slot, Vector2(5, 4), str(i + 1), 12, Color("#b3261e"))
+		var lb := _puzzle_label(slot, Vector2(24, 6), "", 9, C_BLACK, sw - 30)
 		slot_labels.append(lb)
 		slot_rects.append(slot)
 		var idx := i
@@ -9838,39 +9872,54 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 				placed.resize(idx)
 				_sfx("click")
 				refresh.call())
-	_puzzle_label(box, Vector2(0, 158), "- kartlar -", 8, Color("#8a6a3a"), pw)
-	# Karışık kartlar: krem iskambil kartı, kırmızı kenar.
+	# Karışık kartlar: krem iskambil kartı, kırmızı kenar, kısa yazı.
+	var order: Array = range(n)
+	order.shuffle()
+	if n > 1 and order == range(n):
+		order.reverse()
+	var gap := 8.0
+	var cw := (sw - (n - 1) * gap) / n
+	var cy := 46.0 + n * (sh + 8.0) + 10.0
+	_puzzle_label(box, Vector2(sx0, cy - 12), "- kartlar -", 8, Color("#8a6a3a"), sw)
 	for j in n:
 		var ci: int = order[j]
-		var cx := x0 + j * (cw + gap)
-		var card := _choice_card(box, Vector2(cx, 172), Vector2(cw, 80), str(cards[ci]), Color("#efe3c4"), Color("#b3261e"), func():
+		var card := _choice_card(box, Vector2(sx0 + j * (cw + gap), cy), Vector2(cw, 44), ctext.call(ci), Color("#efe3c4"), Color("#b3261e"), func():
 			if not placed.has(ci) and placed.size() < n:
 				placed.append(ci)
 				_sfx("kart" if sfx.has("kart") else "click")
 				refresh.call())
 		card.set_meta("ci", ci)
 		pool.append(card)
-	go_btn[0] = _puzzle_button(box, Vector2(pw / 2.0 - 130, ph - 38), Vector2(140, 26), "Canlandır", func():
+	go_btn[0] = _puzzle_button(box, Vector2(pw / 2.0 - 130, ph - 36), Vector2(140, 26), "Canlandır", func():
 		var right := true
 		for i in n:
 			if int(placed[i]) != i:
 				right = false
 		if right:
 			_sfx("solve")
-			_set_label_text(status, str(td.get("ok_line", "Perde. Seyirci ayakta.")))
-			status.add_theme_color_override("font_color", C_YELLOW)
+			(go_btn[0] as Button).visible = false
+			# Numara baştan sona oynar: her kart bir an, sonunda alkış satırı.
 			var tw := layer.create_tween()
-			tw.tween_interval(1.4)
+			for i in n:
+				var fi := i
+				tw.tween_callback(func():
+					show_frame.call(fi + 1)
+					_set_label_text(caption, ccap.call(fi)))
+				tw.tween_interval(0.9)
+			tw.tween_callback(func():
+				_set_label_text(caption, str(td.get("ok_line", "Perde. Seyirci ayakta.")))
+				caption.add_theme_color_override("font_color", C_YELLOW))
+			tw.tween_interval(1.6)
 			tw.tween_callback(func():
 				_close_puzzle(layer)
 				ok.call())
 		else:
 			_sfx("wrong")
 			_shake(box)
-			_set_label_text(status, str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Baştan.")))
 			placed.clear()
-			refresh.call())
-	_puzzle_button(box, Vector2(pw / 2.0 + 20, ph - 38), Vector2(100, 26), "Vazgeç", func():
+			refresh.call()
+			_set_label_text(caption, str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Baştan."))))
+	_puzzle_button(box, Vector2(pw / 2.0 + 20, ph - 36), Vector2(100, 26), "Vazgeç", func():
 		_close_puzzle(layer)
 		cancel.call())
 	refresh.call()
@@ -10122,6 +10171,15 @@ func _talk_to_maya() -> void:
 
 ## İki seviyeli ipucu: data "hints": [{requires, until, h1, h2}] sırayla; ilk açık olan.
 ## Yoksa fazın hint/hint2'si, o da yoksa eski genel ipucu.
+## Maya'nın "Ne yapsak?" cevabının başı: sıradaki iş başka yerdeyse bulunduğumuz mekana göre.
+const MAYA_HERE := {
+	"oscar_ofis": "Ofiste kart karıştırarak çözemeyiz, Penn. Arabaya binelim, sonrasına bakarız.",
+	"koridor": "Koridorda dikilmeyelim. Asansör, sonra araba.",
+	"fcd": "Calloway'in gözü üstümüzde. Çıkalım, arabada konuşuruz.",
+	"sokak": "Araba orada. Bin, haritaya bakalım.",
+}
+
+
 func _maya_hint() -> String:
 	var h1 := ""
 	var h2 := ""
@@ -10139,6 +10197,12 @@ func _maya_hint() -> String:
 			h1 = str(hd.get("h1", ""))
 			h2 = str(hd.get("h2", h1))
 			hkey = "h:" + h1
+			# İş başka bir mekandaysa Maya önce bulunduğumuz yere göre yol gösterir (büro, koridor, sokak...).
+			var hroom := str(hd.get("room", ""))
+			if hroom != "" and hroom != room_id and not MAYA_HERE.has(hroom):
+				var here := str(data.get("maya_here", {}).get(room_id, MAYA_HERE.get(room_id, "")))
+				if here != "":
+					h1 = here + " " + h1
 			break
 		if hkey != "":
 			break

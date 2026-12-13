@@ -624,22 +624,7 @@
      "spawn_x": 58,
      "w": 30,
      "h": 68,
-     "y": 0,
-     "lock_flag": "anahtar_var",
-     "locked_lines": [
-      [
-       "Maya",
-       "Müdürün odası. Kilitli. Anahtar Harold'ın cebinde."
-      ],
-      [
-       "Oscar",
-       "Ceplerle aram iyidir."
-      ],
-      [
-       "Maya",
-       "Biliyorum. O yüzden ben de bir şey yapacağım. Bana söyle."
-      ]
-     ]
+     "y": 0
     }
    ],
    "floor_y": 179,
@@ -687,7 +672,17 @@
      "w": 38,
      "h": 67,
      "y": 1,
-     "lock_flag": "anahtar_var"
+     "lock_flag": "taban_bulundu",
+     "locked_lines": [
+      [
+       "Oscar",
+       "Bodrum kapısı. Sürgüsü çekili."
+      ],
+      [
+       "Maya",
+       "Önce vitrinde ne olduğunu çöz, Penn. Aşağıda ne arayacağımızı bilmeden inmeyelim."
+      ]
+     ]
     },
     {
      "type": "clue",
@@ -766,7 +761,15 @@
       ],
       [
        "Maya",
-       "Anahtarı olmadan açmıyoruz."
+       "Kilit eski usul. Bu binada eski usul her anahtar tek bir halkada durur."
+      ],
+      [
+       "Oscar",
+       "Harold'ın kemerindeki o şıngırdayan halkada."
+      ],
+      [
+       "Maya",
+       "Ben Harold'ı oyalarım. Sen cebiyle ilgilen. Ben de bir şey görmem."
       ]
      ],
      "use_wrong": [
@@ -809,7 +812,14 @@
         ]
        ]
       }
-     }
+     },
+     "set_flag": "sandik_goruldu",
+     "lines_after": [
+      [
+       "Maya",
+       "Anahtar Harold'ın halkasında, Penn. Holde."
+      ]
+     ]
     },
     {
      "type": "look",
@@ -1856,6 +1866,95 @@
        "Fırın hâlâ sıcak. Felix camı burada döküyor. Camla taşı o ayırt eder, ben edemem."
       ]
      ]
+    },
+    {
+     "type": "look",
+     "name": "Mücevher tepsisi",
+     "x": 78,
+     "y": 10,
+     "w": 28,
+     "h": 20,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Felix'in tepsisi. Yerli yerinde. Felix saymış bile."
+      ]
+     ],
+     "action": {
+      "requires": [
+       "!flag:felix_tepsi"
+      ],
+      "choices": [
+       {
+        "text": "(Tepsiden bir broş aşır, Maya'ya numara yap)",
+        "approach": "felix2",
+        "sleight": {
+         "title": "El çabukluğu: Felix'in tepsisi",
+         "hits": 2,
+         "fail_lines": [
+          [
+           "Felix",
+           "Penn. O tepsi sayılı."
+          ],
+          [
+           "Oscar",
+           "Ben de sayıyordum. On iki. Tamam, on iki."
+          ]
+         ]
+        },
+        "set_flag": "felix_tepsi",
+        "maya": 1,
+        "maya_text": "Maya bunu hatırlayacak.",
+        "lines": [
+         [
+          "",
+          "Felix büyüteçle cama eğilmişken tepsideki küçük bir broş avucumdan geçti."
+         ],
+         [
+          "Oscar",
+          "Cole. Yakanda bir şey var. Dur, kıpırdama."
+         ],
+         [
+          "",
+          "Broşu Maya'nın yakasından çıkarıyormuş gibi yaptım. Eski numara. Hâlâ çalışıyordu."
+         ],
+         [
+          "Maya",
+          "...Bu çalıntı, Penn."
+         ],
+         [
+          "Oscar",
+          "Ödünç. Sihirbazlar ödünç alır, alkışla geri verir."
+         ],
+         [
+          "Maya",
+          "Geri koy. Hemen. Ama güzel numaraydı."
+         ],
+         [
+          "",
+          "Broşu tepsiye bıraktım. Felix hiçbir şey fark etmedi. Maya fark etti. Bir an güldü."
+         ]
+        ]
+       },
+       {
+        "text": "(Ellerini cebinde tut)",
+        "set_flag": "felix_tepsi",
+        "lines": [
+         [
+          "",
+          "Ellerimi cebime soktum. Felix'in tepsisi güvendeydi. Bu sefer."
+         ]
+        ]
+       }
+      ],
+      "lines": [
+       [
+        "Oscar",
+        "Felix'in tepsisi. Yüzükler, broşlar, iğneler. Hangisi taş, hangisi cam, ben bilemem. Ellerim bilir ama."
+       ]
+      ]
+     }
     }
    ]
   },
@@ -2041,6 +2140,36 @@
      "dialogue": "dooley",
      "art": "dooley",
      "x": 188
+    },
+    {
+     "type": "look",
+     "name": "Havalandırma ızgaraları",
+     "x": 226,
+     "y": 70,
+     "w": 46,
+     "h": 14,
+     "lines": [
+      [
+       "Oscar",
+       "Duvarda iki ızgara. Altından sıcak, nemli bir hava çıkıyor. Bodrumun nefesi."
+      ],
+      [
+       "Maya",
+       "Aşağıda ışık yansa buradan görünürdü."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Bodrumun ızgaraları. Dooley'nin feneri buradan gördüğü yer.",
+       "if:clue:fener"
+      ],
+      [
+       "Oscar",
+       "Bodrumun ızgaraları. Hâlâ ılık.",
+       "if:!clue:fener"
+      ]
+     ]
     }
    ]
   }
@@ -2229,7 +2358,7 @@
    "name": "Harold'ın anahtarlığı",
    "short": "Anahtarlık",
    "item": true,
-   "desc": "Harold'ın cebinden. Ofisin ve bodrumun anahtarı, ucu süslü eski tip küçük bir anahtar. Halkada bir de manyetik kart asılı: YEDEK #2.",
+   "desc": "Harold'ın cebinden. Ucu süslü, eski tip küçük bir anahtar: bodrumdaki sandığın. Halkada bir de manyetik kart asılı: YEDEK #2.",
    "comment": "Eski alışkanlık. Maya görmedi. Yani görmemiş gibi yaptı.",
    "sets_flag": "anahtar_var",
    "inspect": {
@@ -2237,14 +2366,14 @@
      {
       "x": 0.4,
       "y": 0.45,
-      "text": "Ofis ve bodrum anahtarı. Yanında bir kart: YEDEK #2. Toby'de olması gereken kart."
+      "text": "Sandığın anahtarı. Yanında bir kart: YEDEK #2. Toby'de olması gereken kart."
      }
     ],
     "back": [
      {
       "x": 0.6,
       "y": 0.5,
-      "text": "Ucu süslü, eski tip küçük bir anahtar. Kapıya göre fazla küçük. Bir sandığa ya da kutuya benziyor."
+      "text": "Ucu süslü, eski tip küçük bir anahtar. Bodrumdaki sandığın kilidine tam göre."
      }
     ]
    }
@@ -2411,7 +2540,7 @@
   "fener": {
    "name": "Dooley'nin ikinci ifadesi",
    "short": "Bodrumdaki fener",
-   "desc": "Dooley: ışıklar sönünce müzenin yer hizasındaki bodrum penceresinde bir fener yandı. Işıklar gelince söndü.",
+   "desc": "Dooley: ışıklar sönünce otoparktaki bodrum ızgaralarının arkasında bir fener yandı. Işıklar gelince söndü.",
    "comment": "Taş aşağı düşerken aşağıda biri bekliyormuş. Elinde feneriyle."
   }
  },
@@ -3730,11 +3859,11 @@
      "lines": [
       [
        "Dooley",
-       "Gördüm. Şurada, yer hizasındaki küçük pencere. Bodrumun penceresi."
+       "Gördüm. Şu duvardaki ızgaralar. Bodrumun havası oradan çıkar."
       ],
       [
        "Dooley",
-       "Işıklar söner sönmez orada bir fener yandı. Işıklar gelince o da söndü. Biri aşağıda bir şey arıyordu."
+       "Işıklar söner sönmez ızgaraların arkasında bir fener yandı. Işıklar gelince o da söndü. Biri aşağıda bir şey arıyordu."
       ],
       [
        "Oscar",
@@ -5128,7 +5257,7 @@
     "mx": 62,
     "my": 150,
     "requires": [
-     "flag:gun2"
+     "clue:sigorta"
     ],
     "hint": "Felix'in atölyesi. Yarın uğrayın demişti.",
     "emoji": "🔧",
@@ -5193,11 +5322,15 @@
    "after_lines": [
     [
      "Maya",
-     "Günaydın. Felix atölyesinde bekliyor. Harold da evinde, migreni varmış."
+     "Günaydın. Önce Harold. Evindeymiş, migreni varmış."
     ],
     [
      "Oscar",
      "Migreni olan adamla kasası olan adam aynı kişi olabilir mi?"
+    ],
+    [
+     "Maya",
+     "Felix de atölyesinde. Ama elimizde ona gösterecek bir şey olmadan konuşmaz."
     ],
     [
      "Maya",
@@ -5357,15 +5490,28 @@
  "tricks": {
   "kaybolan_kus": {
    "title": "Kaybolan Kuş",
-   "sub": "Kartları olduğu sırayla seç. Sonra Canlandır.",
+   "sub": "Kuş kafesten, seyirci bakarken kaybolur. Müzede de aynısı oldu. Kartları sırayla diz.",
    "cards": [
-    "Müdürün odasından salonun ışığı söner",
-    "Vitrinin tabanı aşağı döner",
-    "Yakut oluktan bodruma kayar",
-    "Taban yerine oturur, ışık yanar"
+    {
+     "text": "Işık söner",
+     "caption": "Salon karardı. Seyirci kafesi göremiyor."
+    },
+    {
+     "text": "Taban döner",
+     "caption": "Vitrinin tabanı aşağı döndü. Kafesin gizli kapağı gibi."
+    },
+    {
+     "text": "Yakut kayar",
+     "caption": "Yakut oluktan bodruma kaydı. Kuş çoktan masanın altında."
+    },
+    {
+     "text": "Işık yanar",
+     "caption": "Taban yerinde, ışıklar açık. Kafes boş."
+    }
    ],
    "ok_line": "Dört saniye. Seyirci 'vay' der, kuş çoktan bodrumdadır.",
-   "wrong": "Oscar: Bu sırayla yapsaydım seyirci yakutu cebime girerken görürdü. Baştan."
+   "wrong": "Oscar: Bu sırayla yapsaydım seyirci yakutu cebime girerken görürdü. Baştan.",
+   "art": "ui/kus_kafes"
   }
  },
  "dangers": {
@@ -5415,7 +5561,7 @@
    "room": "hol",
    "requires": [
     "flag:seen_harold",
-    "flag:kilitli_ofis",
+    "flag:sandik_goruldu",
     "!clue:anahtar"
    ],
    "set_flag": "maya_dagitti",
@@ -5477,7 +5623,17 @@
      "İşte o yüzden."
     ]
    ],
-   "approach": "harold"
+   "approach": "harold",
+   "far_lines": [
+    [
+     "",
+     "Harold holün öbür ucundaydı. Ellerim sahnede bile bu kadar uzamazdı."
+    ],
+    [
+     "",
+     "Yürüdüm. Ayak seslerimi halıya gömerek. Bir sihirbaz asla koşmaz."
+    ]
+   ]
   },
   {
    "text": "Harold'ı odadan çıkar",
@@ -5573,9 +5729,9 @@
    ],
    "requires": [
     "flag:seen_harold",
-    "flag:kilitli_ofis"
+    "flag:sandik_goruldu"
    ],
-   "h1": "Harold'ın odası kilitli, anahtarlık Harold'ın ceket cebinde. Ben Harold'ı oyalarım, sen cebini boşalt.",
+   "h1": "Sandığın anahtarı Harold'ın ceket cebindeki halkada. Ben Harold'ı oyalarım, sen cebini boşalt.",
    "h2": "Holde bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Sonra çubuk sarıdayken bas, birkaç kere.",
    "room": "hol"
   },
@@ -5797,25 +5953,7 @@
    ]
   },
   {
-   "text": "Müdürün odasına göz at",
-   "until": [
-    "flag:kilitli_ofis|clue:anahtar"
-   ]
-  },
-  {
-   "text": "Maya ile iş birliği yap, Harold'ın anahtarlığını al (Maya'ya tıkla)",
-   "requires": [
-    "flag:kilitli_ofis"
-   ],
-   "until": [
-    "clue:anahtar"
-   ]
-  },
-  {
    "text": "Harold'ın odasına gir, etrafa bak",
-   "requires": [
-    "clue:anahtar"
-   ],
    "until": [
     "flag:panel_bakildi|clue:taban"
    ]
@@ -5850,9 +5988,18 @@
    ]
   },
   {
+   "text": "Sandığın anahtarı Harold'da. Maya ile iş birliği yap, anahtarlığı al (Maya'ya tıkla)",
+   "requires": [
+    "flag:sandik_goruldu"
+   ],
+   "until": [
+    "clue:anahtar"
+   ]
+  },
+  {
    "text": "Bodrumdaki sandığı aç",
    "requires": [
-    "clue:taban",
+    "clue:anahtar",
     "visited:depo"
    ],
    "until": [
@@ -5877,7 +6024,7 @@
   {
    "text": "Harold'ın kasasını aç (Maya onu odadan çıkarabilir, şifre müzeyle ilgili)",
    "requires": [
-    "flag:gun2"
+    "flag:portre_bakildi"
    ],
    "until": [
     "clue:makbuz"
@@ -5886,7 +6033,7 @@
   {
    "text": "Felix'in atölyesine git, ona sigorta poliçesini göster",
    "requires": [
-    "flag:gun2"
+    "clue:sigorta"
    ],
    "until": [
     "flag:felix_anlatti"

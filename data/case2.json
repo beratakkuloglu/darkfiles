@@ -515,6 +515,16 @@
     },
     {
      "type": "npc",
+     "dialogue": "nina3",
+     "art": "nina",
+     "x": 215,
+     "requires_flag": "nina_goturuldu",
+     "hide_if_flag": [
+      "vaka_kapandi"
+     ]
+    },
+    {
+     "type": "npc",
      "dialogue": "sef",
      "art": "memur1",
      "x": 270
@@ -959,7 +969,7 @@
        ],
        [
         "Maya",
-        "Ofisine götür, Riley. Kelepçe kalsın. Biz de geliyoruz."
+        "FCD'ye götür, Riley. Sorgu odasının önünde beklesin. Biz de arkadan geliyoruz."
        ],
        [
         "Riley",
@@ -1312,13 +1322,6 @@
      "hide_if_flag": [
       "cekmece_acik"
      ]
-    },
-    {
-     "type": "npc",
-     "dialogue": "nina2",
-     "art": "nina",
-     "x": 180,
-     "requires_flag": "studyo_kurtuldu"
     },
     {
      "type": "npc",
@@ -2890,6 +2893,21 @@
    ],
    "claim": "Ofisimde konuşuruz.",
    "topics": []
+  },
+  "nina3": {
+   "name": "Nina Voss",
+   "intro": [
+    [
+     "",
+     "Nina sorgu odasının önündeki bankta oturuyordu. Kelepçeli. Riley kapıda kahvesini içiyordu."
+    ],
+    [
+     "Nina",
+     "Montumu bile almadınız, Oscar Bey. Burası soğuk."
+    ]
+   ],
+   "claim": "Kaçmadım. Merdivenden indim, o kadar.",
+   "topics": []
   }
  },
  "scenes": {
@@ -3872,7 +3890,7 @@
    ]
   },
   {
-   "text": "Yapımcıyla konuş, onu FCD'ye çağır",
+   "text": "FCD'ye dön, Nina'yı sorgu odasına al",
    "requires": [
     "flag:studyo_kurtuldu"
    ],
@@ -3927,10 +3945,22 @@
   "nina_numara": {
    "title": "Kaybolan Adam (Nina'nın numarası)",
    "cards": [
-    "Sid'e yedek bir bölüm kaydettirir: 'gökyüzü kupkuru'",
-    "Bandın sonuna arşivdeki silah sesini ekler",
-    "22:00'de Sid'i stüdyoda vurur",
-    "23:00'te bandı yayına verir, canlı mikrofonda çığlık atar"
+    {
+     "text": "Yedek bölüm",
+     "caption": "Sid'e yedek bir bölüm kaydettirildi: 'gökyüzü kupkuru'."
+    },
+    {
+     "text": "Silah sesi",
+     "caption": "Bandın sonuna arşivdeki silah sesi eklendi."
+    },
+    {
+     "text": "Sid vurulur",
+     "caption": "Sid stüdyoda vuruldu. Yayın başlamadan."
+    },
+    {
+     "text": "Bant yayında",
+     "caption": "Bant yayına girdi, canlı mikrofonda bir çığlık."
+    }
    ],
    "ok_line": "Seyirci adamın kaybolduğunu gördüğünü sanır. Adam çoktan perdenin arkasındadır.",
    "wrong": "Oscar: Bu sırayla olsaydı Sid kendi ölümünü canlı anlatırdı. Baştan."
