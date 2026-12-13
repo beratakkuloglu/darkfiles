@@ -1,0 +1,4031 @@
+{
+ "case_name": "Vaka 4: Perdeyi Çeken Adam",
+ "start_room": "oscar_ofis",
+ "start_x": 117,
+ "day_time": "sabah",
+ "music": "vaka2",
+ "music_tense": "sorgu",
+ "art_fallback": {
+  "rook": "stan",
+  "moretti": "harold",
+  "eli": "toby",
+  "pruitt": "edith",
+  "tommy": "dooley",
+  "rooms/ambar": "rooms/depo",
+  "rooms/rehinci": "rooms/leo_dukkan",
+  "rooms/pruitt": "rooms/kowalski_ev",
+  "rooms/firin": "rooms/bakkal",
+  "rooms/firinonu": "rooms/bakkal_onu",
+  "items/kayma_izi": "items/oluk",
+  "items/kum_torbasi": "items/canta",
+  "items/kesik_ip": "items/kol2",
+  "items/zincir": "items/kilit",
+  "items/onluk": "items/makbuz",
+  "items/viski": "items/sise",
+  "items/tebesir": "items/ruj",
+  "items/rehin_defteri": "items/giris_defteri",
+  "items/yuzuk": "items/kupe",
+  "items/vardiya_karti": "items/kart",
+  "items/tommy_ifadesi": "items/gus_ifadesi",
+  "items/moretti_ifadesi": "items/gus_ifadesi",
+  "items/zarflar": "items/zarf",
+  "items/vitrin_parcasi": "items/plan",
+  "items/kanca_sopa": "items/kol1",
+  "items/maymuncuk": "items/anahtar"
+ },
+ "cutscene": [
+  {
+   "art": "cutscene/radyo",
+   "radio": true,
+   "text": "Kayıp Çocuk'tan iki hafta sonra. Walter'ın dükkanının kepengi hâlâ inikti. Kahvemi karşıdan alıyordum. Kötüydü."
+  },
+  {
+   "art": "cutscene/radyo",
+   "radio": true,
+   "text": "Radyoda Teddy: \"Limandaki bir depoda rehinci Isaac Pell ölü bulundu. Polis kaza diyor. Ravenport'ta sandıklar bile borçlu.\""
+  },
+  {
+   "style": "note",
+   "sfx": "telefon_zil",
+   "text": "Telefon çaldı."
+  },
+  {
+   "art": "cutscene/pencere",
+   "text": "Calloway: \"Penn. Limanda bir rehinci, bir sandık. Kaza. Git, imzala, gel. Cole seninle.\""
+  }
+ ],
+ "wrong_quips": [
+  [
+   "Maya",
+   "Penn, bunun Pell'le ne ilgisi var?"
+  ],
+  [
+   "Maya",
+   "Güzel. Ama hiçbir şey kanıtlamadın."
+  ],
+  [
+   "Oscar",
+   "Bunu niye gösterdim, ben de bilmiyorum."
+  ],
+  [
+   "Maya",
+   "Önce düşün, sonra göster."
+  ]
+ ],
+ "link_fail_quips": [
+  "Yok. Bu ikisi aynı sahnede değil.",
+  "Bağlantı yok. İp güzel duruyor ama.",
+  "Bunu sahnede deneseydim seyirci gülerdi."
+ ],
+ "accuse_quips": [
+  [
+   "Maya",
+   "Yanlış kişi, Penn."
+  ],
+  [
+   "Oscar",
+   "Yanlış kart. Perde hâlâ açık."
+  ]
+ ],
+ "truth_quips": [
+  [
+   "Maya",
+   "Doğruyu söylüyor, Penn. Herkes yalancı değil."
+  ],
+  [
+   "Oscar",
+   "Tamam. Yanlış kart."
+  ]
+ ],
+ "room_lock_line": [
+  "Maya",
+  "Penn, önce buradakilerle konuşalım."
+ ],
+ "press_warning": "Penn. Kimin üzerine gittiğine dikkat et.",
+ "use_wrong_quips": [
+  "Bunu buna sürtersem bir şey olmaz.",
+  "{item} burada işe yaramaz.",
+  "Hayır. Maya bile güldü."
+ ],
+ "maya_use": {},
+ "combine": [
+  {
+   "pair": [
+    "yuzuk",
+    "rehin_defteri"
+   ],
+   "lines": [
+    [
+     "Oscar",
+     "Defterdeki yüzük bu. 'V. Rook, 1999. Geri alınmadı.'"
+    ],
+    [
+     "Oscar",
+     "Dört yıl. Kimse dört yıl bir yüzüğü rehinde unutmaz. Ya unutmak ister ya da unutturulur."
+    ]
+   ]
+  }
+ ],
+ "rooms": {
+  "oscar_ofis": {
+   "name": "Oscar's Room",
+   "place": "FCD · Ravenport",
+   "width": 344,
+   "floor_y": 180,
+   "bg": "#241a12",
+   "door_x": 280,
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 280,
+     "spawn_x": 70,
+     "w": 36,
+     "h": 68,
+     "label": "Hallway",
+     "y": 2
+    },
+    {
+     "type": "look",
+     "name": "Eski afiş",
+     "x": 173,
+     "y": 45,
+     "w": 28,
+     "h": 38,
+     "lines": [
+      [
+       "Oscar",
+       "Gloriana Tiyatrosu, 1998. Sahnede ben vardım. Perdeyi kim çekiyordu, hiç bakmadım."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Gazete kupürü",
+     "x": 213,
+     "y": 38,
+     "w": 10,
+     "h": 12,
+     "lines": [
+      [
+       "",
+       "Kupüre bu sefer büyüteçle baktım. Aynı başlık: 'VALENTINO'NUN NUMARASI FELAKETLE BİTTİ.'"
+      ],
+      [
+       "Oscar",
+       "Fotoğrafın köşesinde, perde ipinin yanında bir adam var. Yüzü bulanık. Beş yıldır ona hiç bakmamışım."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Mektup",
+     "x": 102,
+     "y": 2,
+     "w": 12,
+     "h": 12,
+     "lines": [
+      [
+       "",
+       "Bayan Kowalski'nin notu: 'Penn. Kira. Tavşan iyi. -K.'"
+      ],
+      [
+       "Oscar",
+       "Kısa ve net. Kowalski bana hiç bu kadar sıcak yazmamıştı."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kahve fincanı",
+     "x": 207,
+     "y": 23,
+     "w": 6,
+     "h": 6,
+     "lines": [
+      [
+       "Oscar",
+       "Karşıdaki büfeden. Kötü. Walter'ın kahvesine alışmıştım."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Masadaki kağıtlar",
+     "x": 178,
+     "y": 20,
+     "w": 16,
+     "h": 10,
+     "lines": [
+      [
+       "Oscar",
+       "İskambil destesi ve faturalar. Destede hâlâ 51 kart var. Kupa ası her zamanki yerinde, cebimde."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Sihirbaz şapkası",
+     "x": 40,
+     "y": 45,
+     "w": 10,
+     "h": 8,
+     "lines": [
+      [
+       "Oscar",
+       "Bay Fındık hâlâ Kowalski'de. Şapka boş. Ben de biraz."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Borç defteri",
+     "x": 80,
+     "y": 45,
+     "w": 14,
+     "h": 6,
+     "lines": [
+      [
+       "",
+       "Defterin son sayfası. Aynı kırmızı kalem: TOPLAM BORÇ ${debt}."
+      ],
+      [
+       "Oscar",
+       "Rehinci ölünce borçlar ölmez. Başkasına geçer. Bunu Ravenport'ta herkes bilir."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Pencere",
+     "x": 120,
+     "y": 32,
+     "w": 40,
+     "h": 52,
+     "fullscreen": "cutscene/pencere",
+     "fs_ambient": "amb_yagmur",
+     "lines": [
+      [
+       "Oscar",
+       "Karşıda Walter'ın dükkanı. İki adam tabelayı söküyor."
+      ],
+      [
+       "Oscar",
+       "Yenisini takıyorlar. MORETTI BAKERY. Walter'ın kırk yılı bir tabela değiştirmeye yetti."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Pano",
+     "x": 226,
+     "y": 40,
+     "w": 18,
+     "h": 30,
+     "lines": [
+      [
+       "Oscar",
+       "Boş pano. Vesper diye bir isim duydum, panoya bir iğne taktım. Başka bir şey yok."
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "look",
+     "name": "Radyo",
+     "x": 195,
+     "y": 22,
+     "w": 10,
+     "h": 8,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Teddy'nin sesi. 'Sandıklar bile borçlu.' Espriyi o yaptı ama gülen ben oldum."
+      ]
+     ]
+    }
+   ],
+   "sit_x": 140,
+   "sit_dy": 0,
+   "walk": [
+    12,
+    330
+   ]
+  },
+  "koridor": {
+   "name": "Hallway",
+   "place": "FCD · Ravenport",
+   "width": 668,
+   "floor_y": 173,
+   "bg": "#2a2018",
+   "elevator_x": 626,
+   "objects": [
+    {
+     "type": "door",
+     "to": "oscar_ofis",
+     "x": 60,
+     "spawn_x": 270,
+     "w": 26,
+     "h": 58,
+     "label": "Oscar's Room",
+     "y": 0
+    },
+    {
+     "type": "look",
+     "name": "Kowalski'nin kapısı",
+     "x": 375,
+     "y": 3,
+     "w": 37,
+     "h": 76,
+     "art": "kowalski_kapi",
+     "lines": [
+      [
+       "Oscar",
+       "Kapı kapalı. İçeriden radyo sesi geliyor. Teddy."
+      ],
+      [
+       "Maya",
+       "Kira gününe üç gün var, Penn. Parmak uçlarında yürü."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Su sebili",
+     "x": 90,
+     "w": 12,
+     "h": 36,
+     "lines": [
+      [
+       "Oscar",
+       "Damacana dolu. Biri sonunda takmış. Kimse de içmiyor, herkes bir tuzak bekliyor."
+      ]
+     ],
+     "y": 4
+    },
+    {
+     "type": "look",
+     "name": "İlan panosu",
+     "x": 460,
+     "y": 37,
+     "w": 46,
+     "h": 20,
+     "lines": [
+      [
+       "",
+       "Panoda yeni bir kağıt: 'BULUNDU. TEŞEKKÜRLER. -K.'"
+      ],
+      [
+       "Oscar",
+       "Kowalski teşekkür etmiş. Panoya. Bana değil ama olsun."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "fcd",
+     "x": 626,
+     "spawn_x": 40,
+     "w": 40,
+     "h": 68,
+     "panel": [
+      609,
+      112,
+      40,
+      56
+     ],
+     "label": "Elevator",
+     "y": 0,
+     "scene": "asansor",
+     "scene_art": "cutscene/asansor",
+     "sfx": "asansor"
+    }
+   ],
+   "walk": [
+    30,
+    655
+   ]
+  },
+  "fcd": {
+   "name": "Bullpen",
+   "width": 344,
+   "floor_y": 181,
+   "bg": "#1f1a14",
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 30,
+     "spawn_x": 600,
+     "w": 30,
+     "h": 46,
+     "panel": [
+      16,
+      135,
+      30,
+      43
+     ],
+     "label": "Elevator",
+     "y": -2,
+     "sfx": "asansor"
+    },
+    {
+     "type": "npc",
+     "dialogue": "park",
+     "art": "memur2",
+     "x": 150
+    },
+    {
+     "type": "npc",
+     "dialogue": "sef",
+     "art": "memur1",
+     "x": 270
+    },
+    {
+     "type": "door",
+     "to": "sokak",
+     "x": 330,
+     "spawn_x": 65,
+     "w": 16,
+     "h": 54,
+     "label": "Exit",
+     "y": -2
+    }
+   ],
+   "place": "FCD · Ravenport",
+   "walk": [
+    18,
+    334
+   ],
+   "talk_text": "Birimdekilerle konuş"
+  },
+  "sokak": {
+   "name": "Mercer St.",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 170,
+   "bg": "#121018",
+   "objects": [
+    {
+     "type": "door",
+     "to": "fcd",
+     "x": 45,
+     "spawn_x": 310,
+     "y": 12,
+     "w": 26,
+     "h": 58,
+     "label": "FCD Office"
+    },
+    {
+     "type": "car",
+     "x": 262,
+     "y": -16
+    }
+   ],
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Maya",
+     "Liman. Vesper & Co. deposu. Arabaya bin, Penn."
+    ]
+   ]
+  },
+  "sorgu": {
+   "name": "Interrogation Room",
+   "place": "FCD · Ravenport",
+   "width": 344,
+   "floor_y": 184,
+   "bg": "#1a1410",
+   "objects": []
+  },
+  "ambar": {
+   "name": "Vesper & Co. Deposu",
+   "place": "Ravenport Limanı",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#140f0a",
+   "walk": [
+    12,
+    334
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Islak tahta, makine yağı ve bir koku daha. Sahne arkası kokusu. Yıllardır duymamıştım."
+    ],
+    [
+     "Maya",
+     "Ceseti almışlar. Sandık yerinde duruyor."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 35,
+     "w": 30,
+     "h": 60,
+     "y": -3,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "rook",
+     "art": "rook",
+     "x": 150,
+     "hide_if_flag": [
+      "gece"
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Büyük sandık",
+     "x": 255,
+     "y": 0,
+     "w": 52,
+     "h": 42,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "'Makine parçası' yazıyor. İki adam boyunda. Pell bunun altında kalmış."
+      ],
+      [
+       "Maya",
+       "Sandık devrilmiş, Pell önündeymiş. Calloway için bu kadarı yeter."
+      ],
+      [
+       "Oscar",
+       "Benim için yetmez. Sandıklar kendi kendine devrilmez. Ya itilir ya çekilir."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Numaranın parçaları bu depoda. Sandık bir perde gibi kullanılmış."
+      ]
+     ],
+     "action": {
+      "requires": [
+       "ded:d_sahneci"
+      ],
+      "trick": "sandik_dusmesi",
+      "set_flag": "duzenek_kuruldu",
+      "gives": "viski",
+      "lines": [
+       [
+        "Oscar",
+        "Bunu 1996'da Philadelphia'da yaptık. Sandığın altında ben vardım. Ezilmedim tabii."
+       ],
+       [
+        "",
+        "Sandığın kapağı yerinden oynamıştı. Kaldırdım.",
+        "sfx:trunk_open"
+       ],
+       [
+        "Oscar",
+        "Makine parçası yok. Saman ve şişe. Kaçak viski."
+       ],
+       [
+        "Maya",
+        "Şişelerin mumunda bir mühür var. Moretti Bakery."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "clue",
+     "id": "kayma_izi",
+     "x": 228,
+     "y": -2,
+     "w": 22,
+     "h": 5
+    },
+    {
+     "type": "clue",
+     "id": "zincir",
+     "x": 82,
+     "y": 30,
+     "w": 10,
+     "h": 12
+    },
+    {
+     "type": "clue",
+     "id": "onluk",
+     "x": 66,
+     "y": -2,
+     "w": 5,
+     "h": 4
+    },
+    {
+     "type": "clue",
+     "id": "kanca_sopa",
+     "x": 118,
+     "y": 30,
+     "w": 6,
+     "h": 30
+    },
+    {
+     "type": "clue",
+     "id": "vitrin_parcasi",
+     "x": 200,
+     "y": 0,
+     "w": 14,
+     "h": 8,
+     "hidden": true
+    },
+    {
+     "type": "look",
+     "name": "Çekme merdiven",
+     "x": 300,
+     "y": 86,
+     "w": 30,
+     "h": 10,
+     "keep": true,
+     "hide_if_flag": [
+      "asma_kat"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Asma katın merdiveni tavana katlanmış. Bir kancayla çekilir."
+      ],
+      [
+       "Rook",
+       "Orası çürük, Büyük Valentino. Çıkmayın.",
+       "if:!flag:gece"
+      ]
+     ],
+     "use_wrong": [
+      [
+       "Oscar",
+       "Buna uzanamıyorum. Uzun bir şey lazım."
+      ]
+     ],
+     "use": {
+      "kanca_sopa": {
+       "set_flag": "asma_kat",
+       "gives": [
+        "kum_torbasi",
+        "kesik_ip"
+       ],
+       "lines": [
+        [
+         "",
+         "Kancayı halkaya takıp merdiveni indirdim. Çürük değildi. Menteşeleri yeni yağlanmıştı.",
+         "sfx:anahtar"
+        ],
+        [
+         "",
+         "Asma katta, bir brandanın altında bir kum torbası duruyordu. Yanındaki makarada kesik bir ip sallanıyordu."
+        ],
+        [
+         "Oscar",
+         "Kum torbası. Tiyatroda perdeyi dengelemek için kullanırız. Bir depoda ne işi var?"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "type": "look",
+     "name": "Dolap",
+     "x": 328,
+     "y": 0,
+     "w": 16,
+     "h": 48,
+     "hide_if_flag": [
+      "gece"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Bekçinin dolabı. Asma kilitli."
+      ],
+      [
+       "Maya",
+       "İzin olmadan açmayız, Penn. Kilidin şeklini beğenmen izin sayılmaz."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Rook'un dolabı",
+     "x": 328,
+     "y": 0,
+     "w": 16,
+     "h": 48,
+     "requires_flag": "gece",
+     "keep": true,
+     "hide_if_flag": [
+      "dolap_acik"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Rook'un dolabı. Asma kilitli. Kilit yepyeni."
+      ],
+      [
+       "Oscar",
+       "Pell'in tezgahının altında bir maymuncuk takımı görmüştüm. Şimdi işe yarardı.",
+       "if:!clue:maymuncuk,flag:sayfa_verildi|flag:gec_kaldi"
+      ]
+     ],
+     "use_wrong": [
+      [
+       "Oscar",
+       "Kilit bunu yutmaz."
+      ]
+     ],
+     "use": {
+      "maymuncuk": {
+       "set_flag": "dolap_acik",
+       "gives": "zarflar",
+       "consume": true,
+       "lines": [
+        [
+         "",
+         "Maymuncuğu kilide soktum. Eski bir rehin takımı ama iş görüyordu. Klik.",
+         "sfx:anahtar"
+        ],
+        [
+         "",
+         "Dolapta bir termos, yedek bir gömlek, bir deste mektup ve iki zarf vardı."
+        ],
+        [
+         "Oscar",
+         "Pell'in mektupları. Hepsinde aynı cümle: 'Tamamını getir.'"
+        ],
+        [
+         "Oscar",
+         "Zarfların biri Rook'un maaşı, biri Moretti'nin kira makbuzu. Pulları aynı postaneden. İskele 14."
+        ],
+        [
+         "",
+         "Tepede bir fener yandı. Asma kattan biri iniyordu. Halat sesi geldi."
+        ]
+       ]
+      }
+     },
+     "action": {
+      "requires": [
+       "!flag:gec_kaldi",
+       "!flag:sayfa_verildi"
+      ],
+      "set_flag": "dolap_acik",
+      "gives": "zarflar",
+      "lines": [
+       [
+        "Maya",
+        "İzin elimde. Calloway imzaladı, söylene söylene."
+       ],
+       [
+        "",
+        "Maya kilidi bir tornavidayla kırdı. Dolapta bir termos, yedek bir gömlek, bir deste mektup ve iki zarf vardı.",
+        "sfx:anahtar"
+       ],
+       [
+        "Oscar",
+        "Pell'in mektupları. Hepsinde aynı cümle: 'Tamamını getir.'"
+       ],
+       [
+        "Oscar",
+        "Zarfların biri Rook'un maaşı, biri Moretti'nin kira makbuzu. Pulları aynı postaneden. İskele 14."
+       ],
+       [
+        "",
+        "Tepede bir fener yandı. Asma kattan biri iniyordu. Halat sesi geldi."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "npc",
+     "dialogue": "rook2",
+     "art": "rook",
+     "x": 290,
+     "requires_flag": "dolap_acik",
+     "no_lock": true
+    },
+    {
+     "type": "npc",
+     "dialogue": "park2",
+     "art": "memur2",
+     "x": 100,
+     "requires_flag": [
+      "gece",
+      "sayfa_verildi"
+     ],
+     "no_lock": true
+    }
+   ]
+  },
+  "rehinci": {
+   "name": "Pell Rehin & Alım",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 178,
+   "bg": "#1a0f0c",
+   "walk": [
+    14,
+    332
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Rehin dükkanlarının hepsi aynı kokar. Her rafta birinin kötü bir günü durur."
+    ],
+    [
+     "Oscar",
+     "Benim saatim de bir zamanlar böyle bir rafta durmuştu."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 20,
+     "w": 24,
+     "h": 60,
+     "y": 0,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "eli",
+     "art": "eli",
+     "x": 150
+    },
+    {
+     "type": "look",
+     "name": "Tabela",
+     "x": 60,
+     "y": 72,
+     "w": 40,
+     "h": 14,
+     "set_flag": "tabela_bakildi",
+     "lines": [
+      [
+       "",
+       "Kapının üstünde soluk harfler: PELL & SON, EST. 1971."
+      ],
+      [
+       "Eli",
+       "Oğlu yok. Tabelayı ucuza almış."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kasa",
+     "x": 290,
+     "y": 0,
+     "w": 26,
+     "h": 32,
+     "keep": true,
+     "hide_if_flag": [
+      "kasa_acik"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Eski bir kasa. Dört rakamlık bir şifre."
+      ]
+     ],
+     "action": {
+      "code": {
+       "answer": "1971",
+       "title": "Pell'in kasası",
+       "sub": "Dört rakam. Eli: 'Ustam şifreyi hiç değiştirmezdi.'",
+       "wrong": "Kasa kımıldamadı. Pell ölmüş ama kasası hâlâ inatçı."
+      },
+      "set_flag": "kasa_acik",
+      "gives": [
+       "rehin_defteri",
+       "yuzuk"
+      ],
+      "lines": [
+       [
+        "",
+        "Dört rakam. Tık. Kasa açıldı.",
+        "sfx:kasa_acilis"
+       ],
+       [
+        "Oscar",
+        "Para yok. Bir rehin defteri, bir de kadife kesede bir yüzük."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "clue",
+     "id": "ajanda",
+     "x": 180,
+     "y": 22,
+     "w": 10,
+     "h": 6
+    },
+    {
+     "type": "look",
+     "name": "Tezgahın altı",
+     "x": 208,
+     "y": 6,
+     "w": 20,
+     "h": 14,
+     "keep": true,
+     "hide_if_flag": [
+      "tabanca_karar"
+     ],
+     "lines": [
+      [
+       "Oscar",
+       "Tezgahın altında bir tabanca. Dolu."
+      ]
+     ],
+     "action": {
+      "choices": [
+       {
+        "text": "\"Cole, bu sende dursun.\"",
+        "set_flag": [
+         "tabanca_karar",
+         "tabanca_teslim"
+        ],
+        "maya": 1,
+        "lines": [
+         [
+          "Maya",
+          "Kayda geçiyorum. Rehincinin tabancası."
+         ],
+         [
+          "Oscar",
+          "Bende kalsa birini tavşana çevirmeye çalışırdım. Beceremezdim."
+         ]
+        ]
+       },
+       {
+        "text": "(Sessizce cebine koy)",
+        "set_flag": [
+         "tabanca_karar",
+         "tabanca_cepte"
+        ],
+        "gives": "tabanca",
+        "lines": [
+         [
+          "",
+          "Tabancayı ceketimin iç cebine koydum. Ağırdı. Maya kapıda telsizle konuşuyordu."
+         ],
+         [
+          "Oscar",
+          "Neden aldım, bilmiyorum. Sahnede hep cebimde yedek bir kart taşırdım."
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "clue",
+     "id": "tebesir",
+     "x": 322,
+     "y": 40,
+     "w": 12,
+     "h": 20
+    },
+    {
+     "type": "clue",
+     "id": "maymuncuk",
+     "x": 240,
+     "y": 20,
+     "w": 6,
+     "h": 4
+    }
+   ]
+  },
+  "pist": {
+   "name": "Köpek Pisti",
+   "place": "Ravenport Greyhound Park",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#141a14",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Gündüz koşuları. Kum kuru, köpekler sıkılmış, Frankie tribünde."
+    ],
+    [
+     "Maya",
+     "Bir daha buraya gelmeyecektik."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 22,
+     "w": 38,
+     "h": 64,
+     "y": 0,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "frankie",
+     "art": "frankie",
+     "x": 170
+    },
+    {
+     "type": "look",
+     "name": "Duman",
+     "x": 252,
+     "y": 0,
+     "w": 24,
+     "h": 22,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Gri bir tazı. Tasması sırılsıklam ama sakin."
+      ],
+      [
+       "",
+       "Bakıcısı: 'Duman yağmuru sever. Çamurda uçar.'"
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Sonuç tabelası",
+     "x": 100,
+     "y": 70,
+     "w": 50,
+     "h": 26,
+     "lines": [
+      [
+       "",
+       "Dünkü gece koşusu: Duman birinci, Şans ikinci."
+      ],
+      [
+       "Oscar",
+       "Duman kazanmış. Kimin parasıyla, merak ettim."
+      ]
+     ]
+    }
+   ]
+  },
+  "pruitt": {
+   "name": "Pruitt'in Evi",
+   "place": "Elm Sokağı · Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#2a1e16",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Naftalin, kumaş ve bayat kurabiye. Burada saatler kırk yıl önce durmuş."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 32,
+     "w": 40,
+     "h": 80,
+     "y": 0,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "pruitt",
+     "art": "pruitt",
+     "x": 150
+    },
+    {
+     "type": "look",
+     "name": "Dikiş makinesi",
+     "x": 85,
+     "y": 24,
+     "w": 30,
+     "h": 23,
+     "lines": [
+      [
+       "Oscar",
+       "Eski bir dikiş makinesi. Yanında mavi tebeşir parçaları."
+      ],
+      [
+       "Maya",
+       "Pervazdaki tebeşirle aynı renk."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Fotoğraf",
+     "x": 185,
+     "y": 67,
+     "w": 14,
+     "h": 14,
+     "lines": [
+      [
+       "Oscar",
+       "Genç bir çift. Adamın parmağında ince bir alyans."
+      ],
+      [
+       "Pruitt",
+       "Harry. Kırk yıl. Rehinciye gitmeden önce bana sormadı. Kırk yılda bir kere sormadı."
+      ]
+     ]
+    }
+   ]
+  },
+  "firinonu": {
+   "name": "Moretti Bakery",
+   "place": "Delancey · Ravenport",
+   "width": 344,
+   "floor_y": 165,
+   "bg": "#121018",
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Walter'ın dükkanı. Tabelası değişmiş. MORETTI BAKERY."
+    ],
+    [
+     "Oscar",
+     "Kahve makinesi hâlâ vitrinde. Fişi takılı. Walter'ın makinesi artık başkası için çalışıyor."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "car",
+     "x": 62,
+     "y": -19
+    },
+    {
+     "type": "npc",
+     "dialogue": "lou",
+     "art": "lou",
+     "x": 200
+    },
+    {
+     "type": "door",
+     "to": "firin",
+     "x": 256,
+     "spawn_x": 60,
+     "y": 13,
+     "w": 24,
+     "h": 44,
+     "label": "Fırın",
+     "lock_flag": "lou_izin",
+     "locked_lines": [
+      [
+       "Lou",
+       "Patronun kapısı benden geçer, kiracı. Önce benimle konuş."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Vitrin",
+     "x": 305,
+     "y": 17,
+     "w": 40,
+     "h": 36,
+     "lines": [
+      [
+       "Oscar",
+       "Konserveler gitmiş, yerinde çörekler var. Hepsinin etiketinde küçük bir fiyat. Faiz dahil."
+      ]
+     ]
+    }
+   ]
+  },
+  "firin": {
+   "name": "Moretti Bakery",
+   "place": "Delancey · Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#2a2014",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Un ve tarçın. Walter'ın dükkanı hâlâ onun gibi kokuyor. Sadece kasada başka biri var."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "firinonu",
+     "x": 30,
+     "spawn_x": 236,
+     "w": 26,
+     "h": 58,
+     "y": 0,
+     "label": "Dışarı"
+    },
+    {
+     "type": "npc",
+     "dialogue": "moretti",
+     "art": "moretti",
+     "x": 150
+    },
+    {
+     "type": "look",
+     "name": "Kahve makinesi",
+     "x": 180,
+     "y": 22,
+     "w": 10,
+     "h": 12,
+     "lines": [
+      [
+       "Oscar",
+       "Walter'ın makinesi. Kablosu sağ tarafta, hafif oynatınca çalışır. Bunu kimse bilmezdi."
+      ],
+      [
+       "Oscar",
+       "Makine çalışıyor. Demek Moretti biliyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Raflar",
+     "x": 90,
+     "y": 50,
+     "w": 50,
+     "h": 40,
+     "lines": [
+      [
+       "Oscar",
+       "Çörekler, pastalar, bir de tezgahın altında kalın bir defter. Walter'ın defteri değil. Moretti'nin defteri."
+      ]
+     ]
+    }
+   ]
+  },
+  "iskele": {
+   "name": "Pier 14",
+   "place": "Ravenport Docks",
+   "width": 344,
+   "floor_y": 166,
+   "bg": "#0e0d12",
+   "rain": true,
+   "walk": [
+    14,
+    332
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "İskele 14. Kızıl Göz'ün alıcısı burada beklemişti. Şehirdeki her iz sonunda bu tahtalara çıkıyor."
+    ],
+    [
+     "Maya",
+     "Rook'un kulübesi şurada. Bir de bir işçi var."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 16,
+     "w": 24,
+     "h": 50,
+     "y": -6,
+     "label": "Araba"
+    },
+    {
+     "type": "look",
+     "name": "Bekçi kulübesi",
+     "x": 110,
+     "y": -6,
+     "w": 76,
+     "h": 78,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Gece bekçilerinin kulübesi. Kart saati, bir termos, duvarda bir kahve listesi."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "vardiya_karti",
+     "x": 130,
+     "y": 24,
+     "w": 10,
+     "h": 12
+    },
+    {
+     "type": "npc",
+     "dialogue": "tommy",
+     "art": "tommy",
+     "x": 215
+    }
+   ]
+  }
+ },
+ "clues": {
+  "kayma_izi": {
+   "name": "Kayma izi",
+   "short": "Kayma izi",
+   "desc": "Büyük sandığın dibinde, beton zeminde taze bir sürtünme izi. Sandık devrildikten sonra bir karış çekilmiş.",
+   "comment": "Devrilen sandık kendi kendine yürümez."
+  },
+  "kum_torbasi": {
+   "name": "Kum torbası",
+   "short": "Kum torbası",
+   "desc": "Asma katta, branda altında. Tiyatro karşı ağırlığı. Kenarında silik bir sahne mührü.",
+   "comment": "Perdeyi dengelemek için kullanırız. Bir depoda ne işi var?"
+  },
+  "kesik_ip": {
+   "name": "Kesik ip",
+   "short": "Kesik ip",
+   "desc": "Asma kattaki makaraya bağlı. Ucu temiz kesilmiş. Düğümü makinist düğümü.",
+   "comment": "Bu düğümü sahne arkasında çalışanlar atar. Ben de bilirim. Kötü atarım."
+  },
+  "zincir": {
+   "name": "Ön kapının zinciri",
+   "short": "Zincir",
+   "desc": "Ön kapı içeriden zincirlenmiş, asma kilitli. Polis sabah zinciri kesip girmiş.",
+   "comment": "İçeriden zincirleyen kişi başka bir kapıdan çıkmış."
+  },
+  "onluk": {
+   "name": "Törpülü onluk",
+   "short": "Onluk",
+   "desc": "Ön kapının eşiğinde, dışarıdan içeri yuvarlanmış bir on sent. Kenarları törpülenmiş.",
+   "comment": "Kenarı törpülü onluk. Frankie Russo'nun uğuru. Cebinden hiç çıkarmaz."
+  },
+  "viski": {
+   "name": "Kaçak viski",
+   "short": "Viski",
+   "desc": "'Makine parçası' yazan sandıkta, samanın içinde. Şişelerin mumunda bir fırın mührü: Moretti Bakery.",
+   "comment": "Ravenport'ta fırınlar ekmek pişirir. Bazıları başka şey."
+  },
+  "tebesir": {
+   "name": "Mavi tebeşir",
+   "short": "Tebeşir",
+   "desc": "Dükkanın kırık arka penceresinin pervazında mavi bir toz. Terzi tebeşiri.",
+   "comment": "Pencereden giren biri dikiş biliyor."
+  },
+  "ajanda": {
+   "name": "Pell'in ajandası",
+   "short": "Ajanda",
+   "desc": "Son sayfada üç satır: 'V.R. 500', 'S.M. 2000', 'M.C. kardeş'. Altında: 'Tamamı. Depo.'",
+   "comment": "M.C. Maya Cole. Maya kapıda telsizle konuşuyor. Şimdi sormayacağım."
+  },
+  "rehin_defteri": {
+   "name": "Rehin defteri",
+   "short": "Rehin defteri",
+   "desc": "Pell'in kasasından. 1999: 'V. Rook, 1 gümüş yüzük, içi yazılı. Geri alınmadı.'",
+   "comment": "Dört yıl. Kimse bir yüzüğü dört yıl rehinde unutmaz."
+  },
+  "yuzuk": {
+   "name": "Gümüş yüzük",
+   "short": "Yüzük",
+   "desc": "Pell'in kasasında, kadife bir kesede. İçine kazınmış: D.R. 1998.",
+   "comment": "D.R. Daniel Rourke. Danny. Yüzüğü uzun süre avucumda tuttum. Hiçbir şey demedim."
+  },
+  "vardiya_karti": {
+   "name": "Vardiya kartı",
+   "short": "Vardiya kartı",
+   "desc": "İskele 14 kulübesindeki kart saati. Rook'un kartı dün gece basılmış. Ama duvardaki kahve listesinde dün gece adı yok. Her gece yazdırırmış.",
+   "comment": "Kart yalan söylemez. Kartı basan söyler."
+  },
+  "tommy_ifadesi": {
+   "name": "Tommy'nin ifadesi",
+   "short": "Tommy'nin ifadesi",
+   "desc": "'Victor'un kartını ben bastım, erken çıkacağım dedi. Gece Frankie depo kapısını tekmeledi, giremedi, gitti. FCD'deki kız da rampada birini arıyordu.'",
+   "comment": "Bir dostun ifadesi. Dostlar en geç konuşur."
+  },
+  "moretti_ifadesi": {
+   "name": "Moretti'nin sözü",
+   "short": "Moretti'nin sözü",
+   "desc": "'Benim adamlarım ön kapıdan girer. Arka kapının anahtarı bekçide. Sadece onda.'",
+   "comment": "Bir tefecinin doğru söylediği nadir gün."
+  },
+  "zarflar": {
+   "name": "İki zarf",
+   "short": "Zarflar",
+   "desc": "Rook'un dolabından. Biri Rook'un maaşı, biri Moretti'nin kira makbuzu. İkisinin pulu aynı: İskele 14 postanesi.",
+   "comment": "Vesper herkese aynı postaneden yazıyor."
+  },
+  "vitrin_parcasi": {
+   "name": "Vitrin parçası",
+   "short": "Vitrin parçası",
+   "desc": "Brandanın altında camlı bir vitrin kapağı. Etiket: Marlowe Sahne Mekaniği.",
+   "comment": "Kızıl Göz'ün vitrini de böyle bir kapakla dönüyordu. Aynı el mi?"
+  },
+  "kanca_sopa": {
+   "name": "Kancalı sopa",
+   "short": "Kancalı sopa",
+   "desc": "Duvarda asılı. Ucunda demir bir kanca.",
+   "comment": "Sahnede bununla perde ipi indirirdik.",
+   "item": true
+  },
+  "maymuncuk": {
+   "name": "Maymuncuk takımı",
+   "short": "Maymuncuk",
+   "desc": "Tezgah çekmecesinden. Rehinden kalmış, geri alınmamış.",
+   "comment": "Bunu cebe koymak hırsızlık değil. Rehin süresi dolmuş.",
+   "item": true
+  },
+  "tabanca": {
+   "name": "Pell'in tabancası",
+   "short": "Tabanca",
+   "desc": "Tezgahın altından. Dolu. Ceketimin iç cebinde ağır duruyor.",
+   "comment": "Kimse görmedi. Bu iyi bir şey mi, bilmiyorum.",
+   "item": true
+  }
+ },
+ "deductions": [
+  {
+   "id": "d_kaza_degil",
+   "pair": [
+    "kayma_izi",
+    "kum_torbasi"
+   ],
+   "text": "Sandık kendi devrilmedi. Biri kum torbasıyla düşürdü, sonra yerini düzeltti.",
+   "where": "Sandığın dibindeki iz ve asma kattaki torba."
+  },
+  {
+   "id": "d_sahneci",
+   "pair": [
+    "kesik_ip",
+    "kum_torbasi"
+   ],
+   "text": "Karşı ağırlık, makinist düğümü. Bu bir sahne düzeneği. Katil perde arkasında çalışmış biri.",
+   "where": "Asma kattaki ip ve kum torbası."
+  },
+  {
+   "id": "d_moretti",
+   "pair": [
+    "viski",
+    "ajanda"
+   ],
+   "text": "Depo geceleri Moretti'nin. Pell ona da şantaj yapıyordu: 'S.M. 2000'.",
+   "where": "Sandıktaki viski ve Pell'in ajandası."
+  },
+  {
+   "id": "d_santaj",
+   "pair": [
+    "ajanda",
+    "rehin_defteri"
+   ],
+   "text": "'V.R.' Victor Rook. Pell ona 1999'da rehin bıraktığı bir yüzükle şantaj yapıyordu.",
+   "where": "Ajandadaki baş harfler ve rehin defteri."
+  },
+  {
+   "id": "d_arka_kapi",
+   "pair": [
+    "zincir",
+    "moretti_ifadesi"
+   ],
+   "text": "Katil ön kapıyı içeriden zincirleyip arka kapıdan çıktı. Arka kapının anahtarı sadece bekçide.",
+   "where": "Ön kapının zinciri ve Moretti'nin sözü."
+  },
+  {
+   "id": "d_alibi",
+   "pair": [
+    "vardiya_karti",
+    "tommy_ifadesi"
+   ],
+   "text": "Rook o gece kulübede değildi. Kartını Tommy bastı.",
+   "where": "İskele 14'teki kart ve Tommy."
+  },
+  {
+   "id": "d_frankie_degil",
+   "pair": [
+    "onluk",
+    "tommy_ifadesi"
+   ],
+   "text": "Frankie geldi ama içeri giremedi. Kapı zincirliydi.",
+   "where": "Kapıdaki onluk ve Tommy'nin gördükleri."
+  }
+ ],
+ "speakers": {
+  "Oscar": "oscar",
+  "Maya": "maya",
+  "Şef Calloway": "memur1",
+  "Memur Park": "memur2",
+  "Riley": "polis1",
+  "Rook": "rook",
+  "Moretti": "moretti",
+  "Eli": "eli",
+  "Pruitt": "pruitt",
+  "Tommy": "tommy",
+  "Frankie": "frankie",
+  "Lou": "lou",
+  "Teddy": "teddy"
+ },
+ "dialogues": {
+  "sef": {
+   "name": "Şef Calloway",
+   "intro": [
+    [
+     "Şef Calloway",
+     "Penn. Rehinci Pell. Sandık devrilmiş. Kaza."
+    ],
+    [
+     "Şef Calloway",
+     "Raporu imzala, akşama dosya kapansın."
+    ],
+    [
+     "Şef Calloway",
+     "Bir de şu radyocu kızı uzak tut. Depo kapısında bekliyormuş.",
+     "if:flag:ruby_soz"
+    ]
+   ],
+   "claim": "Sandıklar devrilir, Penn. Ravenport'ta her şey devrilir.",
+   "topics": [
+    {
+     "q": "Ya kaza değilse?",
+     "set_flag": "briefed",
+     "lines": [
+      [
+       "Şef Calloway",
+       "O zaman kanıtla. Kanıtsız 'ya değilse' istemiyorum."
+      ],
+      [
+       "Maya",
+       "Kanıtlarız, Şef."
+      ],
+      [
+       "Şef Calloway",
+       "'Kanıtlarız.' Cole, sen Penn'le çalışmaya başladın başlayalı çoğul konuşuyorsun."
+      ]
+     ]
+    }
+   ]
+  },
+  "park": {
+   "name": "Memur Park",
+   "intro": [
+    [
+     "Memur Park",
+     "Danışman Penn. Liman mı? Orada rüzgar insanın ceketini alır."
+    ]
+   ],
+   "claim": "Ben buradayım. Bir şey lazım olursa telsiz.",
+   "topics": []
+  },
+  "park2": {
+   "name": "Memur Park",
+   "art": "memur2",
+   "intro": [
+    [
+     "Memur Park",
+     "Danışman. Cole dosyadan alındı. Şef beni yolladı."
+    ],
+    [
+     "Memur Park",
+     "Ne yapıyoruz?"
+    ],
+    [
+     "Oscar",
+     "Bekliyoruz. Perde kalkacak."
+    ]
+   ],
+   "claim": "Arkanızdayım, danışman.",
+   "can_press": false,
+   "topics": []
+  },
+  "rook": {
+   "name": "Victor Rook",
+   "art": "rook",
+   "intro": [
+    [
+     "",
+     "Yaşlıca bir adam kapıda bir termosla bekliyordu. Elleri bir halatı sarıyordu. Durmadan."
+    ],
+    [
+     "Rook",
+     "Victor Rook. Bekçiyim. Kahve? Sıcak."
+    ],
+    [
+     "Rook",
+     "Siz Büyük Valentino'sunuz. Sizi ön sıradan izlerdim."
+    ],
+    [
+     "Oscar",
+     "Ön sıradan. O zaman biletler pahalıydı."
+    ],
+    [
+     "Rook",
+     "Ben de o zaman pahalıydım."
+    ]
+   ],
+   "claim": "Bütün gece kulübedeydim. Sabah geldim, Bay Pell'i sandığın altında buldum.",
+   "can_press": true,
+   "topics": [
+    {
+     "q": "Ne sarıyorsun?",
+     "set_flag": "rook_halat",
+     "lines": [
+      [
+       "Rook",
+       "Halat. Ellerim boş durmaz. Eski alışkanlık."
+      ],
+      [
+       "Oscar",
+       "Sahne düğümüyle sarıyor. Eski alışkanlık, galiba."
+      ]
+     ]
+    },
+    {
+     "q": "Depo kimin?",
+     "lines": [
+      [
+       "Rook",
+       "Vesper & Co. Kimseyi görmedim. Maaşım her ay zarfla gelir."
+      ],
+      [
+       "Rook",
+       "Geceleri bazen kamyonlar gelir. Ben kulübede olurum. Kulübede radyo var."
+      ],
+      [
+       "Maya",
+       "Kamyonlar ne taşıyor?"
+      ],
+      [
+       "Rook",
+       "Makine parçası, hanımefendi. Üstünde yazıyor."
+      ]
+     ]
+    }
+   ],
+   "lie": {
+    "on": "claim",
+    "needs": "vardiya_karti",
+    "press_lines": [
+     [
+      "Oscar",
+      "Kartın basılmış, Victor. Ama kahve listesinde o gece adın yok. Her gece yazdırırmışsın."
+     ],
+     [
+      "Rook",
+      "Unutmuşum. Yaşlılık, Büyük Valentino."
+     ],
+     [
+      "Maya",
+      "Not aldım."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Halatı sararken hiç aşağı bakmıyorsun."
+     ],
+     [
+      "Rook",
+      "Elim bilir. Bakmama gerek yok."
+     ]
+    ]
+   },
+   "show": {
+    "kesik_ip": {
+     "lines": [
+      [
+       "Rook",
+       "Fareler kemirir. Liman faresi iri olur."
+      ],
+      [
+       "Oscar",
+       "Fareler makinist düğümü atmaz, Victor."
+      ],
+      [
+       "Rook",
+       "...Kahveniz soğuyor, Büyük Valentino."
+      ]
+     ]
+    },
+    "onluk": {
+     "lines": [
+      [
+       "Rook",
+       "Para mı? Benim değil. Bozuk para taşımam, cebim delik."
+      ]
+     ]
+    },
+    "yuzuk": {
+     "lines": [
+      [
+       "Rook",
+       "Güzel bir yüzük."
+      ],
+      [
+       "",
+       "Halat elinde bir an durdu. Sonra yine sarmaya devam etti."
+      ]
+     ]
+    },
+    "kum_torbasi": {
+     "lines": [
+      [
+       "Rook",
+       "Asma kat eski bir tiyatro deposuymuş. Kalıntı."
+      ],
+      [
+       "Oscar",
+       "Kalıntının brandası yeni ama."
+      ]
+     ]
+    }
+   }
+  },
+  "rook2": {
+   "name": "Victor Rook",
+   "art": "rook",
+   "intro": [
+    [
+     "Rook",
+     "Dolabımı açtınız, Büyük Valentino. Kapı açıkken içeri giren her şey benim değildir."
+    ],
+    [
+     "Oscar",
+     "Kapıyı açık bırakmak. Bunda iyisin, değil mi?"
+    ],
+    [
+     "Rook",
+     "..."
+    ]
+   ],
+   "claim": "Kazaydı.",
+   "can_press": false,
+   "topics": []
+  },
+  "eli": {
+   "name": "Eli Becker",
+   "art": "eli",
+   "intro": [
+    [
+     "Eli",
+     "Kapalıyız. Usta öldü. Polis misiniz?"
+    ],
+    [
+     "Maya",
+     "FCD."
+    ],
+    [
+     "Eli",
+     "Ben bir şey çalmadım. Daha sormadınız ama söyleyeyim dedim."
+    ]
+   ],
+   "claim": "Dün gece evdeydim. Erken yattım.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Kasanın şifresi?",
+     "lines": [
+      [
+       "Eli",
+       "Ustam şifreyi hiç değiştirmezdi. 'Dükkanın açıldığı yıl' derdi."
+      ],
+      [
+       "Eli",
+       "Yılı bana hiç söylemedi. Güvenmezdi."
+      ]
+     ]
+    },
+    {
+     "q": "Arka camı kim kırdı?",
+     "set_flag": "pruitt_adi",
+     "lines": [
+      [
+       "Eli",
+       "Bilmem. Ama dün terzi kadın geldi, Bayan Pruitt. Ustama 'alyans' diye bağırdı."
+      ],
+      [
+       "Eli",
+       "Kocasının alyansı. Usta vermedi. Faizi ödenmemiş."
+      ],
+      [
+       "Oscar",
+       "Adresi?"
+      ],
+      [
+       "Eli",
+       "Elm Sokağı. Defterde yazıyor."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "ajanda": {
+     "lines": [
+      [
+       "Eli",
+       "Ustamın defteri. Kimse dokunamazdı. Baş harfler, rakamlar. Ben hiç anlamadım."
+      ]
+     ]
+    },
+    "yuzuk": {
+     "lines": [
+      [
+       "Eli",
+       "Onu yıllardır saklıyordu. Satmadı. 'Bu yüzük faiz getirir' derdi."
+      ]
+     ]
+    },
+    "maymuncuk": {
+     "lines": [
+      [
+       "Eli",
+       "Onu ben... yani usta rehinden aldı. Kimse geri istemedi."
+      ]
+     ]
+    }
+   }
+  },
+  "frankie": {
+   "name": "Frankie \"Dime\" Russo",
+   "art": "frankie",
+   "intro": [
+    [
+     "Frankie",
+     "Valentino. Yine mi sen? Bu sefer kimin çocuğu?"
+    ],
+    [
+     "Oscar",
+     "Çocuk değil. Bir rehinci. Pell."
+    ],
+    [
+     "Frankie",
+     "Pell. Yazık. İyi müşteriydi. Hep öderdi, hep geç."
+    ],
+    [
+     "Frankie",
+     "Bir de senin borcun duruyor, Valentino. Faiz işliyor.",
+     "if:flag:frankie_borc"
+    ],
+    [
+     "Frankie",
+     "Lou senden bahsetti. 'Kiracı iyi adam' dedi. Lou kimseye iyi demez.",
+     "if:flag:lou_yol"
+    ]
+   ],
+   "claim": "Dün gece depoya hiç gitmedim. Buradaydım.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Pell'i nereden tanırsın?",
+     "lines": [
+      [
+       "Frankie",
+       "Bay Moretti'ye borcu vardı. Ben toplardım. Her ay biraz."
+      ],
+      [
+       "Frankie",
+       "Son ay 'yakında hepsini öderim' dedi. 'Büyük bir iş var.' Herkes öyle der."
+      ]
+     ]
+    },
+    {
+     "q": "Eli Becker'ı gördün mü?",
+     "requires_flag": "frankie_itiraf",
+     "set_flag": "eli_temiz",
+     "lines": [
+      [
+       "Frankie",
+       "Çırak mı? Bütün gece buradaydı. Ustasından aşırdığı bir saati Duman'a yatırdı."
+      ],
+      [
+       "Frankie",
+       "Kazandı. Ama kime söyleyecek? Saat çalıntı."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "onluk": {
+     "lines": [
+      [
+       "Frankie",
+       "Uğurum! Nerede buldun?"
+      ],
+      [
+       "Oscar",
+       "Deponun kapısında. Senin hiç gitmediğin depoda."
+      ],
+      [
+       "Frankie",
+       "..."
+      ],
+      [
+       "Frankie",
+       "Bir oyun oynayalım, Valentino. Onluk hangi elimde? Bilirsen konuşurum.",
+       "if:!flag:lou_yol"
+      ],
+      [
+       "",
+       "Frankie ellerini arkasına götürdü, sonra iki yumruğunu uzattı. Sağ başparmağı durmadan parmaklarını sayıyordu. Sol eli taş gibiydi.",
+       "if:!flag:lou_yol"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "Sol el.",
+       "requires": [
+        "!flag:lou_yol"
+       ],
+       "set_flag": [
+        "frankie_itiraf",
+        "frankie_eksik",
+        "patron_cagirdi"
+       ],
+       "lines": [
+        [
+         "",
+         "Frankie sol elini açtı. Onluk avucundaydı."
+        ],
+        [
+         "Frankie",
+         "Sıkan el. Babam derdi ki Valentino elleri okur. İnanmazdım."
+        ],
+        [
+         "Frankie",
+         "Tamam. Gittim. Pell'in peşinden, patronun parası için."
+        ],
+        [
+         "Oscar",
+         "Ve kapıya vardın."
+        ],
+        [
+         "Frankie",
+         "Kapı zincirliydi. İçeriden. Tekmeledim, açılmadı. Onluk o zaman düşmüş olmalı."
+        ],
+        [
+         "Frankie",
+         "Bir de... Pell'den aldığımın bir kısmını patrona eksik söyledim. Sen de söyleme."
+        ],
+        [
+         "Frankie",
+         "Patron seni görmek istiyor bu arada. Fırında. Akşama."
+        ],
+        [
+         "Maya",
+         "İçeriden zincirli kapı. Not aldım."
+        ]
+       ]
+      },
+      {
+       "text": "Sağ el.",
+       "requires": [
+        "!flag:lou_yol"
+       ],
+       "set_flag": [
+        "frankie_itiraf",
+        "patron_cagirdi"
+       ],
+       "lines": [
+        [
+         "",
+         "Frankie sağ elini açtı. Boş."
+        ],
+        [
+         "Frankie",
+         "Ellerin paslanmış, Valentino. Ama acıdım. Anlatayım, Moretti'nin işine karışmasın."
+        ],
+        [
+         "Frankie",
+         "Tamam. Gittim. Pell'in peşinden, patronun parası için."
+        ],
+        [
+         "Oscar",
+         "Ve kapıya vardın."
+        ],
+        [
+         "Frankie",
+         "Kapı zincirliydi. İçeriden. Tekmeledim, açılmadı. Onluk o zaman düşmüş olmalı."
+        ],
+        [
+         "Frankie",
+         "Patron seni görmek istiyor bu arada. Fırında. Akşama."
+        ],
+        [
+         "",
+         "Bir şey daha saklıyordu. Sol eli hâlâ taş gibiydi. Doğru eli seçseydim onu da anlatırdı."
+        ],
+        [
+         "Maya",
+         "İçeriden zincirli kapı. Not aldım."
+        ]
+       ]
+      },
+      {
+       "text": "\"Lou'ya selamımı söyle, Frankie.\"",
+       "requires": [
+        "flag:lou_yol"
+       ],
+       "set_flag": [
+        "frankie_itiraf",
+        "frankie_eksik",
+        "patron_cagirdi"
+       ],
+       "lines": [
+        [
+         "Frankie",
+         "Lou'nun dostu benim de dostum. Oyunsuz anlatayım."
+        ],
+        [
+         "Frankie",
+         "Tamam. Gittim. Pell'in peşinden, patronun parası için."
+        ],
+        [
+         "Oscar",
+         "Ve kapıya vardın."
+        ],
+        [
+         "Frankie",
+         "Kapı zincirliydi. İçeriden. Tekmeledim, açılmadı. Onluk o zaman düşmüş olmalı."
+        ],
+        [
+         "Frankie",
+         "Bir de... Pell'den aldığımın bir kısmını patrona eksik söyledim. Sen de söyleme."
+        ],
+        [
+         "Frankie",
+         "Patron seni görmek istiyor bu arada. Fırında. Akşama."
+        ],
+        [
+         "Maya",
+         "İçeriden zincirli kapı. Not aldım."
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "pruitt": {
+   "name": "Edna Pruitt",
+   "art": "pruitt",
+   "intro": [
+    [
+     "Pruitt",
+     "Ayakkabılarınızı... neyse, girin. Ne istiyorsunuz?"
+    ],
+    [
+     "Maya",
+     "FCD. Isaac Pell öldü."
+    ],
+    [
+     "Pruitt",
+     "Duydum. Ağlamamı beklemeyin."
+    ]
+   ],
+   "claim": "Dün o dükkana hiç gitmedim.",
+   "can_press": true,
+   "lie": {
+    "on": "claim",
+    "needs": "tebesir",
+    "press_lines": [
+     [
+      "Oscar",
+      "Pell'in arka camı kırık, Bayan Pruitt. Pervazda mavi terzi tebeşiri var."
+     ],
+     [
+      "Pruitt",
+      "...Girdim. Pencereden. Altmış sekiz yaşında bir kadın pencereden girdi. Yazın gazetenize."
+     ],
+     [
+      "Pruitt",
+      "Harry'nin alyansını aldım. Kırk yıl parmağındaydı. O adam faiz istedi. Faize faiz."
+     ],
+     [
+      "",
+      "Avucunu açtı. İnce, eskimiş bir altın yüzük."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Parmaklarınızda mavi bir toz var."
+     ],
+     [
+      "Pruitt",
+      "Terziyim. Her yerimde toz var."
+     ]
+    ]
+   },
+   "topics": [
+    {
+     "q": "Alyans ne olacak?",
+     "requires_flag": "pressed:pruitt",
+     "hide_if_flag": "alyans_karar",
+     "lines": [
+      [
+       "Pruitt",
+       "Alacak mısınız? Kanıt diye?"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Sizde kalsın, Bayan Pruitt.\"",
+       "set_flag": [
+        "alyans_karar",
+        "pruitt_dost",
+        "pruitt_telefon"
+       ],
+       "maya": -1,
+       "lines": [
+        [
+         "Maya",
+         "Bunu görmedim, Penn."
+        ],
+        [
+         "Pruitt",
+         "Siz iyi bir adamsınız. O zaman bir şey söyleyeyim."
+        ],
+        [
+         "Pruitt",
+         "Ben arka odadayken Pell telefonda konuşuyordu. 'Bu gece depoda. Tamamını getir.' Sonra güldü."
+        ],
+        [
+         "Pruitt",
+         "'Perdeyi sen çekersin' dedi. Ne demekse."
+        ]
+       ]
+      },
+      {
+       "text": "\"Kanıt olarak almam lazım.\"",
+       "set_flag": [
+        "alyans_karar"
+       ],
+       "maya": 1,
+       "lines": [
+        [
+         "Pruitt",
+         "Alın. Kırk yılda ikinci kere elimden alınıyor."
+        ],
+        [
+         "Maya",
+         "Dosya kapanınca geri gelir. Söz veriyorum."
+        ],
+        [
+         "Pruitt",
+         "Başka bir şey söylemem. Çıkın."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Pell'i kim öldürmüş olabilir?",
+     "lines": [
+      [
+       "Pruitt",
+       "Ravenport'un yarısı. Ama o adam kimseden korkmazdı. Bir tek limandan bahsederken sesini alçaltırdı."
+      ]
+     ]
+    }
+   ]
+  },
+  "lou": {
+   "name": "Lou",
+   "art": "lou",
+   "intro": [
+    [
+     "Lou",
+     "Kiracı! Bay Moretti seni bekliyor. Çörek sıcak.",
+     "if:flag:lou_yol"
+    ],
+    [
+     "Lou",
+     "Zarfımı çalan kiracı. Cebimi hâlâ yokluyorum.",
+     "if:flag:lou_soyuldu"
+    ],
+    [
+     "Oscar",
+     "Zarfı geri vermedim mi?",
+     "if:flag:lou_soyuldu"
+    ],
+    [
+     "Lou",
+     "Hayır.",
+     "if:flag:lou_soyuldu"
+    ],
+    [
+     "Lou",
+     "Kiracı. Patron seni bekliyordu.",
+     "if:!flag:lou_yol,!flag:lou_soyuldu"
+    ]
+   ],
+   "claim": "Bay Moretti misafir sever. Silahlı misafir sevmez.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "İçeri girebilir miyim?",
+     "set_flag": "lou_izin",
+     "lines": [
+      [
+       "Lou",
+       "Patron çağırdı diye giriyorsun. Ben çağırsam başka yere götürürdüm.",
+       "if:flag:lou_soyuldu"
+      ],
+      [
+       "Lou",
+       "Gir. Ceketini düzelt. Patron dağınık adam sevmez."
+      ]
+     ]
+    }
+   ]
+  },
+  "moretti": {
+   "name": "Sal Moretti",
+   "art": "moretti",
+   "intro": [
+    [
+     "",
+     "Tezgahın arkasında yaşlı, temiz giyimli bir adam çörek diziyordu. Bize bakmadan konuştu."
+    ],
+    [
+     "Moretti",
+     "Valentino. Otur. Tarçınlı mı, sade mi?"
+    ],
+    [
+     "Oscar",
+     "Sade."
+    ],
+    [
+     "Moretti",
+     "Sade adamlar uzun yaşar. Ellerin çok güzel, Valentino. İkisi de yerinde kalsın."
+    ],
+    [
+     "Moretti",
+     "Seni Gloriana'da izledim. Ön sıra hep benimdi. Biletini ödemedim, kimse de istemedi."
+    ]
+   ],
+   "claim": "Pell'i ben öldürmedim. Ölü adam borç ödemez.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Depodaki viski senin.",
+     "hide_if_flag": "moretti_konustu",
+     "lines": [
+      [
+       "Moretti",
+       "Benim. Depo da geceleri benim. Kirasını Vesper & Co.'ya zarfla öderim. Kiracımı hiç görmedim."
+      ],
+      [
+       "Moretti",
+       "Pell bunu öğrendi. Ayda iki bin. Öderdim, sonra unuturdum."
+      ],
+      [
+       "Moretti",
+       "Sihirbazsın, değil mi? Şaşırt beni. Saatimi al. Fark etmezsem gerisini anlatırım."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "(Moretti'nin saatini al)",
+       "sleight": {
+        "title": "El çabukluğu: Moretti'nin saati",
+        "fail_lines": [
+         [
+          "Moretti",
+          "Elin bileğimde, Valentino. Bir daha. Acele etme, ben beklerim."
+         ]
+        ]
+       },
+       "gives": "moretti_ifadesi",
+       "set_flag": "moretti_konustu",
+       "lines": [
+        [
+         "",
+         "Saatini çörek tabağının altına koydum. Moretti bileğine baktı, sonra tabağa."
+        ],
+        [
+         "Moretti",
+         "Güzel. Kırk yıldır bu saati benden kimse alamadı."
+        ],
+        [
+         "Moretti",
+         "Benim adamlarım ön kapıdan girer, Valentino. Hep ön kapıdan. Arkadan girmek ayıptır."
+        ],
+        [
+         "Moretti",
+         "Arka kapının anahtarı bekçide. Sadece onda."
+        ],
+        [
+         "Maya",
+         "Ön kapı içeriden zincirliydi."
+        ],
+        [
+         "Moretti",
+         "O zaman benim adamım değil. Benimkiler zincir takmaz, keser."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Frankie hakkında bir şey bilmen lazım.",
+     "requires_flag": "frankie_eksik",
+     "hide_if_flag": "frankie_karar4",
+     "lines": [
+      [
+       "Moretti",
+       "Frankie mi? Söyle bakalım."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Pell'den topladığını sana eksik söylüyor.\"",
+       "set_flag": [
+        "frankie_karar4",
+        "moretti_iyilik"
+       ],
+       "maya": -1,
+       "lines": [
+        [
+         "Moretti",
+         "Biliyordum. Ama senden duymak güzel. Sana bir iyilik borçluyum, Valentino."
+        ],
+        [
+         "Moretti",
+         "Frankie bir süre şehir dışında olacak. Tatil."
+        ],
+        [
+         "Maya",
+         "Az önce bir adamı tefeciye sattın, Penn."
+        ]
+       ]
+      },
+      {
+       "text": "\"Yok. Unut gitsin.\"",
+       "set_flag": [
+        "frankie_karar4",
+        "frankie_dost"
+       ],
+       "maya": 0,
+       "lines": [
+        [
+         "Moretti",
+         "Unuttum. Ben her şeyi unuturum, Valentino. Borç hariç."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "show": {
+    "viski": {
+     "lines": [
+      [
+       "Moretti",
+       "Mühür benim. Fırınım güzel mühür yapar."
+      ]
+     ]
+    },
+    "ajanda": {
+     "lines": [
+      [
+       "Moretti",
+       "S.M. 2000. Ucuzmuşum."
+      ]
+     ]
+    }
+   }
+  },
+  "tommy": {
+   "name": "Tommy Kane",
+   "art": "tommy",
+   "intro": [
+    [
+     "Tommy",
+     "İskele kapalı. Ne arıyorsunuz?"
+    ],
+    [
+     "Oscar",
+     "Victor Rook'u. Arkadaşın."
+    ],
+    [
+     "Tommy",
+     "Victor iyi adamdır. Her gece kulübede, bana kahve ısmarlar."
+    ]
+   ],
+   "claim": "Victor dün gece bütün gece kulübedeydi. Kartı basılı.",
+   "can_press": true,
+   "lie": {
+    "on": "claim",
+    "needs": "vardiya_karti",
+    "gives": "tommy_ifadesi",
+    "press_lines": [
+     [
+      "Oscar",
+      "Kart basılmış, Tommy. Ama kahve listesinde dün gece Victor'un adı yok. Her gece yazdırırmış."
+     ],
+     [
+      "Tommy",
+      "..."
+     ],
+     [
+      "Tommy",
+      "Kartını ben bastım. 'Erken çıkacağım, kimse sormasın' dedi. Sormadılar."
+     ],
+     [
+      "Tommy",
+      "Gece depoya baktım. Frankie diye bir herif kapıyı tekmeledi, sonra gitti."
+     ],
+     [
+      "Tommy",
+      "Bir de sizin FCD'deki kız. Rampada birini arıyordu. Kızıl saçlı bir çocuğu."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Kulübeye bakmamaya çalışıyorsun."
+     ],
+     [
+      "Tommy",
+      "Rüzgar oradan esiyor."
+     ]
+    ]
+   },
+   "topics": [
+    {
+     "q": "Victor nasıl biridir?",
+     "lines": [
+      [
+       "Tommy",
+       "Sessiz. Eskiden tiyatroda çalışmış. Bir gece içti, 'perdeyi ben çekerdim, alkışı başkası alırdı' dedi."
+      ],
+      [
+       "Tommy",
+       "Sonra bir daha hiç içmedi."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "ofis": [
+   [
+    "Maya",
+    "Deponun kapısında bir isim varmış, Penn. Vesper & Co."
+   ],
+   [
+    "Oscar",
+    "Kaza dediler."
+   ],
+   [
+    "Maya",
+    "Calloway kaza dedi. Ben bir şey demedim."
+   ],
+   [
+    "Oscar",
+    "Teddy de radyoda söyledi. Depo Vesper & Co.'ya kiralıkmış.",
+    "if:flag:teddy_ruby"
+   ],
+   [
+    "Oscar",
+    "Kahve?"
+   ],
+   [
+    "Maya",
+    "Arabada. Soğudu."
+   ]
+  ],
+  "ofis_after": [
+   [
+    "Maya",
+    "Asansörde bekliyorum."
+   ]
+  ],
+  "koridor": [
+   [
+    "Maya",
+    "Pell'i tanır mıydın?"
+   ],
+   [
+    "Oscar",
+    "Ravenport'ta her sihirbaz bir kere rehinciye gider. Ben iki kere gittim."
+   ]
+  ],
+  "asansor": [
+   [
+    "Maya",
+    "Ne bıraktın?"
+   ],
+   [
+    "Oscar",
+    "Saatimi. Bir de tavşanın kafesini. Tavşan içinde değildi."
+   ],
+   [
+    "Maya",
+    "Geri aldın mı?"
+   ],
+   [
+    "Oscar",
+    "Kafesi aldım."
+   ]
+  ],
+  "drive": []
+ },
+ "interjections": [
+  {
+   "id": "rook_ip",
+   "room": "ambar",
+   "npc": "rook",
+   "clue": "kesik_ip",
+   "lines": [
+    [
+     "Rook",
+     "Onu bulmuşsunuz. Fareler kemirir o ipleri, Büyük Valentino."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Fareler düğüm atmaz, Victor.",
+     "lines": [
+      [
+       "Rook",
+       "...Kahveniz soğuyor."
+      ],
+      [
+       "",
+       "Halatı sarmaya devam etti. Bu sefer biraz daha hızlı."
+      ]
+     ]
+    },
+    {
+     "text": "Çok iri fareler.",
+     "lines": [
+      [
+       "Rook",
+       "Liman faresi. Bir kere bir tanesi termosumu çaldı."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "maya_chats": [
+  {
+   "id": "liman",
+   "room": "ambar",
+   "lines": [
+    [
+     "Maya",
+     "Vesper & Co. Kızıl Göz'ün vitrin faturasındaki isim."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Tesadüf.",
+     "reply": [
+      [
+       "Maya",
+       "Senin ağzından 'tesadüf' çıkınca korkuyorum, Penn."
+      ]
+     ]
+    },
+    {
+     "text": "Tesadüf değil.",
+     "reply": [
+      [
+       "Maya",
+       "Biliyorum. Calloway'e söylemiyorum. Henüz."
+      ]
+     ],
+     "maya": 1
+    }
+   ]
+  },
+  {
+   "id": "pist4",
+   "room": "pist",
+   "lines": [
+    [
+     "Maya",
+     "Benny bir daha buraya gelmedi. Kowalski her akşam ceplerini yokluyor."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "İyi.",
+     "reply": [
+      [
+       "Maya",
+       "İyi."
+      ]
+     ]
+    },
+    {
+     "text": "Ben de gelmezdim.",
+     "reply": [
+      [
+       "Maya",
+       "Sen her yere gelirsin, Penn. Davet edilmesen de."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "firin",
+   "room": "firinonu",
+   "lines": [
+    [
+     "Maya",
+     "Walter'ın dükkanı. Kahveni buradan alırdın."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Artık almıyorum.",
+     "maya": 1,
+     "reply": [
+      [
+       "Maya",
+       "Ben de. Karşıdaki kötü."
+      ],
+      [
+       "Oscar",
+       "Kötü ama dürüst."
+      ]
+     ]
+    },
+    {
+     "text": "Makine hâlâ çalışıyor.",
+     "reply": [
+      [
+       "Maya",
+       "Kablosunu biliyordun, değil mi?"
+      ],
+      [
+       "Oscar",
+       "Sağ tarafta. Hafif oynatırsın."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "map": {
+  "art": "ui/harita",
+  "pins": [
+   {
+    "id": "fcd",
+    "name": "FCD Bürosu",
+    "room": "sokak",
+    "x": 200,
+    "mx": 148,
+    "my": 100,
+    "requires": [],
+    "hint": "Büro. Calloway kaza diyor.",
+    "emoji": "🚨",
+    "short": "FCD"
+   },
+   {
+    "id": "ambar",
+    "name": "Vesper & Co. Deposu",
+    "room": "ambar",
+    "x": 70,
+    "mx": 262,
+    "my": 168,
+    "requires": [],
+    "hint": "Limandaki depo. Pell'in öldüğü yer.",
+    "emoji": "📦",
+    "short": "Depo"
+   },
+   {
+    "id": "rehinci",
+    "name": "Pell Rehin & Alım",
+    "room": "rehinci",
+    "x": 50,
+    "mx": 200,
+    "my": 80,
+    "requires": [
+     "flag:ogle"
+    ],
+    "hint": "Pell'in dükkanı. Çırağı içeride.",
+    "emoji": "💍",
+    "short": "Rehinci"
+   },
+   {
+    "id": "pist",
+    "name": "Köpek Pisti",
+    "room": "pist",
+    "x": 60,
+    "mx": 52,
+    "my": 160,
+    "requires": [
+     "flag:ogle",
+     "clue:onluk"
+    ],
+    "hint": "Frankie'nin tribünü. Onluğun sahibi.",
+    "emoji": "🐕",
+    "short": "Köpek pisti"
+   },
+   {
+    "id": "pruitt",
+    "name": "Elm Sokağı",
+    "room": "pruitt",
+    "x": 70,
+    "mx": 90,
+    "my": 60,
+    "requires": [
+     "flag:pruitt_adi"
+    ],
+    "hint": "Terzi Edna Pruitt'in evi.",
+    "emoji": "🧵",
+    "short": "Pruitt"
+   },
+   {
+    "id": "firin",
+    "name": "Moretti Bakery",
+    "room": "firinonu",
+    "x": 110,
+    "mx": 190,
+    "my": 130,
+    "requires": [
+     "flag:aksam"
+    ],
+    "hint": "Walter'ın eski dükkanı. Moretti orada.",
+    "emoji": "🥐",
+    "short": "Fırın"
+   },
+   {
+    "id": "iskele",
+    "name": "İskele 14",
+    "room": "iskele",
+    "x": 50,
+    "mx": 300,
+    "my": 150,
+    "requires": [
+     "ded:d_arka_kapi"
+    ],
+    "hint": "Rook'un gece kulübesi.",
+    "emoji": "⚓",
+    "short": "İskele"
+   }
+  ]
+ },
+ "phases": [
+  {
+   "flag": "ogle",
+   "rooms": [],
+   "requires": [
+    "ded:d_kaza_degil"
+   ],
+   "day_time": "ogle",
+   "lines": [
+    [
+     "Maya",
+     "Kaza değil. Calloway'e söylesem kulağını tıkar."
+    ],
+    [
+     "Oscar",
+     "Söyleme. Önce Pell'i tanıyalım. Bir rehinci kime borç verdiyse ona da şantaj yapar."
+    ],
+    [
+     "Maya",
+     "Dükkanı çırağı açık tutuyormuş. Gidelim."
+    ]
+   ],
+   "msg": "Haritada yeni yerler açıldı.",
+   "hint": "Sandığın devrildiği yere bak, asma kata çık. Tahtada iki kanıtı bağla."
+  },
+  {
+   "flag": "aksam",
+   "rooms": [],
+   "requires": [
+    "ded:d_moretti"
+   ],
+   "day_time": "aksam",
+   "lines": [
+    [
+     "Maya",
+     "Depo geceleri Moretti'nin. Pell ona da şantaj yapıyormuş."
+    ],
+    [
+     "Oscar",
+     "Walter'ın dükkanında oturuyormuş. Kahve içeriz."
+    ],
+    [
+     "Maya",
+     "Sen içersin. Ben izlerim."
+    ]
+   ],
+   "msg": "Haritada yeni bir yer açıldı: Moretti Bakery.",
+   "hint": "Sandıktaki viskiyi Pell'in ajandasıyla bağla."
+  },
+  {
+   "flag": "sayfa_karar",
+   "rooms": [
+    "iskele"
+   ],
+   "requires": [
+    "clue:tommy_ifadesi",
+    "clue:ajanda"
+   ],
+   "lines": [
+    [
+     "",
+     "Rampanın ucunda Maya bir sigara yaktı. Maya sigara içmez."
+    ],
+    [
+     "Oscar",
+     "Ajandada bir satır var, Cole. 'M.C. kardeş.' Tommy de seni burada görmüş."
+    ],
+    [
+     "Maya",
+     "..."
+    ],
+    [
+     "Maya",
+     "Kardeşim Jamie. On dokuz yaşında. Biri ona bu depoya kutu taşıtıyor. Kim, bilmiyorum."
+    ],
+    [
+     "Maya",
+     "Pell öğrenmiş. Para istedi, vermedim. Dün gece Jamie'yi burada aradım. Bulamadım."
+    ],
+    [
+     "Maya",
+     "Pell'i ben öldürmedim, Penn. Ama sayfa senin elinde. Ne yapacaksan yap."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Sayfayı Calloway'e ver.",
+     "set_flag": [
+      "sayfa_verildi"
+     ],
+     "set_flag_after": "maya_away",
+     "maya": -3,
+     "lines": [
+      [
+       "Maya",
+       "Doğrusu bu. Ben de öyle yapardım."
+      ],
+      [
+       "",
+       "Maya sayfayı elimden aldı, katladı, rozetinin yanına koydu ve arabaya yürüdü. Geri dönmedi."
+      ],
+      [
+       "Oscar",
+       "Doğrusu buydu. Midem neden bulanıyor, bilmiyorum."
+      ]
+     ]
+    },
+    {
+     "text": "Sayfayı yırt.",
+     "set_flag": [
+      "sayfa_yirtildi"
+     ],
+     "maya": 2,
+     "lines": [
+      [
+       "",
+       "Sayfayı ikiye, sonra dörde böldüm. Gerisini rüzgar halletti."
+      ],
+      [
+       "Maya",
+       "Delil yok ettin, Penn."
+      ],
+      [
+       "Oscar",
+       "Rüzgar yok etti. Ben seyrettim."
+      ],
+      [
+       "Maya",
+       "...Teşekkür ederim."
+      ]
+     ]
+    },
+    {
+     "text": "Sayfayı Maya'ya geri ver.",
+     "set_flag": [
+      "sayfa_maya"
+     ],
+     "maya": 1,
+     "lines": [
+      [
+       "Maya",
+       "Bana mı veriyorsun?"
+      ],
+      [
+       "Oscar",
+       "Senin kardeşin. Senin sayfan."
+      ],
+      [
+       "",
+       "Maya cüzdanından bir fotoğraf çıkardı. Kızıl saçlı, sırıtan bir çocuk."
+      ],
+      [
+       "Maya",
+       "Jamie. Bulursam önce kulağını çekeceğim. Sonra sarılacağım."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "gece",
+   "rooms": [],
+   "requires": [
+    "flag:sayfa_karar",
+    "ded:d_kaza_degil",
+    "ded:d_sahneci",
+    "ded:d_arka_kapi",
+    "ded:d_santaj",
+    "ded:d_alibi"
+   ],
+   "day_time": "gece",
+   "lines": [
+    [
+     "Oscar",
+     "Arka kapı, makinist düğümü, yüzük, kart. Hepsi aynı adama çıkıyor."
+    ],
+    [
+     "Oscar",
+     "Kahve ikram eden adama."
+    ]
+   ],
+   "cards": [
+    {
+     "art": "drive/sky",
+     "sfx": "engine",
+     "text": "Gece. Liman ıssızdı. Deponun üstünde tek bir fener yanıyordu."
+    }
+   ],
+   "goto": [
+    "ambar",
+    80
+   ],
+   "after_lines": [
+    [
+     "Maya",
+     "Calloway arama iznini imzaladı. Söylene söylene.",
+     "if:!flag:sayfa_verildi,!flag:gec_kaldi"
+    ],
+    [
+     "Maya",
+     "Calloway izin vermez. Kowalski işinden beri bana kızgın. Dükkandan aldığın o maymuncuk hâlâ cebinde mi?",
+     "if:!flag:sayfa_verildi,flag:gec_kaldi"
+    ],
+    [
+     "Memur Park",
+     "Danışman. Cole dosyadan alındı. Şef beni yolladı. İzin yok, kusura bakmayın.",
+     "if:flag:sayfa_verildi"
+    ],
+    [
+     "Oscar",
+     "İzin yoksa elimizde maymuncuk var. Pell'in tezgahının altındaki takım.",
+     "if:flag:sayfa_verildi"
+    ],
+    [
+     "Oscar",
+     "Rook'un dolabı. Önce oraya bakacağız."
+    ]
+   ],
+   "msg": "Rook'un dolabını aç.",
+   "hint": "Bütün kartları kur, sonra depoya dön."
+  }
+ ],
+ "tricks": {
+  "sandik_dusmesi": {
+   "title": "Düşen Sandık",
+   "sub": "Kartları olduğu sırayla seç. Sonra Canlandır.",
+   "cards": [
+    "Pell büyük sandığın önüne çağrılır",
+    "Asma kattaki ip kesilir",
+    "Kum torbası düşer, halat sandığı çeker",
+    "Sandık Pell'in üstüne devrilir",
+    "Sandık bir karış geri çekilir, torba brandayla örtülür"
+   ],
+   "ok_line": "Seyirci sandığa bakar. Perdeyi çekene kimse bakmaz.",
+   "wrong": "Oscar: Bu sırayla olsaydı sandık boşluğa düşerdi. Baştan."
+  }
+ },
+ "dangers": {
+  "rook_silah": {
+   "title": "Perdenin kapanma vakti",
+   "time": 30,
+   "intro": "Rook rehineyi önüne çekti. Cebimdeki tabanca birden ağırlaştı.",
+   "steps": [
+    {
+     "text": "Rook geri geri merdivene çekiliyor. Tornavida rehinenin boğazında. Ne yaparsın?",
+     "options": [
+      "Konuş: \"Victor. Danny seni burada bırakıp gitti. Bunu sen de biliyorsun.\"",
+      "Ani bir hamle yap",
+      "Bağır: \"Bırak onu!\""
+     ],
+     "answer": 0,
+     "wrong": "Tornavida bir santim bastırdı. Baştan."
+    },
+    {
+     "text": "Rook bir an durdu. Gözü fenere kaydı. Rehine dirseğini oynatabiliyor.",
+     "options": [
+      "Tabancayı çek",
+      "Ona doğru bir adım at",
+      "Fenere atıl"
+     ],
+     "answer": 0,
+     "wrong": "Rook toparlandı, merdivene bir basamak daha çıktı. Baştan."
+    },
+    {
+     "text": "Nişan titriyor. Rook'un omzu rehinenin başının hemen yanında. Konuşacak vakit kalmadı.",
+     "options": [
+      "Ateş et",
+      "Tabancayı indir"
+     ],
+     "answer": 0,
+     "wrong": "Tornavida kalktı. Baştan."
+    }
+   ],
+   "win": "Silah sesi depoda iki kez yankılandı. Rehine yere kapandı.",
+   "fail": "Tornavida indi. Neyse ki bu kafandaki provaydı. Bir daha."
+  },
+  "rook_kart": {
+   "title": "Perdenin kapanma vakti",
+   "time": 30,
+   "intro": "Rook rehineyi önüne çekti. Elim cebime, desteme gitti.",
+   "steps": [
+    {
+     "text": "Rook geri geri merdivene çekiliyor. Tornavida rehinenin boğazında. Ne yaparsın?",
+     "options": [
+      "Konuş: \"Victor. Danny seni burada bırakıp gitti. Bunu sen de biliyorsun.\"",
+      "Ani bir hamle yap",
+      "Bağır: \"Bırak onu!\""
+     ],
+     "answer": 0,
+     "wrong": "Tornavida bir santim bastırdı. Baştan."
+    },
+    {
+     "text": "Rook bir an durdu. Gözü fenere kaydı. Elin destene değiyor.",
+     "options": [
+      "Desteden bir kart çek, bileğini hazırla",
+      "Ona doğru bir adım at",
+      "Fenere atıl"
+     ],
+     "answer": 0,
+     "wrong": "Rook toparlandı, merdivene bir basamak daha çıktı. Baştan."
+    },
+    {
+     "text": "Kartın kenarı keskin. Rook'un yüzü fenerin ışığında.",
+     "options": [
+      "Kartı gözüne fırlat",
+      "Kartı rehineye at"
+     ],
+     "answer": 0,
+     "wrong": "Kart havada döndü, yere düştü. Baştan."
+    }
+   ],
+   "win": "Kart Rook'un gözüne çarptı. Tornavida yere düştü. Kupa ası, sahnedeki gibi.",
+   "fail": "Kart ıskaladı. Neyse ki bu kafandaki provaydı. Bir daha."
+  }
+ },
+ "final": {
+  "in_place": true,
+  "required": [
+   "d_kaza_degil",
+   "d_sahneci",
+   "d_arka_kapi",
+   "d_santaj",
+   "d_alibi"
+  ],
+  "culprit": "rook",
+  "reward": 1400,
+  "suspects": [
+   [
+    "rook",
+    "Victor Rook"
+   ],
+   [
+    "moretti",
+    "Sal Moretti"
+   ],
+   [
+    "frankie",
+    "Frankie Russo"
+   ],
+   [
+    "eli",
+    "Eli Becker"
+   ],
+   [
+    "pruitt",
+    "Edna Pruitt"
+   ]
+  ],
+  "summon": {
+   "rook": [
+    [
+     "Oscar",
+     "Victor. Halatı bırak. Konuşacağız."
+    ],
+    [
+     "Rook",
+     "Burada mı?"
+    ],
+    [
+     "Oscar",
+     "Burada. Sahnede. Perde kapanmadan."
+    ]
+   ],
+   "moretti": [
+    [
+     "Oscar",
+     "Moretti. Konuşacağız."
+    ],
+    [
+     "Moretti",
+     "Konuşuyoruz zaten, Valentino. Çörek al."
+    ]
+   ],
+   "frankie": [
+    [
+     "Oscar",
+     "Frankie. Konuşacağız."
+    ],
+    [
+     "Frankie",
+     "Yine mi?"
+    ]
+   ],
+   "eli": [
+    [
+     "Oscar",
+     "Eli. Konuşacağız."
+    ],
+    [
+     "Eli",
+     "Ben bir şey çalmadım! Yani... bu sefer."
+    ]
+   ],
+   "pruitt": [
+    [
+     "Oscar",
+     "Bayan Pruitt. Konuşacağız."
+    ],
+    [
+     "Pruitt",
+     "Çayı koyayım bari."
+    ]
+   ]
+  },
+  "interrogation_intro": [
+   [
+    "",
+    "Fener ışığında depo bir sahne gibiydi. Rook halatı bırakmadı."
+   ]
+  ],
+  "objection_intro": [
+   [
+    "Oscar",
+    "Victor. Pell'i sen öldürdün. Kum torbası, halat, sandık. Bir sahne numarası."
+   ]
+  ],
+  "objections": [
+   {
+    "lines": [
+     [
+      "Rook",
+      "Kazaydı, Büyük Valentino. Sandıklar devrilir."
+     ]
+    ],
+    "answers": [
+     "kum_torbasi",
+     "kayma_izi"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Devrilir, Victor. Ama yerini kendisi düzeltmez. Sandığı bir karış geri çeken biri vardı."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Rook",
+      "Bu mu? Bir depoda her şey bulunur."
+     ]
+    ],
+    "hint": "Sandık devrildikten sonra ne oldu, Penn? Zemine bak. Bir de asma kata."
+   },
+   {
+    "lines": [
+     [
+      "Rook",
+      "Moretti'nin adamları her gece burada. Onlara sorun."
+     ]
+    ],
+    "answers": [
+     "zincir",
+     "moretti_ifadesi"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Onlar ön kapıdan girer. Ön kapı içeriden zincirliydi. Zincirleyen arka kapıdan çıktı. O anahtar sende."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Rook",
+      "Moretti'ye sorun dedim. Bana değil."
+     ]
+    ],
+    "hint": "Ön kapı nasıldı, Penn? Moretti ne demişti?"
+   },
+   {
+    "lines": [
+     [
+      "Rook",
+      "Bütün gece kulübedeydim. Kartım var."
+     ]
+    ],
+    "answers": [
+     "tommy_ifadesi",
+     "vardiya_karti"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Kartını Tommy basmış. Kahveni kimse yazmamış."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Rook",
+      "Kart saati yalan söylemez, Büyük Valentino."
+     ]
+    ],
+    "hint": "İskele 14'te kartı kim bastı, Penn?"
+   },
+   {
+    "lines": [
+     [
+      "Rook",
+      "Pell'i tanımam bile. Sizi ön sıradan izlerdim."
+     ]
+    ],
+    "answers": [
+     "rehin_defteri",
+     "yuzuk",
+     "kesik_ip"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Pell seni tanıyordu. 1999'da ona bir yüzük bırakmışsın. İçinde D.R. 1998 yazıyor."
+     ],
+     [
+      "Oscar",
+      "Bir de ön sıra Moretti'nindi, Victor. Ön sırada oturan adam makinist düğümü atmaz. Sen perdeyi çekiyordun."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Rook",
+      "Sizi her gece izledim. Alkışladım bile."
+     ]
+    ],
+    "hint": "Rook ile Pell'i ne bağlıyor, Penn? Kasadakilere bak."
+   }
+  ],
+  "lines": [
+   [
+    "",
+    "Rook halatı yere bıraktı. İlk defa elleri boştu."
+   ],
+   [
+    "Rook",
+    "Gloriana'da sahne kapısını ben açık bıraktım, Valentino. Bir arkadaşın ricasıydı."
+   ],
+   [
+    "Rook",
+    "Ben de onu öldü sandım. Sen de sandın."
+   ],
+   [
+    "Oscar",
+    "Kimdi? Kim istedi?"
+   ],
+   [
+    "",
+    "Rook yüzüğe baktı. Cevap vermedi."
+   ],
+   [
+    "Rook",
+    "Pell her ay biraz daha istedi. Sonra 'tamamını' dedi. Benim tamamım yok."
+   ],
+   [
+    "Maya",
+    "Victor Rook, Isaac Pell'i öldürmekten tutukl...",
+    "if:!flag:sayfa_verildi"
+   ],
+   [
+    "Memur Park",
+    "Victor Rook, Isaac Pell'i öldürmekten tutukl...",
+    "if:flag:sayfa_verildi"
+   ],
+   [
+    "",
+    "Rook bir tornavida çekti. Bir adımda Maya'nın arkasındaydı.",
+    "if:!flag:sayfa_verildi"
+   ],
+   [
+    "",
+    "Rook bir tornavida çekti. Bir adımda Park'ın arkasındaydı.",
+    "if:flag:sayfa_verildi"
+   ],
+   [
+    "Rook",
+    "Perdenin kapanma vakti, Valentino."
+   ]
+  ],
+  "choice": {
+   "lines": [],
+   "choices": [
+    {
+     "text": "(Cebindeki tabancaya uzan)",
+     "requires": [
+      "flag:tabanca_cepte"
+     ],
+     "danger": "rook_silah",
+     "set_flag": "rook_oldu",
+     "maya": -1,
+     "maya_text": "Maya bunu hatırlayacak.",
+     "lines": [
+      [
+       "Rook",
+       "Ben sadece... kapıyı açık bıraktım."
+      ],
+      [
+       "",
+       "Rook yere çöktü. Halat elinden kaydı."
+      ],
+      [
+       "Oscar",
+       "Ben... ilk defa bir adam öldürdüm."
+      ],
+      [
+       "Maya",
+       "Silahı ver, Penn. Yavaşça. Bu dükkandaki tabanca. Bana vermen gerekiyordu.",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "Memur Park",
+       "Silahı bana verin, danışman. Yavaşça.",
+       "if:flag:sayfa_verildi"
+      ]
+     ]
+    },
+    {
+     "text": "(İskambil destene uzan)",
+     "requires": [
+      "!flag:tabanca_cepte"
+     ],
+     "danger": "rook_kart",
+     "set_flag": "rook_yakalandi",
+     "lines": [
+      [
+       "Maya",
+       "Yere yat, Victor! Eller arkada!",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "Memur Park",
+       "Yere yat! Eller arkada!",
+       "if:flag:sayfa_verildi"
+      ],
+      [
+       "Oscar",
+       "Kupa ası. Hep kupa ası."
+      ],
+      [
+       "",
+       "Arabada Rook tek bir cümle söyledi. Camdan dışarı bakarak."
+      ],
+      [
+       "Rook",
+       "Zarfların pulu hep İskele 14 postanesinden, Valentino. Hep."
+      ]
+     ]
+    }
+   ]
+  },
+  "wrong": {
+   "moretti": [
+    [
+     "Moretti",
+     "Ben kimseyi öldürmem, Valentino. Ölüler borç ödemez."
+    ],
+    [
+     "Maya",
+     "Bu adam her şeyi yapar, Penn. Ama bunu yapmadı."
+    ]
+   ],
+   "frankie": [
+    [
+     "Frankie",
+     "Kapı zincirliydi, Valentino! Tekmeledim, girmedim!"
+    ],
+    [
+     "Maya",
+     "Pislik ama içeri girememiş."
+    ]
+   ],
+   "eli": [
+    [
+     "Eli",
+     "Ben pistteydim! Saati yatırdım, tamam, ama pistteydim!"
+    ],
+    [
+     "Maya",
+     "Hırsız ama katil değil, Penn."
+    ]
+   ],
+   "pruitt": [
+    [
+     "Pruitt",
+     "Altmış sekiz yaşındayım. Kum torbası mı? Ben iğneye iplik geçiriyorum."
+    ],
+    [
+     "Maya",
+     "Yanlış kadın, Penn."
+    ]
+   ]
+  },
+  "wrong_return": [
+   {
+    "text": "Liman sessizdi. Rook bir yerde halatını sarıyordu. Baştan bakmam lazım."
+   }
+  ],
+  "epilogue": {
+   "art": "cutscene/pencere",
+   "lines": [
+    [
+     "",
+     "Ertesi sabah Riley aradı.",
+     "if:flag:rook_yakalandi"
+    ],
+    [
+     "Riley",
+     "Rook hücresinde ölü bulundu, danışman. 'Kalp' diyorlar. Gece kimse girmemiş.",
+     "if:flag:rook_yakalandi"
+    ],
+    [
+     "Oscar",
+     "Kimse girmemiş. Bir kapı açık kalmış olmasın?",
+     "if:flag:rook_yakalandi"
+    ],
+    [
+     "",
+     "Calloway dosyayı bir günde kapattı. 'Meşru müdafaa.' Ellerim hâlâ titriyordu.",
+     "if:flag:rook_oldu"
+    ],
+    [
+     "",
+     "Rook'un cebinden bir kart çıkmıştı. Gloriana, 1998, sahne kapısı. Kimseye göstermeden cebime koydum."
+    ],
+    [
+     "",
+     "Ofisime döndüm. Telefon çaldı.",
+     "sfx:telefon_zil"
+    ],
+    [
+     "Moretti",
+     "Valentino. Çörekleri beğendin mi?"
+    ],
+    [
+     "Moretti",
+     "1998'de bir sihirbaz bana kırk bin dolar borçlandı. Sonra kanala atladı. Ceset çıkmadı."
+    ],
+    [
+     "Moretti",
+     "Ben ölülerin borcunu silmem. Ortağını bulursan bana haber ver."
+    ],
+    [
+     "Moretti",
+     "Bir de Frankie'yi söylediğin için bir iyilik borçluyum. Unutmam.",
+     "if:flag:moretti_iyilik"
+    ],
+    [
+     "",
+     "Hat kapandı. Danny. Kırk bin dolar. Kanal."
+    ],
+    [
+     "Oscar",
+     "Danny ölmek için fazla borçluydu. Kaybolmak için tam yetecek kadar."
+    ],
+    [
+     "",
+     "Kapı açıldı. Maya iki kahveyle girdi.",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "Oscar",
+     "Sıcak mı?",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "Maya",
+     "Abartma.",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "Maya",
+     "İyi iş çıkardın, Oscar.",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "",
+     "Adımı ilk defa söyledi. Kahvenin yarısı ceketime döküldü. Maya bir şey demeden peçete uzattı.",
+     "if:flag:rook_oldu,!flag:sayfa_verildi"
+    ],
+    [
+     "",
+     "Adımı ilk defa söyledi. Kahveyi döküp dökmediğimi hatırlamıyorum.",
+     "if:!flag:rook_oldu,!flag:sayfa_verildi"
+    ],
+    [
+     "",
+     "Kapı açılmadı. Masada dünden kalma bir kahve duruyordu. Soğuktu.",
+     "if:flag:sayfa_verildi"
+    ],
+    [
+     "Oscar",
+     "Kendi kahvemi kendim soğuttum.",
+     "if:flag:sayfa_verildi"
+    ]
+   ]
+  },
+  "carry_flags": [
+   "tabanca_cepte",
+   "rook_oldu",
+   "rook_yakalandi",
+   "sayfa_verildi",
+   "sayfa_yirtildi",
+   "sayfa_maya",
+   "moretti_iyilik",
+   "frankie_dost",
+   "pruitt_dost"
+  ],
+  "summon_label": "Perde kapandı, Victor. (Suçla)"
+ },
+ "goals": [
+  {
+   "text": "Koridora çık",
+   "requires": [
+    "here:oscar_ofis",
+    "flag:ofis_done"
+   ],
+   "until": [
+    "visited:koridor"
+   ]
+  },
+  {
+   "text": "Asansörle FCD'ye in",
+   "until": [
+    "visited:fcd"
+   ]
+  },
+  {
+   "text": "Şef Calloway ile konuş",
+   "until": [
+    "flag:briefed"
+   ]
+  },
+  {
+   "text": "Arabaya bin, haritadan limandaki depoya git",
+   "until": [
+    "visited:ambar"
+   ]
+  },
+  {
+   "text": "Bekçiyle konuş",
+   "requires": [
+    "visited:ambar"
+   ],
+   "until": [
+    "flag:seen_rook"
+   ]
+  },
+  {
+   "text": "Büyük sandığın çevresine bak",
+   "requires": [
+    "visited:ambar"
+   ],
+   "until": [
+    "clue:kayma_izi"
+   ]
+  },
+  {
+   "text": "Asma kata çık (merdiven tavanda, uzun bir şey lazım)",
+   "requires": [
+    "visited:ambar"
+   ],
+   "until": [
+    "clue:kum_torbasi"
+   ]
+  },
+  {
+   "text": "Ön kapıya ve eşiğe bak",
+   "requires": [
+    "visited:ambar"
+   ],
+   "until": [
+    "clue:zincir",
+    "clue:onluk"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: sandık kendi mi devrildi?",
+   "requires": [
+    "clue:kayma_izi",
+    "clue:kum_torbasi"
+   ],
+   "until": [
+    "ded:d_kaza_degil"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: ip ve kum torbası ne anlatıyor?",
+   "requires": [
+    "clue:kesik_ip"
+   ],
+   "until": [
+    "ded:d_sahneci"
+   ]
+  },
+  {
+   "text": "Büyük sandığa dön, numarayı yeniden kur",
+   "requires": [
+    "ded:d_sahneci"
+   ],
+   "until": [
+    "clue:viski"
+   ]
+  },
+  {
+   "text": "Pell'in dükkanına git",
+   "requires": [
+    "flag:ogle"
+   ],
+   "until": [
+    "visited:rehinci"
+   ]
+  },
+  {
+   "text": "Pell'in kasasını aç (şifre dükkanla ilgili)",
+   "requires": [
+    "visited:rehinci"
+   ],
+   "until": [
+    "clue:yuzuk"
+   ]
+  },
+  {
+   "text": "Onluğun sahibini köpek pistinde bul",
+   "requires": [
+    "flag:ogle",
+    "clue:onluk"
+   ],
+   "until": [
+    "flag:frankie_itiraf"
+   ]
+  },
+  {
+   "text": "Terzi Pruitt'in evine git",
+   "requires": [
+    "flag:pruitt_adi"
+   ],
+   "until": [
+    "flag:pressed:pruitt"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: depo kimin?",
+   "requires": [
+    "clue:viski",
+    "clue:ajanda"
+   ],
+   "until": [
+    "ded:d_moretti"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: V.R. kim?",
+   "requires": [
+    "clue:ajanda",
+    "clue:rehin_defteri"
+   ],
+   "until": [
+    "ded:d_santaj"
+   ]
+  },
+  {
+   "text": "Moretti'nin fırınına git",
+   "requires": [
+    "flag:aksam"
+   ],
+   "until": [
+    "clue:moretti_ifadesi"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: kapıyı kim zincirledi?",
+   "requires": [
+    "clue:moretti_ifadesi"
+   ],
+   "until": [
+    "ded:d_arka_kapi"
+   ]
+  },
+  {
+   "text": "İskele 14'e git, Rook'un kulübesine bak",
+   "requires": [
+    "ded:d_arka_kapi"
+   ],
+   "until": [
+    "clue:vardiya_karti"
+   ]
+  },
+  {
+   "text": "Tommy'nin üzerine git",
+   "requires": [
+    "clue:vardiya_karti"
+   ],
+   "until": [
+    "clue:tommy_ifadesi"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: Rook o gece neredeydi?",
+   "requires": [
+    "clue:tommy_ifadesi"
+   ],
+   "until": [
+    "ded:d_alibi"
+   ]
+  },
+  {
+   "text": "Rook'un dolabını aç",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:dolap_acik"
+   ]
+  },
+  {
+   "text": "Rook ile yüzleş",
+   "requires": [
+    "flag:dolap_acik"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  }
+ ],
+ "maya_actions": [],
+ "hints": [
+  {
+   "until": [
+    "clue:kanca_sopa|clue:kum_torbasi"
+   ],
+   "requires": [
+    "visited:ambar"
+   ],
+   "h1": "Asma kata çıkmak için uzun bir şey lazım. Duvara bak.",
+   "h2": "Duvardaki kancalı sopayı al.",
+   "room": "ambar"
+  },
+  {
+   "until": [
+    "clue:kum_torbasi"
+   ],
+   "requires": [
+    "clue:kanca_sopa"
+   ],
+   "h1": "Kancayı merdivene kullan.",
+   "h2": "Defterde kancalı sopayı seç, 'Bunu kullan' de, tavandaki merdivene tıkla.",
+   "room": "ambar"
+  },
+  {
+   "until": [
+    "clue:kayma_izi"
+   ],
+   "requires": [
+    "visited:ambar"
+   ],
+   "h1": "Sandığın dibine bak, zeminde bir şey var.",
+   "h2": "Büyük sandığın solunda, zemindeki ize tıkla.",
+   "room": "ambar"
+  },
+  {
+   "until": [
+    "ded:d_kaza_degil"
+   ],
+   "requires": [
+    "clue:kayma_izi",
+    "clue:kum_torbasi"
+   ],
+   "h1": "Zemindeki iz ve kum torbası aynı şeyi söylüyor. Tahtada bağla.",
+   "h2": "Tahtada kayma izini kum torbasıyla bağla."
+  },
+  {
+   "until": [
+    "ded:d_sahneci"
+   ],
+   "requires": [
+    "clue:kesik_ip"
+   ],
+   "h1": "İp ve torba. Bir sahne düzeneği gibi. Tahtada bağla.",
+   "h2": "Tahtada kesik ipi kum torbasıyla bağla."
+  },
+  {
+   "until": [
+    "clue:viski"
+   ],
+   "requires": [
+    "ded:d_sahneci"
+   ],
+   "h1": "Sandığa dön. Numarayı sırayla kur.",
+   "h2": "Büyük sandığa tıkla. Sıra: Pell gelir, ip kesilir, torba düşer, sandık devrilir, sandık geri çekilir.",
+   "room": "ambar"
+  },
+  {
+   "until": [
+    "clue:yuzuk"
+   ],
+   "requires": [
+    "visited:rehinci"
+   ],
+   "h1": "Kasanın şifresi dükkanın açıldığı yıl. Tabelaya bak.",
+   "h2": "Kasaya tıkla, 1971 yaz.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "flag:pruitt_adi"
+   ],
+   "requires": [
+    "clue:tebesir"
+   ],
+   "h1": "Arka camı kimin kırdığını çırağa sor.",
+   "h2": "Eli'ye 'Arka camı kim kırdı?' diye sor.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "flag:frankie_itiraf"
+   ],
+   "requires": [
+    "clue:onluk",
+    "visited:pist"
+   ],
+   "h1": "Frankie'ye onluğunu göster.",
+   "h2": "Frankie ile konuş, 'Kanıt göster', onluğu seç. Hangi eli sıkıyor, ona bak.",
+   "room": "pist"
+  },
+  {
+   "until": [
+    "flag:pressed:pruitt"
+   ],
+   "requires": [
+    "visited:pruitt"
+   ],
+   "h1": "Pruitt 'gitmedim' diyor. Tebeşir tersini söylüyor. Üzerine git.",
+   "h2": "Pruitt ile konuş, 'Üzerine git' de, mavi tebeşiri göster.",
+   "room": "pruitt"
+  },
+  {
+   "until": [
+    "ded:d_moretti"
+   ],
+   "requires": [
+    "clue:viski",
+    "clue:ajanda"
+   ],
+   "h1": "Viskinin mührü ve ajandadaki S.M. Tahtada bağla.",
+   "h2": "Tahtada viskiyi ajandayla bağla."
+  },
+  {
+   "until": [
+    "ded:d_santaj"
+   ],
+   "requires": [
+    "clue:ajanda",
+    "clue:rehin_defteri"
+   ],
+   "h1": "Ajandadaki V.R. ve rehin defteri. Tahtada bağla.",
+   "h2": "Tahtada ajandayı rehin defteriyle bağla."
+  },
+  {
+   "until": [
+    "flag:lou_izin"
+   ],
+   "requires": [
+    "visited:firinonu"
+   ],
+   "h1": "Lou ile konuş, içeri girelim.",
+   "h2": "Lou'ya 'İçeri girebilir miyim?' diye sor.",
+   "room": "firinonu"
+  },
+  {
+   "until": [
+    "clue:moretti_ifadesi"
+   ],
+   "requires": [
+    "visited:firin"
+   ],
+   "h1": "Moretti'ye viskiyi sor. Bir numara isteyecek.",
+   "h2": "Moretti ile konuş, viskiyi sor, saatini çubuk sarıdayken al.",
+   "room": "firin"
+  },
+  {
+   "until": [
+    "ded:d_arka_kapi"
+   ],
+   "requires": [
+    "clue:moretti_ifadesi"
+   ],
+   "h1": "Ön kapının zinciri ve Moretti'nin sözü. Tahtada bağla.",
+   "h2": "Tahtada zinciri Moretti'nin sözüyle bağla."
+  },
+  {
+   "until": [
+    "clue:vardiya_karti"
+   ],
+   "requires": [
+    "visited:iskele"
+   ],
+   "h1": "Kulübedeki kart saatine bak.",
+   "h2": "Kulübenin önündeki vardiya kartına tıkla.",
+   "room": "iskele"
+  },
+  {
+   "until": [
+    "clue:tommy_ifadesi"
+   ],
+   "requires": [
+    "clue:vardiya_karti"
+   ],
+   "h1": "Tommy Rook'u koruyor. Kartı göstererek üzerine git.",
+   "h2": "Tommy ile konuş, 'Üzerine git' de, vardiya kartını göster.",
+   "room": "iskele"
+  },
+  {
+   "until": [
+    "ded:d_alibi"
+   ],
+   "requires": [
+    "clue:tommy_ifadesi"
+   ],
+   "h1": "Kart ve Tommy'nin ifadesi. Tahtada bağla.",
+   "h2": "Tahtada vardiya kartını Tommy'nin ifadesiyle bağla."
+  },
+  {
+   "until": [
+    "flag:dolap_acik"
+   ],
+   "requires": [
+    "flag:gece"
+   ],
+   "h1": "Rook'un dolabı sağda.",
+   "h2": "Dolaba tıkla. İzin yoksa maymuncuğu kullan.",
+   "room": "ambar"
+  },
+  {
+   "until": [
+    "flag:vaka_kapandi"
+   ],
+   "requires": [
+    "flag:dolap_acik"
+   ],
+   "h1": "Rook indi. Onunla yüzleş.",
+   "h2": "Rook ile konuş, 'Suçla' de. İtirazlarda doğru kanıtı göster."
+  }
+ ]
+}

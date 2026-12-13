@@ -404,6 +404,13 @@ func _art(key: String) -> Texture2D:
 	# (ör. "nina" -> "vivian"; nina_walk -> vivian_walk). Gerçek çizim gelince kendiliğinden o kullanılır.
 	var fb: Dictionary = data.get("art_fallback", {})
 	if not fb.is_empty():
+		# Tam anahtar eşlemesi (ör. "items/kesik_ip": "items/kol2"); arka yüz "_back" de aynı eşlemeye gider.
+		for suf in ["", "_back"]:
+			var k0: String = key.trim_suffix(suf) if suf != "" else key
+			if (suf == "" or key.ends_with(suf)) and fb.has(k0):
+				var alt0: String = "res://art/" + str(fb[k0]) + str(suf) + ".png"
+				if ResourceLoader.exists(alt0):
+					return load(alt0)
 		var base := key.get_slice("_", 0)
 		# Karakterin kendi duruş çizimi geldiyse eksik kareler için başkasının çizimine dönülmez.
 		if fb.has(base) and not ResourceLoader.exists("res://art/" + base + ".png"):
@@ -5248,7 +5255,7 @@ func _npc_menu() -> void:
 	_add_choice("Kanıt göster", func(): open_notebook("show"))
 	var base := current_npc.rstrip("0123456789")
 	if _final_ready() and _is_suspect(base) and _summon_ok(base):
-		var sb := _add_choice("Bizimle FCD'ye geliyorsun. (Suçla)", _summon_gate.bind(base))
+		var sb := _add_choice(str(data["final"].get("summon_label", "Bizimle FCD'ye geliyorsun. (Suçla)")), _summon_gate.bind(base))
 		sb.add_theme_color_override("font_color", C_YELLOW)
 	_add_choice("Ayrıl", _close_dialog)
 	_layout_dialog()
@@ -5767,6 +5774,14 @@ func _is_suspect(id: String) -> bool:
 ## Kişiye FCD'ye gelmesini söyle; sorgu odasına geçilir.
 func _summon(id: String) -> void:
 	var fin: Dictionary = data["final"]
+	# "in_place": sorgu FCD'de değil, olduğumuz yerde (V4 deposu): şüpheli kaçamaz, itirazlar burada çürütülür.
+	if bool(fin.get("in_place", false)):
+		summoned = id
+		return_room = room_id
+		return_x = player.position.x
+		current_npc = id
+		play_lines(fin.get("interrogation_intro", []), func(): _accuse(id))
+		return
 	var nm := str(data["dialogues"][id]["name"])
 	var lines: Array = [["Oscar", nm + ", bizimle FCD'ye gelmen gerekiyor. Birkaç sorumuz var."]]
 	lines.append_array(fin.get("summon", {}).get(id, [[nm, "Ne? Şimdi mi? ...Peki. Ama avukatımı arayacağım."]]))
@@ -7611,7 +7626,7 @@ const CASES := [
 	{"no": 1, "title": "KIZIL GÖZ", "tag": "Finch-Moore Müzesi. Kızıl Göz yakutu bir gecede kayboldu.", "cover": "ui/case1_cover", "fallback": "rooms/hol", "open": true},
 	{"no": 2, "title": "GECE YAYINI", "tag": "Ravenport Radyosu. Bir sunucu canlı yayında vuruldu. Ya da öyle sandılar.", "cover": "ui/case2_cover", "fallback": "rooms/fcd", "open": true},
 	{"no": 3, "title": "KAYIP ÇOCUK", "tag": "Bayan Kowalski'nin torunu okuldan dönmedi. Kapının altında bir fidye notu var.", "cover": "ui/case3_cover", "fallback": "rooms/oscar_ofis", "open": true},
-	{"no": 4, "title": "???", "tag": "Dosya henüz mühürlü.", "cover": "ui/case_locked", "fallback": "rooms/sokak", "open": false},
+	{"no": 4, "title": "PERDEYİ ÇEKEN ADAM", "tag": "Limandaki bir depoda bir rehinci sandığın altında kaldı. Herkes kaza diyor.", "cover": "ui/case4_cover", "fallback": "rooms/sokak", "open": true},
 ]
 
 

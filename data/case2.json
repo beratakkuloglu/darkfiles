@@ -179,7 +179,7 @@
      "lines": [
       [
        "Oscar",
-       "Gloriana Tiyatrosu, 1998. Biletler üç dakikada bitmişti."
+       "Gloriana afişi. Bir haftada yine tozlanmış."
       ],
       [
        "Oscar",
@@ -197,11 +197,7 @@
      "lines": [
       [
        "",
-       "Eski bir gazete kupürü: 'VALENTINO'NUN NUMARASI FELAKETLE BİTTİ.'"
-      ],
-      [
-       "",
-       "Kenarına kendi el yazımla not düşmüşüm: 'Kaza değildi.'"
+       "Kupürü panodan indirdim. Kenarında kendi el yazım: 'Kaza değildi.'"
       ],
       [
        "Oscar",
@@ -263,7 +259,7 @@
       ],
       [
        "Oscar",
-       "Nerede olduğunu biliyorum tabii. Söylemem."
+       "Kupa ası yine eksik. Yerini sadece ben bilirim."
       ]
      ]
     },
@@ -291,7 +287,7 @@
      "lines": [
       [
        "",
-       "Dolabın üstünde kirli bir defter. Son satırda kırmızı kalemle: TOPLAM BORÇ ${debt}."
+       "Borç defterini açtım. Kırmızı kalem, son satır: TOPLAM BORÇ ${debt}."
       ],
       [
        "Oscar",
@@ -325,7 +321,7 @@
      "lines_after": [
       [
        "Oscar",
-       "Hâlâ yağıyor. Ne sürpriz."
+       "Anten hâlâ yanıp sönüyor. Kimse kapatmamış."
       ]
      ]
     },
@@ -394,7 +390,7 @@
      "lines": [
       [
        "Oscar",
-       "Damacana yine bitmiş. Kimse yenisini takmıyor. FCD'nin en eski çözülmemiş vakası."
+       "Damacana hâlâ boş. Bir haftadır kimse takmamış. Bu bir rekor."
       ]
      ],
      "y": 4
