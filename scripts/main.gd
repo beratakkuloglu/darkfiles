@@ -7630,6 +7630,7 @@ const CASES := [
 	{"no": 2, "title": "GECE YAYINI", "tag": "Ravenport Radyosu. Bir sunucu canlı yayında vuruldu. Ya da öyle sandılar.", "cover": "ui/case2_cover", "fallback": "rooms/fcd", "open": true},
 	{"no": 3, "title": "KAYIP ÇOCUK", "tag": "Bayan Kowalski'nin torunu okuldan dönmedi. Kapının altında bir fidye notu var.", "cover": "ui/case3_cover", "fallback": "rooms/oscar_ofis", "open": true},
 	{"no": 4, "title": "PERDEYİ ÇEKEN ADAM", "tag": "Limandaki bir depoda bir rehinci sandığın altında kaldı. Herkes kaza diyor.", "cover": "ui/case4_cover", "fallback": "rooms/sokak", "open": true},
+	{"no": 5, "title": "ÜÇ KARDEŞ", "tag": "Gloriana'nın eski sahibi öldü. Kasası boş, vasiyeti kayıp, üç çocuğu da birbirini suçluyor.", "cover": "ui/case5_cover", "fallback": "rooms/ev_dis", "open": true},
 ]
 
 
@@ -9681,6 +9682,10 @@ func _open_sleight(cfg: Dictionary, ok: Callable) -> void:
 	var box := _child_rect(layer, p0, Vector2(pw, 80), C_DARK)
 	_puzzle_label(box, Vector2(0, 5), str(cfg.get("title", "El çabukluğu")), 12, C_YELLOW, pw)
 	var need := int(cfg.get("hits", 3))
+	# Vaka "sleight_harder_flag": o bayrak varsa bir vuruş fazla (V5: Rook'u vuran Oscar'ın elleri titrer).
+	var hf := str(data.get("sleight_harder_flag", ""))
+	if hf != "" and flags.has(hf):
+		need += 1
 	var total_t := float(cfg.get("time", 7.0))
 	_puzzle_label(box, Vector2(0, 62), "Sarıdayken bas: tıkla, Boşluk ya da etkileşim", 8, C_LIGHT, pw)
 	# Kaç vuruş kaldı: sağ üstte küçük kutucuklar, vurdukça yeşerir.

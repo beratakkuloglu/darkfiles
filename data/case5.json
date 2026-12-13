@@ -1,0 +1,4200 @@
+{
+ "case_name": "Vaka 5: Üç Kardeş",
+ "start_room": "oscar_ofis",
+ "start_x": 117,
+ "day_time": "sabah",
+ "music": "vaka2",
+ "music_tense": "sorgu",
+ "sleight_harder_flag": "rook_oldu",
+ "art_fallback": {
+  "alistair": "harold",
+  "cordelia": "vivian",
+  "rupert": "leo",
+  "wilkes": "stan",
+  "martha": "edith",
+  "rooms/konak_dis": "rooms/ev_dis",
+  "rooms/konak_hol": "rooms/hol",
+  "rooms/kutuphane": "rooms/ev_calisma",
+  "rooms/mutfak": "rooms/kowalski_ev",
+  "rooms/martha_oda": "rooms/benny_oda",
+  "rooms/sera": "rooms/pansiyon",
+  "rooms/wilkes_ofis": "rooms/sigorta_ofis",
+  "rooms/firinonu": "rooms/bakkal_onu",
+  "items/kadran_cila": "items/kilit",
+  "items/kadran_cila_back": "items/kilit_back",
+  "items/cilingir_notu": "items/fatura",
+  "items/cilingir_notu_back": "items/fatura_back",
+  "items/edmund_mektup": "items/mektup",
+  "items/edmund_mektup_back": "items/mektup_back",
+  "items/gunluk": "items/ajanda",
+  "items/gunluk_back": "items/ajanda_back",
+  "items/ekstre": "items/sigorta",
+  "items/ekstre_back": "items/sigorta_back",
+  "items/sahte_vasiyet": "items/sozlesme",
+  "items/sahte_vasiyet_back": "items/sozlesme_back",
+  "items/wilkes_defter": "items/giris_defteri",
+  "items/wilkes_defter_back": "items/giris_defteri_back",
+  "items/wilkes_ifadesi": "items/harold_ifade",
+  "items/wilkes_ifadesi_back": "items/harold_ifade_back",
+  "items/yanik_kagit": "items/taslaklar",
+  "items/yanik_kagit_back": "items/taslaklar_back",
+  "items/lou_zarf": "items/lou_makbuz",
+  "items/lou_zarf_back": "items/lou_makbuz_back",
+  "items/kizim_m": "items/gus_ifadesi",
+  "items/kizim_m_back": "items/gus_ifadesi_back",
+  "items/dogum_karti": "items/kartvizit",
+  "items/dogum_karti_back": "items/kartvizit_back",
+  "items/kasa_sifresi": "items/plan",
+  "items/kasa_sifresi_back": "items/plan_back",
+  "items/eleanor_foto": "items/vivian_foto",
+  "items/eleanor_foto_back": "items/vivian_foto_back",
+  "items/cila_kutusu": "items/krem",
+  "items/cila_kutusu_back": "items/krem_back",
+  "items/kopca": "items/madalyon",
+  "items/kopca_back": "items/madalyon_back",
+  "items/kopca_yazi": "items/mihenk",
+  "items/kopca_yazi_back": "items/mihenk_back"
+ },
+ "cutscene": [
+  {
+   "art": "cutscene/radyo",
+   "radio": true,
+   "text": "Liman işinden on gün sonra. Kahvemi kendim yapmaya başlamıştım. Daha da kötüydü."
+  },
+  {
+   "art": "cutscene/radyo",
+   "radio": true,
+   "text": "Radyoda Teddy: \"Gloriana Tiyatrosu'nun eski sahibi Edmund Ashcombe, 81 yaşında, Hill Sokağı'ndaki konağında uykusunda hayatını kaybetti. Cenaze dün kalabalıktı. Mirası daha da kalabalık olacak.\""
+  },
+  {
+   "style": "note",
+   "sfx": "telefon_zil",
+   "text": "Telefon çaldı."
+  },
+  {
+   "art": "cutscene/pencere",
+   "text": "Calloway: \"Penn. Ashcombe konağı. Kasa boşalmış, vasiyet yok. Aile polis istemiyor, gazete hiç istemiyor. Sen git. Sessizce.\""
+  },
+  {
+   "art": "cutscene/pencere",
+   "text": "Calloway hiç kimseye 'sessizce' demezdi. Telefonu kapattım ve bir süre ahizeye baktım."
+  }
+ ],
+ "wrong_quips": [
+  [
+   "Maya",
+   "Penn, bunun kasayla ne ilgisi var?"
+  ],
+  [
+   "Maya",
+   "Güzel. Ama hiçbir şey kanıtlamadın."
+  ],
+  [
+   "Oscar",
+   "Bunu niye gösterdim, ben de bilmiyorum."
+  ],
+  [
+   "Maya",
+   "Önce düşün, sonra göster."
+  ]
+ ],
+ "link_fail_quips": [
+  "Yok. Bu ikisi aynı mirasın parçası değil.",
+  "Bağlantı yok. Avukat olsam bundan da para çıkarırdım.",
+  "Bunu sahnede deneseydim seyirci gülerdi."
+ ],
+ "accuse_quips": [
+  [
+   "Maya",
+   "Yanlış kişi, Penn."
+  ],
+  [
+   "Oscar",
+   "Yanlış kart. Kasa hâlâ boş."
+  ]
+ ],
+ "truth_quips": [
+  [
+   "Maya",
+   "Doğruyu söylüyor, Penn. Bu ailede bile herkes yalancı değil."
+  ],
+  [
+   "Oscar",
+   "Tamam. Yanlış kart."
+  ]
+ ],
+ "room_lock_line": [
+  "Maya",
+  "Penn, önce buradakilerle konuşalım."
+ ],
+ "press_warning": "Penn. Bu insanların avukatları var. Dikkat et.",
+ "use_wrong_quips": [
+  "Bunu buna sürtersem bir şey olmaz.",
+  "{item} burada işe yaramaz.",
+  "Hayır. Maya bile güldü."
+ ],
+ "maya_use": {},
+ "combine": [
+  {
+   "pair": [
+    "sahte_vasiyet",
+    "edmund_mektup"
+   ],
+   "lines": [
+    [
+     "",
+     "İki kağıdı üst üste koyup pencereye tuttum."
+    ],
+    [
+     "Oscar",
+     "İmzalar birebir aynı. Kuyruğu, titremesi, mürekkep lekesi bile."
+    ],
+    [
+     "Oscar",
+     "Kimse adını iki kere aynı atamaz. Bu imza çizilmiş."
+    ]
+   ]
+  }
+ ],
+ "rooms": {
+  "oscar_ofis": {
+   "name": "Oscar's Room",
+   "place": "FCD · Ravenport",
+   "width": 344,
+   "floor_y": 180,
+   "bg": "#241a12",
+   "door_x": 280,
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 280,
+     "spawn_x": 70,
+     "w": 36,
+     "h": 68,
+     "label": "Hallway",
+     "y": 2
+    },
+    {
+     "type": "look",
+     "name": "Eski afiş",
+     "x": 173,
+     "y": 45,
+     "w": 28,
+     "h": 38,
+     "lines": [
+      [
+       "Oscar",
+       "Gloriana Tiyatrosu, 1998. Altta küçük harflerle: 'Sahibi E. Ashcombe.' Yıllarca o satırı okumamışım."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Gazete kupürü",
+     "x": 213,
+     "y": 38,
+     "w": 10,
+     "h": 12,
+     "lines": [
+      [
+       "Oscar",
+       "Aynı kupür. Bu sefer başlığa değil, alttaki satıra baktım: 'Tiyatro sahibi Ashcombe açıklama yapmadı.'"
+      ],
+      [
+       "Oscar",
+       "Açıklama yapmamış. Bir ay sonra da tiyatroyu satmış."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Mektup",
+     "x": 102,
+     "y": 2,
+     "w": 12,
+     "h": 12,
+     "lines": [
+      [
+       "",
+       "Bayan Kowalski'nin notu: 'Penn. Kira tamam. Tavşan şişmanladı. Sebebi sensin. -K.'"
+      ],
+      [
+       "Oscar",
+       "Kowalski ilk defa bir şey için bana teşekkür etti. Ya da beni suçladı. Emin olamadım."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Kahve fincanı",
+     "x": 207,
+     "y": 23,
+     "w": 6,
+     "h": 6,
+     "lines": [
+      [
+       "Oscar",
+       "Kendi yaptığım kahve. Kötü. Ama en azından kimseye borcum yok bunun için."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Masadaki kağıtlar",
+     "x": 178,
+     "y": 20,
+     "w": 16,
+     "h": 10,
+     "lines": [
+      [
+       "Oscar",
+       "İskambil destesi. Bir kart eksik. Kupa ası depoda kaldı galiba. Ya da Rook'un cebinde."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Sihirbaz şapkası",
+     "x": 40,
+     "y": 45,
+     "w": 10,
+     "h": 8,
+     "lines": [
+      [
+       "Oscar",
+       "Şapka boş. Bay Fındık'ı geri almayı her gün düşünüyorum. Kowalski her gün 'kira' diyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Borç defteri",
+     "x": 80,
+     "y": 45,
+     "w": 14,
+     "h": 6,
+     "lines": [
+      [
+       "",
+       "Defterin son sayfası. Kırmızı kalem yorulmuş: TOPLAM BORÇ ${debt}."
+      ],
+      [
+       "Oscar",
+       "Zengin bir adam öldü. Benim borcum yine azalmadı. Dünya böyle işliyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Pencere",
+     "x": 120,
+     "y": 32,
+     "w": 40,
+     "h": 52,
+     "fullscreen": "cutscene/pencere",
+     "fs_ambient": "amb_yagmur",
+     "lines": [
+      [
+       "Oscar",
+       "Karşıda Moretti Bakery. Tezgahta Lou duruyor. Çörek satıyor. Kimse pazarlık etmiyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Pano",
+     "x": 226,
+     "y": 40,
+     "w": 18,
+     "h": 30,
+     "lines": [
+      [
+       "Oscar",
+       "Panoda üç iğne. Vesper. Vesper & Co. İskele 14. Arada ip yok. Daha yok."
+      ]
+     ],
+     "keep": true
+    },
+    {
+     "type": "look",
+     "name": "Radyo",
+     "x": 195,
+     "y": 22,
+     "w": 10,
+     "h": 8,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Teddy. 'Mirası daha kalabalık olacak.' Bu çocuk espriyi cenazeye bile taşıyor."
+      ]
+     ]
+    }
+   ],
+   "sit_x": 140,
+   "sit_dy": 0,
+   "walk": [
+    12,
+    330
+   ]
+  },
+  "koridor": {
+   "name": "Hallway",
+   "place": "FCD · Ravenport",
+   "width": 668,
+   "floor_y": 173,
+   "bg": "#2a2018",
+   "elevator_x": 626,
+   "objects": [
+    {
+     "type": "door",
+     "to": "oscar_ofis",
+     "x": 60,
+     "spawn_x": 270,
+     "w": 26,
+     "h": 58,
+     "label": "Oscar's Room",
+     "y": 0
+    },
+    {
+     "type": "look",
+     "name": "Kowalski'nin kapısı",
+     "x": 375,
+     "y": 3,
+     "w": 37,
+     "h": 76,
+     "art": "kowalski_kapi",
+     "lines": [
+      [
+       "Oscar",
+       "Kapının ardından havuç kokusu geliyor. Bay Fındık iyi besleniyor."
+      ],
+      [
+       "Maya",
+       "Senden iyi besleniyor."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Su sebili",
+     "x": 90,
+     "w": 12,
+     "h": 36,
+     "lines": [
+      [
+       "Oscar",
+       "Damacanadan bir bardak içtim. Bir şey olmadı. Koridorda ilk defa biri bana inandı. Ben."
+      ]
+     ],
+     "y": 4
+    },
+    {
+     "type": "look",
+     "name": "İlan panosu",
+     "x": 460,
+     "y": 37,
+     "w": 46,
+     "h": 20,
+     "lines": [
+      [
+       "",
+       "Panoda yeni bir ilan: 'KAYIP: Gri eldiven, sol tek. Bulan Bayan Kowalski'ye.'"
+      ],
+      [
+       "Oscar",
+       "Sağ teki de kaybolsun diye dua ediyorum. Yoksa bana sorulacak."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "fcd",
+     "x": 626,
+     "spawn_x": 40,
+     "w": 40,
+     "h": 68,
+     "panel": [
+      609,
+      112,
+      40,
+      56
+     ],
+     "label": "Elevator",
+     "y": 0,
+     "scene": "asansor",
+     "scene_art": "cutscene/asansor",
+     "sfx": "asansor"
+    }
+   ],
+   "walk": [
+    30,
+    655
+   ]
+  },
+  "fcd": {
+   "name": "Bullpen",
+   "width": 344,
+   "floor_y": 181,
+   "bg": "#1f1a14",
+   "objects": [
+    {
+     "type": "door",
+     "to": "koridor",
+     "x": 30,
+     "spawn_x": 600,
+     "w": 30,
+     "h": 46,
+     "panel": [
+      16,
+      135,
+      30,
+      43
+     ],
+     "label": "Elevator",
+     "y": -2,
+     "sfx": "asansor"
+    },
+    {
+     "type": "npc",
+     "dialogue": "park",
+     "art": "memur2",
+     "x": 150
+    },
+    {
+     "type": "npc",
+     "dialogue": "sef",
+     "art": "memur1",
+     "x": 270
+    },
+    {
+     "type": "door",
+     "to": "sokak",
+     "x": 330,
+     "spawn_x": 65,
+     "w": 16,
+     "h": 54,
+     "label": "Exit",
+     "y": -2
+    }
+   ],
+   "place": "FCD · Ravenport",
+   "walk": [
+    18,
+    334
+   ],
+   "talk_text": "Birimdekilerle konuş"
+  },
+  "sokak": {
+   "name": "Mercer St.",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 170,
+   "bg": "#121018",
+   "objects": [
+    {
+     "type": "door",
+     "to": "fcd",
+     "x": 45,
+     "spawn_x": 310,
+     "y": 12,
+     "w": 26,
+     "h": 58,
+     "label": "FCD Office"
+    },
+    {
+     "type": "car",
+     "x": 262,
+     "y": -16
+    }
+   ],
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Maya",
+     "Hill Sokağı. Ashcombe konağı. Arabaya bin, Penn."
+    ]
+   ]
+  },
+  "sorgu": {
+   "name": "Interrogation Room",
+   "place": "FCD · Ravenport",
+   "width": 344,
+   "floor_y": 184,
+   "bg": "#1a1410",
+   "objects": []
+  },
+  "konak_dis": {
+   "name": "Ashcombe Konağı",
+   "place": "Hill Sokağı · Ravenport",
+   "width": 344,
+   "floor_y": 180,
+   "bg": "#14100c",
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Islak çakıl, yanık odun ve cenaze çiçekleri. Kapının iki yanında solmuş beyaz zambaklar."
+    ],
+    [
+     "Oscar",
+     "Gloriana'nın sahibinin evi. Prömiyerlerden sonra buraya davet edilirdik. Ben bir kere geldim. Bir şamdan kırdım."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "car",
+     "x": 222,
+     "y": -16,
+     "y_gunduz": -8
+    },
+    {
+     "type": "door",
+     "to": "konak_hol",
+     "x": 113,
+     "spawn_x": 70,
+     "y": 57,
+     "w": 40,
+     "h": 51,
+     "label": "Ana kapı",
+     "x_gunduz": 123,
+     "h_gunduz": 42,
+     "x_aksam": 139,
+     "y_aksam": 51,
+     "h_aksam": 42
+    },
+    {
+     "type": "door",
+     "to": "mutfak",
+     "x": 318,
+     "spawn_x": 70,
+     "y": 20,
+     "w": 46,
+     "h": 64,
+     "label": "Servis kapısı",
+     "x_aksam": 306
+    },
+    {
+     "type": "door",
+     "to": "sera",
+     "x": 40,
+     "spawn_x": 70,
+     "y": 0,
+     "w": 26,
+     "h": 50,
+     "label": "Sera"
+    },
+    {
+     "type": "look",
+     "name": "Zambaklar",
+     "x": 170,
+     "y": 0,
+     "w": 20,
+     "h": 20,
+     "lines": [
+      [
+       "",
+       "Çelenk kartlarından birinde: 'Edmund'a. Son perdede. -W.W.'"
+      ],
+      [
+       "Oscar",
+       "W.W. Avukatlar çiçeğe bile imza atar."
+      ]
+     ]
+    }
+   ]
+  },
+  "konak_hol": {
+   "name": "Ashcombe Konağı, Hol",
+   "place": "Hill Sokağı · Ravenport",
+   "width": 344,
+   "floor_y": 180,
+   "bg": "#1c1410",
+   "walk": [
+    40,
+    336
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Mermer, mum ve pahalı bir parfüm. Holde üç kardeş vardı. Birbirlerine bakmıyorlardı."
+    ],
+    [
+     "Maya",
+     "Cenazeden bir gün sonra. Herkes siyah giymiş. Kimse ağlamıyor."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "konak_dis",
+     "x": 39,
+     "spawn_x": 133,
+     "y": 4,
+     "w": 48,
+     "h": 86,
+     "label": "Dışarı"
+    },
+    {
+     "type": "npc",
+     "dialogue": "alistair",
+     "art": "alistair",
+     "x": 130,
+     "hide_if_flag": "gece"
+    },
+    {
+     "type": "npc",
+     "dialogue": "cordelia",
+     "art": "cordelia",
+     "x": 250,
+     "hide_if_flag": "gece"
+    },
+    {
+     "type": "look",
+     "name": "Edmund'un portresi",
+     "x": 172,
+     "y": 42,
+     "w": 28,
+     "h": 38,
+     "lines": [
+      [
+       "Oscar",
+       "Edmund Ashcombe, genç hali. Elinde Gloriana'nın anahtarı. Gülümsemiyor."
+      ],
+      [
+       "Maya",
+       "Üç çocuğuna da benzemiyor."
+      ],
+      [
+       "Oscar",
+       "Belki benzediği biri vardır."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Taziye defteri",
+     "x": 240,
+     "y": 27,
+     "w": 14,
+     "h": 6,
+     "lines": [
+      [
+       "",
+       "Defterde bir sürü imza. Bir tanesi tanıdık: 'R. Calloway.'"
+      ],
+      [
+       "Oscar",
+       "Calloway cenazeye gelmiş. Bana söylemedi. Calloway bana hiçbir şey söylemez ama bunu özellikle söylemedi."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "kutuphane",
+     "x": 308,
+     "spawn_x": 70,
+     "y": 0,
+     "w": 36,
+     "h": 85,
+     "label": "Kütüphane"
+    },
+    {
+     "type": "npc",
+     "dialogue": "alistair",
+     "art": "alistair",
+     "x": 110,
+     "requires_flag": "gece",
+     "no_lock": true
+    },
+    {
+     "type": "npc",
+     "dialogue": "cordelia",
+     "art": "cordelia",
+     "x": 215,
+     "requires_flag": "gece",
+     "no_lock": true
+    },
+    {
+     "type": "npc",
+     "dialogue": "rupert",
+     "art": "rupert",
+     "x": 160,
+     "requires_flag": "gece",
+     "no_lock": true
+    },
+    {
+     "type": "npc",
+     "dialogue": "martha",
+     "art": "martha",
+     "x": 270,
+     "requires_flag": "gece"
+    },
+    {
+     "type": "look",
+     "name": "Gramofon",
+     "x": 90,
+     "y": 20,
+     "w": 16,
+     "h": 20,
+     "requires_flag": "gece",
+     "keep": true,
+     "lines": [
+      [
+       "",
+       "Gramofonda eski bir vals dönüyordu. Plağın etiketinde: 'Gloriana Orkestrası, 1952. Solist: Eleanor Greer.'"
+      ],
+      [
+       "Oscar",
+       "Eleanor Greer. Bu adı bir yerden biliyorum. Hatırlayamadım."
+      ]
+     ]
+    }
+   ]
+  },
+  "kutuphane": {
+   "name": "Ashcombe Konağı, Kütüphane",
+   "place": "Hill Sokağı · Ravenport",
+   "width": 344,
+   "floor_y": 177,
+   "bg": "#1a120c",
+   "walk": [
+    14,
+    332
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Deri, toz ve gümüş cilası. Şöminede kül soğumuş."
+    ],
+    [
+     "Oscar",
+     "Duvarlarda kitaplar, aralarda boşluklar. Bazı rafların tozu yeni silinmiş."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "konak_hol",
+     "x": 38,
+     "spawn_x": 300,
+     "y": -3,
+     "w": 34,
+     "h": 66,
+     "label": "Hol"
+    },
+    {
+     "type": "look",
+     "name": "Kasa",
+     "x": 228,
+     "y": 0,
+     "w": 28,
+     "h": 34,
+     "keep": true,
+     "lines": [
+      [
+       "Oscar",
+       "Duvara gömülü bir kasa. Kapağı aralık, içi boş. Sadece kadife bir kutu, o da boş."
+      ],
+      [
+       "Maya",
+       "Çilingir sabah açmış. Alistair çağırmış."
+      ]
+     ],
+     "lines_after": [
+      [
+       "Oscar",
+       "Kadran parlıyor. Bir kasa kendi kendine parlamaz."
+      ]
+     ],
+     "action": {
+      "requires": [
+       "flag:gece",
+       "clue:gunluk",
+       "clue:dogum_karti",
+       "!flag:kasa_denendi"
+      ],
+      "code": {
+       "answer": "0314",
+       "title": "Ashcombe kasası",
+       "sub": "Dört rakam. Günlük: 'En sevdiğim gün.' Ay, sonra gün.",
+       "wrong": "Kadran döndü, kasa kımıldamadı. Edmund'un en sevdiği gün bu değilmiş."
+      },
+      "set_flag": "kasa_denendi",
+      "gives": "kasa_sifresi",
+      "lines": [
+       [
+        "",
+        "Kasayı kapattım, kadranı sıfırladım. 0-3-1-4. Tık.",
+        "sfx:kasa_acilis"
+       ],
+       [
+        "Oscar",
+        "Açıldı. On dört Mart."
+       ],
+       [
+        "Maya",
+        "Pasta kartındaki gün. 'Mutlu yıllar M.'"
+       ],
+       [
+        "Oscar",
+        "Edmund kasasının şifresini bir doğum gününe bağlamış. Kendi çocuklarından birinin değil."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "look",
+     "name": "Kadife kutu",
+     "x": 240,
+     "y": 16,
+     "w": 10,
+     "h": 6,
+     "requires_flag": "kasa_denendi",
+     "keep": true,
+     "hide_if_flag": "numara_kuruldu",
+     "lines": [
+      [
+       "Oscar",
+       "Kasadaki kadife kutu. Kolyenin yuvası boş. Kasayı boşaltan kişi acele etmemiş."
+      ]
+     ],
+     "action": {
+      "trick": "bos_kasa",
+      "set_flag": "numara_kuruldu",
+      "lines": [
+       [
+        "Oscar",
+        "Acele etmemiş, iz bırakmamış, kadranı silmiş. Bu bir hırsızın işi değil."
+       ],
+       [
+        "Oscar",
+        "Bu, her gün bu odayı temizleyen birinin işi."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "clue",
+     "id": "kadran_cila",
+     "x": 236,
+     "y": 14,
+     "w": 8,
+     "h": 8
+    },
+    {
+     "type": "clue",
+     "id": "cilingir_notu",
+     "x": 258,
+     "y": 30,
+     "w": 8,
+     "h": 5
+    },
+    {
+     "type": "look",
+     "name": "Şömine",
+     "x": 120,
+     "y": -3,
+     "w": 40,
+     "h": 30,
+     "lines": [
+      [
+       "Oscar",
+       "Soğumuş kül. Kâğıt külü değil, odun. Burada kimse bir şey yakmamış."
+      ],
+      [
+       "Maya",
+       "Henüz."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "edmund_mektup",
+     "x": 150,
+     "y": 30,
+     "w": 8,
+     "h": 5
+    },
+    {
+     "type": "look",
+     "name": "Tablo izleri",
+     "x": 121,
+     "y": 62,
+     "w": 42,
+     "h": 54,
+     "lines": [
+      [
+       "Oscar",
+       "Duvarda iki dikdörtgen. Kâğıt daha açık renk. İki tablo yakın zamanda inmiş."
+      ],
+      [
+       "Maya",
+       "Kasadakiler gibi."
+      ],
+      [
+       "Oscar",
+       "Kasadakiler gibi değil. Tablolar kasaya sığmaz."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Edmund'un masası",
+     "x": 290,
+     "y": 20,
+     "w": 30,
+     "h": 14,
+     "lines": [
+      [
+       "Oscar",
+       "Düzgün bir masa. Bir dolmakalem, kapağı takılı. Bir de banka zarfı. Çekmecede deri bir günlük."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "gunluk",
+     "x": 302,
+     "y": 26,
+     "w": 8,
+     "h": 5
+    },
+    {
+     "type": "clue",
+     "id": "ekstre",
+     "x": 290,
+     "y": 26,
+     "w": 8,
+     "h": 5
+    },
+    {
+     "type": "look",
+     "name": "İçki dolabı",
+     "x": 179,
+     "y": 5,
+     "w": 30,
+     "h": 50,
+     "lines": [
+      [
+       "Oscar",
+       "İçki dolabı dolu. Ama bir şişe yarı boş: ucuz cin. Ashcombe'ların içkisi değil."
+      ],
+      [
+       "Maya",
+       "Rupert'in."
+      ],
+      [
+       "Oscar",
+       "Nereden bildin?"
+      ],
+      [
+       "Maya",
+       "Seranın kapısında da aynısı vardı."
+      ]
+     ]
+    }
+   ]
+  },
+  "mutfak": {
+   "name": "Ashcombe Konağı, Mutfak",
+   "place": "Hill Sokağı · Ravenport",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#20180f",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Tarçın, sabun ve demlenmiş çay. Evin geri kalanı mermer kokuyordu. Burası insan kokuyordu."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "konak_dis",
+     "x": 32,
+     "spawn_x": 300,
+     "y": 0,
+     "w": 40,
+     "h": 80,
+     "label": "Dışarı"
+    },
+    {
+     "type": "npc",
+     "dialogue": "martha",
+     "art": "martha",
+     "x": 130,
+     "hide_if_flag": "gece"
+    },
+    {
+     "type": "npc",
+     "dialogue": "rosa",
+     "art": "rosa_temizlikci",
+     "x": 240
+    },
+    {
+     "type": "look",
+     "name": "Gümüş dolabı",
+     "x": 85,
+     "y": 24,
+     "w": 30,
+     "h": 23,
+     "lines": [
+      [
+       "Oscar",
+       "Camlı bir dolap. Gümüş çatallar, şamdanlar, bir çay takımı. Hepsi ayna gibi."
+      ],
+      [
+       "Oscar",
+       "Birinin her gün bunlarla uğraştığı belli. Biri çok titiz."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Çay demliği",
+     "x": 173,
+     "y": 27,
+     "w": 16,
+     "h": 11,
+     "lines": [
+      [
+       "Oscar",
+       "Ocakta bir demlik. Yanında bir fincan, ters çevrilmiş. Benim için konmuş."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "dogum_karti",
+     "x": 185,
+     "y": 67,
+     "w": 14,
+     "h": 14,
+     "requires_flag": "gece"
+    },
+    {
+     "type": "look",
+     "name": "Mantar pano",
+     "x": 185,
+     "y": 67,
+     "w": 14,
+     "h": 14,
+     "hide_if_flag": "gece",
+     "lines": [
+      [
+       "Oscar",
+       "Mutfak panosu. Alışveriş listesi, bir çay faturası, bir kartpostal. Bir de üstü örtülü bir kart."
+      ],
+      [
+       "Maya",
+       "Özel şeylere dokunmuyoruz, Penn."
+      ]
+     ]
+    },
+    {
+     "type": "door",
+     "to": "martha_oda",
+     "x": 309,
+     "spawn_x": 70,
+     "y": 0,
+     "w": 42,
+     "h": 80,
+     "label": "Martha'nın odası",
+     "lock_flag": "oda_anahtar",
+     "locked_lines": [
+      [
+       "Oscar",
+       "Kilitli."
+      ],
+      [
+       "Maya",
+       "Hizmetçinin odası, Penn. İzinsiz girmiyoruz.",
+       "if:!flag:gece"
+      ],
+      [
+       "Maya",
+       "Rosa'nın kilerin anahtarlarıyla dolaştığını gördüm.",
+       "if:flag:gece"
+      ]
+     ]
+    }
+   ]
+  },
+  "martha_oda": {
+   "name": "Martha'nın Odası",
+   "place": "Ashcombe Konağı",
+   "width": 344,
+   "floor_y": 172,
+   "bg": "#1a1410",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Lavanta ve iplik. Dar bir yatak, çok temiz. Otuz yılın sığdığı bir oda."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "mutfak",
+     "x": 31,
+     "spawn_x": 290,
+     "y": 0,
+     "w": 28,
+     "h": 57,
+     "label": "Mutfak"
+    },
+    {
+     "type": "clue",
+     "id": "eleanor_foto",
+     "x": 91,
+     "y": 20,
+     "w": 14,
+     "h": 14
+    },
+    {
+     "type": "clue",
+     "id": "cila_kutusu",
+     "x": 175,
+     "y": 22,
+     "w": 10,
+     "h": 8
+    },
+    {
+     "type": "look",
+     "name": "Dikiş kutusu",
+     "x": 201,
+     "y": 22,
+     "w": 14,
+     "h": 8,
+     "keep": true,
+     "hide_if_flag": "dikis_acik",
+     "lines": [
+      [
+       "Oscar",
+       "Ahşap bir dikiş kutusu. Kapağında küçük bir pirinç kilit. Kilit takılı değil."
+      ]
+     ],
+     "action": {
+      "set_flag": "dikis_acik",
+      "gives": "kopca",
+      "lines": [
+       [
+        "",
+        "Kapağı açtım. Makaralar, iğneler, bir yüksük. Dipte kadife bir bez."
+       ],
+       [
+        "",
+        "Bezin içinde bir zümrüt kolyenin kopçası vardı. Sadece kopçası. Kolyesi yoktu."
+       ],
+       [
+        "Oscar",
+        "Kopçanın üstünde minik bir yazı. Okuyamıyorum. Gözlerim yaşlanmış ya da yazı çok güzel."
+       ]
+      ]
+     }
+    },
+    {
+     "type": "look",
+     "name": "Pencere",
+     "x": 272,
+     "y": 30,
+     "w": 54,
+     "h": 64,
+     "lines": [
+      [
+       "Oscar",
+       "Pencereden konağın arka bahçesi görünüyor. Bir mezar taşı kadar küçük bir gül yatağı."
+      ],
+      [
+       "Maya",
+       "Bakımlı."
+      ],
+      [
+       "Oscar",
+       "Otuz yıldır bakımlı."
+      ]
+     ]
+    }
+   ]
+  },
+  "sera": {
+   "name": "Ashcombe Serası",
+   "place": "Hill Sokağı · Ravenport",
+   "width": 344,
+   "floor_y": 182,
+   "bg": "#14180f",
+   "walk": [
+    14,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Toprak, terebentin ve cin. Serada bitki kalmamış. Şövaleler kalmış."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "to": "konak_dis",
+     "x": 22,
+     "spawn_x": 60,
+     "y": 2,
+     "w": 32,
+     "h": 68,
+     "label": "Bahçe"
+    },
+    {
+     "type": "npc",
+     "dialogue": "rupert",
+     "art": "rupert",
+     "x": 160,
+     "hide_if_flag": "gece"
+    },
+    {
+     "type": "look",
+     "name": "Şövale",
+     "x": 252,
+     "y": 40,
+     "w": 26,
+     "h": 16,
+     "lines": [
+      [
+       "Oscar",
+       "Yarım bir portre. Edmund. Elinde Gloriana'nın anahtarı yerine bir kadeh."
+      ],
+      [
+       "Oscar",
+       "Rupert babasını tanıyormuş. Ressamlar tanır."
+      ]
+     ]
+    },
+    {
+     "type": "look",
+     "name": "Çalışma masası",
+     "x": 275,
+     "y": 57,
+     "w": 32,
+     "h": 34,
+     "lines": [
+      [
+       "Oscar",
+       "Fırçalar, tükenmez kalemler, bir kutu mürekkep. Mürekkep kapağı açık, kurumamış."
+      ],
+      [
+       "Oscar",
+       "Ressamlar tükenmez kalemle resim yapmaz. Ama başka şeyler yapar."
+      ]
+     ]
+    }
+   ]
+  },
+  "wilkes_ofis": {
+   "name": "Wilkes & Ortakları",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 185,
+   "bg": "#16120e",
+   "walk": [
+    14,
+    332
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Kâğıt, puro ve korku teri. Wilkes'in ofisinde ortak yoktu. Sadece Wilkes vardı."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 31,
+     "w": 24,
+     "h": 44,
+     "y": 2,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "wilkes",
+     "art": "wilkes",
+     "x": 180
+    },
+    {
+     "type": "look",
+     "name": "Dosya dolapları",
+     "x": 116,
+     "y": 2,
+     "w": 40,
+     "h": 38,
+     "lines": [
+      [
+       "Oscar",
+       "Ashcombe dosyaları. Kalın. Bir çekmece boş, kilidi zorlanmış."
+      ],
+      [
+       "Maya",
+       "Kopya burada duruyormuş."
+      ]
+     ]
+    },
+    {
+     "type": "clue",
+     "id": "wilkes_defter",
+     "x": 220,
+     "y": 26,
+     "w": 10,
+     "h": 6
+    },
+    {
+     "type": "look",
+     "name": "Şömine",
+     "x": 270,
+     "y": 0,
+     "w": 36,
+     "h": 30,
+     "keep": true,
+     "hide_if_flag": "yanik_alindi",
+     "lines": [
+      [
+       "Oscar",
+       "Wilkes'in şöminesi. Kül taze. Kenarda yanmamış bir köşe var."
+      ]
+     ],
+     "action": {
+      "set_flag": "yanik_alindi",
+      "gives": "yanik_kagit",
+      "lines": [
+       [
+        "",
+        "Maşayla külleri karıştırdım. Kenarı kavrulmuş, yarısı sağlam bir kağıt çıktı."
+       ],
+       [
+        "Oscar",
+        "Karbon kopya. Bir vasiyetin son sayfası. 'Tüm mal varlığımı...' Gerisi kül."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "firinonu": {
+   "name": "Moretti Bakery",
+   "place": "Delancey · Ravenport",
+   "width": 344,
+   "floor_y": 165,
+   "bg": "#121018",
+   "walk": [
+    20,
+    330
+   ],
+   "enter_lines": [
+    [
+     "Oscar",
+     "Moretti Bakery. Akşam ekmeği kokusu. Lou kapıda, sigara içiyor."
+    ]
+   ],
+   "objects": [
+    {
+     "type": "car",
+     "x": 62,
+     "y": -19
+    },
+    {
+     "type": "npc",
+     "dialogue": "lou",
+     "art": "lou",
+     "x": 200
+    },
+    {
+     "type": "look",
+     "name": "Vitrin",
+     "x": 305,
+     "y": 17,
+     "w": 40,
+     "h": 36,
+     "lines": [
+      [
+       "Oscar",
+       "Vitrinde bir pasta. Üstünde kremayla: 'Bay Moretti'ye. Borcunu unutmayan dostlarından.'"
+      ],
+      [
+       "Oscar",
+       "Kimse unutmuyor. Mesele de bu."
+      ]
+     ]
+    }
+   ]
+  },
+  "felix_atolye": {
+   "enter_lines": [
+    [
+     "Oscar",
+     "Felix'in atölyesi. Büyüteç, kadife, kahve. Bu sefer fırın soğuk."
+    ]
+   ],
+   "name": "Moreau Workshop",
+   "place": "Ravenport",
+   "width": 344,
+   "floor_y": 186,
+   "bg": "#18110b",
+   "walk": [
+    14,
+    332
+   ],
+   "objects": [
+    {
+     "type": "door",
+     "map": true,
+     "to": "sokak",
+     "x": 22,
+     "w": 26,
+     "h": 46,
+     "y": 2,
+     "label": "Araba"
+    },
+    {
+     "type": "npc",
+     "dialogue": "felix",
+     "art": "felix",
+     "x": 140,
+     "y": -1
+    },
+    {
+     "type": "look",
+     "name": "Cam fırını",
+     "x": 194,
+     "y": 2,
+     "w": 30,
+     "h": 40,
+     "lines": [
+      [
+       "Oscar",
+       "Fırın soğuk. Felix kopya yakut işinden beri cam eritmiyormuş."
+      ],
+      [
+       "Felix",
+       "Dürüst iş daha az ısıtıyor, Penn."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "clues": {
+  "kadran_cila": {
+   "name": "Parlak kadran",
+   "short": "Kadran",
+   "desc": "Kasanın kadranı. Etrafındaki pirinç mat, kadran ayna gibi. Kenarında beyaz bir cila kalıntısı.",
+   "comment": "Biri kasayı açıp kadranı silmiş. Hem de gümüş cilasıyla."
+  },
+  "cilingir_notu": {
+   "name": "Çilingirin notu",
+   "short": "Çilingir notu",
+   "desc": "Kasanın üstünde, çilingirin faturası. Arkasına not düşülmüş: 'Kasa zorlanmamış. Kadranda iz yok. Biri şifreyle açıp kapatmış. -Hank'",
+   "comment": "Kasayı zorla açmamışlar. Şifreyi bilen biri açmış."
+  },
+  "edmund_mektup": {
+   "name": "Edmund'un mektubu",
+   "short": "Mektup",
+   "desc": "Şömine rafında, Wilkes'e yazılmış ama gönderilmemiş bir mektup. 'Vasiyeti değiştirdim. Yeni hali kasada. Kimseye söyleme.' Altında Edmund'un imzası.",
+   "comment": "İmzası yaşlı bir elin imzası. Titrek ama kendinden emin."
+  },
+  "gunluk": {
+   "name": "Edmund'un günlüğü",
+   "short": "Günlük",
+   "desc": "Masanın çekmecesinde. Son satırlardan biri: 'Kasanın şifresini en sevdiğim güne değiştirdim. Artık bir tek o bilir.'",
+   "comment": "'O' kim? Günlük cevap vermiyor. Günlükler hiç vermez."
+  },
+  "ekstre": {
+   "name": "Banka ekstresi",
+   "short": "Ekstre",
+   "desc": "Edmund'un hesabı. Beş yıldır her ay: 'Wilkes & Ortakları, masraf: 5.000$'. Yanına Edmund kurşun kalemle soru işareti koymuş.",
+   "comment": "Ayda beş bin. Bir avukat ne kadar masraf yapabilir?"
+  },
+  "sahte_vasiyet": {
+   "name": "Rupert'in vasiyeti",
+   "short": "Rupert'in vasiyeti",
+   "desc": "'Masada buldum' dediği vasiyet. Her şey üç kardeşe eşit. Mürekkep tükenmez kalem, parmakla silince dağılıyor.",
+   "comment": "Bir ölünün imzası bu kadar taze olmaz."
+  },
+  "wilkes_defter": {
+   "name": "Wilkes'in defteri",
+   "short": "Wilkes'in defteri",
+   "desc": "Ashcombe hesabının masrafları, Wilkes'in el yazısıyla. Gerçek masraflar ayda beş yüz doları geçmiyor.",
+   "comment": "Beş bin yazıp beş yüz harcamak. Sihirbazlıktan iyi para."
+  },
+  "wilkes_ifadesi": {
+   "name": "Wilkes'in itirafı",
+   "short": "Wilkes'in ifadesi",
+   "desc": "'Yeni vasiyetin ne dediğini Alistair'e söyledim. Para karşılığı. Ertesi sabah karbon kopya çekmecemde yoktu.'",
+   "comment": "Avukat bir sırrı sattı. Alıcı bir şeyi yaktı."
+  },
+  "yanik_kagit": {
+   "name": "Yanık kopya",
+   "short": "Yanık kopya",
+   "desc": "Wilkes'in şöminesinden. Vasiyetin karbon kopyası, son sayfa. Okunan: '...tüm mal varlığımı...'. Gerisi kül.",
+   "comment": "Biri vasiyeti okumadan yakmış. Ya da okuduğu için."
+  },
+  "lou_zarf": {
+   "name": "Alistair'in senedi",
+   "short": "Senet",
+   "desc": "Lou'nun cebinden. 'A. Ashcombe, Bay Moretti'ye 30.000$. Vade: babasının vasiyeti okunduğunda.'",
+   "comment": "Babası ölmeden borcu vasiyete bağlamış. Moretti cenazeleri iyi takip ediyor."
+  },
+  "kizim_m": {
+   "name": "Alistair'in ifadesi",
+   "short": "Alistair'in ifadesi",
+   "desc": "'Kopyayı yaktım. Okudum, sonra yaktım. Tüm mal varlığımı kızım M.'ye bırakıyorum. Babamın kızı yok!'",
+   "comment": "Edmund'un bir kızı varmış. Ve adı M. ile başlıyormuş."
+  },
+  "dogum_karti": {
+   "name": "Pasta kartı",
+   "short": "Pasta kartı",
+   "desc": "Mutfak panosunda, eski bir pasta kartı. 'Mutlu yıllar M. On dört Mart. -E.'",
+   "comment": "M. On dört Mart. E. Edmund mu?"
+  },
+  "kasa_sifresi": {
+   "name": "Kasanın şifresi",
+   "short": "Şifre",
+   "desc": "0314. On dört Mart. Edmund'un en sevdiği gün.",
+   "comment": "Bir babanın en sevdiği gün çoğu zaman bir doğum günüdür."
+  },
+  "eleanor_foto": {
+   "name": "Eski fotoğraf",
+   "short": "Fotoğraf",
+   "desc": "Martha'nın odasında, çerçevede. Gloriana sahnesinde genç bir şarkıcı, boynunda zümrüt bir kolye. Arkasında: 'Eleanor, 1952.'",
+   "comment": "Ashcombe zümrüdü. Bir şarkıcının boynunda."
+  },
+  "cila_kutusu": {
+   "name": "Cila kutusu",
+   "short": "Cila kutusu",
+   "desc": "Martha'nın odasında, eski bir gümüş cilası kutusu. Kapağında 'M.G.' kazınmış. İçi neredeyse bitmiş.",
+   "comment": "Bu konakta gümüşü tek bir kişi siler."
+  },
+  "kopca": {
+   "name": "Kolye kopçası",
+   "short": "Kopça",
+   "desc": "Martha'nın dikiş kutusunun dibinde. Ashcombe zümrüdünün altın kopçası. Üstünde okunmayacak kadar küçük bir yazı.",
+   "comment": "Kolye yok. Kopçası burada. Biri kolyeyi taşıyor, kopçayı saklıyor."
+  },
+  "kopca_yazi": {
+   "name": "Felix'in okuması",
+   "short": "Kopçadaki yazı",
+   "desc": "Felix büyüteçle okudu: 'E. to E. 1952.' Edmund'dan Eleanor'a.",
+   "comment": "Kolye hiç Ashcombe'ların olmamış. Eleanor'unmuş."
+  }
+ },
+ "deductions": [
+  {
+   "id": "d_sifreli",
+   "pair": [
+    "kadran_cila",
+    "cilingir_notu"
+   ],
+   "text": "Kasa zorlanmadı. Yeni şifreyi bilen biri açtı, sonra kadranı cilayla silip izini yok etti.",
+   "where": "Kasanın kadranı ve çilingirin notu."
+  },
+  {
+   "id": "d_sahte",
+   "pair": [
+    "sahte_vasiyet",
+    "edmund_mektup"
+   ],
+   "text": "Rupert'in vasiyeti sahte. İmza Edmund'un mektubundan kopya, mürekkep taze.",
+   "where": "Rupert'in vasiyeti ve şömine rafındaki mektup."
+  },
+  {
+   "id": "d_zimmet",
+   "pair": [
+    "ekstre",
+    "wilkes_defter"
+   ],
+   "text": "Wilkes yıllardır Edmund'un hesabından masraf adı altında para çekiyor.",
+   "where": "Edmund'un ekstresi ve Wilkes'in defteri."
+  },
+  {
+   "id": "d_kopya",
+   "pair": [
+    "yanik_kagit",
+    "wilkes_ifadesi"
+   ],
+   "text": "Alistair yeni vasiyetin içeriğini Wilkes'ten satın aldı ve karbon kopyayı yaktı.",
+   "where": "Wilkes'in şömine külü ve itirafı."
+  },
+  {
+   "id": "d_borc",
+   "pair": [
+    "yanik_kagit",
+    "lou_zarf"
+   ],
+   "text": "Alistair'in Moretti borcu vasiyete bağlı. Vasiyet ona bir şey bırakmıyorsa batar. Yakmak için sebebi var.",
+   "where": "Yanık kopya ve Lou'daki senet."
+  },
+  {
+   "id": "d_cila",
+   "pair": [
+    "kadran_cila",
+    "cila_kutusu"
+   ],
+   "text": "Kadranı silen cila Martha'nın kutusundan. Kasayı Martha açtı.",
+   "where": "Kadran ve Martha'nın odasındaki kutu."
+  },
+  {
+   "id": "d_kombinasyon",
+   "pair": [
+    "kasa_sifresi",
+    "kizim_m"
+   ],
+   "text": "Şifre M.'nin doğum günü. Kasayı M. açtı. Vasiyet zaten ona yazılmıştı.",
+   "where": "Kasanın şifresi ve Alistair'in okuduğu satır."
+  },
+  {
+   "id": "d_eleanor",
+   "pair": [
+    "kopca_yazi",
+    "eleanor_foto"
+   ],
+   "text": "Kolye Edmund'un Eleanor'a hediyesi. Eleanor'un fotoğrafı Martha'nın odasında. M. = Martha. Edmund'un kızı.",
+   "where": "Felix'in okuduğu kopça ve Martha'nın fotoğrafı."
+  }
+ ],
+ "speakers": {
+  "Oscar": "oscar",
+  "Maya": "maya",
+  "Şef Calloway": "memur1",
+  "Memur Park": "memur2",
+  "Riley": "polis1",
+  "Alistair": "alistair",
+  "Cordelia": "cordelia",
+  "Rupert": "rupert",
+  "Wilkes": "wilkes",
+  "Martha": "martha",
+  "Rosa": "rosa_temizlikci",
+  "Lou": "lou",
+  "Felix": "felix",
+  "Teddy": "teddy"
+ },
+ "dialogues": {
+  "sef": {
+   "name": "Şef Calloway",
+   "intro": [
+    [
+     "Şef Calloway",
+     "Penn. Ashcombe ailesi. Kasa boş, vasiyet yok, bir de kolye."
+    ],
+    [
+     "Şef Calloway",
+     "Sessiz olacak. Gazete yok, Teddy yok, radyocu kız hiç yok."
+    ],
+    [
+     "Şef Calloway",
+     "Ellerin titriyor, Penn. Kahveyi bırak.",
+     "if:flag:rook_oldu"
+    ]
+   ],
+   "claim": "Zengin aileler kendi çamaşırını kendi yıkar. Sen sadece sepeti tut.",
+   "topics": [
+    {
+     "q": "Neden ben?",
+     "set_flag": "briefed",
+     "lines": [
+      [
+       "Şef Calloway",
+       "Çünkü sen kimsenin adamı değilsin, Penn. Kimse sana bir şey anlatmaz, sen de kimseye anlatmazsın."
+      ],
+      [
+       "Maya",
+       "Şef, Ashcombe'ları tanıyor musunuz?"
+      ],
+      [
+       "Şef Calloway",
+       "Ravenport'ta herkes herkesi tanır, Cole. Git."
+      ]
+     ]
+    }
+   ]
+  },
+  "park": {
+   "name": "Memur Park",
+   "intro": [
+    [
+     "Memur Park",
+     "Hill Sokağı mı? Oraya kravatsız gitmeyin, danışman. Kapıdan çevirirler."
+    ]
+   ],
+   "claim": "Ben buradayım. Bir şey lazım olursa telsiz.",
+   "topics": []
+  },
+  "alistair": {
+   "name": "Alistair Ashcombe",
+   "art": "alistair",
+   "intro": [
+    [
+     "",
+     "Uzun boylu, pahalı takım elbiseli bir adam saatine baktı. Bize bakmadan önce."
+    ],
+    [
+     "Alistair",
+     "Alistair Ashcombe. Büyük oğul. Siz babamın sihirbazı olmalısınız."
+    ],
+    [
+     "Oscar",
+     "Babanızın sihirbazı değil. Tiyatrosunun."
+    ],
+    [
+     "Alistair",
+     "Aynı şey. Babam tiyatroyu da, sizi de kiralardı."
+    ],
+    [
+     "Alistair",
+     "Siz yine mi buradasınız? Avukatım yarın sabah gelecek.",
+     "if:flag:alistair_itiraf"
+    ]
+   ],
+   "claim": "Kasayı açtırdım çünkü şifreyi bilmiyordum. Açıldığında boştu. Hepsi bu.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Kasayı kim açabilirdi?",
+     "hide_if_flag": "alistair_itiraf",
+     "lines": [
+      [
+       "Alistair",
+       "Babam. Bir de Wilkes, eski şifreyi. Babam geçen ay değiştirmiş. Kimseye söylememiş."
+      ],
+      [
+       "Alistair",
+       "Benim yerimde olsanız kimden şüphelenirdiniz? Kız kardeşim gece kütüphanede dolaşıyordu."
+      ]
+     ]
+    },
+    {
+     "q": "Vasiyette ne yazıyordu?",
+     "hide_if_flag": "alistair_itiraf",
+     "lines": [
+      [
+       "Alistair",
+       "Eskisini biliyorum. Her şey bana, kardeşlerime birer maaş. Babam düzenli bir adamdı."
+      ],
+      [
+       "Maya",
+       "Ya yenisi?"
+      ],
+      [
+       "Alistair",
+       "Yeni vasiyet diye bir şey yok, memur hanım. Yaşlı adamlar 'değiştireceğim' der, değiştirmez."
+      ]
+     ]
+    },
+    {
+     "q": "Bu gece nasılsın?",
+     "requires_flag": "alistair_itiraf",
+     "lines": [
+      [
+       "Alistair",
+       "Calloway 'aile meselesi' dedi. Babamın cenazesine gelen tek polis oydu. Tesadüf değil, dedektif."
+      ],
+      [
+       "Alistair",
+       "Şimdi bırakın da babamın içkisini içeyim. Ucuz olanı Rupert bitirmiş."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "lou_zarf": {
+     "lines": [
+      [
+       "Alistair",
+       "Bu... bir iş anlaşması. Moretti bankacıların bankacısıdır."
+      ],
+      [
+       "Oscar",
+       "Vade 'vasiyet okunduğunda' yazıyor."
+      ],
+      [
+       "Alistair",
+       "Okunacaktı. Okunacak."
+      ]
+     ]
+    },
+    "yanik_kagit": {
+     "lines": [
+      [
+       "",
+       "Alistair kağıda baktı. Bir an fazla uzun baktı."
+      ],
+      [
+       "Alistair",
+       "Wilkes'in çöpünden ne çıkarsa onun sorunu."
+      ]
+     ]
+    },
+    "sahte_vasiyet": {
+     "lines": [
+      [
+       "Alistair",
+       "Rupert'in eseri. Kardeşim imza çizmekte resim yapmaktan iyidir."
+      ]
+     ]
+    }
+   }
+  },
+  "cordelia": {
+   "name": "Cordelia Ashcombe",
+   "art": "cordelia",
+   "intro": [
+    [
+     "",
+     "Siyah eldivenli bir kadın bir sigara yaktı. Cenaze çiçeklerinin üstüne kül silkti."
+    ],
+    [
+     "Cordelia",
+     "Sihirbaz. Babam sizi sevmezdi. 'O çocuk tiyatromu batıracak' derdi."
+    ],
+    [
+     "Oscar",
+     "Batırmadım. Sadece biraz sarstım."
+    ],
+    [
+     "Cordelia",
+     "Bu evde herkes biraz sarsıldı. Kolyeyi ben almadım, bunu baştan söyleyeyim."
+    ]
+   ],
+   "claim": "Dün gece odamdaydım. Kütüphaneye yaklaşmadım bile.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Alistair'in borçları?",
+     "set_flag": "lou_adi",
+     "lines": [
+      [
+       "Cordelia",
+       "Ağabeyim bankacıdır. Borç onun mesleği."
+      ],
+      [
+       "Cordelia",
+       "Son aylarda kapısına bir adam geliyor. Kalın boyunlu, şapkalı. Fırın kokuyor."
+      ],
+      [
+       "Maya",
+       "Lou."
+      ]
+     ]
+    },
+    {
+     "q": "Gece kütüphanede ne arıyordun?",
+     "requires_flag": "cordelia_suphe",
+     "hide_if_flag": "cordelia_goruldu",
+     "lines": [
+      [
+       "Cordelia",
+       "Kitap. Uyuyamadım."
+      ],
+      [
+       "Oscar",
+       "Elinde fener, kitap aramak için. Kütüphanede lamba var."
+      ],
+      [
+       "Cordelia",
+       "Lamba yorar. Fener dinlendirir."
+      ]
+     ]
+    },
+    {
+     "q": "Tablolar.",
+     "requires_flag": "cordelia_goruldu",
+     "hide_if_flag": "cordelia_karar",
+     "lines": [
+      [
+       "Cordelia",
+       "Lou mu söyledi? O adam her şeyi görür."
+      ],
+      [
+       "Cordelia",
+       "Evet. Kütüphaneden iki tablo indirdim, gece kamyona yükledim. Sattım. Üç yıldır satıyorum."
+      ],
+      [
+       "Oscar",
+       "Üç yıl. Duvarlar fark etmemiş."
+      ],
+      [
+       "Cordelia",
+       "Kocam beni bıraktığında babam bir kuruş vermedi. 'Ashcombe'lar dilenmez' dedi. Ben de duvarlarından dilendim."
+      ],
+      [
+       "Cordelia",
+       "Kasaya dokunmadım. O gece kasanın önünden geçerken kapak kapalıydı. Sabah açıktı."
+      ],
+      [
+       "Cordelia",
+       "Kardeşlerime söyleyecek misiniz?"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Söylemem gerek. Bu da miras.\"",
+       "set_flag": [
+        "cordelia_karar",
+        "cordelia_soylendi"
+       ],
+       "maya": 1,
+       "lines": [
+        [
+         "Cordelia",
+         "Elbette. Sihirbazlar alkışı sever. Gidin, sahneye çıkın."
+        ],
+        [
+         "Maya",
+         "Doğrusu bu, Penn."
+        ]
+       ]
+      },
+      {
+       "text": "\"Tablolar beni ilgilendirmiyor.\"",
+       "set_flag": [
+        "cordelia_karar",
+        "cordelia_dost"
+       ],
+       "maya": -1,
+       "lines": [
+        [
+         "Cordelia",
+         "...Teşekkür ederim. Babam bir kere bile bana bu kadar nazik olmadı."
+        ],
+        [
+         "Cordelia",
+         "Bir şey lazım olursa ben buradayım, sihirbaz."
+        ],
+        [
+         "Maya",
+         "Bunu kayda geçmedim, Penn. Bir daha da geçmem."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "show": {
+    "kopca": {
+     "lines": [
+      [
+       "Cordelia",
+       "Ashcombe zümrüdünün kopçası! Annem o kolyeyi hiç takmadı. Babam izin vermezdi."
+      ],
+      [
+       "Cordelia",
+       "'O kolye bir başkasının' derdi. Kimin olduğunu hiç söylemedi."
+      ]
+     ]
+    },
+    "kadran_cila": {
+     "lines": [
+      [
+       "Cordelia",
+       "Gümüş cilası mı? Ben eldivensiz kapı kolu tutmam, sihirbaz."
+      ]
+     ]
+    },
+    "sahte_vasiyet": {
+     "lines": [
+      [
+       "Cordelia",
+       "Rupert. Tatlı, sarhoş, kötü bir ressam. İyi bir sahtekar."
+      ]
+     ]
+    }
+   }
+  },
+  "rupert": {
+   "name": "Rupert Ashcombe",
+   "art": "rupert",
+   "intro": [
+    [
+     "",
+     "Boyalı bir gömlekle bir adam şövalenin önünde sallanıyordu. Elinde fırça yerine bardak vardı."
+    ],
+    [
+     "Rupert",
+     "Valentino! Büyük Valentino! On iki yaşımda sizi izledim. Bir güvercini tavşana çevirdiniz."
+    ],
+    [
+     "Oscar",
+     "Güvercin değildi. Tavşan da değildi. Ama sağ ol."
+    ],
+    [
+     "Rupert",
+     "Babamın cenazesine bir sihirbaz geldi. Babam buna bayılırdı. Yani nefret ederdi. Ama bayılırdı."
+    ]
+   ],
+   "claim": "Kasadan ne çıktığını bilmiyorum. Benim kasayla işim olmaz, ben ressamım.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Babanla aran nasıldı?",
+     "lines": [
+      [
+       "Rupert",
+       "Bana 'boya kokan hayal kırıklığı' derdi. Sevgiyle."
+      ],
+      [
+       "Rupert",
+       "Bir tek Martha beni dinlerdi. Martha herkesi dinler. Kimse Martha'yı dinlemez."
+      ]
+     ]
+    },
+    {
+     "q": "Vasiyet?",
+     "requires_flag": "ogle",
+     "hide_if_flag": "rupert_verdi",
+     "set_flag": "rupert_verdi",
+     "gives_clue": "sahte_vasiyet",
+     "lines": [
+      [
+       "Rupert",
+       "Buldum! Babamın masasında, bir kitabın arasında. Her şey üçümüze eşit."
+      ],
+      [
+       "Rupert",
+       "Babam sonunda adil davranmış. Kim bilirdi?"
+      ],
+      [
+       "Maya",
+       "Ne zaman buldunuz?"
+      ],
+      [
+       "Rupert",
+       "Bu sabah. Ya da dün gece. Ya da... bu sabah."
+      ]
+     ]
+    },
+    {
+     "q": "Bu imza çizilmiş, Rupert.",
+     "requires_flag": "aksam",
+     "hide_if_flag": "rupert_karar",
+     "lines": [
+      [
+       "Rupert",
+       "..."
+      ],
+      [
+       "Rupert",
+       "Tamam. Çizdim. Babamın mektubundan. Gözüm kapalı yapabilirim, yirmi yıl o imzaya baktım."
+      ],
+      [
+       "Rupert",
+       "Kasa boştu, Valentino! Alistair çilingiri getirdiğinde bomboştu. Ben sadece boşluğu doldurdum."
+      ],
+      [
+       "Rupert",
+       "Herkese eşit. Babamın yapması gerekeni yaptım. Bu suç mu?"
+      ],
+      [
+       "Maya",
+       "Evet."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Bunu Calloway'e vermem gerek.\"",
+       "set_flag": [
+        "rupert_karar",
+        "rupert_teslim"
+       ],
+       "maya": 1,
+       "lines": [
+        [
+         "Rupert",
+         "Calloway. Babamın poker arkadaşı. Gülecek."
+        ],
+        [
+         "Maya",
+         "Kayda geçiyorum. Bir sahte vasiyet, bir ressam."
+        ]
+       ]
+      },
+      {
+       "text": "(Kağıdı ikiye yırt)",
+       "set_flag": [
+        "rupert_karar",
+        "rupert_yirtildi"
+       ],
+       "maya": -1,
+       "lines": [
+        [
+         "",
+         "Vasiyeti ikiye, sonra dörde yırttım. Parçaları Rupert'in boya kovasına attım."
+        ],
+        [
+         "Rupert",
+         "...Valentino. Size bir resim borçluyum. En iyisini yapacağım."
+        ],
+        [
+         "Maya",
+         "Delil yok ettin, Penn. Yine."
+        ],
+        [
+         "Oscar",
+         "Delil değil. Kötü bir resim."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "show": {
+    "kadran_cila": {
+     "lines": [
+      [
+       "Rupert",
+       "Cila mı? Ben bir şeyi temizlemem, Valentino. Bakın bana."
+      ]
+     ]
+    },
+    "eleanor_foto": {
+     "lines": [
+      [
+       "Rupert",
+       "Bu kadını tanıyorum! Babamın çalışma odasında bir portresi vardı. Annem görünce kaldırttı."
+      ],
+      [
+       "Rupert",
+       "Babam portreyi çatıya koydu. Ben buldum, kopyaladım. Kötü kopyaladım."
+      ]
+     ]
+    }
+   }
+  },
+  "wilkes": {
+   "name": "Gordon Wilkes",
+   "art": "wilkes",
+   "intro": [
+    [
+     "",
+     "Terli, yuvarlak bir adam masasındaki kağıtları üst üste koyuyordu. Sonra yeniden dağıttı."
+    ],
+    [
+     "Wilkes",
+     "Danışman. Ashcombe işi mi? Ben her şeyi kurallara göre yaparım."
+    ],
+    [
+     "Wilkes",
+     "Kırk yıldır bu ailenin avukatıyım. Edmund bana kendi oğlu gibi güvenirdi. Yani hiç güvenmezdi."
+    ]
+   ],
+   "claim": "Edmund'un hesapları kuruşu kuruşuna temiz. Her masraf kayıtlı.",
+   "can_press": true,
+   "lie": {
+    "on": "claim",
+    "needs": "ekstre",
+    "gives": "wilkes_ifadesi",
+    "press_lines": [
+     [
+      "Oscar",
+      "Beş yıldır her ay beş bin dolar 'masraf', Wilkes. Edmund kenarına soru işareti koymuş."
+     ],
+     [
+      "Wilkes",
+      "Masraflar... çok çeşitlidir."
+     ],
+     [
+      "Maya",
+      "Beş bin dolar çeşitli."
+     ],
+     [
+      "Wilkes",
+      "Tamam! Tamam. Biraz aldım. Edmund fark etmedi. Ya da etti ve sustu, bilmiyorum."
+     ],
+     [
+      "Wilkes",
+      "Geçen ay beni çağırdı. Vasiyeti değiştirdi. Kopyayı bana verdi, aslını kasaya koydu. Şifreyi bana söylemedi."
+     ],
+     [
+      "Wilkes",
+      "Alistair öğrendi. Bana para teklif etti. Ne yazdığını söyledim. Benim de borcum var, danışman."
+     ],
+     [
+      "Wilkes",
+      "Ertesi sabah karbon kopya çekmecede yoktu. Şöminem de sıcaktı."
+     ]
+    ],
+    "nofact_lines": [
+     [
+      "Oscar",
+      "Kağıtları üç kere dağıttın, Wilkes."
+     ],
+     [
+      "Wilkes",
+      "Düzen bir süreçtir."
+     ]
+    ]
+   },
+   "topics": [
+    {
+     "q": "Yeni vasiyette ne yazıyordu?",
+     "lines": [
+      [
+       "Wilkes",
+       "Avukat sırrı, danışman."
+      ],
+      [
+       "Wilkes",
+       "...Edmund bana sadece son sayfayı imzalattı. Gerisini kendisi yazdı. 'Bunu kimse okumayacak' dedi. Okumadım. Neredeyse."
+      ]
+     ]
+    },
+    {
+     "q": "Kasanın şifresi?",
+     "lines": [
+      [
+       "Wilkes",
+       "Eskisini biliyordum: Gloriana'nın açılış tarihi. Edmund geçen ay değiştirdi."
+      ],
+      [
+       "Wilkes",
+       "'Artık bir tek o bilir' dedi. Kimi kastettiğini sormadım. Ona soru sorulmazdı."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "yanik_kagit": {
+     "lines": [
+      [
+       "Wilkes",
+       "Benim şöminem! Yani... benim kağıdım. Yani... avukatıma danışmam lazım."
+      ]
+     ]
+    },
+    "wilkes_defter": {
+     "lines": [
+      [
+       "Wilkes",
+       "Onu nereden buldunuz? O defter... kişisel."
+      ]
+     ]
+    }
+   }
+  },
+  "martha": {
+   "name": "Martha Greer",
+   "art": "martha",
+   "intro": [
+    [
+     "",
+     "Gri saçlı, kolalı önlüklü bir kadın bir fincanı ters çevirip önüme koydu. Çay doldurdu. Sormadan."
+    ],
+    [
+     "Martha",
+     "Martha Greer. Bu evde otuz yıldır çalışıyorum, Oscar Bey. Şekersiz içersiniz."
+    ],
+    [
+     "Oscar",
+     "Nereden bildiniz?"
+    ],
+    [
+     "Martha",
+     "Gloriana'daki prömiyerde içmiştiniz. Ben tepsiyi taşıyordum. Kimse hizmetçinin yüzüne bakmaz."
+    ],
+    [
+     "Martha",
+     "Çayınız tazelendi, Oscar Bey. Anma yemeğindeyiz. Edmund Bey'in sevdiği valsi çalıyorlar.",
+     "if:flag:gece"
+    ]
+   ],
+   "claim": "Bütün gece mutfaktaydım. Cenaze yemeği için börek açtım.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Edmund nasıl biriydi?",
+     "lines": [
+      [
+       "Martha",
+       "Sert. Adil. Yalnız."
+      ],
+      [
+       "Martha",
+       "Akşamları kütüphanede plak dinlerdi. Hep aynı valsi. Ben çayını götürürdüm, o 'otur Martha' derdi. Oturmazdım."
+      ]
+     ]
+    },
+    {
+     "q": "Kasayı kim boşalttı sizce?",
+     "lines": [
+      [
+       "Martha",
+       "Bu evde herkes bir şey ister, Oscar Bey. Kasayı kim boşalttıysa bir şeyini geri almıştır."
+      ],
+      [
+       "Martha",
+       "Çayınız soğuyor."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "kadran_cila": {
+     "lines": [
+      [
+       "Martha",
+       "Kadranı ben silmem, Oscar Bey. Kütüphanede sadece toz alırım."
+      ],
+      [
+       "",
+       "Fincanı biraz fazla dikkatle tabağına koydu."
+      ]
+     ]
+    },
+    "kizim_m": {
+     "lines": [
+      [
+       "Martha",
+       "Kızım mı? Edmund Bey'in kızı mı?"
+      ],
+      [
+       "Martha",
+       "Bu evde otuz yıl geçirdim. Bir kız görmedim. Görseydim bilirdim."
+      ]
+     ]
+    },
+    "dogum_karti": {
+     "lines": [
+      [
+       "Martha",
+       "Panoya kim asmış onu?"
+      ],
+      [
+       "Martha",
+       "Eski bir kart. Edmund Bey her sene mutfağa bir pasta yollardı. Herkes için. Kimin için olduğu önemli değildi."
+      ]
+     ]
+    }
+   }
+  },
+  "rosa": {
+   "name": "Rosa",
+   "art": "rosa_temizlikci",
+   "intro": [
+    [
+     "Rosa",
+     "Oscar Bey! Müzede beni ele vermediniz. Unutmadım.",
+     "if:flag:rosa_dost"
+    ],
+    [
+     "Rosa",
+     "Siz... müzedeki sihirbaz. Ben artık burada temizlik yapıyorum. Martha Hanım işe aldı.",
+     "if:!flag:rosa_dost"
+    ],
+    [
+     "Rosa",
+     "Bir şey kırmadım, bir şey çalmadım. Daha sormadınız ama söyleyeyim dedim."
+    ]
+   ],
+   "claim": "Kütüphaneye girmem. Edmund Bey yasakladı. Bir tek Martha Hanım girer.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Dün gece bir şey gördün mü?",
+     "set_flag": "cordelia_suphe",
+     "lines": [
+      [
+       "Rosa",
+       "Gece yarısı su içmeye kalktım. Cordelia Hanım koridordaydı. Elinde fener, kütüphaneye gidiyordu."
+      ],
+      [
+       "Rosa",
+       "Bana 'sen beni görmedin' dedi. Ben de görmedim. Ama size söyledim. Bu sayılmaz."
+      ]
+     ]
+    },
+    {
+     "q": "Martha'nın odası?",
+     "requires_flag": "gece",
+     "hide_if_flag": "oda_anahtar",
+     "lines": [
+      [
+       "Rosa",
+       "Martha Hanım'ın odası mı? Orası onun. Gümüşünü bile kendi cilasıyla siler, kimseye dokundurmaz."
+      ],
+      [
+       "Rosa",
+       "Anahtar bende. Size borçluyum, Oscar Bey. Alın. Ben bir şey görmedim.",
+       "if:flag:rosa_dost"
+      ],
+      [
+       "Rosa",
+       "Anahtar önlüğümde. Ama vermem. Martha Hanım bana iş verdi.",
+       "if:!flag:rosa_dost"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Sağ ol, Rosa.\"",
+       "requires": [
+        "flag:rosa_dost"
+       ],
+       "set_flag": "oda_anahtar",
+       "lines": [
+        [
+         "",
+         "Rosa önlüğünden küçük bir anahtar çıkarıp avucuma bıraktı."
+        ],
+        [
+         "Maya",
+         "Bunu da görmedim."
+        ]
+       ]
+      },
+      {
+       "text": "(Anahtarı önlüğünden al)",
+       "requires": [
+        "!flag:rosa_dost"
+       ],
+       "set_flag": "oda_anahtar",
+       "sleight": {
+        "title": "El çabukluğu: Rosa'nın anahtarı",
+        "fail_lines": [
+         [
+          "Rosa",
+          "Elinizi önlüğümden çekin, Oscar Bey! Müzede de böyle miydiniz?"
+         ],
+         [
+          "Oscar",
+          "Müzede daha iyiydim. Bir daha."
+         ]
+        ]
+       },
+       "lines": [
+        [
+         "",
+         "Rosa'nın omzundaki tozu silerken anahtar avucuma geçti. Rosa teşekkür etti."
+        ],
+        [
+         "Maya",
+         "Penn."
+        ],
+        [
+         "Oscar",
+         "Toz vardı."
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "show": {
+    "kadran_cila": {
+     "lines": [
+      [
+       "Rosa",
+       "Gümüş cilası. Ben kullanmam, kokusu başımı ağrıtır. Ben sirkeli su kullanırım."
+      ]
+     ]
+    }
+   }
+  },
+  "lou": {
+   "name": "Lou",
+   "art": "lou",
+   "intro": [
+    [
+     "Lou",
+     "Kiracı! Patron selam yolladı. İyiliği unutmamış.",
+     "if:flag:moretti_iyilik"
+    ],
+    [
+     "Lou",
+     "Zarfımı çalan kiracı. Bu sefer cebimi elimle tutuyorum.",
+     "if:flag:lou_soyuldu"
+    ],
+    [
+     "Lou",
+     "Kiracı. Hill Sokağı'ndan mı geliyorsun? Ayakkabın çakıl kokuyor.",
+     "if:!flag:moretti_iyilik,!flag:lou_soyuldu"
+    ]
+   ],
+   "claim": "Ben çörek satarım. Bazen de alacak toplarım. Çörek daha kolay.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Alistair Ashcombe?",
+     "hide_if_flag": "lou_zarf_alindi",
+     "lines": [
+      [
+       "Lou",
+       "Bankacı. Patrona otuz bin borçlu. Babası ölünce ödeyecekti. Babası öldü. Hâlâ ödemedi."
+      ],
+      [
+       "Lou",
+       "Senedi al, kiracı. Patron 'Valentino'ya kolaylık göster' dedi.",
+       "if:flag:moretti_iyilik"
+      ],
+      [
+       "Lou",
+       "Senet cebimde. Kalsın.",
+       "if:!flag:moretti_iyilik"
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Sağ ol, Lou.\"",
+       "requires": [
+        "flag:moretti_iyilik"
+       ],
+       "set_flag": "lou_zarf_alindi",
+       "gives": "lou_zarf",
+       "lines": [
+        [
+         "Lou",
+         "Kopyası patronda. Aslını alabilirsin. Patron kopyayla da toplar."
+        ]
+       ]
+      },
+      {
+       "text": "(Senedi cebinden al)",
+       "requires": [
+        "!flag:moretti_iyilik"
+       ],
+       "set_flag": "lou_zarf_alindi",
+       "gives": "lou_zarf",
+       "sleight": {
+        "title": "El çabukluğu: Lou'nun senedi",
+        "fail_lines": [
+         [
+          "Lou",
+          "Kiracı. Elin cebimde. İkinci kez olmaz."
+         ],
+         [
+          "Oscar",
+          "Kolunda tüy vardı."
+         ]
+        ]
+       },
+       "lines": [
+        [
+         "",
+         "Lou'nun yakasını düzeltirken senet ceketime geçti. Lou bana bir çörek uzattı."
+        ],
+        [
+         "Lou",
+         "Ye. Zayıflamışsın."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Dün gece Hill Sokağı'nda mıydın?",
+     "set_flag": "cordelia_goruldu",
+     "lines": [
+      [
+       "Lou",
+       "Alistair'in kapısını çaldım. Açmadı. Arabada bekledim."
+      ],
+      [
+       "Lou",
+       "Gece ikide kızı çıktı. Cordelia. Bir kamyon geldi, iki tablo yüklediler. Kamyon gitti, kız içeri girdi. Sabaha kadar ışığı yanmadı."
+      ],
+      [
+       "Maya",
+       "Kasanın açıldığı saatte bahçedeymiş."
+      ],
+      [
+       "Lou",
+       "Kasayı bilmem. Tabloları bilirim. Çerçeveler güzeldi."
+      ]
+     ]
+    }
+   ]
+  },
+  "felix": {
+   "name": "Felix Moreau",
+   "art": "felix",
+   "intro": [
+    [
+     "Felix",
+     "Penn. Bu sefer elinde ne var? Söyle de sahte olmasın."
+    ],
+    [
+     "Oscar",
+     "Bir kopça. Ashcombe zümrüdünün."
+    ],
+    [
+     "Felix",
+     "Ashcombe zümrüdü. Ben o kolyeyi bir kere gördüm. Kırk yıl önce. Bir şarkıcının boynunda."
+    ]
+   ],
+   "claim": "Ben artık dürüst iş yapıyorum. Az para, çok uyku.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Kolyeyi nerede gördün?",
+     "lines": [
+      [
+       "Felix",
+       "Gloriana'da. Çırakken ustamla gittik. Sahnede bir kadın söylüyordu. Kolye ışıkta yeşil yandı."
+      ],
+      [
+       "Felix",
+       "Ertesi hafta kadın sahneden çekildi. Kolye kasaya girdi. Bir daha kimse takmadı."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "kopca": {
+     "gives_clue": "kopca_yazi",
+     "lines": [
+      [
+       "",
+       "Felix kopçayı büyütecin altına koydu. Uzun süre baktı."
+      ],
+      [
+       "Felix",
+       "İnce iş. Gerçek altın. Üstünde bir yazı var: 'E. to E. 1952.'"
+      ],
+      [
+       "Felix",
+       "Edmund'dan Eleanor'a. Şarkıcının adı Eleanor'du. Eleanor Greer."
+      ],
+      [
+       "Oscar",
+       "Greer."
+      ],
+      [
+       "Maya",
+       "Martha Greer."
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "scenes": {
+  "ofis": [
+   [
+    "Maya",
+    "Hill Sokağı, Penn. Zengin ölüler, zengin dirileri birbirine düşürür."
+   ],
+   [
+    "Oscar",
+    "Ashcombe. Gloriana'nın sahibi."
+   ],
+   [
+    "Maya",
+    "Tanıyor muydun?"
+   ],
+   [
+    "Oscar",
+    "Bana bir kere 'çocuk' dedi. Bir kere de 'hayal kırıklığı'. İkisini aynı gece."
+   ],
+   [
+    "Maya",
+    "Ellerin titriyor."
+   ],
+   [
+    "Oscar",
+    "Soğuk.",
+    "if:flag:rook_oldu"
+   ],
+   [
+    "Maya",
+    "Ofisin sıcak, Penn.",
+    "if:flag:rook_oldu"
+   ],
+   [
+    "Maya",
+    "Calloway seninle çalışmamı istedi. Ben de istedim. Sırayla.",
+    "if:flag:sayfa_verildi"
+   ]
+  ],
+  "ofis_after": [
+   [
+    "Maya",
+    "Asansörde bekliyorum."
+   ]
+  ],
+  "koridor": [
+   [
+    "Maya",
+    "Calloway seni neden seçti sence?"
+   ],
+   [
+    "Oscar",
+    "Kimse beni seçmez. Hep kalan kart olurum."
+   ]
+  ],
+  "asansor": [
+   [
+    "Maya",
+    "Zengin bir evde ne yapmamız gerekiyor?"
+   ],
+   [
+    "Oscar",
+    "Hiçbir şeye dokunma. Bir şey kırarsan benim kırdığımı söyle. Alıştılar."
+   ]
+  ],
+  "drive": []
+ },
+ "interjections": [],
+ "maya_chats": [
+  {
+   "id": "konak",
+   "room": "kutuphane",
+   "lines": [
+    [
+     "Maya",
+     "Burada büyümek nasıl bir şeydir sence?"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "Sessiz.",
+     "reply": [
+      [
+       "Maya",
+       "Benim evimde dört kardeş, bir banyo vardı. Sessizlik lükstü."
+      ]
+     ]
+    },
+    {
+     "text": "Yalnız.",
+     "maya": 1,
+     "reply": [
+      [
+       "Maya",
+       "Bunu söyleyen sen olunca inanıyorum, Penn."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dans",
+   "room": "konak_hol",
+   "requires_flag": "gece",
+   "lines": [
+    [
+     "",
+     "Gramofon valsi bitirip yeniden başladı. Maya kapının pervazına yaslanmıştı."
+    ],
+    [
+     "Maya",
+     "Ölünün sevdiği şarkı. Kimse dans etmiyor."
+    ]
+   ],
+   "choices": [
+    {
+     "text": "\"Biz edelim.\"",
+     "maya": 2,
+     "set_flag": "maya_dans",
+     "reply": [
+      [
+       "Maya",
+       "Penn. Görevdeyiz."
+      ],
+      [
+       "Oscar",
+       "Kimse hizmetçinin yüzüne bakmaz. Kimse dans eden polise de bakmaz."
+      ],
+      [
+       "",
+       "Bir tur döndük. Maya ayağıma bastı. Özür dilemedi. Ben de dilemedim."
+      ],
+      [
+       "Maya",
+       "Kulağımdan bozuk para çıkarma. Bu sefer çıkarma."
+      ]
+     ]
+    },
+    {
+     "text": "\"Ölüler dans etmez. Biz de çalışırız.\"",
+     "reply": [
+      [
+       "Maya",
+       "Haklısın."
+      ],
+      [
+       "",
+       "Maya valsi sonuna kadar dinledi. Bir şey demedi."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "map": {
+  "art": "ui/harita",
+  "pins": [
+   {
+    "id": "fcd",
+    "name": "FCD Bürosu",
+    "room": "sokak",
+    "x": 200,
+    "mx": 148,
+    "my": 100,
+    "requires": [],
+    "hint": "Büro. Calloway 'sessizce' diyor.",
+    "emoji": "🚨",
+    "short": "FCD"
+   },
+   {
+    "id": "konak",
+    "name": "Ashcombe Konağı",
+    "room": "konak_dis",
+    "x": 200,
+    "mx": 50,
+    "my": 46,
+    "requires": [],
+    "hint": "Hill Sokağı. Kasa boş, aile dolu.",
+    "emoji": "🏛",
+    "short": "Konak"
+   },
+   {
+    "id": "wilkes",
+    "name": "Wilkes & Ortakları",
+    "room": "wilkes_ofis",
+    "x": 60,
+    "mx": 210,
+    "my": 60,
+    "requires": [
+     "flag:aksam"
+    ],
+    "hint": "Ailenin avukatı. Vasiyetin kopyası onda.",
+    "emoji": "⚖",
+    "short": "Avukat"
+   },
+   {
+    "id": "firin",
+    "name": "Moretti Bakery",
+    "room": "firinonu",
+    "x": 110,
+    "mx": 190,
+    "my": 130,
+    "requires": [
+     "flag:aksam",
+     "flag:lou_adi"
+    ],
+    "hint": "Lou burada. Alistair'in alacaklısı.",
+    "emoji": "🥐",
+    "short": "Fırın"
+   },
+   {
+    "id": "felix",
+    "name": "Felix'in atölyesi",
+    "room": "felix_atolye",
+    "x": 60,
+    "mx": 62,
+    "my": 150,
+    "requires": [
+     "clue:kopca"
+    ],
+    "hint": "Felix. Kopçadaki yazıyı okuyabilir.",
+    "emoji": "🔧",
+    "short": "Atölye"
+   }
+  ]
+ },
+ "phases": [
+  {
+   "flag": "ogle",
+   "rooms": [],
+   "requires": [
+    "ded:d_sifreli"
+   ],
+   "day_time": "ogle",
+   "lines": [
+    [
+     "Maya",
+     "Kasayı biri şifreyle açmış. Yeni şifreyle. Edmund kimseye söylememiş."
+    ],
+    [
+     "Oscar",
+     "Birine söylemiş. Ya da biri tahmin etmiş."
+    ],
+    [
+     "",
+     "Bahçeden bir çığlık geldi. Sonra bir kahkaha."
+    ],
+    [
+     "Maya",
+     "Rupert. Seradan sesleniyor. 'Buldum!' diyor."
+    ]
+   ],
+   "msg": "Seraya git, Rupert bir şey bulmuş.",
+   "hint": "Kasanın kadranı ve çilingirin notu. Tahtada bağla."
+  },
+  {
+   "flag": "aksam",
+   "rooms": [],
+   "requires": [
+    "ded:d_sahte"
+   ],
+   "day_time": "aksam",
+   "lines": [
+    [
+     "Maya",
+     "Sahte vasiyet. Demek gerçeği hâlâ bir yerde."
+    ],
+    [
+     "Oscar",
+     "Ya da biri yaktı. Edmund mektubunda 'kopya' diyor. Avukatta bir kopya var."
+    ],
+    [
+     "Maya",
+     "Wilkes. Ofisi şehirde."
+    ]
+   ],
+   "msg": "Haritada yeni yerler açıldı.",
+   "hint": "Rupert'in vasiyetini Edmund'un mektubuyla bağla."
+  },
+  {
+   "flag": "gece",
+   "rooms": [],
+   "requires": [
+    "flag:alistair_itiraf"
+   ],
+   "day_time": "gece",
+   "lines": [
+    [
+     "Oscar",
+     "Kızım M. Ashcombe'larda M. ile başlayan kimse yok."
+    ],
+    [
+     "Maya",
+     "Anma yemeği bu gece. Herkes konakta olacak."
+    ]
+   ],
+   "cards": [
+    {
+     "art": "drive/sky",
+     "sfx": "engine",
+     "text": "Gece. Konağın bütün pencereleri yanıyordu. İçeriden bir vals duyuluyordu."
+    }
+   ],
+   "goto": [
+    "konak_hol",
+    80
+   ],
+   "after_lines": [
+    [
+     "Maya",
+     "Ceketin yeni mi?",
+     "if:flag:pruitt_dost"
+    ],
+    [
+     "Oscar",
+     "Kırk yıllık. Bir terzi verdi.",
+     "if:flag:pruitt_dost"
+    ],
+    [
+     "Maya",
+     "Yakışmış. Bunu bir kere söylüyorum.",
+     "if:flag:pruitt_dost"
+    ],
+    [
+     "Oscar",
+     "M. bu evde bir yerde. Mutfaktan başlayalım. Pasta kokusu geliyor."
+    ]
+   ],
+   "msg": "Konakta M.'yi ara.",
+   "hint": "Kızım M. kim? Mutfağa, sonra kasaya bak."
+  }
+ ],
+ "tricks": {
+  "bos_kasa": {
+   "title": "Boşalan Kasa",
+   "sub": "Kartları olduğu sırayla seç. Sonra Canlandır.",
+   "cards": [
+    {
+     "text": "Cenaze gecesi, herkes uyur",
+     "caption": "Konak karanlık."
+    },
+    {
+     "text": "Biri kütüphaneye girer, kasayı 0314 ile açar",
+     "caption": "Zorlama yok."
+    },
+    {
+     "text": "Vasiyeti ve kolyeyi alır",
+     "caption": "Kadife kutu boş kalır."
+    },
+    {
+     "text": "Kasayı kapatır, kadranı cilayla siler",
+     "caption": "İz kalmaz."
+    },
+    {
+     "text": "Sabah Alistair çilingiri çağırır",
+     "caption": "Kasa boş açılır."
+    }
+   ],
+   "ok_line": "Seyirci boş kasaya bakar. Kasayı kimin sildiğine kimse bakmaz.",
+   "wrong": "Oscar: Bu sırayla olsaydı kadranda parmak izi kalırdı. Baştan."
+  }
+ },
+ "dangers": {
+  "yangin": {
+   "title": "Kütüphanede yangın",
+   "time": 30,
+   "intro": "Alistair vasiyeti kaptı, kütüphaneye koştu ve şömineye attı. Perde alev aldı.",
+   "steps": [
+    {
+     "text": "Duman tavana yürüyor. Martha şöminenin önünde donup kalmış.",
+     "options": [
+      "Martha'yı kapıya çek",
+      "Vasiyete atıl",
+      "Alistair'i yakala"
+     ],
+     "answer": 0,
+     "wrong": "Duman Martha'nın üstüne çöktü. Baştan."
+    },
+    {
+     "text": "Martha dışarıda. Vasiyetin kenarı kıvrılıyor.",
+     "options": [
+      "Maşayla vasiyeti ateşten çek",
+      "Elinle uzan",
+      "Şömineye su dök"
+     ],
+     "answer": 0,
+     "wrong": "Kağıt alev aldı. Baştan."
+    },
+    {
+     "text": "Perde tavana tutuştu. Kitaplar sırada.",
+     "options": [
+      "İçki dolabındaki sifonu boşalt",
+      "Perdeyi yırt, yere çek",
+      "Kaç"
+     ],
+     "answer": 1,
+     "wrong": "Alev rafa sıçradı. Baştan."
+    }
+   ],
+   "win": "Perde yerde söndü. Vasiyetin yarısı yanmıştı. İmza sağlamdı.",
+   "fail": "Alevler büyüdü. Neyse ki bu kafandaki provaydı. Bir daha."
+  },
+  "yangin_cordelia": {
+   "title": "Kütüphanede yangın",
+   "time": 30,
+   "intro": "Alistair vasiyeti kaptı, kütüphaneye koştu ve şömineye attı. Perde alev aldı.",
+   "steps": [
+    {
+     "text": "Duman tavana yürüyor. Martha şöminenin önünde donup kalmış.",
+     "options": [
+      "Martha'yı kapıya çek",
+      "Vasiyete atıl",
+      "Alistair'i yakala"
+     ],
+     "answer": 0,
+     "wrong": "Duman Martha'nın üstüne çöktü. Baştan."
+    },
+    {
+     "text": "Cordelia elinde yangın tüpüyle kapıda belirdi. 'Sihirbaz! Tut!'",
+     "options": [
+      "Tüpü perdeye sık, maşayla vasiyeti çek",
+      "Tüpü Alistair'e at"
+     ],
+     "answer": 0,
+     "wrong": "Tüp boşa sıktı. Baştan."
+    }
+   ],
+   "win": "Köpük perdeyi söndürdü. Vasiyetin yarısı yanmıştı. İmza sağlamdı. Cordelia tüpü yere bıraktı: 'Babamın tablolarından biri yandı. İyi ki.'",
+   "fail": "Alevler büyüdü. Neyse ki bu kafandaki provaydı. Bir daha."
+  }
+ },
+ "final": {
+  "in_place": true,
+  "required": [
+   "d_cila",
+   "d_kombinasyon",
+   "d_eleanor"
+  ],
+  "culprit": "martha",
+  "reward": 1600,
+  "summon_label": "Martha Hanım, konuşmamız gerek. (Suçla)",
+  "suspects": [
+   [
+    "alistair",
+    "Alistair Ashcombe"
+   ],
+   [
+    "cordelia",
+    "Cordelia Ashcombe"
+   ],
+   [
+    "rupert",
+    "Rupert Ashcombe"
+   ],
+   [
+    "wilkes",
+    "Gordon Wilkes"
+   ],
+   [
+    "rosa",
+    "Rosa"
+   ],
+   [
+    "martha",
+    "Martha Greer"
+   ]
+  ],
+  "summon": {},
+  "interrogation_intro": [
+   [
+    "",
+    "Vals bitti. Kimse yeni plak koymadı. Herkes bize bakıyordu."
+   ]
+  ],
+  "decoy": {
+   "id": "alistair",
+   "flag": "alistair_itiraf",
+   "gives": "kizim_m",
+   "required": [
+    "d_sifreli",
+    "d_sahte",
+    "d_kopya",
+    "d_borc"
+   ],
+   "objection_intro": [
+    [
+     "Oscar",
+     "Alistair. Kasayı siz boşalttınız. Vasiyeti de, kopyasını da ortadan kaldırdınız."
+    ]
+   ],
+   "objections": [
+    {
+     "lines": [
+      [
+       "Alistair",
+       "Kopya mı? Wilkes'in şöminesi Wilkes'in sorunu."
+      ]
+     ],
+     "answers": [
+      "wilkes_ifadesi",
+      "yanik_kagit"
+     ],
+     "hit_lines": [
+      [
+       "Oscar",
+       "Wilkes vasiyetin içeriğini size sattığını söyledi. Ertesi sabah kopya çekmecede yoktu, şöminesi sıcaktı."
+      ]
+     ],
+     "miss_lines": [
+      [
+       "Alistair",
+       "Bu mu? Ben bankacıyım, dedektif. Bana kağıt göstermeyin, rakam gösterin."
+      ]
+     ],
+     "hint": "Penn, Wilkes kopya hakkında ne itiraf etti?"
+    },
+    {
+     "lines": [
+      [
+       "Alistair",
+       "Neden yakayım? Babam her şeyi bana bırakırdı."
+      ]
+     ],
+     "answers": [
+      "lou_zarf"
+     ],
+     "hit_lines": [
+      [
+       "Oscar",
+       "Moretti'ye otuz bin borçlusunuz. Vade 'vasiyet okunduğunda'. Yeni vasiyet size bir şey bırakmıyordu."
+      ],
+      [
+       "Maya",
+       "Okunmayan vasiyetin vadesi de dolmaz."
+      ]
+     ],
+     "miss_lines": [
+      [
+       "Alistair",
+       "Babamın bana neden bir şey bırakmayacağını söyleyin. Hadi."
+      ]
+     ],
+     "hint": "Alistair'in neden paraya ihtiyacı var, Penn? Lou'nun cebinde ne vardı?"
+    }
+   ],
+   "lines": [
+    [
+     "Alistair",
+     "...Evet. Yaktım. Okudum, sonra yaktım."
+    ],
+    [
+     "Alistair",
+     "'Tüm mal varlığımı kızım M.'ye bırakıyorum.' Kızım M.! Babamın kızı yok! Yaşlı bir adamın bunaması."
+    ],
+    [
+     "Alistair",
+     "Ama kasayı ben açmadım. Şifreyi bilmiyordum. Çilingiri ben çağırdım, açıldığında boştu. Yemin ederim."
+    ],
+    [
+     "Oscar",
+     "Kopyayı yakan adam aslını da yakardı. Ama aslına ulaşamadı. Biri ondan önce davranmış."
+    ],
+    [
+     "Maya",
+     "Kanıt imhasından seni Calloway'e götü..."
+    ],
+    [
+     "",
+     "Maya'nın telsizi cızırdadı. Calloway'in sesi: 'Cole. Aile meselesi. Kimseyi götürmüyorsun.'",
+     "sfx:radio_static"
+    ],
+    [
+     "Maya",
+     "...Anlaşıldı, Şef."
+    ]
+   ],
+   "after": [
+    {
+     "art": "rooms/sokak",
+     "text": "Calloway Alistair'i serbest bıraktı. Aile meselesi. Maya telsizini kapattı ve bir süre konuşmadı."
+    },
+    {
+     "text": "Kopyayı yakan adam yakalandı ama kasa hâlâ boştu. Ve vasiyet bir kıza yazılmıştı. Kimsenin görmediği bir kıza."
+    }
+   ],
+   "after_lines": [
+    [
+     "Maya",
+     "Calloway bu aileyi koruyor, Penn. Neden?"
+    ],
+    [
+     "Oscar",
+     "Bilmiyorum. Ama önce M.'yi bulalım."
+    ]
+   ]
+  },
+  "objection_intro": [
+   [
+    "Oscar",
+    "Martha Hanım. Kasayı siz açtınız. Vasiyeti ve kolyeyi siz aldınız."
+   ]
+  ],
+  "objections": [
+   {
+    "lines": [
+     [
+      "Martha",
+      "Ben hizmetçiyim, Oscar Bey. Kasanın şifresini nereden bileyim?"
+     ]
+    ],
+    "answers": [
+     "kasa_sifresi",
+     "dogum_karti"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Şifre on dört Mart. Edmund her yıl o gün mutfağa bir pasta yollarmış. 'Mutlu yıllar M.' Sizin doğum gününüz."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Martha",
+      "Bunu bana neden gösteriyorsunuz, Oscar Bey?"
+     ]
+    ],
+    "hint": "Penn, şifre neydi? O gün kimin günü?"
+   },
+   {
+    "lines": [
+     [
+      "Martha",
+      "Kütüphanede sadece toz alırım. Kasaya hiç dokunmadım."
+     ]
+    ],
+    "answers": [
+     "cila_kutusu",
+     "kadran_cila"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Kadranı gümüş cilasıyla silmişsiniz. Bu evde o cilayı bir tek siz kullanıyorsunuz. Kutusu odanızda, kapağında baş harfleriniz."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Martha",
+      "Toz bezim temiz, Oscar Bey."
+     ]
+    ],
+    "hint": "Kadranı silen cila kimin, Penn?"
+   },
+   {
+    "lines": [
+     [
+      "Martha",
+      "Kolye mi? Benim gibi bir kadın zümrütü ne yapsın?"
+     ]
+    ],
+    "answers": [
+     "kopca_yazi",
+     "eleanor_foto"
+    ],
+    "hit_lines": [
+     [
+      "Oscar",
+      "Kolyeyi takmak için değil. Geri almak için. 'E. to E. 1952.' Edmund'dan Eleanor'a."
+     ],
+     [
+      "Oscar",
+      "Eleanor Greer. Odanızdaki fotoğraftaki kadın. Anneniz."
+     ]
+    ],
+    "miss_lines": [
+     [
+      "Martha",
+      "Kolyeyle bunun ne ilgisi var?"
+     ]
+    ],
+    "hint": "Kolye kimindi, Penn? Kopçada ne yazıyordu?"
+   }
+  ],
+  "lines": [
+   [
+    "",
+    "Martha önlüğünü düzeltti. Otuz yıldır yaptığı gibi."
+   ],
+   [
+    "Martha",
+    "Annem Gloriana'da şarkı söylerdi. Edmund Bey ona âşıktı. Evliydi. Annem sahneden çekildi, ben doğdum."
+   ],
+   [
+    "Martha",
+    "Annem ölünce Edmund Bey beni bu eve aldı. Hizmetçi olarak. 'Başka türlü olmaz' dedi. Otuz yıl başka türlü olmadı."
+   ],
+   [
+    "Martha",
+    "Geçen ay vasiyeti değiştirdi. Bana söyledi. Şifreyi de söyledi. Doğum günümdü."
+   ],
+   [
+    "Martha",
+    "Öldüğü gece kasayı açtım. Vasiyeti yakmasınlar diye aldım. Kolyeyi de aldım. Annemindi."
+   ],
+   [
+    "",
+    "Önlüğünün cebinden katlanmış bir kağıt çıkardı. Boynundaki yakanın altında yeşil bir ışık parladı."
+   ],
+   [
+    "Martha",
+    "Ben hırsız değilim, Oscar Bey. Ben sadece sakladım."
+   ]
+  ],
+  "choice": {
+   "lines": [
+    [
+     "Maya",
+     "Penn. Karar senin. Kayda ne yazıyoruz?",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "Maya",
+     "Penn. Ben bir şey demiyorum. Sen karar ver.",
+     "if:flag:sayfa_verildi"
+    ]
+   ],
+   "choices": [
+    {
+     "text": "\"Martha Hanım, sizi tutuklamamız gerek.\"",
+     "requires": [
+      "!flag:cordelia_dost"
+     ],
+     "danger": "yangin",
+     "set_flag": "martha_tutuklandi",
+     "lines": [
+      [
+       "",
+       "Duman dağıldığında Alistair bahçedeydi. Riley onu bu sefer bırakmadı."
+      ],
+      [
+       "Martha",
+       "Doğrusunu yaptınız, Oscar Bey. Edmund Bey de böyle derdi."
+      ],
+      [
+       "",
+       "Riley Martha'yı kelepçesiz götürdü. Kapıda durdu, döndü, bana bir zarf uzattı."
+      ]
+     ]
+    },
+    {
+     "text": "\"Martha Hanım, sizi tutuklamamız gerek.\"",
+     "requires": [
+      "flag:cordelia_dost"
+     ],
+     "danger": "yangin_cordelia",
+     "set_flag": "martha_tutuklandi",
+     "lines": [
+      [
+       "",
+       "Duman dağıldığında Alistair bahçedeydi. Riley onu bu sefer bırakmadı."
+      ],
+      [
+       "Martha",
+       "Doğrusunu yaptınız, Oscar Bey. Edmund Bey de böyle derdi."
+      ],
+      [
+       "",
+       "Riley Martha'yı kelepçesiz götürdü. Kapıda durdu, döndü, bana bir zarf uzattı."
+      ]
+     ]
+    },
+    {
+     "text": "\"Vasiyeti mahkemeye birlikte götüreceğiz.\"",
+     "requires": [
+      "!flag:cordelia_dost"
+     ],
+     "danger": "yangin",
+     "set_flag": "martha_dost",
+     "maya": 1,
+     "maya_text": "Maya bunu hatırlayacak.",
+     "lines": [
+      [
+       "",
+       "Duman dağıldığında Alistair bahçedeydi. Riley onu bu sefer bırakmadı."
+      ],
+      [
+       "Martha",
+       "Mahkemeye mi? Benimle mi?"
+      ],
+      [
+       "Oscar",
+       "Vasiyet sizin, Martha Hanım. Yarısı yandı ama imzası duruyor."
+      ],
+      [
+       "",
+       "Martha ağlamadı. Bana bir zarf uzattı."
+      ]
+     ]
+    },
+    {
+     "text": "\"Vasiyeti mahkemeye birlikte götüreceğiz.\"",
+     "requires": [
+      "flag:cordelia_dost"
+     ],
+     "danger": "yangin_cordelia",
+     "set_flag": "martha_dost",
+     "maya": 1,
+     "maya_text": "Maya bunu hatırlayacak.",
+     "lines": [
+      [
+       "",
+       "Duman dağıldığında Alistair bahçedeydi. Riley onu bu sefer bırakmadı."
+      ],
+      [
+       "Martha",
+       "Mahkemeye mi? Benimle mi?"
+      ],
+      [
+       "Oscar",
+       "Vasiyet sizin, Martha Hanım. Yarısı yandı ama imzası duruyor."
+      ],
+      [
+       "",
+       "Martha ağlamadı. Bana bir zarf uzattı."
+      ]
+     ]
+    }
+   ]
+  },
+  "wrong": {
+   "alistair": [
+    [
+     "Alistair",
+     "Kasayı açamadım, dedektif! Çilingiri neden çağırayım?"
+    ],
+    [
+     "Maya",
+     "Kopyayı yaktı ama kasaya ulaşamadı, Penn."
+    ]
+   ],
+   "cordelia": [
+    [
+     "Cordelia",
+     "Ben tablo satarım, sihirbaz. Kolye değil."
+    ],
+    [
+     "Maya",
+     "Lou onu o saatte bahçede gördü, Penn."
+    ]
+   ],
+   "rupert": [
+    [
+     "Rupert",
+     "Ben boşluğu doldurdum, Valentino! Boşluğu açmadım!"
+    ],
+    [
+     "Maya",
+     "Sahteyi kasa boşaldıktan sonra yaptı."
+    ]
+   ],
+   "wilkes": [
+    [
+     "Wilkes",
+     "Eski şifreyi biliyordum! Yenisini değil!"
+    ],
+    [
+     "Maya",
+     "Hırsız ama bu kasanın değil, Penn."
+    ]
+   ],
+   "rosa": [
+    [
+     "Rosa",
+     "Ben kütüphaneye girmem, Oscar Bey! Yemin ederim!"
+    ],
+    [
+     "Maya",
+     "Yanlış kadın, Penn."
+    ]
+   ]
+  },
+  "wrong_return": [
+   {
+    "text": "Vals yeniden başladı. Kasa hâlâ boştu. Baştan bakmam lazım."
+   }
+  ],
+  "epilogue": {
+   "art": "cutscene/pencere",
+   "lines": [
+    [
+     "",
+     "Zarfın üstünde Edmund'un el yazısı vardı: 'Valentino'ya.'"
+    ],
+    [
+     "Martha",
+     "Edmund Bey ölmeden bir hafta önce verdi. 'O çocuk bir gün buraya gelirse ona ver' dedi."
+    ],
+    [
+     "",
+     "Zarfın içinde iki kağıt vardı."
+    ],
+    [
+     "",
+     "Birincisi bir satış belgesiydi. Gloriana Tiyatrosu, Kasım 1998. Alıcı: Vesper & Co."
+    ],
+    [
+     "",
+     "İkincisi bir polis tutanağıydı. 'Kaybolan Adam numarasında kaza. Ceset bulunamadı. Dosya kapatıldı.' Altında bir imza."
+    ],
+    [
+     "Oscar",
+     "R. Calloway."
+    ],
+    [
+     "",
+     "Calloway'i aradım. Telefon çaldı. Çaldı. Açan olmadı.",
+     "sfx:telefon_zil"
+    ],
+    [
+     "Maya",
+     "Bu imzayı ben her gün görüyorum, Penn. Her raporumun altında.",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "",
+     "Maya kağıdı geri verdi ve pencereye döndü. Uzun süre konuşmadı.",
+     "if:!flag:sayfa_verildi"
+    ],
+    [
+     "",
+     "Maya kağıda baktı, bir şey demedi ve arabaya yürüdü.",
+     "if:flag:sayfa_verildi"
+    ],
+    [
+     "Oscar",
+     "Calloway beni bu eve neden yolladı, şimdi anladım. Bu zarfı ben açmadan o açmak istiyordu."
+    ],
+    [
+     "Oscar",
+     "Ya da benim açmamı istiyordu. Henüz bilmiyorum."
+    ],
+    [
+     "",
+     "Mahkeme vasiyeti üç ay sonra tanıdı. Martha konağı satmadı. Gül yatağını büyüttü.",
+     "if:flag:martha_dost"
+    ],
+    [
+     "",
+     "Martha ifade verdi. Hakim ona bir yıl erteleme verdi. Vasiyet hâlâ mahkemede.",
+     "if:flag:martha_tutuklandi"
+    ],
+    [
+     "",
+     "Rupert'ten bir paket geldi. İçinde bir tuval: Gloriana'nın sahnesi, perdede iki sihirbaz.",
+     "if:flag:rupert_yirtildi"
+    ]
+   ]
+  },
+  "carry_flags": [
+   "martha_dost",
+   "martha_tutuklandi",
+   "cordelia_dost",
+   "cordelia_soylendi",
+   "rupert_teslim",
+   "rupert_yirtildi",
+   "maya_dans"
+  ]
+ },
+ "goals": [
+  {
+   "text": "Koridora çık",
+   "requires": [
+    "here:oscar_ofis",
+    "flag:ofis_done"
+   ],
+   "until": [
+    "visited:koridor"
+   ]
+  },
+  {
+   "text": "Asansörle FCD'ye in",
+   "until": [
+    "visited:fcd"
+   ]
+  },
+  {
+   "text": "Şef Calloway ile konuş",
+   "until": [
+    "flag:briefed"
+   ]
+  },
+  {
+   "text": "Arabaya bin, haritadan Ashcombe konağına git",
+   "until": [
+    "visited:konak_dis"
+   ]
+  },
+  {
+   "text": "Holde kardeşlerle tanış",
+   "requires": [
+    "visited:konak_dis"
+   ],
+   "until": [
+    "flag:seen_alistair",
+    "flag:seen_cordelia"
+   ]
+  },
+  {
+   "text": "Kütüphanedeki kasaya bak",
+   "requires": [
+    "visited:konak_hol"
+   ],
+   "until": [
+    "clue:kadran_cila",
+    "clue:cilingir_notu"
+   ]
+  },
+  {
+   "text": "Mutfağa uğra (servis kapısı)",
+   "requires": [
+    "visited:kutuphane"
+   ],
+   "until": [
+    "flag:seen_martha"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: kasa nasıl açıldı?",
+   "requires": [
+    "clue:kadran_cila",
+    "clue:cilingir_notu"
+   ],
+   "until": [
+    "ded:d_sifreli"
+   ]
+  },
+  {
+   "text": "Seraya git, Rupert'le konuş",
+   "requires": [
+    "flag:ogle"
+   ],
+   "until": [
+    "clue:sahte_vasiyet"
+   ]
+  },
+  {
+   "text": "Kütüphanede Edmund'un mektubunu bul",
+   "requires": [
+    "clue:sahte_vasiyet"
+   ],
+   "until": [
+    "clue:edmund_mektup"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: Rupert'in vasiyeti gerçek mi?",
+   "requires": [
+    "clue:sahte_vasiyet",
+    "clue:edmund_mektup"
+   ],
+   "until": [
+    "ded:d_sahte"
+   ]
+  },
+  {
+   "text": "Rupert'in üzerine git",
+   "requires": [
+    "ded:d_sahte"
+   ],
+   "until": [
+    "flag:rupert_karar"
+   ]
+  },
+  {
+   "text": "Avukat Wilkes'in ofisine git",
+   "requires": [
+    "flag:aksam"
+   ],
+   "until": [
+    "visited:wilkes_ofis"
+   ]
+  },
+  {
+   "text": "Wilkes'i Edmund'un ekstresiyle sıkıştır",
+   "requires": [
+    "visited:wilkes_ofis"
+   ],
+   "until": [
+    "clue:wilkes_ifadesi"
+   ]
+  },
+  {
+   "text": "Wilkes'in şöminesine bak",
+   "requires": [
+    "visited:wilkes_ofis"
+   ],
+   "until": [
+    "clue:yanik_kagit"
+   ]
+  },
+  {
+   "text": "Cordelia'ya Alistair'in borçlarını sor",
+   "requires": [
+    "flag:aksam"
+   ],
+   "until": [
+    "flag:lou_adi"
+   ]
+  },
+  {
+   "text": "Moretti'nin fırınında Lou'yu bul",
+   "requires": [
+    "flag:aksam",
+    "flag:lou_adi"
+   ],
+   "until": [
+    "clue:lou_zarf"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: kopyayı kim yaktı?",
+   "requires": [
+    "clue:yanik_kagit",
+    "clue:wilkes_ifadesi"
+   ],
+   "until": [
+    "ded:d_kopya"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: Alistair neden yaktı?",
+   "requires": [
+    "clue:yanik_kagit",
+    "clue:lou_zarf"
+   ],
+   "until": [
+    "ded:d_borc"
+   ]
+  },
+  {
+   "text": "Konağa dön, Alistair ile yüzleş",
+   "requires": [
+    "ded:d_kopya",
+    "ded:d_borc",
+    "ded:d_sahte",
+    "ded:d_sifreli"
+   ],
+   "until": [
+    "flag:alistair_itiraf"
+   ]
+  },
+  {
+   "text": "Mutfaktaki panoya bak",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "clue:dogum_karti"
+   ]
+  },
+  {
+   "text": "Kasayı Edmund'un en sevdiği günle aç",
+   "requires": [
+    "clue:dogum_karti",
+    "clue:gunluk"
+   ],
+   "until": [
+    "clue:kasa_sifresi"
+   ]
+  },
+  {
+   "text": "Edmund'un günlüğünü bul (kütüphane masası)",
+   "requires": [
+    "clue:dogum_karti"
+   ],
+   "until": [
+    "clue:gunluk"
+   ]
+  },
+  {
+   "text": "Martha'nın odasına gir (Rosa'nın anahtarı)",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "visited:martha_oda"
+   ]
+  },
+  {
+   "text": "Kopçayı Felix'e götür",
+   "requires": [
+    "clue:kopca"
+   ],
+   "until": [
+    "clue:kopca_yazi"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: M. kim?",
+   "requires": [
+    "clue:kopca_yazi",
+    "clue:eleanor_foto"
+   ],
+   "until": [
+    "ded:d_eleanor"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: kadranı kim sildi?",
+   "requires": [
+    "clue:cila_kutusu"
+   ],
+   "until": [
+    "ded:d_cila"
+   ]
+  },
+  {
+   "text": "Kanıt tahtası: şifre kimin günü?",
+   "requires": [
+    "clue:kasa_sifresi",
+    "clue:kizim_m"
+   ],
+   "until": [
+    "ded:d_kombinasyon"
+   ]
+  },
+  {
+   "text": "Anma yemeğinde Martha ile yüzleş",
+   "requires": [
+    "ded:d_cila",
+    "ded:d_kombinasyon",
+    "ded:d_eleanor"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  }
+ ],
+ "maya_actions": [],
+ "hints": [
+  {
+   "until": [
+    "clue:kadran_cila"
+   ],
+   "requires": [
+    "visited:kutuphane"
+   ],
+   "h1": "Kasanın kadranına yakından bak.",
+   "h2": "Kasanın ortasındaki parlak kadrana tıkla.",
+   "room": "kutuphane"
+  },
+  {
+   "until": [
+    "clue:cilingir_notu"
+   ],
+   "requires": [
+    "visited:kutuphane"
+   ],
+   "h1": "Çilingir bir şey bırakmış olmalı. Kasanın çevresine bak.",
+   "h2": "Kasanın sağındaki küçük kağıda tıkla.",
+   "room": "kutuphane"
+  },
+  {
+   "until": [
+    "ded:d_sifreli"
+   ],
+   "requires": [
+    "clue:kadran_cila",
+    "clue:cilingir_notu"
+   ],
+   "h1": "Kadran ve çilingirin notu aynı şeyi söylüyor. Tahtada bağla.",
+   "h2": "Tahtada kadranı çilingirin notuyla bağla."
+  },
+  {
+   "until": [
+    "clue:sahte_vasiyet"
+   ],
+   "requires": [
+    "flag:ogle"
+   ],
+   "h1": "Rupert seradan bağırıyordu. Ona vasiyeti sor.",
+   "h2": "Konağın önünden soldaki sera kapısına gir, Rupert'e 'Vasiyet?' diye sor."
+  },
+  {
+   "until": [
+    "clue:edmund_mektup"
+   ],
+   "requires": [
+    "clue:sahte_vasiyet"
+   ],
+   "h1": "İmzayı karşılaştırmak için Edmund'un gerçek imzası lazım. Kütüphanede bir mektup vardı.",
+   "h2": "Kütüphanede şöminenin rafındaki mektuba tıkla.",
+   "room": "kutuphane"
+  },
+  {
+   "until": [
+    "ded:d_sahte"
+   ],
+   "requires": [
+    "clue:sahte_vasiyet",
+    "clue:edmund_mektup"
+   ],
+   "h1": "İki imzayı üst üste koy. Tahtada bağla.",
+   "h2": "Tahtada Rupert'in vasiyetini Edmund'un mektubuyla bağla."
+  },
+  {
+   "until": [
+    "clue:ekstre"
+   ],
+   "requires": [
+    "flag:aksam"
+   ],
+   "h1": "Wilkes'in masraflarına bakmak için Edmund'un banka zarfı lazım. Kütüphane masasında.",
+   "h2": "Kütüphanede Edmund'un masasındaki ekstreye tıkla.",
+   "room": "kutuphane"
+  },
+  {
+   "until": [
+    "clue:wilkes_ifadesi"
+   ],
+   "requires": [
+    "visited:wilkes_ofis",
+    "clue:ekstre"
+   ],
+   "h1": "Wilkes 'hesaplar temiz' diyor. Ekstre tersini söylüyor. Üzerine git.",
+   "h2": "Wilkes ile konuş, 'Üzerine git' de, ekstreyi göster.",
+   "room": "wilkes_ofis"
+  },
+  {
+   "until": [
+    "clue:yanik_kagit"
+   ],
+   "requires": [
+    "visited:wilkes_ofis"
+   ],
+   "h1": "Wilkes'in şöminesi sıcak.",
+   "h2": "Şömineye tıkla.",
+   "room": "wilkes_ofis"
+  },
+  {
+   "until": [
+    "flag:lou_adi"
+   ],
+   "requires": [
+    "flag:aksam"
+   ],
+   "h1": "Alistair'in borcunu kız kardeşi bilir.",
+   "h2": "Holde Cordelia'ya 'Alistair'in borçları?' diye sor.",
+   "room": "konak_hol"
+  },
+  {
+   "until": [
+    "clue:lou_zarf"
+   ],
+   "requires": [
+    "visited:firinonu"
+   ],
+   "h1": "Lou'ya Alistair'i sor.",
+   "h2": "Lou ile konuş, 'Alistair Ashcombe?' de. Senedi al.",
+   "room": "firinonu"
+  },
+  {
+   "until": [
+    "ded:d_kopya"
+   ],
+   "requires": [
+    "clue:yanik_kagit",
+    "clue:wilkes_ifadesi"
+   ],
+   "h1": "Yanık kopya ve Wilkes'in itirafı. Tahtada bağla.",
+   "h2": "Tahtada yanık kopyayı Wilkes'in ifadesiyle bağla."
+  },
+  {
+   "until": [
+    "ded:d_borc"
+   ],
+   "requires": [
+    "clue:yanik_kagit",
+    "clue:lou_zarf"
+   ],
+   "h1": "Alistair'in senedi ve yanık kopya. Tahtada bağla.",
+   "h2": "Tahtada yanık kopyayı senetle bağla."
+  },
+  {
+   "until": [
+    "flag:alistair_itiraf"
+   ],
+   "requires": [
+    "ded:d_kopya",
+    "ded:d_borc",
+    "ded:d_sahte",
+    "ded:d_sifreli"
+   ],
+   "h1": "Alistair konakta. Onunla yüzleş.",
+   "h2": "Holde Alistair ile konuş, 'Suçla' de. İtirazlarda Wilkes'in itirafını ve senedi göster.",
+   "room": "konak_hol"
+  },
+  {
+   "until": [
+    "clue:dogum_karti"
+   ],
+   "requires": [
+    "flag:gece"
+   ],
+   "h1": "Mutfak panosunda bir kart vardı. Artık örtülü değil.",
+   "h2": "Mutfaktaki panoya tıkla.",
+   "room": "mutfak"
+  },
+  {
+   "until": [
+    "clue:gunluk"
+   ],
+   "requires": [
+    "clue:dogum_karti"
+   ],
+   "h1": "Edmund şifreyi günlüğüne yazmış olabilir.",
+   "h2": "Kütüphanede Edmund'un masasındaki günlüğe tıkla.",
+   "room": "kutuphane"
+  },
+  {
+   "until": [
+    "clue:kasa_sifresi"
+   ],
+   "requires": [
+    "clue:dogum_karti",
+    "clue:gunluk"
+   ],
+   "h1": "En sevdiği gün. Pasta kartında bir tarih var.",
+   "h2": "Kasaya tıkla, 0314 yaz.",
+   "room": "kutuphane"
+  },
+  {
+   "until": [
+    "flag:oda_anahtar"
+   ],
+   "requires": [
+    "flag:gece"
+   ],
+   "h1": "Martha'nın odasının anahtarı Rosa'da.",
+   "h2": "Mutfakta Rosa'ya 'Martha'nın odası?' diye sor.",
+   "room": "mutfak"
+  },
+  {
+   "until": [
+    "clue:kopca"
+   ],
+   "requires": [
+    "visited:martha_oda"
+   ],
+   "h1": "Dikiş kutusuna bak.",
+   "h2": "Odadaki dikiş kutusuna tıkla.",
+   "room": "martha_oda"
+  },
+  {
+   "until": [
+    "clue:kopca_yazi"
+   ],
+   "requires": [
+    "clue:kopca"
+   ],
+   "h1": "Kopçadaki yazıyı bir kuyumcu okur.",
+   "h2": "Haritadan Felix'in atölyesine git, Felix'e kopçayı göster."
+  },
+  {
+   "until": [
+    "ded:d_cila"
+   ],
+   "requires": [
+    "clue:cila_kutusu"
+   ],
+   "h1": "Kadrandaki cila ve odadaki kutu. Tahtada bağla.",
+   "h2": "Tahtada kadranı cila kutusuyla bağla."
+  },
+  {
+   "until": [
+    "ded:d_kombinasyon"
+   ],
+   "requires": [
+    "clue:kasa_sifresi",
+    "clue:kizim_m"
+   ],
+   "h1": "Şifre bir doğum günü. 'Kızım M.' Tahtada bağla.",
+   "h2": "Tahtada kasanın şifresini Alistair'in ifadesiyle bağla."
+  },
+  {
+   "until": [
+    "ded:d_eleanor"
+   ],
+   "requires": [
+    "clue:kopca_yazi",
+    "clue:eleanor_foto"
+   ],
+   "h1": "Kopçadaki isim ve fotoğraftaki kadın. Tahtada bağla.",
+   "h2": "Tahtada Felix'in okumasını eski fotoğrafla bağla."
+  },
+  {
+   "until": [
+    "flag:vaka_kapandi"
+   ],
+   "requires": [
+    "ded:d_cila",
+    "ded:d_kombinasyon",
+    "ded:d_eleanor"
+   ],
+   "h1": "M. holde, anma yemeğinde. Onunla konuş.",
+   "h2": "Holde Martha ile konuş, 'Suçla' de. İtirazlarda şifreyi, cilayı ve kopçayı göster.",
+   "room": "konak_hol"
+  }
+ ]
+}
