@@ -7639,6 +7639,7 @@ const CASES := [
 	{"no": 4, "title": "PERDEYİ ÇEKEN ADAM", "tag": "Limandaki bir depoda bir rehinci sandığın altında kaldı. Herkes kaza diyor.", "cover": "ui/case4_cover", "fallback": "rooms/sokak", "open": true},
 	{"no": 5, "title": "ÜÇ KARDEŞ", "tag": "Gloriana'nın eski sahibi öldü. Kasası boş, vasiyeti kayıp, üç çocuğu da birbirini suçluyor.", "cover": "ui/case5_cover", "fallback": "rooms/ev_dis", "open": true},
 	{"no": 6, "title": "PROVA", "tag": "Gloriana yeniden açılıyor. Son provada yönetmen, 1998'deki kapaktan düştü.", "cover": "ui/case6_cover", "fallback": "rooms/salon", "open": true},
+	{"no": 7, "title": "KAYBOLAN ADAM", "tag": "Kowalski'nin tavşanı ve Maya'nın kardeşi aynı gece kayboldu. Kafeste bir maça kızı var.", "cover": "ui/case7_cover", "fallback": "rooms/salon", "open": true},
 ]
 
 
