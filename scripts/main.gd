@@ -5255,7 +5255,10 @@ func _npc_menu() -> void:
 	_add_choice("Kanıt göster", func(): open_notebook("show"))
 	var base := current_npc.rstrip("0123456789")
 	if _final_ready() and _is_suspect(base) and _summon_ok(base):
-		var sb := _add_choice(("Sorgu odasına geçelim. (Suçla)" if room_id == "fcd" else str(data["final"].get("summon_label", "Bizimle FCD'ye geliyorsun. (Suçla)"))), _summon_gate.bind(base))
+		var lbl := str(data["final"].get("summon_label", "Bizimle FCD'ye geliyorsun. (Suçla)"))
+		if not _decoy().is_empty() and _decoy().has("summon_label"):
+			lbl = str(_decoy()["summon_label"])   # yem sorgusunun kendi düğme yazısı (V6 Calloway)
+		var sb := _add_choice(("Sorgu odasına geçelim. (Suçla)" if room_id == "fcd" else lbl), _summon_gate.bind(base))
 		sb.add_theme_color_override("font_color", C_YELLOW)
 	_add_choice("Ayrıl", _close_dialog)
 	_layout_dialog()
@@ -5699,6 +5702,10 @@ func _accuse_decoy(dc: Dictionary) -> void:
 			final_hint_shown = false
 			_save_game()
 			busy = true
+			phase_running = true   # geçiş bitene kadar evre (phase) başlamasın; yoksa evrenin seçimleri yarıda kalır (V6)
+			var end_decoy := func() -> void:
+				phase_running = false
+				_close_dialog()
 			var goto: Array = dc.get("goto", [return_room, return_x])
 			var tw := create_tween()
 			tw.tween_property(fade_rect, "color:a", 1.0, 0.6)
@@ -5712,9 +5719,9 @@ func _accuse_decoy(dc: Dictionary) -> void:
 						var after_l: Array = dc.get("after_lines", [])
 						var gv := str(dc.get("gives", ""))
 						if gv != "":
-							give_clue(gv, func(): play_lines(after_l, _close_dialog))
+							give_clue(gv, func(): play_lines(after_l, end_decoy))
 						else:
-							play_lines(after_l, _close_dialog)))))))
+							play_lines(after_l, end_decoy)))))))
 
 
 func _final_ready() -> bool:
@@ -7631,6 +7638,7 @@ const CASES := [
 	{"no": 3, "title": "KAYIP ÇOCUK", "tag": "Bayan Kowalski'nin torunu okuldan dönmedi. Kapının altında bir fidye notu var.", "cover": "ui/case3_cover", "fallback": "rooms/oscar_ofis", "open": true},
 	{"no": 4, "title": "PERDEYİ ÇEKEN ADAM", "tag": "Limandaki bir depoda bir rehinci sandığın altında kaldı. Herkes kaza diyor.", "cover": "ui/case4_cover", "fallback": "rooms/sokak", "open": true},
 	{"no": 5, "title": "ÜÇ KARDEŞ", "tag": "Gloriana'nın eski sahibi öldü. Kasası boş, vasiyeti kayıp, üç çocuğu da birbirini suçluyor.", "cover": "ui/case5_cover", "fallback": "rooms/ev_dis", "open": true},
+	{"no": 6, "title": "PROVA", "tag": "Gloriana yeniden açılıyor. Son provada yönetmen, 1998'deki kapaktan düştü.", "cover": "ui/case6_cover", "fallback": "rooms/salon", "open": true},
 ]
 
 
