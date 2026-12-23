@@ -12,13 +12,7 @@
   "rupert": "leo",
   "wilkes": "stan",
   "martha": "edith",
-  "rooms/konak_dis": "rooms/ev_dis",
-  "rooms/konak_hol": "rooms/hol",
-  "rooms/kutuphane": "rooms/ev_calisma",
-  "rooms/mutfak": "rooms/kowalski_ev",
-  "rooms/martha_oda": "rooms/benny_oda",
   "rooms/sera": "rooms/pansiyon",
-  "rooms/wilkes_ofis": "rooms/sigorta_ofis",
   "rooms/firinonu": "rooms/bakkal_onu",
   "items/kadran_cila": "items/kilit",
   "items/kadran_cila_back": "items/kilit_back",
@@ -552,52 +546,55 @@
     {
      "type": "car",
      "x": 222,
-     "y": -16,
-     "y_gunduz": -8
+     "y": -16
     },
     {
      "type": "door",
      "to": "konak_hol",
-     "x": 113,
+     "x": 120,
      "spawn_x": 70,
-     "y": 57,
-     "w": 40,
-     "h": 51,
+     "y": 58,
+     "w": 36,
+     "h": 52,
      "label": "Ana kapı",
-     "x_gunduz": 123,
-     "h_gunduz": 42,
-     "x_aksam": 139,
-     "y_aksam": 51,
-     "h_aksam": 42
+     "x_gunduz": 145,
+     "y_gunduz": 51,
+     "h_gunduz": 46,
+     "w_gunduz": 30
     },
     {
      "type": "door",
      "to": "mutfak",
-     "x": 318,
+     "x": 320,
      "spawn_x": 70,
-     "y": 20,
-     "w": 46,
-     "h": 64,
+     "y": 22,
+     "w": 30,
+     "h": 58,
      "label": "Servis kapısı",
-     "x_aksam": 306
+     "y_gunduz": 23,
+     "h_gunduz": 55,
+     "x_gunduz": 318
     },
     {
      "type": "door",
      "to": "sera",
-     "x": 40,
+     "x": 44,
      "spawn_x": 70,
-     "y": 0,
+     "y": 12,
      "w": 26,
      "h": 50,
-     "label": "Sera"
+     "label": "Sera",
+     "x_gunduz": 84,
+     "y_gunduz": 10,
+     "h_gunduz": 40
     },
     {
      "type": "look",
      "name": "Zambaklar",
-     "x": 170,
-     "y": 0,
-     "w": 20,
-     "h": 20,
+     "x": 160,
+     "y": 2,
+     "w": 18,
+     "h": 30,
      "lines": [
       [
        "",
@@ -607,7 +604,8 @@
        "Oscar",
        "W.W. Avukatlar çiçeğe bile imza atar."
       ]
-     ]
+     ],
+     "x_gunduz": 180
     }
    ]
   },
@@ -635,11 +633,11 @@
     {
      "type": "door",
      "to": "konak_dis",
-     "x": 39,
+     "x": 26,
      "spawn_x": 133,
-     "y": 4,
+     "y": 18,
      "w": 48,
-     "h": 86,
+     "h": 130,
      "label": "Dışarı"
     },
     {
@@ -659,10 +657,10 @@
     {
      "type": "look",
      "name": "Edmund'un portresi",
-     "x": 172,
-     "y": 42,
-     "w": 28,
-     "h": 38,
+     "x": 171,
+     "y": 62,
+     "w": 48,
+     "h": 66,
      "lines": [
       [
        "Oscar",
@@ -681,10 +679,10 @@
     {
      "type": "look",
      "name": "Taziye defteri",
-     "x": 240,
-     "y": 27,
-     "w": 14,
-     "h": 6,
+     "x": 242,
+     "y": 53,
+     "w": 26,
+     "h": 14,
      "lines": [
       [
        "",
@@ -699,11 +697,11 @@
     {
      "type": "door",
      "to": "kutuphane",
-     "x": 308,
+     "x": 305,
      "spawn_x": 70,
-     "y": 0,
-     "w": 36,
-     "h": 85,
+     "y": 12,
+     "w": 44,
+     "h": 105,
      "label": "Kütüphane"
     },
     {
@@ -741,9 +739,9 @@
      "type": "look",
      "name": "Gramofon",
      "x": 90,
-     "y": 20,
-     "w": 16,
-     "h": 20,
+     "y": 15,
+     "w": 26,
+     "h": 64,
      "requires_flag": "gece",
      "keep": true,
      "lines": [
@@ -783,11 +781,11 @@
     {
      "type": "door",
      "to": "konak_hol",
-     "x": 38,
+     "x": 36,
      "spawn_x": 300,
-     "y": -3,
-     "w": 34,
-     "h": 66,
+     "y": 0,
+     "w": 36,
+     "h": 64,
      "label": "Hol"
     },
     {
@@ -795,8 +793,8 @@
      "name": "Kasa",
      "x": 228,
      "y": 0,
-     "w": 28,
-     "h": 34,
+     "w": 30,
+     "h": 38,
      "keep": true,
      "lines": [
       [
@@ -893,7 +891,7 @@
      "type": "clue",
      "id": "cilingir_notu",
      "x": 228,
-     "y": 34,
+     "y": 36,
      "w": 8,
      "h": 5
     },
@@ -901,9 +899,9 @@
      "type": "look",
      "name": "Şömine",
      "x": 120,
-     "y": -3,
-     "w": 40,
-     "h": 30,
+     "y": 0,
+     "w": 46,
+     "h": 33,
      "lines": [
       [
        "Oscar",
@@ -918,7 +916,7 @@
     {
      "type": "clue",
      "id": "edmund_mektup",
-     "x": 132,
+     "x": 107,
      "y": 34,
      "w": 8,
      "h": 5
@@ -927,9 +925,9 @@
      "type": "look",
      "name": "Tablo izleri",
      "x": 121,
-     "y": 62,
-     "w": 42,
-     "h": 54,
+     "y": 65,
+     "w": 40,
+     "h": 24,
      "lines": [
       [
        "Oscar",
@@ -979,9 +977,9 @@
      "type": "look",
      "name": "İçki dolabı",
      "x": 179,
-     "y": 5,
+     "y": 4,
      "w": 30,
-     "h": 50,
+     "h": 52,
      "lines": [
       [
        "Oscar",
@@ -1046,10 +1044,10 @@
     {
      "type": "look",
      "name": "Gümüş dolabı",
-     "x": 85,
-     "y": 24,
-     "w": 30,
-     "h": 23,
+     "x": 97,
+     "y": 32,
+     "w": 64,
+     "h": 40,
      "lines": [
       [
        "Oscar",
@@ -1064,10 +1062,10 @@
     {
      "type": "look",
      "name": "Çay demliği",
-     "x": 173,
-     "y": 27,
-     "w": 16,
-     "h": 11,
+     "x": 190,
+     "y": 34,
+     "w": 18,
+     "h": 14,
      "lines": [
       [
        "Oscar",
@@ -1078,19 +1076,19 @@
     {
      "type": "clue",
      "id": "dogum_karti",
-     "x": 185,
-     "y": 67,
-     "w": 14,
-     "h": 14,
+     "x": 212,
+     "y": 62,
+     "w": 30,
+     "h": 24,
      "requires_flag": "gece"
     },
     {
      "type": "look",
      "name": "Mantar pano",
-     "x": 185,
-     "y": 67,
-     "w": 14,
-     "h": 14,
+     "x": 212,
+     "y": 62,
+     "w": 30,
+     "h": 24,
      "hide_if_flag": "gece",
      "lines": [
       [
@@ -1152,36 +1150,36 @@
     {
      "type": "door",
      "to": "mutfak",
-     "x": 31,
+     "x": 22,
      "spawn_x": 290,
-     "y": 0,
-     "w": 28,
-     "h": 57,
+     "y": 4,
+     "w": 26,
+     "h": 110,
      "label": "Mutfak"
     },
     {
      "type": "clue",
      "id": "eleanor_foto",
-     "x": 91,
-     "y": 20,
-     "w": 14,
-     "h": 14
+     "x": 67,
+     "y": 27,
+     "w": 16,
+     "h": 18
     },
     {
      "type": "clue",
      "id": "cila_kutusu",
-     "x": 175,
-     "y": 22,
+     "x": 205,
+     "y": 30,
      "w": 10,
      "h": 8
     },
     {
      "type": "look",
      "name": "Dikiş kutusu",
-     "x": 201,
-     "y": 22,
-     "w": 14,
-     "h": 8,
+     "x": 223,
+     "y": 30,
+     "w": 18,
+     "h": 10,
      "keep": true,
      "hide_if_flag": "dikis_acik",
      "lines": [
@@ -1212,10 +1210,10 @@
     {
      "type": "look",
      "name": "Pencere",
-     "x": 272,
-     "y": 30,
+     "x": 271,
+     "y": 37,
      "w": 54,
-     "h": 64,
+     "h": 92,
      "lines": [
       [
        "Oscar",
@@ -1326,10 +1324,10 @@
      "type": "door",
      "map": true,
      "to": "sokak",
-     "x": 31,
-     "w": 24,
-     "h": 44,
-     "y": 2,
+     "x": 32,
+     "w": 40,
+     "h": 120,
+     "y": 8,
      "label": "Araba"
     },
     {
@@ -1341,10 +1339,10 @@
     {
      "type": "look",
      "name": "Dosya dolapları",
-     "x": 116,
-     "y": 2,
-     "w": 40,
-     "h": 38,
+     "x": 115,
+     "y": 37,
+     "w": 58,
+     "h": 56,
      "lines": [
       [
        "Oscar",
@@ -1360,17 +1358,17 @@
      "type": "clue",
      "id": "wilkes_defter",
      "x": 220,
-     "y": 26,
+     "y": 50,
      "w": 10,
      "h": 6
     },
     {
      "type": "look",
      "name": "Şömine",
-     "x": 270,
-     "y": 0,
-     "w": 36,
-     "h": 30,
+     "x": 276,
+     "y": 35,
+     "w": 48,
+     "h": 44,
      "keep": true,
      "hide_if_flag": "yanik_alindi",
      "lines": [
