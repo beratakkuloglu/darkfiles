@@ -7,9 +7,6 @@
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
-  "wilkes": "stan",
-  "martha": "edith",
-  "rooms/sera": "rooms/pansiyon",
   "rooms/firinonu": "rooms/bakkal_onu",
   "items/kadran_cila": "items/kilit",
   "items/kadran_cila_back": "items/kilit_back",
@@ -1232,7 +1229,7 @@
    "name": "Ashcombe Serası",
    "place": "Hill Sokağı · Ravenport",
    "width": 344,
-   "floor_y": 182,
+   "floor_y": 176,
    "bg": "#14180f",
    "walk": [
     14,
@@ -1248,11 +1245,11 @@
     {
      "type": "door",
      "to": "konak_dis",
-     "x": 22,
+     "x": 23,
      "spawn_x": 60,
-     "y": 2,
-     "w": 32,
-     "h": 68,
+     "y": 3,
+     "w": 30,
+     "h": 100,
      "label": "Bahçe"
     },
     {
@@ -1265,10 +1262,10 @@
     {
      "type": "look",
      "name": "Şövale",
-     "x": 252,
-     "y": 40,
-     "w": 26,
-     "h": 16,
+     "x": 249,
+     "y": 6,
+     "w": 34,
+     "h": 80,
      "lines": [
       [
        "Oscar",
@@ -1284,9 +1281,9 @@
      "type": "look",
      "name": "Çalışma masası",
      "x": 300,
-     "y": 0,
-     "w": 36,
-     "h": 24,
+     "y": 1,
+     "w": 44,
+     "h": 35,
      "lines": [
       [
        "Oscar",
