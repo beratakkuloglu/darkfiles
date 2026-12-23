@@ -6,10 +6,7 @@
  "music": "vaka2",
  "music_tense": "sorgu",
  "art_fallback": {
-  "moretti": "harold",
   "eli": "toby",
-  "pruitt": "edith",
-  "tommy": "dooley",
   "rooms/firin": "rooms/bakkal",
   "rooms/firinonu": "rooms/bakkal_onu"
  },
