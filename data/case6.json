@@ -7,9 +7,6 @@
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
-  "hugo": "ray",
-  "celia": "ruby",
-  "lillian": "nina",
   "items/pim_yok": "items/kilit",
   "items/pim_yok_back": "items/kilit_back",
   "items/yagli_mentese": "items/zincir",

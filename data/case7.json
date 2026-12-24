@@ -7,8 +7,6 @@
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
-  "danny": "ray",
-  "jamie": "toby",
   "rooms/firin": "rooms/bakkal",
   "rooms/firinonu": "rooms/bakkal_onu",
   "items/pim_1998": "items/anahtar",
@@ -973,7 +971,7 @@
       ],
       [
        "Oscar",
-       "Bay Fındık buradaymış. Şimdi değil."
+       "Bay Fındık'ın yeri burasıymış. Şimdi Jamie'nin kucağında."
       ]
      ]
     }
