@@ -10,13 +10,7 @@
   "hugo": "ray",
   "celia": "ruby",
   "lillian": "nina",
-  "rooms/fuaye": "rooms/radyo_lobi",
-  "rooms/sahne": "rooms/salon",
-  "rooms/sahne_alti": "rooms/depo",
   "rooms/kulis": "rooms/kontrol",
-  "rooms/lillian_oda": "rooms/nina_ofis",
-  "rooms/hugo_ofis": "rooms/sigorta_ofis",
-  "rooms/calloway_ev": "rooms/ev_calisma",
   "items/pim_yok": "items/kilit",
   "items/pim_yok_back": "items/kilit_back",
   "items/yagli_mentese": "items/zincir",
@@ -554,7 +548,7 @@
    "enter_lines": [
     [
      "Oscar",
-     "Islak asfalt, patlamış mısır ve yeni boya. Işıklı tabelanın yarısı yanıyordu: 'GLORI.'"
+     "Islak asfalt, patlamış mısır ve yeni boya. Tabelada GLORIANA yazıyordu. Ampulleri sönüktü."
     ],
     [
      "Oscar",
@@ -604,7 +598,8 @@
        "Oscar",
        "Bir sihirbaz. Bende telif yok. Bende sadece borç var."
       ]
-     ]
+     ],
+     "x_gunduz": 207
     },
     {
      "type": "look",
@@ -616,7 +611,13 @@
      "lines": [
       [
        "Oscar",
-       "GLORI. Geri kalan harfler sönük. Danny olsa 'tam bize göre' derdi."
+       "GLORIANA. Gündüz bütün harfler yerinde duruyor.",
+       "if:!flag:aksam"
+      ],
+      [
+       "Oscar",
+       "GLORI. Geri kalan harfler sönük. Danny olsa 'tam bize göre' derdi.",
+       "if:flag:aksam"
       ]
      ]
     }
@@ -642,11 +643,11 @@
     {
      "type": "door",
      "to": "gloriana_dis",
-     "x": 30,
+     "x": 24,
      "spawn_x": 140,
-     "y": 0,
-     "w": 34,
-     "h": 64,
+     "y": 12,
+     "w": 40,
+     "h": 110,
      "label": "Dışarı"
     },
     {
@@ -666,18 +667,18 @@
     {
      "type": "clue",
      "id": "afis_1998",
-     "x": 175,
-     "y": 40,
-     "w": 26,
-     "h": 36
+     "x": 165,
+     "y": 54,
+     "w": 46,
+     "h": 64
     },
     {
      "type": "look",
      "name": "Bilet gişesi",
-     "x": 80,
-     "y": 10,
-     "w": 30,
-     "h": 40,
+     "x": 86,
+     "y": 20,
+     "w": 46,
+     "h": 95,
      "lines": [
       [
        "",
@@ -692,21 +693,21 @@
     {
      "type": "door",
      "to": "hugo_ofis",
-     "x": 265,
+     "x": 241,
      "spawn_x": 60,
-     "y": 0,
-     "w": 28,
-     "h": 60,
+     "y": 24,
+     "w": 36,
+     "h": 90,
      "label": "Yapım ofisi"
     },
     {
      "type": "door",
      "to": "sahne",
-     "x": 318,
+     "x": 302,
      "spawn_x": 60,
-     "y": 0,
-     "w": 34,
-     "h": 66,
+     "y": 25,
+     "w": 54,
+     "h": 88,
      "label": "Salon"
     }
    ]
@@ -731,28 +732,28 @@
     {
      "type": "door",
      "to": "fuaye",
-     "x": 30,
-     "spawn_x": 265,
-     "y": 0,
-     "w": 30,
-     "h": 62,
+     "x": 36,
+     "spawn_x": 241,
+     "y": 11,
+     "w": 50,
+     "h": 112,
      "label": "Fuaye"
     },
     {
      "type": "clue",
      "id": "sigorta_police",
-     "x": 150,
-     "y": 26,
-     "w": 10,
-     "h": 6
+     "x": 142,
+     "y": 45,
+     "w": 20,
+     "h": 14
     },
     {
      "type": "look",
      "name": "Marcus'un köşesi",
-     "x": 250,
-     "y": 20,
-     "w": 40,
-     "h": 40,
+     "x": 288,
+     "y": 60,
+     "w": 82,
+     "h": 57,
      "lines": [
       [
        "Oscar",
@@ -771,18 +772,18 @@
     {
      "type": "clue",
      "id": "tutanak",
-     "x": 262,
-     "y": 26,
-     "w": 10,
-     "h": 6
+     "x": 292,
+     "y": 42,
+     "w": 30,
+     "h": 12
     },
     {
      "type": "look",
      "name": "Kasa defteri",
-     "x": 95,
-     "y": 24,
-     "w": 16,
-     "h": 8,
+     "x": 85,
+     "y": 42,
+     "w": 28,
+     "h": 15,
      "lines": [
       [
        "Oscar",
@@ -825,17 +826,17 @@
      "type": "door",
      "to": "fuaye",
      "x": 24,
-     "spawn_x": 318,
-     "y": 0,
-     "w": 30,
-     "h": 62,
+     "spawn_x": 302,
+     "y": 5,
+     "w": 28,
+     "h": 72,
      "label": "Salon"
     },
     {
      "type": "npc",
      "dialogue": "riley",
      "art": "polis1",
-     "x": 95,
+     "x": 52,
      "hide_if_flag": "gece"
     },
     {
@@ -855,10 +856,10 @@
     {
      "type": "look",
      "name": "Sahne kapağı",
-     "x": 170,
-     "y": 0,
-     "w": 36,
-     "h": 8,
+     "x": 168,
+     "y": 6,
+     "w": 44,
+     "h": 50,
      "keep": true,
      "lines": [
       [
@@ -910,10 +911,10 @@
     {
      "type": "look",
      "name": "Yönetmen masası",
-     "x": 120,
-     "y": 0,
-     "w": 30,
-     "h": 22,
+     "x": 94,
+     "y": 8,
+     "w": 56,
+     "h": 28,
      "lines": [
       [
        "Oscar",
@@ -928,44 +929,44 @@
     {
      "type": "clue",
      "id": "marcus_notu",
-     "x": 128,
-     "y": 22,
-     "w": 8,
-     "h": 5
+     "x": 92,
+     "y": 36,
+     "w": 24,
+     "h": 10
     },
     {
      "type": "clue",
      "id": "yag_kutusu",
-     "x": 270,
-     "y": 0,
-     "w": 12,
-     "h": 10
+     "x": 271,
+     "y": 2,
+     "w": 14,
+     "h": 12
     },
     {
      "type": "door",
      "to": "sahne_alti",
-     "x": 210,
+     "x": 216,
      "spawn_x": 60,
-     "y": 0,
-     "w": 24,
+     "y": 12,
+     "w": 38,
      "h": 40,
      "label": "Sahne altı"
     },
     {
      "type": "door",
      "to": "kulis",
-     "x": 334,
+     "x": 333,
      "spawn_x": 40,
-     "y": 0,
-     "w": 20,
-     "h": 62,
+     "y": 5,
+     "w": 22,
+     "h": 72,
      "label": "Kulis"
     },
     {
      "type": "npc",
      "dialogue": "hugo",
      "art": "hugo",
-     "x": 80,
+     "x": 52,
      "requires_flag": "gece",
      "no_lock": true
     },
@@ -989,7 +990,7 @@
      "type": "npc",
      "dialogue": "lillian",
      "art": "lillian",
-     "x": 150,
+     "x": 130,
      "requires_flag": "gece"
     }
    ]
@@ -1014,20 +1015,20 @@
     {
      "type": "door",
      "to": "sahne",
-     "x": 40,
+     "x": 30,
      "spawn_x": 210,
-     "y": 0,
-     "w": 24,
-     "h": 56,
+     "y": 8,
+     "w": 56,
+     "h": 120,
      "label": "Merdiven"
     },
     {
      "type": "look",
      "name": "Şilte",
-     "x": 120,
-     "y": 0,
-     "w": 44,
-     "h": 12,
+     "x": 118,
+     "y": 14,
+     "w": 88,
+     "h": 46,
      "lines": [
       [
        "Oscar",
@@ -1042,42 +1043,42 @@
     {
      "type": "clue",
      "id": "yagli_mentese",
-     "x": 170,
-     "y": 60,
-     "w": 12,
-     "h": 8
+     "x": 160,
+     "y": 117,
+     "w": 18,
+     "h": 17
     },
     {
      "type": "clue",
      "id": "pim_yok",
-     "x": 200,
-     "y": 34,
-     "w": 8,
-     "h": 8
+     "x": 190,
+     "y": 117,
+     "w": 18,
+     "h": 17
     },
     {
      "type": "clue",
      "id": "kol_plakasi",
-     "x": 220,
-     "y": 20,
-     "w": 10,
-     "h": 8
+     "x": 215,
+     "y": 56,
+     "w": 16,
+     "h": 10
     },
     {
      "type": "clue",
      "id": "kirik_tirnak",
-     "x": 228,
+     "x": 241,
      "y": 34,
-     "w": 6,
-     "h": 6
+     "w": 8,
+     "h": 14
     },
     {
      "type": "look",
      "name": "Kol",
-     "x": 224,
-     "y": 0,
-     "w": 16,
-     "h": 50,
+     "x": 252,
+     "y": 21,
+     "w": 14,
+     "h": 68,
      "lines": [
       [
        "Oscar",
@@ -1093,17 +1094,17 @@
      "type": "clue",
      "id": "atki",
      "x": 80,
-     "y": 0,
-     "w": 12,
-     "h": 8
+     "y": 2,
+     "w": 34,
+     "h": 12
     },
     {
      "type": "look",
      "name": "Tünel kapısı",
-     "x": 312,
-     "y": 0,
-     "w": 30,
-     "h": 56,
+     "x": 302,
+     "y": 6,
+     "w": 52,
+     "h": 98,
      "lines": [
       [
        "Oscar",
@@ -1248,36 +1249,36 @@
     {
      "type": "door",
      "to": "kulis",
-     "x": 30,
+     "x": 39,
      "spawn_x": 230,
-     "y": 0,
-     "w": 28,
-     "h": 60,
+     "y": 16,
+     "w": 54,
+     "h": 118,
      "label": "Kulis"
     },
     {
      "type": "clue",
      "id": "tirnak_kutusu",
-     "x": 160,
-     "y": 24,
-     "w": 10,
-     "h": 6
+     "x": 196,
+     "y": 50,
+     "w": 18,
+     "h": 16
     },
     {
      "type": "clue",
      "id": "eski_foto",
-     "x": 200,
-     "y": 50,
-     "w": 10,
-     "h": 12
+     "x": 185,
+     "y": 116,
+     "w": 12,
+     "h": 13
     },
     {
      "type": "look",
      "name": "Peruk",
-     "x": 120,
-     "y": 26,
-     "w": 14,
-     "h": 14,
+     "x": 96,
+     "y": 42,
+     "w": 24,
+     "h": 30,
      "lines": [
       [
        "Oscar",
@@ -1292,10 +1293,10 @@
     {
      "type": "look",
      "name": "Telgraflar",
-     "x": 230,
-     "y": 40,
-     "w": 20,
-     "h": 20,
+     "x": 218,
+     "y": 107,
+     "w": 16,
+     "h": 19,
      "lines": [
       [
        "",
@@ -1331,9 +1332,9 @@
      "map": true,
      "to": "sokak",
      "x": 26,
-     "w": 26,
-     "h": 50,
-     "y": 0,
+     "w": 34,
+     "h": 150,
+     "y": 4,
      "label": "Araba"
     },
     {
@@ -1345,10 +1346,10 @@
     {
      "type": "look",
      "name": "Fotoğraflar",
-     "x": 110,
-     "y": 40,
-     "w": 40,
-     "h": 24,
+     "x": 118,
+     "y": 55,
+     "w": 92,
+     "h": 95,
      "lines": [
       [
        "Oscar",
@@ -1367,10 +1368,10 @@
     {
      "type": "look",
      "name": "Viski",
-     "x": 250,
-     "y": 20,
-     "w": 12,
-     "h": 14,
+     "x": 256,
+     "y": 38,
+     "w": 14,
+     "h": 22,
      "lines": [
       [
        "Oscar",
@@ -1381,10 +1382,10 @@
     {
      "type": "look",
      "name": "Kayıt cihazı",
-     "x": 285,
-     "y": 20,
-     "w": 16,
-     "h": 10,
+     "x": 286,
+     "y": 43,
+     "w": 28,
+     "h": 12,
      "lines": [
       [
        "Oscar",

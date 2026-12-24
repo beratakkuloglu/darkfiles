@@ -9,8 +9,6 @@
  "art_fallback": {
   "danny": "ray",
   "jamie": "toby",
-  "rooms/sahne": "rooms/salon",
-  "rooms/kanal_atolye": "rooms/ev_garaj",
   "rooms/firin": "rooms/bakkal",
   "rooms/firinonu": "rooms/bakkal_onu",
   "items/pim_1998": "items/anahtar",
@@ -897,10 +895,10 @@
      "type": "door",
      "map": true,
      "to": "sokak",
-     "x": 24,
-     "w": 26,
-     "h": 56,
-     "y": 0,
+     "x": 31,
+     "w": 44,
+     "h": 82,
+     "y": 10,
      "label": "Araba"
     },
     {
@@ -912,10 +910,10 @@
     {
      "type": "look",
      "name": "Çizim masası",
-     "x": 120,
-     "y": 0,
-     "w": 44,
-     "h": 26,
+     "x": 105,
+     "y": 8,
+     "w": 76,
+     "h": 34,
      "lines": [
       [
        "Oscar",
@@ -930,26 +928,26 @@
     {
      "type": "clue",
      "id": "kapak_cizimi",
-     "x": 136,
-     "y": 26,
-     "w": 10,
-     "h": 6
+     "x": 92,
+     "y": 45,
+     "w": 28,
+     "h": 26
     },
     {
      "type": "clue",
      "id": "eldiven",
-     "x": 160,
-     "y": 26,
-     "w": 8,
-     "h": 6
+     "x": 119,
+     "y": 42,
+     "w": 22,
+     "h": 26
     },
     {
      "type": "look",
      "name": "Duvardaki çizimler",
-     "x": 250,
-     "y": 40,
-     "w": 60,
-     "h": 40,
+     "x": 254,
+     "y": 44,
+     "w": 106,
+     "h": 62,
      "lines": [
       [
        "Oscar",
@@ -964,10 +962,10 @@
     {
      "type": "look",
      "name": "Tavşan kafesi",
-     "x": 300,
-     "y": 0,
-     "w": 24,
-     "h": 20,
+     "x": 296,
+     "y": 6,
+     "w": 52,
+     "h": 28,
      "lines": [
       [
        "Oscar",
@@ -1030,7 +1028,8 @@
        "Oscar",
        "Başrolde ben. Kimse bana sormadı. Tıpkı eskisi gibi."
       ]
-     ]
+     ],
+     "x_gunduz": 207
     },
     {
      "type": "look",
@@ -1074,24 +1073,24 @@
      "to": "gloriana_dis",
      "x": 24,
      "spawn_x": 140,
-     "y": 0,
-     "w": 30,
-     "h": 62,
+     "y": 5,
+     "w": 28,
+     "h": 72,
      "label": "Dışarı"
     },
     {
      "type": "npc",
      "dialogue": "danny",
      "art": "danny",
-     "x": 180
+     "x": 168
     },
     {
      "type": "look",
      "name": "Kol",
-     "x": 290,
-     "y": 0,
-     "w": 14,
-     "h": 40,
+     "x": 288,
+     "y": 70,
+     "w": 16,
+     "h": 46,
      "lines": [
       [
        "Oscar",
@@ -1102,10 +1101,10 @@
     {
      "type": "look",
      "name": "Boş koltuklar",
-     "x": 80,
+     "x": 94,
      "y": 0,
      "w": 60,
-     "h": 20,
+     "h": 12,
      "lines": [
       [
        "Oscar",
