@@ -10,7 +10,6 @@
   "hugo": "ray",
   "celia": "ruby",
   "lillian": "nina",
-  "rooms/kulis": "rooms/kontrol",
   "items/pim_yok": "items/kilit",
   "items/pim_yok_back": "items/kilit_back",
   "items/yagli_mentese": "items/zincir",
@@ -1146,11 +1145,11 @@
     {
      "type": "door",
      "to": "sahne",
-     "x": 30,
+     "x": 20,
      "spawn_x": 330,
-     "y": 0,
-     "w": 28,
-     "h": 60,
+     "y": 13,
+     "w": 32,
+     "h": 106,
      "label": "Sahne"
     },
     {
@@ -1163,10 +1162,10 @@
     {
      "type": "look",
      "name": "Celia'nın kapısı",
-     "x": 110,
-     "y": 0,
-     "w": 28,
-     "h": 58,
+     "x": 125,
+     "y": 15,
+     "w": 42,
+     "h": 98,
      "lines": [
       [
        "",
@@ -1181,11 +1180,11 @@
     {
      "type": "door",
      "to": "lillian_oda",
-     "x": 230,
+     "x": 222,
      "spawn_x": 60,
-     "y": 0,
-     "w": 28,
-     "h": 58,
+     "y": 15,
+     "w": 42,
+     "h": 98,
      "label": "L. Shaw",
      "lock_flag": "gece",
      "locked_lines": [
@@ -1202,10 +1201,10 @@
     {
      "type": "look",
      "name": "Kostüm askısı",
-     "x": 180,
-     "y": 0,
-     "w": 30,
-     "h": 50,
+     "x": 174,
+     "y": 15,
+     "w": 46,
+     "h": 98,
      "lines": [
       [
        "Oscar",
@@ -1220,11 +1219,11 @@
     {
      "type": "door",
      "to": "gloriana_dis",
-     "x": 318,
+     "x": 323,
      "spawn_x": 30,
-     "y": 0,
+     "y": 4,
      "w": 28,
-     "h": 60,
+     "h": 114,
      "label": "Sahne kapısı"
     }
    ]
