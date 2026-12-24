@@ -10,7 +10,6 @@
   "hugo": "ray",
   "celia": "ruby",
   "lillian": "nina",
-  "rooms/gloriana_dis": "rooms/muze_onu",
   "rooms/fuaye": "rooms/radyo_lobi",
   "rooms/sahne": "rooms/salon",
   "rooms/sahne_alti": "rooms/depo",
@@ -574,28 +573,28 @@
      "to": "fuaye",
      "x": 140,
      "spawn_x": 60,
-     "y": 0,
-     "w": 40,
-     "h": 64,
+     "y": 14,
+     "w": 48,
+     "h": 58,
      "label": "Ana giriş"
     },
     {
      "type": "door",
      "to": "kulis",
-     "x": 30,
+     "x": 48,
      "spawn_x": 300,
-     "y": 0,
+     "y": 15,
      "w": 28,
-     "h": 58,
+     "h": 55,
      "label": "Sahne kapısı"
     },
     {
      "type": "look",
      "name": "Afiş",
-     "x": 200,
-     "y": 30,
+     "x": 204,
+     "y": 40,
      "w": 26,
-     "h": 40,
+     "h": 37,
      "lines": [
       [
        "",
@@ -610,10 +609,10 @@
     {
      "type": "look",
      "name": "Tabela",
-     "x": 150,
-     "y": 90,
-     "w": 80,
-     "h": 20,
+     "x": 145,
+     "y": 96,
+     "w": 96,
+     "h": 22,
      "lines": [
       [
        "Oscar",
@@ -2889,7 +2888,7 @@
     {
      "art": "drive/sky",
      "sfx": "engine",
-     "text": "Gece. Gloriana'nın tabelası tamamen yanıyordu. Hugo prömiyer provasını sürdürüyordu."
+     "text": "Gece. Gloriana'nın tabelası hâlâ yarım yanıyordu. Hugo prömiyer provasını sürdürüyordu."
     },
     {
      "art": "rooms/gloriana_dis",

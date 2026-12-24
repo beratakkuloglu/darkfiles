@@ -9,7 +9,6 @@
  "art_fallback": {
   "danny": "ray",
   "jamie": "toby",
-  "rooms/gloriana_dis": "rooms/muze_onu",
   "rooms/sahne": "rooms/salon",
   "rooms/kanal_atolye": "rooms/ev_garaj",
   "rooms/firin": "rooms/bakkal",
@@ -995,7 +994,7 @@
    "enter_lines": [
     [
      "Oscar",
-     "Tabelada bütün harfler yanıyordu: GLORIANA. Kapıda tek bir afiş: 'KAYBOLAN ADAM. Bu gece. Tek gösteri.'"
+     "Tabela hâlâ yarım yanıyordu: GLORI. Kapıda tek bir afiş: 'KAYBOLAN ADAM. Bu gece. Tek gösteri.'"
     ]
    ],
    "objects": [
@@ -1010,18 +1009,18 @@
      "to": "sahne",
      "x": 140,
      "spawn_x": 40,
-     "y": 0,
-     "w": 40,
-     "h": 64,
+     "y": 14,
+     "w": 48,
+     "h": 58,
      "label": "Salon"
     },
     {
      "type": "look",
      "name": "Afiş",
-     "x": 200,
-     "y": 30,
+     "x": 204,
+     "y": 40,
      "w": 26,
-     "h": 40,
+     "h": 37,
      "lines": [
       [
        "",
@@ -1036,10 +1035,10 @@
     {
      "type": "look",
      "name": "Tabela",
-     "x": 150,
-     "y": 90,
-     "w": 80,
-     "h": 20,
+     "x": 145,
+     "y": 96,
+     "w": 96,
+     "h": 22,
      "lines": [
       [
        "Oscar",
@@ -2099,7 +2098,7 @@
     {
      "art": "drive/sky",
      "sfx": "engine",
-     "text": "Gece. Gloriana'nın tabelasındaki bütün harfler yanıyordu. Salon boştu. Tek bir spot yanıyordu."
+     "text": "Gece. Gloriana'nın tabelası hâlâ yarım yanıyordu. Salon boştu. Tek bir spot yanıyordu."
     }
    ],
    "goto": [
