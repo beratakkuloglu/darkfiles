@@ -655,9 +655,16 @@
     },
     {
      "type": "npc",
+     "dialogue": "rosie",
+     "art": "rosie",
+     "x": 205,
+     "hide_if_flag": "gece"
+    },
+    {
+     "type": "npc",
      "dialogue": "teddy",
      "art": "teddy",
-     "x": 215,
+     "x": 262,
      "hide_if_flag": "gece"
     },
     {
@@ -1656,7 +1663,8 @@
   "Celia": "celia",
   "Lillian": "lillian",
   "Leo": "leo",
-  "Teddy": "teddy"
+  "Teddy": "teddy",
+  "Rosie": "rosie"
  },
  "dialogues": {
   "park": {
@@ -1986,6 +1994,132 @@
     }
    }
   },
+  "rosie": {
+   "name": "Rosie",
+   "art": "rosie",
+   "intro": [
+    [
+     "",
+     "Vazonun başında gece elbiseli bir kadın vardı. Bir elinde makas, öbüründe solmuş bir gül."
+    ],
+    [
+     "Rosie",
+     "Rosie. Köşedeki çiçekçi. Buradaki her yaprak benim. Lütfen koklamayın, zaten zor duruyorlar."
+    ],
+    [
+     "Oscar",
+     "Çiçekçiler hep böyle mi giyinir?"
+    ],
+    [
+     "Rosie",
+     "Davetiyede 'gece kıyafeti' yazıyordu. Altında 'Cuma' da yazıyormuş. Orayı okumadım."
+    ]
+   ],
+   "claim": "İnsanlar bana yalan söyler. Ama çiçek siparişinde söylemez.",
+   "can_press": false,
+   "topics": [
+    {
+     "q": "Çiçekleri kim sipariş etti?",
+     "lines": [
+      [
+       "Rosie",
+       "Vazoları Hugo. Pazarlık yaptı. Marcus ise tek bir çiçek istedi, prömiyer gecesi için. Tek bir zambak."
+      ],
+      [
+       "Maya",
+       "Kime?"
+      ],
+      [
+       "Rosie",
+       "Kart boş kalsın dedi. 'Alan anlar.' Ya büyük bir aşk ya büyük bir kavga. İkisinde de aynı kurdeleyi takıyorum."
+      ],
+      [
+       "Rosie",
+       "Şu vazoyu kapının önünden çeker misiniz? Bu elbiseyle eğilirsem ikinci bir dosya açarsınız."
+      ]
+     ],
+     "choices": [
+      {
+       "text": "\"Tabii. Nereye?\"",
+       "set_flag": "rosie_dost",
+       "lines": [
+        [
+         "",
+         "Vazoyu taşıdım. Göründüğünden ağırdı. Rosie üç kez yerini değiştirtti, sonra ilk yerine koydurdu."
+        ],
+        [
+         "Rosie",
+         "Mükemmel. Eskiden sihirbazmışsınız. Belli, kaldırırken yüzünüz hiç değişmedi."
+        ],
+        [
+         "Oscar",
+         "İçimden bağırdım."
+        ]
+       ]
+      },
+      {
+       "text": "\"Vazo kalsın. Burası olay yeri.\"",
+       "set_flag": "rosie_kirgin",
+       "lines": [
+        [
+         "Rosie",
+         "Olay yeri salonda, danışman. Burası fuaye. Ama peki, vazoyu tutuklayın."
+        ],
+        [
+         "Maya",
+         "Haklarını okuyayım mı?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "q": "Teddy'yi tanıyor musun?",
+     "requires_flag": "rosie_dost",
+     "set_flag": "rosie_teddy",
+     "lines": [
+      [
+       "Rosie",
+       "Teddy mi? Annesine her pazar gül yollar. Yayında 'kendi bahçemden' diyor. Bahçesi yok. Üç aylık borcu var."
+      ],
+      [
+       "Oscar",
+       "Bu bilgi bana neden lazım olsun?"
+      ],
+      [
+       "Rosie",
+       "Olmaz. Ama yüzünüz şu an çok mutlu."
+      ]
+     ]
+    }
+   ],
+   "show": {
+    "marcus_notu": {
+     "lines": [
+      [
+       "Rosie",
+       "'Kolu çeken kız.' Demek zambak onun içindi. Ben de sevgili sanmıştım."
+      ],
+      [
+       "Oscar",
+       "Çiçeğin adını Marcus mu seçti?"
+      ],
+      [
+       "Rosie",
+       "Evet. Gül önerdim, neredeyse kızdı. 'Zambak olacak' dedi."
+      ]
+     ]
+    },
+    "atki": {
+     "lines": [
+      [
+       "Rosie",
+       "Güzel yün. Çiçekten anlarım, atkıdan sadece üşüyünce."
+      ]
+     ]
+    }
+   }
+  },
   "teddy": {
    "name": "Teddy Cruz",
    "art": "teddy",
@@ -2077,6 +2211,29 @@
         [
          "Oscar",
          "Kravatı yamuktu."
+        ]
+       ]
+      },
+      {
+       "text": "\"Rosie güllerin parasını soruyor.\"",
+       "requires": [
+        "flag:rosie_teddy",
+        "!flag:radyo_tamir"
+       ],
+       "set_flag": "bant_alindi",
+       "gives": "teddy_bant",
+       "lines": [
+        [
+         "Teddy",
+         "Annem radyo dinliyor, Penn. Her gün. Sesini alçalt."
+        ],
+        [
+         "Oscar",
+         "Bahçen nasıl, Teddy?"
+        ],
+        [
+         "Teddy",
+         "Al. Bant senin. Bahçem de iyi, sağ ol."
         ]
        ]
       }
@@ -3397,6 +3554,11 @@
      "",
      "Prömiyer bir hafta ertelendi. Lily Brandt'ten haber çıkmadı. Kanal kimseyi geri vermedi.",
      "if:flag:lillian_birakildi"
+    ],
+    [
+     "",
+     "Ertesi hafta ofise bir saksı geldi. Kartta 'Bunu taşımanız gerekmiyor. Rosie' yazıyordu.",
+     "if:flag:rosie_dost"
     ],
     [
      "",
