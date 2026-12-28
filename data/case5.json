@@ -9,11 +9,7 @@
  "art_fallback": {
   "rooms/firinonu": "rooms/bakkal_onu",
   "items/sahte_vasiyet": "items/sozlesme",
-  "items/sahte_vasiyet_back": "items/sozlesme_back",
-  "items/yanik_kagit": "items/taslaklar",
-  "items/yanik_kagit_back": "items/taslaklar_back",
-  "items/kizim_m": "items/gus_ifadesi",
-  "items/kizim_m_back": "items/gus_ifadesi_back"
+  "items/sahte_vasiyet_back": "items/sozlesme_back"
  },
  "cutscene": [
   {

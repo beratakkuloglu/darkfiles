@@ -6,12 +6,7 @@
  "music": "vaka2",
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
- "art_fallback": {
-  "items/owen_ifadesi": "items/harold_ifade",
-  "items/owen_ifadesi_back": "items/harold_ifade_back",
-  "items/leo_ifadesi": "items/gus_ifadesi",
-  "items/leo_ifadesi_back": "items/gus_ifadesi_back"
- },
+ "art_fallback": {},
  "cutscene": [
   {
    "art": "cutscene/radyo",
@@ -1983,6 +1978,30 @@
     [
      "Rosie",
      "Davetiyede 'gece kıyafeti' yazıyordu. Altında 'Cuma' da yazıyormuş. Orayı okumadım."
+    ],
+    [
+     "Rosie",
+     "Katili siz bulacaksınız demek, Bay Penn. Kolay iş. Biri yaptı, öbürleri yapmadı. Hayat siyah beyazdır."
+    ],
+    [
+     "Oscar",
+     "Ben sahneden geliyorum. Orada her şey dumanın arkasındadır. Gri."
+    ],
+    [
+     "Rosie",
+     "Gri, karar veremeyenlerin rengi, Bay Penn."
+    ],
+    [
+     "Oscar",
+     "Bunu elinizde kırmızı bir gülle söylüyorsunuz."
+    ],
+    [
+     "Rosie",
+     "Renkler müşteri için. Bana siyah beyaz yeter."
+    ],
+    [
+     "Maya",
+     "Ben bu kadını sevdim, Penn."
     ]
    ],
    "claim": "İnsanlar bana yalan söyler. Ama çiçek siparişinde söylemez.",
@@ -2059,6 +2078,14 @@
       [
        "Rosie",
        "Olmaz. Ama yüzünüz şu an çok mutlu."
+      ],
+      [
+       "Oscar",
+       "Borcunu ödemiyor ama annesini unutmuyor. Siyah mı, beyaz mı?"
+      ],
+      [
+       "Rosie",
+       "...Gri demeyeceğim, Bay Penn. Hiç beklemeyin."
       ]
      ]
     }
@@ -3527,7 +3554,7 @@
     ],
     [
      "",
-     "Ertesi hafta ofise bir saksı geldi. Kartta 'Bunu taşımanız gerekmiyor. Rosie' yazıyordu.",
+     "Ertesi hafta ofise siyah bir saksı geldi. İçinde beyaz bir çiçek vardı. Kartta 'Arada gri yok, Bay Penn. Rosie' yazıyordu.",
      "if:flag:rosie_dost"
     ],
     [

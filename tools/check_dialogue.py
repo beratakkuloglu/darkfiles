@@ -136,6 +136,8 @@ def check(path):
             if len(txt) > MAX_CHARS:
                 warns.append(f"{lp}: {len(txt)} harf, uzun: {txt[:60]}...")
             for b in BANNED:
+                if b == "Bay Penn" and "Rosie" in (sp + txt):
+                    continue  # Oscar'a "Bay Penn" diyen tek kişi Rosie (Berat, 2026-12-28)
                 if b.lower() in txt.lower():
                     warns.append(f"{lp}: yasak hitap '{b}': {txt[:60]}")
             if re.search(r"(?<![\wçğıöşüÇĞİÖŞÜ])I(lk|yi|çeri|çin|ste|şte|nan|zin|ki|nsan)", txt):

@@ -8,13 +8,7 @@
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
   "rooms/firin": "rooms/bakkal",
-  "rooms/firinonu": "rooms/bakkal_onu",
-  "items/pim_1998": "items/anahtar",
-  "items/pim_1998_back": "items/anahtar_back",
-  "items/hesap_dokumu": "items/makbuz",
-  "items/hesap_dokumu_back": "items/makbuz_back",
-  "items/moretti_itiraf": "items/moretti_ifadesi",
-  "items/moretti_itiraf_back": "items/moretti_ifadesi_back"
+  "rooms/firinonu": "rooms/bakkal_onu"
  },
  "cutscene": [
   {
