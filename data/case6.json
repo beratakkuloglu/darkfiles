@@ -7,40 +7,10 @@
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
-  "items/pim_yok": "items/kilit",
-  "items/pim_yok_back": "items/kilit_back",
-  "items/yagli_mentese": "items/zincir",
-  "items/yagli_mentese_back": "items/zincir_back",
-  "items/kol_plakasi": "items/plak_karti",
-  "items/kol_plakasi_back": "items/plak_karti_back",
-  "items/kirik_tirnak": "items/ruj",
-  "items/kirik_tirnak_back": "items/ruj_back",
-  "items/atki": "items/bileklik",
-  "items/atki_back": "items/bileklik_back",
-  "items/yag_kutusu": "items/sise",
-  "items/yag_kutusu_back": "items/sise_back",
-  "items/marcus_notu": "items/taslaklar",
-  "items/marcus_notu_back": "items/taslaklar_back",
   "items/owen_ifadesi": "items/harold_ifade",
   "items/owen_ifadesi_back": "items/harold_ifade_back",
-  "items/teddy_bant": "items/ruby_bant",
-  "items/teddy_bant_back": "items/ruby_bant_back",
-  "items/sigorta_police": "items/sigorta",
-  "items/sigorta_police_back": "items/sigorta_back",
-  "items/tutanak": "items/otopsi",
-  "items/tutanak_back": "items/otopsi_back",
-  "items/riley_ifadesi": "items/tanik",
-  "items/riley_ifadesi_back": "items/tanik_back",
-  "items/defter_sayfa": "items/ajanda",
-  "items/defter_sayfa_back": "items/ajanda_back",
-  "items/tirnak_kutusu": "items/krem",
-  "items/tirnak_kutusu_back": "items/krem_back",
-  "items/eski_foto": "items/foto",
-  "items/eski_foto_back": "items/foto_back",
   "items/leo_ifadesi": "items/gus_ifadesi",
-  "items/leo_ifadesi_back": "items/gus_ifadesi_back",
-  "items/afis_1998": "items/afis",
-  "items/afis_1998_back": "items/afis_back"
+  "items/leo_ifadesi_back": "items/gus_ifadesi_back"
  },
  "cutscene": [
   {
@@ -1497,7 +1467,7 @@
    "name": "1998 afişi",
    "short": "Eski afiş",
    "desc": "Fuayede çerçeveli eski afiş: 'Valentino & Vesper: Kaybolan Adam.' Altta numaranın çizimi: kapak, kol, şilte. Köşede küçük harflerle: D.R.",
-   "comment": "Afişte ben gülüyorum. Danny çizimin köşesinde. Hep köşedeydi."
+   "comment": "Bıyık takmaydı. Danny arkamda, silik. Hep arkadaydı."
   },
   "kirik_tirnak": {
    "name": "Kırık tırnak",

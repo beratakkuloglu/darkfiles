@@ -5623,7 +5623,7 @@ func _on_clue_pressed(id: String) -> void:
 				_try_combine(a, id)
 		_:
 			notebook_selected = id
-			notebook_inspect_btn.visible = data["clues"][id].has("inspect")
+			notebook_inspect_btn.visible = data["clues"][id].has("inspect") or _has_back_art(id)
 			var can_use := room_id != "sorgu" and summoned == "" and not _no_player()
 			use_button.visible = can_use
 			combine_button.visible = can_use and not data.get("combine", []).is_empty()
@@ -7271,12 +7271,17 @@ func _inspect_data() -> Dictionary:
 	return data["clues"][inspect_id].get("inspect", {})
 
 
+## Arka yüzün kendi çizimi varsa, tıklanacak detayı olmayan kanıt da defterden çevrilebilir.
+func _has_back_art(id: String) -> bool:
+	return ResourceLoader.exists("res://art/items/" + id + "_back.png")
+
+
 func _show_inspect_side() -> void:
 	var c: Dictionary = data["clues"][inspect_id]
 	var ins := _inspect_data()
 	inspect_title.text = str(c["name"])
 	inspect_side_label.text = ("ÖN YÜZ" if inspect_side == "front" else "ARKA YÜZ") + "   (parlayan noktalara tıkla)"
-	inspect_flip.visible = ins.has("back")
+	inspect_flip.visible = ins.has("back") or _has_back_art(inspect_id)
 	var tex := _art("items/" + inspect_id + ("" if inspect_side == "front" else "_back"))
 	inspect_img.texture = tex
 	inspect_card.visible = tex == null
@@ -7287,7 +7292,7 @@ func _show_inspect_side() -> void:
 	var spots: Array = ins.get(inspect_side, [])
 	var next_key := _next_spot_key(inspect_id)
 	var other_has_next := next_key != "" and not next_key.begins_with(inspect_id + ":" + inspect_side + ":")
-	inspect_side_label.text = ("ÖN YÜZ" if inspect_side == "front" else "ARKA YÜZ") + ("   (çevirip arkasına bak)" if other_has_next else ("   (parlayan noktaya tıkla)" if next_key != "" else "   (her şey incelendi)"))
+	inspect_side_label.text = ("ÖN YÜZ" if inspect_side == "front" else "ARKA YÜZ") + ("   (çevirip arkasına bak)" if other_has_next else ("   (parlayan noktaya tıkla)" if next_key != "" else ("   (her şey incelendi)" if not ins.is_empty() else "")))
 	for i in range(spots.size()):
 		var sp: Dictionary = spots[i]
 		var key := inspect_id + ":" + inspect_side + ":" + str(i)
@@ -7352,7 +7357,7 @@ func _found_notes(id: String) -> String:
 
 
 func _flip_inspect() -> void:
-	if not _inspect_data().has("back"):
+	if not _inspect_data().has("back") and not _has_back_art(inspect_id):
 		return
 	_sfx("click")
 	var tw := create_tween()

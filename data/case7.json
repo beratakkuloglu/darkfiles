@@ -11,28 +11,10 @@
   "rooms/firinonu": "rooms/bakkal_onu",
   "items/pim_1998": "items/anahtar",
   "items/pim_1998_back": "items/anahtar_back",
-  "items/danny_sayfa": "items/mektup",
-  "items/danny_sayfa_back": "items/mektup_back",
-  "items/vesper_kart": "items/v_kart",
-  "items/vesper_kart_back": "items/v_kart_back",
   "items/hesap_dokumu": "items/makbuz",
   "items/hesap_dokumu_back": "items/makbuz_back",
-  "items/teslimat_listesi": "items/tahsilat_listesi",
-  "items/teslimat_listesi_back": "items/tahsilat_listesi_back",
-  "items/kutu_defteri": "items/rehin_defteri",
-  "items/kutu_defteri_back": "items/rehin_defteri_back",
-  "items/cozulmus_defter": "items/taslaklar",
-  "items/cozulmus_defter_back": "items/taslaklar_back",
-  "items/walter_mektubu": "items/felix_mektup",
-  "items/walter_mektubu_back": "items/felix_mektup_back",
   "items/moretti_itiraf": "items/moretti_ifadesi",
-  "items/moretti_itiraf_back": "items/moretti_ifadesi_back",
-  "items/lily_notu": "items/kartvizit",
-  "items/lily_notu_back": "items/kartvizit_back",
-  "items/eldiven": "items/bileklik",
-  "items/eldiven_back": "items/bileklik_back",
-  "items/kapak_cizimi": "items/plan",
-  "items/kapak_cizimi_back": "items/plan_back"
+  "items/moretti_itiraf_back": "items/moretti_ifadesi_back"
  },
  "cutscene": [
   {
@@ -1181,7 +1163,7 @@
   "eldiven": {
    "name": "Atelli eldiven",
    "short": "Eldiven",
-   "desc": "Kayıkhanede, çizim masasında. Sağ el için deri bir eldiven. İçinde metal bir atel. Parmaklar hiç kapanmayacak şekilde ayarlanmış.",
+   "desc": "Kayıkhanede, çizim masasında. Sağ el için deri bir eldiven. Parmakların üstünde metal ateller. Hiç kapanmayacak şekilde ayarlanmış.",
    "comment": "Danny'nin sağ eli. Kart tutan, kol çeken el."
   },
   "kapak_cizimi": {

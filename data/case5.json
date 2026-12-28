@@ -8,40 +8,12 @@
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
   "rooms/firinonu": "rooms/bakkal_onu",
-  "items/kadran_cila": "items/kilit",
-  "items/kadran_cila_back": "items/kilit_back",
-  "items/cilingir_notu": "items/fatura",
-  "items/cilingir_notu_back": "items/fatura_back",
-  "items/edmund_mektup": "items/mektup",
-  "items/edmund_mektup_back": "items/mektup_back",
-  "items/gunluk": "items/ajanda",
-  "items/gunluk_back": "items/ajanda_back",
-  "items/ekstre": "items/sigorta",
-  "items/ekstre_back": "items/sigorta_back",
   "items/sahte_vasiyet": "items/sozlesme",
   "items/sahte_vasiyet_back": "items/sozlesme_back",
-  "items/wilkes_defter": "items/giris_defteri",
-  "items/wilkes_defter_back": "items/giris_defteri_back",
-  "items/wilkes_ifadesi": "items/harold_ifade",
-  "items/wilkes_ifadesi_back": "items/harold_ifade_back",
   "items/yanik_kagit": "items/taslaklar",
   "items/yanik_kagit_back": "items/taslaklar_back",
-  "items/lou_zarf": "items/lou_makbuz",
-  "items/lou_zarf_back": "items/lou_makbuz_back",
   "items/kizim_m": "items/gus_ifadesi",
-  "items/kizim_m_back": "items/gus_ifadesi_back",
-  "items/dogum_karti": "items/kartvizit",
-  "items/dogum_karti_back": "items/kartvizit_back",
-  "items/kasa_sifresi": "items/plan",
-  "items/kasa_sifresi_back": "items/plan_back",
-  "items/eleanor_foto": "items/vivian_foto",
-  "items/eleanor_foto_back": "items/vivian_foto_back",
-  "items/cila_kutusu": "items/krem",
-  "items/cila_kutusu_back": "items/krem_back",
-  "items/kopca": "items/madalyon",
-  "items/kopca_back": "items/madalyon_back",
-  "items/kopca_yazi": "items/mihenk",
-  "items/kopca_yazi_back": "items/mihenk_back"
+  "items/kizim_m_back": "items/gus_ifadesi_back"
  },
  "cutscene": [
   {
@@ -1531,8 +1503,8 @@
   "wilkes_defter": {
    "name": "Wilkes'in defteri",
    "short": "Wilkes'in defteri",
-   "desc": "Ashcombe hesabının masrafları, Wilkes'in el yazısıyla. Gerçek masraflar ayda beş yüz doları geçmiyor.",
-   "comment": "Beş bin yazıp beş yüz harcamak. Sihirbazlıktan iyi para."
+   "desc": "Ashcombe hesabının masrafları, Wilkes'in el yazısıyla. Gerçek masraflar ayda bin beş yüz doları geçmiyor.",
+   "comment": "Beş bin yazıp bin beş yüz harcamak. Sihirbazlıktan iyi para."
   },
   "wilkes_ifadesi": {
    "name": "Wilkes'in itirafı",
