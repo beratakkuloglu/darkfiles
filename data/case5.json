@@ -7,9 +7,7 @@
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
-  "rooms/firinonu": "rooms/bakkal_onu",
-  "items/sahte_vasiyet": "items/sozlesme",
-  "items/sahte_vasiyet_back": "items/sozlesme_back"
+  "rooms/firinonu": "rooms/bakkal_onu"
  },
  "cutscene": [
   {
