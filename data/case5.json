@@ -783,7 +783,49 @@
        "answer": "0314",
        "title": "Ashcombe kasası",
        "sub": "Dört rakam. Günlük: 'En sevdiğim gün.' Ay, sonra gün.",
-       "wrong": "Kadran döndü, kasa kımıldamadı. Edmund'un en sevdiği gün bu değilmiş."
+       "wrong": "Kadran döndü, kasa kımıldamadı. Edmund'un en sevdiği gün bu değilmiş.",
+       "tries": {
+        "1225": [
+         [
+          "Oscar",
+          "Noel. Herkesin en sevdiği gün."
+         ],
+         [
+          "Maya",
+          "Herkesinki şifre olmaz."
+         ]
+        ],
+        "0214": [
+         [
+          "Oscar",
+          "Sevgililer Günü."
+         ],
+         [
+          "Maya",
+          "Bu evde mi?"
+         ]
+        ],
+        "0401": [
+         [
+          "Oscar",
+          "Bir Nisan."
+         ],
+         [
+          "Maya",
+          "Kasa şakayı sevmedi."
+         ]
+        ],
+        "1031": [
+         [
+          "Oscar",
+          "Cadılar Bayramı."
+         ],
+         [
+          "Maya",
+          "Bu evde her gün öyle."
+         ]
+        ]
+       }
       },
       "set_flag": "kasa_denendi",
       "gives": "kasa_sifresi",

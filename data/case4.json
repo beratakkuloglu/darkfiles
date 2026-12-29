@@ -83,7 +83,36 @@
   "{item} burada işe yaramaz.",
   "Hayır. Maya bile güldü."
  ],
- "maya_use": {},
+ "maya_use": {
+  "tabanca": {
+   "lines": [
+    [
+     "Maya",
+     "Namluyu bana değil, yere tut."
+    ],
+    [
+     "Oscar",
+     "Sahnede ucundan bayrak çıkardı."
+    ],
+    [
+     "Maya",
+     "Bunun ucundan bayrak çıkmaz."
+    ]
+   ]
+  },
+  "maymuncuk": {
+   "lines": [
+    [
+     "Maya",
+     "Ben polisim. Bana maymuncuk uzatma."
+    ],
+    [
+     "Oscar",
+     "Tut diye uzattım, kullan diye değil."
+    ]
+   ]
+  }
+ },
  "combine": [
   {
    "pair": [
@@ -878,7 +907,23 @@
        "answer": "1971",
        "title": "Pell'in kasası",
        "sub": "Dört rakam. Eli: 'Ustam şifreyi hiç değiştirmezdi.'",
-       "wrong": "Kasa kımıldamadı. Pell ölmüş ama kasası hâlâ inatçı."
+       "wrong": "Kasa kımıldamadı. Pell ölmüş ama kasası hâlâ inatçı.",
+       "tries": {
+        "#3": [
+         [
+          "Maya",
+          "Çilingir çağırayım mı?"
+         ],
+         [
+          "Oscar",
+          "Gururum kırılır."
+         ],
+         [
+          "Maya",
+          "Gururun da burada rehindeydi."
+         ]
+        ]
+       }
       },
       "set_flag": "kasa_acik",
       "gives": [

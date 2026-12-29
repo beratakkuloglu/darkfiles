@@ -448,7 +448,219 @@
        "answer": "PEANUT",
        "title": "Kamera sistemi",
        "sub": "Altı harfli şifre. Ekranın kenarına biri 'aklımdaki tek isim' yazıp yapıştırmış.",
-       "wrong": "Yanlış şifre. Ekran sana acıyarak bakıyor."
+       "wrong": "Yanlış şifre. Ekran sana acıyarak bakıyor.",
+       "intro": [
+        [
+         "Maya",
+         "Şifre 'password' olabilir mi?"
+        ],
+        [
+         "Oscar",
+         "Kimse o kadar tembel değildir, Maya."
+        ]
+       ],
+       "tries": {
+        "PASSWORD": [
+         [
+          "Maya",
+          "Aptalca bir denemeydi."
+         ],
+         [
+          "Oscar",
+          "Fikir senindi."
+         ],
+         [
+          "Maya",
+          "Bunu rapora yazmıyoruz."
+         ]
+        ],
+        "PAROLA": [
+         [
+          "Oscar",
+          "Tam altı harf. Bir an umutlandım."
+         ],
+         [
+          "Maya",
+          "Ben umutlanmadım."
+         ]
+        ],
+        "SIFRE": [
+         [
+          "Maya",
+          "Şifre diye 'şifre' mi yazdın?"
+         ],
+         [
+          "Oscar",
+          "'Password' tutmadı, başka dilde şansımı denedim."
+         ]
+        ],
+        "123456": [
+         [
+          "Oscar",
+          "Bankadaki şifrem bu. Orada tutuyor."
+         ],
+         [
+          "Maya",
+          "Bunu duymamış olayım."
+         ]
+        ],
+        "QWERTY": [
+         [
+          "Maya",
+          "Klavyenin ilk altı harfi mi?"
+         ],
+         [
+          "Oscar",
+          "Gus uyumayı seven bir adam. Parmağını da yormaz."
+         ]
+        ],
+        "ADMIN": [
+         [
+          "Oscar",
+          "Filmlerde hep bu tutuyor."
+         ],
+         [
+          "Maya",
+          "Filmlerde sihirbazlar da para kazanıyor."
+         ]
+        ],
+        "GUS": [
+         [
+          "Oscar",
+          "Kendi adını yazdım. Tutmadı."
+         ],
+         [
+          "Maya",
+          "Not kâğıdındaki isim aklından çıkmayan biriymiş. Gus kendini çoktan unutmuş."
+         ]
+        ],
+        "OSCAR": [
+         [
+          "Maya",
+          "Kendi adını mı yazdın?"
+         ],
+         [
+          "Oscar",
+          "Herkesin aklında bir iz bırakırım."
+         ]
+        ],
+        "MAYA": [
+         [
+          "Maya",
+          "Ciddi misin, Penn?"
+         ],
+         [
+          "Oscar",
+          "Denemesem merak ederdin."
+         ]
+        ],
+        "HAROLD": [
+         [
+          "Maya",
+          "Bekçinin aklındaki tek isim patronu mu?"
+         ],
+         [
+          "Oscar",
+          "Öyleyse Gus'a sarılmamız gerekir."
+         ]
+        ],
+        "KEDI": [
+         [
+          "Oscar",
+          "Adını bilmiyorum, 'kedi' yazdım."
+         ],
+         [
+          "Maya",
+          "Kedi buna bakmazdı bile."
+         ]
+        ],
+        "ABRAKADABRA": [
+         [
+          "Maya",
+          "Gerçekten mi?"
+         ],
+         [
+          "Oscar",
+          "Bir gün tutacak. O gün yanımda ol."
+         ]
+        ],
+        "GODOT": [
+         [
+          "Oscar",
+          "Bekliyoruz ama açılmıyor."
+         ],
+         [
+          "Maya",
+          "Kimi bekliyoruz?"
+         ]
+        ],
+        "BLACKSTAGE": [
+         [
+          "Oscar",
+          "Güzel kelime. Oyun adı gibi."
+         ],
+         [
+          "Maya",
+          "Kim oynar ki onu?"
+         ]
+        ],
+        "SIKTIR": [
+         [
+          "Maya",
+          "Penn. Orası kamera sistemi. Kaydediyor."
+         ],
+         [
+          "Oscar",
+          "Bilgisayar başlattı."
+         ]
+        ],
+        "FUCK": [
+         [
+          "Maya",
+          "Penn. Orası kamera sistemi. Kaydediyor."
+         ],
+         [
+          "Oscar",
+          "Bilgisayar başlattı."
+         ]
+        ],
+        "#4": [
+         [
+          "Maya",
+          "Bekçi uykusunda bizden önce açardı."
+         ]
+        ],
+        "#7": [
+         [
+          "Oscar",
+          "Sahnede bu kadar yanılsam domates atarlardı."
+         ],
+         [
+          "Maya",
+          "Domates pahalı."
+         ]
+        ],
+        "ABRACADABRA": [
+         [
+          "Maya",
+          "Gerçekten mi?"
+         ],
+         [
+          "Oscar",
+          "Bir gün tutacak. O gün yanımda ol."
+         ]
+        ],
+        "AMK": [
+         [
+          "Maya",
+          "Penn. Orası kamera sistemi. Kaydediyor."
+         ],
+         [
+          "Oscar",
+          "Bilgisayar başlattı."
+         ]
+        ]
+       }
       },
       "set_flag": "kamera_acik",
       "gives": "kamera",
@@ -1559,7 +1771,25 @@
        "answer": "1890",
        "title": "Duvar kasası",
        "sub": "Dört rakam. Harold her şeyi dedesine ve müzesine bağlıyor.",
-       "wrong": "Kasa kımıldamadı. Dede de kımıldamadı."
+       "wrong": "Kasa kımıldamadı. Dede de kımıldamadı.",
+       "tries": {
+        "1776": [
+         [
+          "Oscar",
+          "Müzeci adam. Tarih sever dedim."
+         ],
+         [
+          "Maya",
+          "Ülkenin doğum gününü değil, kendi ailesini sever."
+         ]
+        ],
+        "#3": [
+         [
+          "Maya",
+          "Çabuk ol. Harold bahçeyi ikinci kez turlamaz."
+         ]
+        ]
+       }
       },
       "set_flag": "kasa_acik",
       "gives": [
@@ -5826,6 +6056,22 @@
     [
      "Maya",
      "Dokunmuyorum. Kanıt torbasına koy."
+    ]
+   ]
+  },
+  "kedi_foto": {
+   "lines": [
+    [
+     "Maya",
+     "Tombulmuş."
+    ],
+    [
+     "Oscar",
+     "Bunu bana söyleme, ona söyle."
+    ],
+    [
+     "Maya",
+     "Fotoğrafla konuşmayacağım, Penn."
     ]
    ]
   }

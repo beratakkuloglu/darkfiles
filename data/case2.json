@@ -1258,7 +1258,8 @@
        "title": "Dosya dolabı",
        "sub": "Dört rakam. Gece Kuşu'nun mektuplarında bir şey vardı.",
        "wrong": "Kilit kıpırdamadı.",
-       "style": "cekmece"
+       "style": "cekmece",
+       "alone": true
       },
       "set_flag": "cekmece_acik",
       "gives": "taslaklar",

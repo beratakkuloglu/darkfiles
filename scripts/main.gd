@@ -266,6 +266,7 @@ var pocket_t := 0.0                # kutuların açık kalacağı süre
 var pocket_top := 0                # kutularda görünen ilk sıra (0 = BOŞ)
 var pocket_known: Array = []       # yeni gelen eşyayı fark etmek için
 var pocket_sig := "?"
+var pocket_dim: ColorRect          # kutular açıkken Oscar dışında her şey kararır
 var held_item := ""              # eşya kullan: cepten seçilip dünyada bir şeye uygulanacak kanıt/eşya
 var used_item := ""              # son kullanılan eşya ("consume": true onu düşürür)
 var maya_bag := 0                # Maya ile bağ (gizli sayaç, vakadan vakaya taşınır)
@@ -308,6 +309,13 @@ func _ready() -> void:
 	_build_player()
 	front_layer = Node2D.new()
 	add_child(front_layer)
+	pocket_dim = ColorRect.new()
+	pocket_dim.color = Color(0, 0, 0, 0.86)
+	pocket_dim.size = Vector2(VIEW_W, VIEW_H) * 3.0
+	pocket_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pocket_dim.z_index = 90
+	pocket_dim.visible = false
+	add_child(pocket_dim)
 	_build_atmosphere()
 	_build_ui()
 	_build_sfx()
@@ -9141,6 +9149,13 @@ func _update_pocket(delta: float) -> void:
 	else:
 		pocket_t = 0.0
 	pocket_bar.visible = pocket_t > 0.0
+	# Arka plan hızla kararır, kutular kapanırken geri gelir; Oscar karartmanın önünde kalır.
+	var dim := pocket_dim.modulate.a if pocket_dim.visible else 0.0
+	dim = minf(minf(1.0, pocket_t / 0.35), dim + delta / 0.12) if ok else 0.0
+	pocket_dim.visible = dim > 0.0
+	pocket_dim.modulate.a = dim
+	pocket_dim.position = player.position - pocket_dim.size / 2.0
+	player.z_index = 91 if pocket_dim.visible else 0
 	if not pocket_bar.visible:
 		return
 	pocket_bar.modulate.a = minf(1.0, pocket_t / 0.35)
@@ -9554,11 +9569,80 @@ func _open_wires(cfg: Dictionary, ok: Callable) -> void:
 
 # ---------------------------------------------------------------- şifre paneli
 
+## Şifre şakaları: doğru olmayan ama komik denemelere Oscar'la Maya laf atar.
+## Vakanın kilidinde "tries": {"PASSWORD": [[kim, söz], ...]}, "#3" = üçüncü yanlışta; "intro" = panel açılınca.
+## Rakamlı her kilitte CODE_TRIES de geçer; "alone": true ise (Maya odada yok) CODE_TRIES_ALONE.
+const CODE_TRIES := {
+	"0000": [["Maya", "Fabrika ayarı. Pek sana göre."], ["Oscar", "Bazı insanlar hiç değiştirmez."]],
+	"1234": [["Maya", "Kim kasasına 1234 koyar?"], ["Oscar", "Ben."], ["Maya", "Senin kasan yok."], ["Oscar", "Artık yok."]],
+	"4321": [["Oscar", "Bir de tersten denedim."], ["Maya", "Dâhice."]],
+	"1111": [["Maya", "Çevirmeye üşendin, değil mi?"], ["Oscar", "Parmaklarım sigortalı değil."]],
+	"9999": [["Oscar", "On bin ihtimalin birini eledim."], ["Maya", "Sabaha biter o zaman."]],
+	"0007": [["Oscar", "Penn. Oscar Penn."], ["Maya", "Kasa etkilenmedi. Ben de."]],
+	"1998": [["Oscar", "Elim kendiliğinden o yıla gitti."], ["Maya", "Geri gel, Penn."]],
+}
+const CODE_TRIES_ALONE := {
+	"1234": [["Oscar", "1234. İyi ki Maya görmedi."]],
+	"4321": [["Oscar", "Bir de tersten denedim. Kimseye anlatmam."]],
+	"1111": [["Oscar", "Dört tane bir. Kilit bana acıdı."]],
+	"9999": [["Oscar", "On bin ihtimalin birini eledim. Güzel tempo."]],
+	"0007": [["Oscar", "Penn. Oscar Penn. Çekmece etkilenmedi."]],
+	"1998": [["Oscar", "Elim kendiliğinden o yıla gitti. Geri çektim."]],
+}
+var code_fails := 0
+var code_joke: Control
+
+
+## Bu denemenin şakası varsa ekranın üstünde oynatır. count: yanlış sayılsın mı (çarklı kilitte sayılmaz).
+func _code_try(layer: Control, cfg: Dictionary, typed: String, count: bool = true) -> bool:
+	if count:
+		code_fails += 1
+	var own: Dictionary = cfg.get("tries", {})
+	var common: Dictionary = CODE_TRIES_ALONE if bool(cfg.get("alone", false)) else CODE_TRIES
+	var lines: Array = own.get(typed, common.get(typed, []))
+	if lines.is_empty() and count:
+		lines = own.get("#%d" % code_fails, [])
+	if lines.is_empty():
+		return false
+	_code_say(layer, lines)
+	return true
+
+
+## Panelin üstünde iki satırlık laf atma. İkiden uzunsa eski satır yukarı kayar.
+func _code_say(layer: Control, lines: Array) -> void:
+	if is_instance_valid(code_joke):
+		code_joke.queue_free()
+	code_joke = null
+	if lines.is_empty():
+		return
+	var strip := _child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, 32), Color(0.03, 0.02, 0.02, 0.92))
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	code_joke = strip
+	var rows: Array = []
+	for i in 2:
+		var lb := _puzzle_label(strip, Vector2(0, 3 + i * 13), "", 10, C_PALE, VIEW_W)
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		rows.append(lb)
+	var tw := strip.create_tween()
+	for i in lines.size():
+		var row: Array = lines[i]
+		tw.tween_callback(func():
+			if i >= 2:
+				rows[0].text = rows[1].text
+			rows[mini(i, 1)].text = str(row[0]) + ": " + str(row[1])
+			_sfx("blip"))
+		tw.tween_interval(1.5)
+	tw.tween_interval(2.5)
+	tw.tween_property(strip, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(strip.queue_free)
+
+
 ## Rakamlı kilit / kasa / bilgisayar şifresi. cfg: {answer, title, sub, wrong, style}.
 ## Rakamsa kasa tuş takımı (çelik panel, kırmızı ekran), harfse eski bilgisayar (monitör + Q klavye).
 ## style "pc" / "kasa" zorlar. art/ui/panel_<style>.png varsa kutunun arkasına konur.
 func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 	busy = true
+	code_fails = 0
 	var answer := str(cfg.get("answer", "")).to_upper().replace(" ", "")   # şifreler Türkçe harfsiz (A-Z, 0-9)
 	var digits := answer.is_valid_int()
 	var style := str(cfg.get("style", "kasa" if digits else "pc"))
@@ -9621,7 +9705,8 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		else:
 			_sfx("wrong")
 			_shake(screen)
-			_set_label_text(sub, str(cfg.get("wrong", "Olmadı.")))
+			if not _code_try(layer, cfg, typed[0]):
+				_set_label_text(sub, str(cfg.get("wrong", "Olmadı.")))
 			typed[0] = ""
 			refresh.call()
 	var press := func(ch: String) -> void:
@@ -9758,7 +9843,8 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 			_sfx("wrong")
 			_shake(screen)
 			msg.text = "ACCESS DENIED"
-			_set_label_text(hint, str(cfg.get("wrong", "Olmadı.")))
+			if not _code_try(layer, cfg, str(typed[0])):
+				_set_label_text(hint, str(cfg.get("wrong", "Olmadı.")))
 			typed[0] = ""
 	puzzle_key = func(key: InputEventKey) -> void:
 		if locked[0]:
@@ -9778,6 +9864,7 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 				msg.text = ""
 				_code_key_sfx("pc")
 	refresh.call()
+	_code_say(layer, cfg.get("intro", []))
 
 
 ## Kadranlı kasa: art/ui/kasa_kapak.png (kasa kapısı) + art/ui/kasa_kadran.png (rakamsız düğme, şeffaf).
@@ -9895,7 +9982,8 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 		else:
 			_sfx("wrong")
 			_shake(rot)
-			_set_label_text(hint, str(cfg.get("wrong", "Olmadı.")))
+			if not _code_try(layer, cfg, str(typed[0])):
+				_set_label_text(hint, str(cfg.get("wrong", "Olmadı.")))
 			typed[0] = ""
 			var tw2 := layer.create_tween()
 			tw2.tween_interval(0.5)
@@ -10008,6 +10096,7 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 		for v in vals:
 			t += str(v)
 		if t != answer:
+			_code_try(layer, cfg, t, false)
 			return
 		locked[0] = true
 		_sfx("anahtar" if sfx.has("anahtar") else "solve")
