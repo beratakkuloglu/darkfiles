@@ -437,8 +437,7 @@
    "walk": [
     18,
     334
-   ],
-   "talk_text": "Birimdekilerle konuş"
+   ]
   },
   "sokak": {
    "name": "Mercer St.",
@@ -1569,7 +1568,14 @@
     "cilingir_notu"
    ],
    "text": "Kasa zorlanmadı. Yeni şifreyi bilen biri açtı, sonra kadranı cilayla silip izini yok etti.",
-   "where": "Kasanın kadranı ve çilingirin notu."
+   "where": "Kasanın kadranı ve çilingirin notu.",
+   "q": "Kasayı açan kişi ne biliyordu?",
+   "nudge": "Çilingir 'zorlanmamış' yazmış. Kadran da ayna gibi parlıyor. Bir hırsız neden ortalığı parlatır?",
+   "mean": "Şifreyi biliyordu. Açtı, sonra izini cilayla sildi.",
+   "wrong": [
+    "Çilingir kasayı açarken kadranı temizledi.",
+    "Kasa zaten açık unutulmuştu."
+   ]
   },
   {
    "id": "d_sahte",
@@ -1578,7 +1584,14 @@
     "edmund_mektup"
    ],
    "text": "Rupert'in vasiyeti sahte. İmza Edmund'un mektubundan kopya, mürekkep taze.",
-   "where": "Rupert'in vasiyeti ve şömine rafındaki mektup."
+   "where": "Rupert'in vasiyeti ve şömine rafındaki mektup.",
+   "q": "Rupert'in bulduğu imza kimin eli?",
+   "nudge": "Edmund'un mektubundaki imzaya baktın, sonra Rupert'in kağıdına. Fazla benziyorlar, sence de öyle değil mi?",
+   "mean": "İmza mektuptan kopya edilmiş. Vasiyet sahte.",
+   "wrong": [
+    "İki imzayı da Edmund attı. Vasiyet gerçek.",
+    "Mektup sahte, vasiyet gerçek."
+   ]
   },
   {
    "id": "d_zimmet",
@@ -1587,7 +1600,14 @@
     "wilkes_defter"
    ],
    "text": "Wilkes yıllardır Edmund'un hesabından masraf adı altında para çekiyor.",
-   "where": "Edmund'un ekstresi ve Wilkes'in defteri."
+   "where": "Edmund'un ekstresi ve Wilkes'in defteri.",
+   "q": "Edmund o soru işaretini neden koydu?",
+   "nudge": "Bankadaki rakam başka, avukatın defterindeki başka. Matematiğim iyi değildir ama bu kadar da değil.",
+   "mean": "Wilkes yıllardır masraf diye para çekiyor.",
+   "wrong": [
+    "Edmund avukatına gizlice zam yaptı.",
+    "Banka masrafları iki kez yazmış."
+   ]
   },
   {
    "id": "d_kopya",
@@ -1596,7 +1616,14 @@
     "wilkes_ifadesi"
    ],
    "text": "Alistair yeni vasiyetin içeriğini Wilkes'ten satın aldı ve karbon kopyayı yaktı.",
-   "where": "Wilkes'in şömine külü ve itirafı."
+   "where": "Wilkes'in şömine külü ve itirafı.",
+   "q": "Vasiyetin kopyasını kim aldı?",
+   "nudge": "Wilkes'in anlattığı sabahla şöminesindeki kül aynı güne denk geliyor.",
+   "mean": "Alistair içeriği satın aldı, sonra kopyayı yaktı.",
+   "wrong": [
+    "Wilkes suçunu gizlemek için kopyayı kendisi yaktı.",
+    "Edmund kopyayı ölmeden önce yaktırdı."
+   ]
   },
   {
    "id": "d_borc",
@@ -1605,7 +1632,14 @@
     "lou_zarf"
    ],
    "text": "Alistair'in Moretti borcu vasiyete bağlı. Vasiyet ona bir şey bırakmıyorsa batar. Yakmak için sebebi var.",
-   "where": "Yanık kopya ve Lou'daki senet."
+   "where": "Yanık kopya ve Lou'daki senet.",
+   "q": "Alistair o vasiyetten neden korktu?",
+   "nudge": "Lou'nun senedinde vade yerine tuhaf bir şey yazıyordu. O kül olmuş sayfayla birlikte düşününce midem kalkıyor.",
+   "mean": "Mirasla ödeyecekti. Vasiyet ona bir şey bırakmıyorsa battı.",
+   "wrong": [
+    "Borcunu ödemişti, belgeyi yakıp kutladı.",
+    "Moretti vasiyeti Alistair'e yaktırdı."
+   ]
   },
   {
    "id": "d_cila",
@@ -1614,7 +1648,14 @@
     "cila_kutusu"
    ],
    "text": "Kadranı silen cila Martha'nın kutusundan. Kasayı Martha açtı.",
-   "where": "Kadran ve Martha'nın odasındaki kutu."
+   "where": "Kadran ve Martha'nın odasındaki kutu.",
+   "q": "Kadranı parlatan kim?",
+   "nudge": "O beyaz kalıntıyı bu akşam bir kutunun kapağında gördüm galiba. Kokusu bile aynıydı.",
+   "mean": "Cila Martha'nın kutusundan. Kasaya o dokundu.",
+   "wrong": [
+    "Rosa evdeki her şeyi aynı cilayla siler.",
+    "Cilayı Cordelia, Martha'yı yakmak için kullandı."
+   ]
   },
   {
    "id": "d_kombinasyon",
@@ -1623,7 +1664,14 @@
     "kizim_m"
    ],
    "text": "Şifre M.'nin doğum günü. Kasayı M. açtı. Vasiyet zaten ona yazılmıştı.",
-   "where": "Kasanın şifresi ve Alistair'in okuduğu satır."
+   "where": "Kasanın şifresi ve Alistair'in okuduğu satır.",
+   "q": "Kasanın şifresi kimin günü?",
+   "nudge": "Edmund 'en sevdiğim gün' demiş. Alistair'in okuduğu satırda da bir harf vardı. İnsan en çok hangi günü sever?",
+   "mean": "Şifre M.'nin doğum günü. Kasayı da o açtı.",
+   "wrong": [
+    "Şifre Edmund'un evlilik yıldönümü.",
+    "Şifre Gloriana'nın açıldığı gün."
+   ]
   },
   {
    "id": "d_eleanor",
@@ -1632,7 +1680,14 @@
     "eleanor_foto"
    ],
    "text": "Kolye Edmund'un Eleanor'a hediyesi. Eleanor'un fotoğrafı Martha'nın odasında. M. = Martha. Edmund'un kızı.",
-   "where": "Felix'in okuduğu kopça ve Martha'nın fotoğrafı."
+   "where": "Felix'in okuduğu kopça ve Martha'nın fotoğrafı.",
+   "q": "O kolye kime aitti?",
+   "nudge": "Kopçadaki harfler bir isim gibi duruyor. Martha'nın çerçevedeki fotoğrafının arkasında da bir isim vardı.",
+   "mean": "Kolye Eleanor'undu. Martha onun ve Edmund'un kızı.",
+   "wrong": [
+    "Martha kolyeyi Eleanor'dan çalmış.",
+    "Eleanor, Edmund'un ölen karısıydı."
+   ]
   }
  ],
  "speakers": {
@@ -1729,7 +1784,6 @@
     ]
    ],
    "claim": "Kasayı açtırdım çünkü şifreyi bilmiyordum. Açıldığında boştu. Hepsi bu.",
-   "can_press": false,
    "topics": [
     {
      "q": "Kasayı kim açabilirdi?",
@@ -1815,6 +1869,48 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "'Hepsi bu' dedi ve düğmesini ilikledi. Zaten ilikliydi.",
+    "right": [
+     [
+      "Oscar",
+      "Kasanın boş olmasına şaşırmışsınız. Ama vasiyetin yok olmasına şaşırmamışsınız."
+     ],
+     [
+      "Alistair",
+      "Siz ne ima ediyorsunuz?"
+     ],
+     [
+      "Oscar",
+      "Hiçbir şey. Sadece doğru yerde şaşırmayan birini gördüm."
+     ],
+     [
+      "",
+      "İlk defa cevabı hazır değildi."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Boş kasa. Anladım."
+     ],
+     [
+      "Alistair",
+      "Nihayet."
+     ],
+     [
+      "",
+      "Koltuğa öyle bir oturdu ki, bir sınavdan geçmiş gibiydi."
+     ]
+    ],
+    "angry": [
+     [
+      "Alistair",
+      "Avukatımın adını size heceleyeyim mi?"
+     ]
+    ]
    }
   },
   "cordelia": {
@@ -1839,7 +1935,6 @@
     ]
    ],
    "claim": "Dün gece odamdaydım. Kütüphaneye yaklaşmadım bile.",
-   "can_press": false,
    "topics": [
     {
      "q": "Alistair'in borçları?",
@@ -1981,6 +2076,44 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "Kütüphaneyi ben sormamıştım, kendisi açtı. Sonra sigarasını yeniden yaktı. Sigara zaten yanıyordu.",
+    "right": [
+     [
+      "Oscar",
+      "Kütüphaneye yaklaşmadığınızı neden söylüyorsunuz?"
+     ],
+     [
+      "Cordelia",
+      "Bu evde herkes birbirini kütüphanede yakalar. Ben önce davrandım."
+     ],
+     [
+      "Cordelia",
+      "Bir de o odanın duvarlarına bakın, sihirbaz. Belki o zaman beni anlarsınız."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Odanızdaydınız. Peki."
+     ],
+     [
+      "Cordelia",
+      "Ne kolay adamsınız."
+     ],
+     [
+      "",
+      "Dumanı yüzüme üfledi. Gözüm yandı, teşekkür ettim."
+     ]
+    ],
+    "angry": [
+     [
+      "Cordelia",
+      "Hayatım boyunca erkekler bana ne yaptığımı söyledi. Siz de sıraya girin."
+     ]
+    ]
    }
   },
   "rupert": {
@@ -2005,7 +2138,6 @@
     ]
    ],
    "claim": "Kasadan ne çıktığını bilmiyorum. Benim kasayla işim olmaz, ben ressamım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Babanla aran nasıldı?",
@@ -2140,6 +2272,34 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Sallanıyordu ama gözü gözümdeydi. Bu cümlede tek bir çizgi bile eğri değildi.",
+    "right": [
+     [
+      "Oscar",
+      "Buna inanıyorum, Rupert."
+     ],
+     [
+      "Rupert",
+      "Gerçekten mi? Bu evde bana inanan ikinci kişisiniz."
+     ],
+     [
+      "Oscar",
+      "Birincisi kim?"
+     ],
+     [
+      "Rupert",
+      "Martha. Sergime bir tek o geldi. Bütün gün oturdu. Bir tablo aldı, parasını bozuklukla ödedi."
+     ]
+    ],
+    "angry": [
+     [
+      "Rupert",
+      "Siz de mi, Valentino? On iki yaşımda sizi alkışlamıştım."
+     ]
+    ]
    }
   },
   "wilkes": {
@@ -2160,7 +2320,6 @@
     ]
    ],
    "claim": "Edmund'un hesapları kuruşu kuruşuna temiz. Her masraf kayıtlı.",
-   "can_press": true,
    "lie": {
     "on": "claim",
     "needs": "ekstre",
@@ -2203,6 +2362,21 @@
      [
       "Wilkes",
       "Düzen bir süreçtir."
+     ]
+    ],
+    "tell": "Kağıtları üçüncü kez üst üste koydu. En alttaki sayfayı her seferinde ters çevirdi.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Kuruşu kuruşuna. Güzel."
+     ],
+     [
+      "Wilkes",
+      "Kırk yıllık itibar, danışman."
+     ],
+     [
+      "",
+      "Alnını sildi. Oda serindi."
      ]
     ]
    },
@@ -2280,7 +2454,6 @@
     ]
    ],
    "claim": "Bütün gece mutfaktaydım. Cenaze yemeği için börek açtım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Edmund nasıl biriydi?",
@@ -2346,6 +2519,48 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "Sakin konuşuyordu. Ama önündeki tepside tek bir börek kırığı yoktu, elleri de un kokmuyordu.",
+    "right": [
+     [
+      "Oscar",
+      "Bütün gece uzun bir süre, Martha Hanım. Hiç mi çıkmadınız?"
+     ],
+     [
+      "Martha",
+      "Bir ara kütüphanenin ışığını söndürmeye çıktım. Edmund Bey hep açık unuturdu."
+     ],
+     [
+      "Martha",
+      "Sonra hatırladım. Unutacak kimse kalmamıştı."
+     ],
+     [
+      "",
+      "Işığı söndüren biri kapıyı da görür. Bunu bir kenara yazdım."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Ellerinize sağlık."
+     ],
+     [
+      "Martha",
+      "Afiyet olsun, Oscar Bey."
+     ],
+     [
+      "",
+      "Bardağımı tazeledi. Soru soramayacak kadar rahatlamıştım."
+     ]
+    ],
+    "angry": [
+     [
+      "Martha",
+      "Otuz yıl bu evde sesimi yükseltmedim, Oscar Bey. Şimdi de yükseltmeyeceğim."
+     ]
+    ]
    }
   },
   "rosa": {
@@ -2368,7 +2583,6 @@
     ]
    ],
    "claim": "Kütüphaneye girmem. Edmund Bey yasakladı. Bir tek Martha Hanım girer.",
-   "can_press": false,
    "topics": [
     {
      "q": "Dün gece bir şey gördün mü?",
@@ -2468,6 +2682,30 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Bu sefer gözlerini kaçırmadı. Müzedeki kadından daha dik duruyordu.",
+    "right": [
+     [
+      "Oscar",
+      "Size inanıyorum, Rosa. Müzede de inanmıştım."
+     ],
+     [
+      "Rosa",
+      "Martha Hanım bana ne dedi, biliyor musunuz? 'Bu evde görünmeyiz ama her şeyi görürüz.'"
+     ],
+     [
+      "Rosa",
+      "Hiç şikayet etmez. Bir tek vals çalınca susar. Yüzünü duvara döner."
+     ]
+    ],
+    "angry": [
+     [
+      "Rosa",
+      "Siz de öyle bakmayın bana, Oscar Bey. Siz bakmazdınız."
+     ]
+    ]
    }
   },
   "lou": {
@@ -2491,7 +2729,6 @@
     ]
    ],
    "claim": "Ben çörek satarım. Bazen de alacak toplarım. Çörek daha kolay.",
-   "can_press": false,
    "topics": [
     {
      "q": "Alistair Ashcombe?",
@@ -2602,7 +2839,6 @@
     ]
    ],
    "claim": "Ben artık dürüst iş yapıyorum. Az para, çok uyku.",
-   "can_press": false,
    "topics": [
     {
      "q": "Kolyeyi nerede gördün?",
@@ -2898,8 +3134,7 @@
      "Rupert. Seradan sesleniyor. 'Buldum!' diyor."
     ]
    ],
-   "msg": "Seraya git, Rupert bir şey bulmuş.",
-   "hint": "Kasanın kadranı ve çilingirin notu. Tahtada bağla."
+   "msg": "Seradan sesler geliyor."
   },
   {
    "flag": "aksam",
@@ -2922,8 +3157,7 @@
      "Wilkes. Ofisi şehirde."
     ]
    ],
-   "msg": "Haritada yeni yerler açıldı.",
-   "hint": "Rupert'in vasiyetini Edmund'un mektubuyla bağla."
+   "msg": "Haritada yeni yerler açıldı."
   },
   {
    "flag": "gece",
@@ -2974,8 +3208,7 @@
      "M. bu evde bir yerde. Mutfaktan başlayalım. Pasta kokusu geliyor."
     ]
    ],
-   "msg": "Konakta M.'yi ara.",
-   "hint": "Kızım M. kim? Mutfağa, sonra kasaya bak."
+   "msg": "Konakta anma yemeği başladı."
   }
  ],
  "tricks": {
@@ -3616,269 +3849,37 @@
  },
  "goals": [
   {
-   "text": "Koridora çık",
-   "requires": [
-    "here:oscar_ofis",
-    "flag:ofis_done"
-   ],
-   "until": [
-    "visited:koridor"
-   ]
-  },
-  {
-   "text": "Asansörle FCD'ye in",
-   "until": [
-    "visited:fcd"
-   ]
-  },
-  {
-   "text": "Şef Calloway ile konuş",
+   "text": "Şef Calloway büroda bekliyor.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Arabaya bin, haritadan Ashcombe konağına git",
+   "text": "Olay yeri: Ashcombe Konağı.",
    "until": [
     "visited:konak_dis"
    ]
   },
   {
-   "text": "Holde kardeşlerle tanış",
-   "requires": [
-    "visited:konak_dis"
-   ],
+   "text": "Kasa zorlanmadan nasıl açıldı?",
    "until": [
-    "flag:seen_alistair",
-    "flag:seen_cordelia"
-   ]
-  },
-  {
-   "text": "Kütüphanedeki kasaya bak",
-   "requires": [
-    "visited:konak_hol"
-   ],
-   "until": [
-    "clue:kadran_cila",
-    "clue:cilingir_notu"
-   ]
-  },
-  {
-   "text": "Mutfağa uğra (servis kapısı)",
-   "requires": [
-    "visited:kutuphane"
-   ],
-   "until": [
-    "flag:seen_martha"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: kasa nasıl açıldı?",
-   "requires": [
-    "clue:kadran_cila",
-    "clue:cilingir_notu"
-   ],
-   "until": [
-    "ded:d_sifreli"
-   ]
-  },
-  {
-   "text": "Seraya git, Rupert'le konuş",
-   "requires": [
     "flag:ogle"
-   ],
-   "until": [
-    "clue:sahte_vasiyet"
    ]
   },
   {
-   "text": "Kütüphanede Edmund'un mektubunu bul",
-   "requires": [
-    "clue:sahte_vasiyet"
-   ],
+   "text": "Rupert'in bulduğu vasiyet gerçek mi?",
    "until": [
-    "clue:edmund_mektup"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Rupert'in vasiyeti gerçek mi?",
-   "requires": [
-    "clue:sahte_vasiyet",
-    "clue:edmund_mektup"
-   ],
-   "until": [
-    "ded:d_sahte"
-   ]
-  },
-  {
-   "text": "Rupert'in üzerine git",
-   "requires": [
-    "ded:d_sahte"
-   ],
-   "until": [
-    "flag:rupert_karar"
-   ]
-  },
-  {
-   "text": "Avukat Wilkes'in ofisine git",
-   "requires": [
     "flag:aksam"
-   ],
-   "until": [
-    "visited:wilkes_ofis"
    ]
   },
   {
-   "text": "Wilkes'i Edmund'un ekstresiyle sıkıştır",
-   "requires": [
-    "visited:wilkes_ofis"
-   ],
+   "text": "Edmund'un son vasiyetinde ne yazıyordu?",
    "until": [
-    "clue:wilkes_ifadesi"
-   ]
-  },
-  {
-   "text": "Wilkes'in şöminesine bak",
-   "requires": [
-    "visited:wilkes_ofis"
-   ],
-   "until": [
-    "clue:yanik_kagit"
-   ]
-  },
-  {
-   "text": "Cordelia'ya Alistair'in borçlarını sor",
-   "requires": [
-    "flag:aksam"
-   ],
-   "until": [
-    "flag:lou_adi"
-   ]
-  },
-  {
-   "text": "Moretti'nin fırınında Lou'yu bul",
-   "requires": [
-    "flag:aksam",
-    "flag:lou_adi"
-   ],
-   "until": [
-    "clue:lou_zarf"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: kopyayı kim yaktı?",
-   "requires": [
-    "clue:yanik_kagit",
-    "clue:wilkes_ifadesi"
-   ],
-   "until": [
-    "ded:d_kopya"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Alistair neden yaktı?",
-   "requires": [
-    "clue:yanik_kagit",
-    "clue:lou_zarf"
-   ],
-   "until": [
-    "ded:d_borc"
-   ]
-  },
-  {
-   "text": "Konağa dön, Alistair ile yüzleş",
-   "requires": [
-    "ded:d_kopya",
-    "ded:d_borc",
-    "ded:d_sahte",
-    "ded:d_sifreli"
-   ],
-   "until": [
-    "flag:alistair_itiraf"
-   ]
-  },
-  {
-   "text": "Mutfaktaki panoya bak",
-   "requires": [
     "flag:gece"
-   ],
-   "until": [
-    "clue:dogum_karti"
    ]
   },
   {
-   "text": "Kasayı Edmund'un en sevdiği günle aç",
-   "requires": [
-    "clue:dogum_karti",
-    "clue:gunluk"
-   ],
-   "until": [
-    "clue:kasa_sifresi"
-   ]
-  },
-  {
-   "text": "Edmund'un günlüğünü bul (kütüphane masası)",
-   "requires": [
-    "clue:dogum_karti"
-   ],
-   "until": [
-    "clue:gunluk"
-   ]
-  },
-  {
-   "text": "Martha'nın odasına gir (Rosa'nın anahtarı)",
-   "requires": [
-    "flag:gece"
-   ],
-   "until": [
-    "visited:martha_oda"
-   ]
-  },
-  {
-   "text": "Kopçayı Felix'e götür",
-   "requires": [
-    "clue:kopca"
-   ],
-   "until": [
-    "clue:kopca_yazi"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: M. kim?",
-   "requires": [
-    "clue:kopca_yazi",
-    "clue:eleanor_foto"
-   ],
-   "until": [
-    "ded:d_eleanor"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: kadranı kim sildi?",
-   "requires": [
-    "clue:cila_kutusu"
-   ],
-   "until": [
-    "ded:d_cila"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: şifre kimin günü?",
-   "requires": [
-    "clue:kasa_sifresi",
-    "clue:kizim_m"
-   ],
-   "until": [
-    "ded:d_kombinasyon"
-   ]
-  },
-  {
-   "text": "Anma yemeğinde Martha ile yüzleş",
-   "requires": [
-    "ded:d_cila",
-    "ded:d_kombinasyon",
-    "ded:d_eleanor"
-   ],
+   "text": "Vasiyetteki 'kızım M.' kim?",
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -3893,7 +3894,7 @@
    "requires": [
     "visited:kutuphane"
    ],
-   "h1": "Kasanın kadranına yakından bak.",
+   "h1": "Bu evde her şey tozlu. Bir yer hariç.",
    "h2": "Kasanın ortasındaki parlak kadrana tıkla.",
    "room": "kutuphane"
   },
@@ -3904,20 +3905,9 @@
    "requires": [
     "visited:kutuphane"
    ],
-   "h1": "Çilingir bir şey bırakmış olmalı. Kasanın çevresine bak.",
+   "h1": "Çilingir geldi, baktı, gitti. Faturasız iş yapan çilingir görmedim.",
    "h2": "Kasanın sağındaki küçük kağıda tıkla.",
    "room": "kutuphane"
-  },
-  {
-   "until": [
-    "ded:d_sifreli"
-   ],
-   "requires": [
-    "clue:kadran_cila",
-    "clue:cilingir_notu"
-   ],
-   "h1": "Kadran ve çilingirin notu aynı şeyi söylüyor. Tahtada bağla.",
-   "h2": "Tahtada kadranı çilingirin notuyla bağla."
   },
   {
    "until": [
@@ -3926,7 +3916,7 @@
    "requires": [
     "flag:ogle"
    ],
-   "h1": "Rupert seradan bağırıyordu. Ona vasiyeti sor.",
+   "h1": "Duydun mu? Biri bahçede bir şeye çok sevinmiş.",
    "h2": "Konağın önünden soldaki sera kapısına gir, Rupert'e 'Vasiyet?' diye sor."
   },
   {
@@ -3936,20 +3926,9 @@
    "requires": [
     "clue:sahte_vasiyet"
    ],
-   "h1": "İmzayı karşılaştırmak için Edmund'un gerçek imzası lazım. Kütüphanede bir mektup vardı.",
+   "h1": "Bu imza gerçek mi bilmem. Edmund'un gerçek bir imzasını görsem bilirdim.",
    "h2": "Kütüphanede şöminenin rafındaki mektuba tıkla.",
    "room": "kutuphane"
-  },
-  {
-   "until": [
-    "ded:d_sahte"
-   ],
-   "requires": [
-    "clue:sahte_vasiyet",
-    "clue:edmund_mektup"
-   ],
-   "h1": "İki imzayı üst üste koy. Tahtada bağla.",
-   "h2": "Tahtada Rupert'in vasiyetini Edmund'un mektubuyla bağla."
   },
   {
    "until": [
@@ -3958,7 +3937,7 @@
    "requires": [
     "flag:aksam"
    ],
-   "h1": "Wilkes'in masraflarına bakmak için Edmund'un banka zarfı lazım. Kütüphane masasında.",
+   "h1": "Avukat 'kuruşu kuruşuna' diyor. Edmund da para saymayı severmiş, belki kendi saymıştır.",
    "h2": "Kütüphanede Edmund'un masasındaki ekstreye tıkla.",
    "room": "kutuphane"
   },
@@ -3970,8 +3949,8 @@
     "visited:wilkes_ofis",
     "clue:ekstre"
    ],
-   "h1": "Wilkes 'hesaplar temiz' diyor. Ekstre tersini söylüyor. Üzerine git.",
-   "h2": "Wilkes ile konuş, 'Üzerine git' de, ekstreyi göster.",
+   "h1": "Kuruşu kuruşuna, dedi. Banka başka türlü sayıyor.",
+   "h2": "Wilkes ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, ekstreyi göster.",
    "room": "wilkes_ofis"
   },
   {
@@ -3981,7 +3960,7 @@
    "requires": [
     "visited:wilkes_ofis"
    ],
-   "h1": "Wilkes'in şöminesi sıcak.",
+   "h1": "Hava ılık. Bu adam neyi ısıtmış?",
    "h2": "Şömineye tıkla.",
    "room": "wilkes_ofis"
   },
@@ -3992,7 +3971,7 @@
    "requires": [
     "flag:aksam"
    ],
-   "h1": "Alistair'in borcunu kız kardeşi bilir.",
+   "h1": "Bu ailede kimse kendi sırrını söylemez. Ama kardeşininkini söyler.",
    "h2": "Holde Cordelia'ya 'Alistair'in borçları?' diye sor.",
    "room": "konak_hol"
   },
@@ -4003,31 +3982,9 @@
    "requires": [
     "visited:firinonu"
    ],
-   "h1": "Lou'ya Alistair'i sor.",
+   "h1": "Lou kapıda. Ashcombe adını duyunca ne yapacak, merak ediyorum.",
    "h2": "Lou ile konuş, 'Alistair Ashcombe?' de. Senedi al.",
    "room": "firinonu"
-  },
-  {
-   "until": [
-    "ded:d_kopya"
-   ],
-   "requires": [
-    "clue:yanik_kagit",
-    "clue:wilkes_ifadesi"
-   ],
-   "h1": "Yanık kopya ve Wilkes'in itirafı. Tahtada bağla.",
-   "h2": "Tahtada yanık kopyayı Wilkes'in ifadesiyle bağla."
-  },
-  {
-   "until": [
-    "ded:d_borc"
-   ],
-   "requires": [
-    "clue:yanik_kagit",
-    "clue:lou_zarf"
-   ],
-   "h1": "Alistair'in senedi ve yanık kopya. Tahtada bağla.",
-   "h2": "Tahtada yanık kopyayı senetle bağla."
   },
   {
    "until": [
@@ -4039,7 +3996,7 @@
     "ded:d_sahte",
     "ded:d_sifreli"
    ],
-   "h1": "Alistair konakta. Onunla yüzleş.",
+   "h1": "Alistair'in içkisi bitmeden yetişelim. Yüzüne söylemen gerek.",
    "h2": "Holde Alistair ile konuş, 'Suçla' de. İtirazlarda Wilkes'in itirafını ve senedi göster.",
    "room": "konak_hol"
   },
@@ -4050,7 +4007,7 @@
    "requires": [
     "flag:gece"
    ],
-   "h1": "Mutfak panosunda bir kart vardı. Artık örtülü değil.",
+   "h1": "Mutfakta örtülü bir pano vardı. Bu gece örtüsü yok.",
    "h2": "Mutfaktaki panoya tıkla.",
    "room": "mutfak"
   },
@@ -4061,7 +4018,7 @@
    "requires": [
     "clue:dogum_karti"
    ],
-   "h1": "Edmund şifreyi günlüğüne yazmış olabilir.",
+   "h1": "Yaşlı adamlar unutur, o yüzden yazar. Edmund nerede yazardı?",
    "h2": "Kütüphanede Edmund'un masasındaki günlüğe tıkla.",
    "room": "kutuphane"
   },
@@ -4073,7 +4030,7 @@
     "clue:dogum_karti",
     "clue:gunluk"
    ],
-   "h1": "En sevdiği gün. Pasta kartında bir tarih var.",
+   "h1": "'En sevdiğim gün' demiş. Bu evde bir gün için hâlâ pasta kartı saklanıyor.",
    "h2": "Kasaya tıkla, 0314 yaz.",
    "room": "kutuphane"
   },
@@ -4084,7 +4041,7 @@
    "requires": [
     "flag:gece"
    ],
-   "h1": "Martha'nın odasının anahtarı Rosa'da.",
+   "h1": "O odayı bir tek temizleyen açabilir. Ona iyi davrandın mı?",
    "h2": "Mutfakta Rosa'ya 'Martha'nın odası?' diye sor.",
    "room": "mutfak"
   },
@@ -4095,7 +4052,7 @@
    "requires": [
     "visited:martha_oda"
    ],
-   "h1": "Dikiş kutusuna bak.",
+   "h1": "Bu kadar düzenli bir odada insan bir şeyi iğnelerin arasına saklar.",
    "h2": "Odadaki dikiş kutusuna tıkla.",
    "room": "martha_oda"
   },
@@ -4106,40 +4063,8 @@
    "requires": [
     "clue:kopca"
    ],
-   "h1": "Kopçadaki yazıyı bir kuyumcu okur.",
+   "h1": "Bu yazıyı okuyacak kadar iyi bir göz tanıyoruz. Büyüteciyle birlikte.",
    "h2": "Haritadan Felix'in atölyesine git, Felix'e kopçayı göster."
-  },
-  {
-   "until": [
-    "ded:d_cila"
-   ],
-   "requires": [
-    "clue:cila_kutusu"
-   ],
-   "h1": "Kadrandaki cila ve odadaki kutu. Tahtada bağla.",
-   "h2": "Tahtada kadranı cila kutusuyla bağla."
-  },
-  {
-   "until": [
-    "ded:d_kombinasyon"
-   ],
-   "requires": [
-    "clue:kasa_sifresi",
-    "clue:kizim_m"
-   ],
-   "h1": "Şifre bir doğum günü. 'Kızım M.' Tahtada bağla.",
-   "h2": "Tahtada kasanın şifresini Alistair'in ifadesiyle bağla."
-  },
-  {
-   "until": [
-    "ded:d_eleanor"
-   ],
-   "requires": [
-    "clue:kopca_yazi",
-    "clue:eleanor_foto"
-   ],
-   "h1": "Kopçadaki isim ve fotoğraftaki kadın. Tahtada bağla.",
-   "h2": "Tahtada Felix'in okumasını eski fotoğrafla bağla."
   },
   {
    "until": [
@@ -4150,7 +4075,7 @@
     "ded:d_kombinasyon",
     "ded:d_eleanor"
    ],
-   "h1": "M. holde, anma yemeğinde. Onunla konuş.",
+   "h1": "M. bu gece holde, herkese çay koyuyor.",
    "h2": "Holde Martha ile konuş, 'Suçla' de. İtirazlarda şifreyi, cilayı ve kopçayı göster.",
    "room": "konak_hol"
   }

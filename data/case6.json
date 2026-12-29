@@ -451,8 +451,7 @@
    "walk": [
     18,
     334
-   ],
-   "talk_text": "Birimdekilerle konuş"
+   ]
   },
   "sokak": {
    "name": "Mercer St.",
@@ -1551,7 +1550,14 @@
     "yagli_mentese"
    ],
    "text": "Kapak kendiliğinden açılmadı. Menteşe yağlandı, emniyet pimi çekildi. Biri kolu bilerek indirdi.",
-   "where": "Sahne altındaki emniyet yuvası ve menteşe."
+   "where": "Sahne altındaki emniyet yuvası ve menteşe.",
+   "q": "Kapak kendiliğinden mi açıldı?",
+   "nudge": "Pim yok, menteşe de yağ içinde. Bir kapak kendini böyle hazırlar mı?",
+   "mean": "Biri pimi çekip kapağı hazırladı. Bu kaza değil.",
+   "wrong": [
+    "Pim eskidi, kendi kendine düştü.",
+    "Marcus kapağı prova için kendisi açtı."
+   ]
   },
   {
    "id": "d_1998",
@@ -1560,7 +1566,14 @@
     "afis_1998"
    ],
    "text": "Kapak 1998'deki Kaybolan Adam kapağının aynısı. Danny'nin tasarımı. Marcus onu yeniden kurdurmuş.",
-   "where": "Kolun plakası ve fuayedeki afiş."
+   "where": "Kolun plakası ve fuayedeki afiş.",
+   "q": "Bu kapağı kim tasarladı?",
+   "nudge": "Kolun üstündeki harfleri okuyunca sesin kesildi. Fuayedeki afişin köşesinde de aynı harfler vardı.",
+   "mean": "Marcus, Danny'nin 1998 kapağının aynısını yaptırmış.",
+   "wrong": [
+    "Marcus yeni bir kapak tasarlayıp eski plakayı takmış.",
+    "Kapak 1998'den beri hiç sökülmemiş."
+   ]
   },
   {
    "id": "d_owen",
@@ -1569,7 +1582,14 @@
     "teddy_bant"
    ],
    "text": "Owen menteşeyi Vesper'in zarfı için yağladı. Ama Marcus düşerken köprüdeydi, sesi bantta. Kolu Owen çekmedi.",
-   "where": "Owen'ın itirafı ve Teddy'nin bandı."
+   "where": "Owen'ın itirafı ve Teddy'nin bandı.",
+   "q": "Kolu Owen mı çekti?",
+   "nudge": "Owen köprüdeydim dedi. Teddy'nin kasetinde de bir anons vardı. O sesi tekrar dinlemek ister misin?",
+   "mean": "Owen yağladı ama o sırada köprüdeydi. Kolu başkası çekti.",
+   "wrong": [
+    "Owen anonsu önceden kaydedip aşağı indi.",
+    "Owen kolu köprüden iple çekti."
+   ]
   },
   {
    "id": "d_hugo",
@@ -1578,7 +1598,14 @@
     "teddy_bant"
    ],
    "text": "Hugo'nun yarım milyonluk sebebi var. Ama Marcus düşerken ön sıradan bağırıyordu. Kolu Hugo çekmedi.",
-   "where": "Sigorta poliçesi ve Teddy'nin bandı."
+   "where": "Sigorta poliçesi ve Teddy'nin bandı.",
+   "q": "Hugo o anda neredeydi?",
+   "nudge": "Yarım milyonluk bir imza var ortada. Ama o kasette bağıran sesi de unutamıyorum.",
+   "mean": "Hugo'nun sebebi var ama ön sıradaydı. Kolu o çekmedi.",
+   "wrong": [
+    "Hugo kardeşini bağırarak kapağın üstüne çekti.",
+    "Hugo kolu çekip ön sıraya koştu."
+   ]
   },
   {
    "id": "d_calloway",
@@ -1587,7 +1614,14 @@
     "tutanak"
    ],
    "text": "Calloway olay yerinden Danny'nin defterini aldı. 1998'de dosyayı kapatan oydu, aynı ay Vesper & Co.'dan para almıştı.",
-   "where": "Riley'nin ifadesi ve Marcus'un dosyasındaki tutanak."
+   "where": "Riley'nin ifadesi ve Marcus'un dosyasındaki tutanak.",
+   "q": "Şef o defteri neden aldı?",
+   "nudge": "Riley'nin gördüğü şeyi düşünüyorum. Marcus'un dosyasındaki imza da aynı adamın. Keşke olmasaydı.",
+   "mean": "1998'i para karşılığı o kapattı. Defter bunu gösteriyordu.",
+   "wrong": [
+    "Şef defteri kanıt odasına götürmek için aldı.",
+    "Şef, Danny'yi korumak için dosyayı kapattı."
+   ]
   },
   {
    "id": "d_tirnak",
@@ -1596,7 +1630,14 @@
     "tirnak_kutusu"
    ],
    "text": "Kolun yuvasındaki kırık tırnak Lillian'ın kutusundan. Kolu çeken eldivenli el onunki.",
-   "where": "Kolun yuvası ve Lillian'ın makyaj masası."
+   "where": "Kolun yuvası ve Lillian'ın makyaj masası.",
+   "q": "Kolu çeken el kimindi?",
+   "nudge": "O kutuda bir yer boştu. Aşağıda, kolun orada bulduğun kırmızı şeyi hatırla.",
+   "mean": "Tırnak Lillian'ın kutusundan. Kolu o çekti.",
+   "wrong": [
+    "Tırnak Celia'nın. Kapağı öğrenirken kırdı.",
+    "Tırnak aylar önce kostümden düştü."
+   ]
   },
   {
    "id": "d_lily",
@@ -1605,7 +1646,14 @@
     "leo_ifadesi"
    ],
    "text": "Lillian Shaw aslında Lily Brandt. 1998'de Gloriana'da sahne altında çalışan kız. Yeni adını Vesper verdi.",
-   "where": "Aynadaki fotoğraf ve Leo'nun itirafı."
+   "where": "Aynadaki fotoğraf ve Leo'nun itirafı.",
+   "q": "Fotoğraftaki kız şimdi kim?",
+   "nudge": "Leo kardeşini anlatırken aynadaki kız gözümün önüne geldi. Saçını değiştir, birkaç yıl ekle.",
+   "mean": "Lily Brandt, bugün Lillian Shaw adıyla yaşıyor.",
+   "wrong": [
+    "Lillian, Lily'nin arkadaşı. Fotoğrafı saklıyor.",
+    "Leo yanlış kızı tanıdı."
+   ]
   },
   {
    "id": "d_sebep",
@@ -1614,7 +1662,14 @@
     "defter_sayfa"
    ],
    "text": "Marcus 1998'de kolu çeken kızı bulmuştu: Lily B. Prömiyerde canlı yayında açıklayacaktı.",
-   "where": "Marcus'un notu ve Danny'nin defteri."
+   "where": "Marcus'un notu ve Danny'nin defteri.",
+   "q": "Marcus kimi açıklayacaktı?",
+   "nudge": "Marcus 'kolu çeken kız aramızda' yazmış. Danny'nin defterinde de bir isim vardı, sen o sayfayı hızlı çevirdin.",
+   "mean": "1998'de kolu çeken kızı, Lily'yi.",
+   "wrong": [
+    "Pimi yağlayan Owen'ı.",
+    "Dosyayı kapatan Calloway'i."
+   ]
   }
  ],
  "speakers": {
@@ -1680,7 +1735,6 @@
     ]
    ],
    "claim": "Raporu ben yazmadım. Kimse yazmadı. Siz yazın.",
-   "can_press": false,
    "topics": [
     {
      "q": "Ne oldu?",
@@ -1742,6 +1796,30 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Kask gibi dümdüz duruyordu. Yalan söylemeyi hiç öğrenmemiş birinin yüzü vardı.",
+    "right": [
+     [
+      "Oscar",
+      "Sana inanıyorum, Riley."
+     ],
+     [
+      "Riley",
+      "Bir rapora iki kez 'kaza' yazdım. İkisini de yırttım. Çöp kutum doldu."
+     ],
+     [
+      "Riley",
+      "Bu mesleğe Şef yüzünden girdim, danışman. Lütfen yanlış düşünüyor olayım."
+     ]
+    ],
+    "angry": [
+     [
+      "Riley",
+      "Bana mı? Otuz yıldır bu rozeti taşıyorum."
+     ]
+    ]
    }
   },
   "owen": {
@@ -1766,7 +1844,6 @@
     ]
    ],
    "claim": "Kapağın mekanizmasına bu hafta dokunmadım. Pim yerindeydi, şilte yerindeydi.",
-   "can_press": true,
    "lie": {
     "on": "claim",
     "needs": "yag_kutusu",
@@ -1809,6 +1886,21 @@
      [
       "Owen",
       "Kablo düzgün sarılır, danışman. Hayat sarılmaz."
+     ]
+    ],
+    "tell": "Kabloyu sardı, açtı, yeniden sardı. Kırk yıllık bir sahne amirinin eli titriyordu.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Kapağı senden iyi bilen yok."
+     ],
+     [
+      "Owen",
+      "Yok."
+     ],
+     [
+      "Maya",
+      "'Yok' derken kapağa bakamadı, Penn."
      ]
     ]
    },
@@ -1898,7 +1990,6 @@
     ]
    ],
    "claim": "Kardeşimi severdim. Prova boyunca ön sıradaydım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Marcus neden bu oyunu seçti?",
@@ -1957,6 +2048,34 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Kahvesi soğumuştu, içmiyordu. İki elini de fincana dolamıştı.",
+    "right": [
+     [
+      "Oscar",
+      "İnanıyorum. Benim de bağırıp durduramadığım biri oldu."
+     ],
+     [
+      "Hugo",
+      "Küçükken ağaçtan düşerdi. Ben altında dururdum. Hep altında dururdum."
+     ],
+     [
+      "Hugo",
+      "Dün gece ön sıradaydım, danışman. On metre. On metre çok uzakmış."
+     ],
+     [
+      "",
+      "Bir süre ikimiz de kapağa baktık."
+     ]
+    ],
+    "angry": [
+     [
+      "Hugo",
+      "Kardeşimi daha gömemedim. Bunu bana bugün mü soruyorsunuz?"
+     ]
+    ]
    }
   },
   "rosie": {
@@ -2005,7 +2124,6 @@
     ]
    ],
    "claim": "İnsanlar bana yalan söyler. Ama çiçek siparişinde söylemez.",
-   "can_press": false,
    "topics": [
     {
      "q": "Çiçekleri kim sipariş etti?",
@@ -2118,7 +2236,7 @@
    }
   },
   "teddy": {
-   "name": "Teddy Cruz",
+   "name": "Teddy Marsh",
    "art": "teddy",
    "intro": [
     [
@@ -2131,7 +2249,6 @@
     ]
    ],
    "claim": "Ben sadece ses kaydı alıyordum. Gazetecilik, Penn. Yani radyoculuk.",
-   "can_press": false,
    "topics": [
     {
      "q": "Provada ne yapıyordun?",
@@ -2250,6 +2367,30 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Şaka yaptı ama gülmedi. Kayıt cihazını iki eliyle tutuyordu.",
+    "right": [
+     [
+      "Oscar",
+      "İnanıyorum, Teddy."
+     ],
+     [
+      "Teddy",
+      "Sid'in koltuğuna oturduğumda sevinmiştim. Şimdi ne zaman bir mikrofon görsem biri ölüyor, Penn."
+     ],
+     [
+      "Teddy",
+      "O bandı dinlemek istemiyorum. Ama birinin dinlemesi lazım."
+     ]
+    ],
+    "angry": [
+     [
+      "Teddy",
+      "İki vaka, iki ceset, ikisinde de bana bakıyorsun. Ceketim yüzünden mi?"
+     ]
+    ]
    }
   },
   "celia": {
@@ -2276,7 +2417,6 @@
     ]
    ],
    "claim": "Provada kulisteydim. Sahneye hiç çıkmadım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Marcus nasıl biriydi?",
@@ -2346,6 +2486,47 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "'Sahneye' kelimesini bastırarak söyledi. Dizlerinde gri bir toz vardı. Kulisin zemini ise pırıl pırıldı.",
+    "right": [
+     [
+      "Oscar",
+      "Sahneye çıkmadınız. Altına da mı inmediniz?"
+     ],
+     [
+      "Celia",
+      "...Bir yedek her deliği bilmek zorunda. Bunu Lillian'a söylemeyin, benimle alay ediyor."
+     ],
+     [
+      "Celia",
+      "Yıllardır başkasının repliğini ezberliyorum. Bir gün biri düşsün diye bekliyorsun, sonra biri düşüyor. Kendinden iğreniyorsun."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Kulisteydiniz, tamam."
+     ],
+     [
+      "Celia",
+      "Tamam."
+     ],
+     [
+      "",
+      "Dizini silkeledi. Toz gitmedi."
+     ]
+    ],
+    "angry": [
+     [
+      "Celia",
+      "Yedek oyuncu işte. Suç da yedekten sorulur."
+     ]
+    ],
+    "proof": [
+     "atki"
+    ]
    }
   },
   "lillian": {
@@ -2375,7 +2556,6 @@
     ]
    ],
    "claim": "Provada kulisteydim. Peruğumu takıyordum. Çığlığı duyunca koştum.",
-   "can_press": false,
    "topics": [
     {
      "q": "Marcus'la aranız nasıldı?",
@@ -2441,6 +2621,48 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "Kusursuz bir cümleydi. Nefesi, durağı yerindeydi. Bunu daha önce prova etmişti.",
+    "right": [
+     [
+      "Oscar",
+      "Güzel söylediniz. Kaçıncı kez?"
+     ],
+     [
+      "Lillian",
+      "Oyuncuyum, Valentino. Acımı da ezberlerim."
+     ],
+     [
+      "Lillian",
+      "Marcus bana 'yüzünü ışığa dön' derdi. Yıllarca kimse bana ışığı göstermemişti."
+     ],
+     [
+      "",
+      "Bunu söylerken gözü kapaktaydı."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Koşmanız gerekmiş, zor olmuş."
+     ],
+     [
+      "Lillian",
+      "Teşekkür ederim, Valentino."
+     ],
+     [
+      "Maya",
+      "Koştum diyor ama saçının tek teli oynamamış, Penn."
+     ]
+    ],
+    "angry": [
+     [
+      "Lillian",
+      "Alkış mı bekliyorsunuz? Bir de delil gösterseydiniz."
+     ]
+    ]
    }
   },
   "calloway": {
@@ -2466,7 +2688,6 @@
     ]
    ],
    "claim": "Gloriana'ya taziyeye gittim. Marcus'u tanırdım. Başka bir şey yok.",
-   "can_press": false,
    "topics": [
     {
      "q": "Ashcombe'un zarfı.",
@@ -2513,6 +2734,44 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "Otuz yıl sorguda karşısındakine sormuştu bu soruları. Şimdi bardağa cevap veriyordu.",
+    "right": [
+     [
+      "Oscar",
+      "Bana bir şey öğretmiştiniz, Şef. 'Başka bir şey yok diyen, başka bir şey vardır diyordur.'"
+     ],
+     [
+      "Şef Calloway",
+      "Unutursun sanmıştım."
+     ],
+     [
+      "Şef Calloway",
+      "Git, işini yap. Ama bulduğun zaman bana kapıda söyleme. İçeri gir, otur, öyle söyle."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Başınız sağ olsun, Şef."
+     ],
+     [
+      "",
+      "Bardağını kaldırdı. Yüzünü arkasına sakladı."
+     ],
+     [
+      "Maya",
+      "Ona inanmak istedin, Penn. Ben de."
+     ]
+    ],
+    "angry": [
+     [
+      "Şef Calloway",
+      "O tonu sana ben öğrettim, evlat. Bende kullanma."
+     ]
+    ]
    }
   },
   "leo": {
@@ -2537,7 +2796,6 @@
     ]
    ],
    "claim": "Lillian Shaw'u tanımam. Benim bir kız kardeşim yok.",
-   "can_press": true,
    "lie": {
     "on": "claim",
     "needs": "eski_foto",
@@ -2584,6 +2842,21 @@
      [
       "Leo",
       "Müşteri. Müşteriler çok fotoğraf ister."
+     ]
+    ],
+    "tell": "Ben Lillian'ı sormuştum. Kız kardeşi konusunu kendisi açtı. Sonra karanlık odanın perdesini çekti.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Benziyorlar sandım."
+     ],
+     [
+      "Leo",
+      "İnsanlar benzer."
+     ],
+     [
+      "",
+      "Çekmecesini kilitledi. Anahtarı avucunda tuttu."
      ]
     ]
    },
@@ -2830,8 +3103,7 @@
      "Yağ Owen'ın çantasından. Riley sabahtan beri onu izliyor."
     ]
    ],
-   "msg": "Owen'ı sıkıştır. Yağ kutusunu göster.",
-   "hint": "Emniyet yuvası ve menteşe. Tahtada bağla."
+   "msg": "Prova ekibi hâlâ Gloriana'da."
   },
   {
    "flag": "aksam",
@@ -2862,8 +3134,7 @@
      "Riley sahnenin kenarında bize el sallıyordu. Yalnızdı."
     ]
    ],
-   "msg": "Riley bir şey söylemek istiyor.",
-   "hint": "Owen'ın itirafını Teddy'nin bandıyla bağla."
+   "msg": "Riley bir şey söylemek istiyor."
   },
   {
    "flag": "calloway_yol",
@@ -3064,8 +3335,7 @@
      "Lillian'ın kapısı açık. Prova başladı, oda boş."
     ]
    ],
-   "msg": "Lillian'ın odasına bak.",
-   "hint": "Calloway ile konuş ve kararını ver."
+   "msg": "Gloriana'da gece provası var."
   }
  ],
  "tricks": {
@@ -3622,185 +3892,37 @@
  },
  "goals": [
   {
-   "text": "Koridora çık",
-   "requires": [
-    "here:oscar_ofis",
-    "flag:ofis_done"
-   ],
-   "until": [
-    "visited:koridor"
-   ]
-  },
-  {
-   "text": "Asansörle FCD'ye in",
-   "until": [
-    "visited:fcd"
-   ]
-  },
-  {
-   "text": "Memur Park ile konuş",
+   "text": "Büroda bir tuhaflık var. Şef iki gündür gelmiyor.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Arabaya bin, haritadan Gloriana'ya git",
-   "requires": [
-    "flag:briefed"
-   ],
+   "text": "Olay yeri: Gloriana Tiyatrosu.",
    "until": [
     "visited:gloriana_dis"
    ]
   },
   {
-   "text": "Sahnede Riley ile konuş",
-   "requires": [
-    "visited:gloriana_dis"
-   ],
+   "text": "Kapak kendiliğinden mi açıldı?",
    "until": [
-    "flag:seen_riley"
-   ]
-  },
-  {
-   "text": "Sahnenin altına in, kapağın mekanizmasına bak",
-   "requires": [
-    "visited:sahne"
-   ],
-   "until": [
-    "clue:pim_yok",
-    "clue:yagli_mentese"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: kapak kendiliğinden mi açıldı?",
-   "requires": [
-    "clue:pim_yok",
-    "clue:yagli_mentese"
-   ],
-   "until": [
-    "ded:d_kaza_degil"
-   ]
-  },
-  {
-   "text": "Owen'ı yağ kutusuyla sıkıştır",
-   "requires": [
     "flag:ogle"
-   ],
-   "until": [
-    "clue:owen_ifadesi"
    ]
   },
   {
-   "text": "Teddy'nin prova bandını al",
-   "requires": [
-    "visited:fuaye"
-   ],
+   "text": "Kapağı hazırlayan ile kolu çeken aynı kişi mi?",
    "until": [
-    "clue:teddy_bant"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Owen nerede?",
-   "requires": [
-    "clue:owen_ifadesi",
-    "clue:teddy_bant"
-   ],
-   "until": [
-    "ded:d_owen"
-   ]
-  },
-  {
-   "text": "Yapım ofisinde Marcus'un dosyasına bak",
-   "requires": [
-    "visited:fuaye"
-   ],
-   "until": [
-    "clue:tutanak"
-   ]
-  },
-  {
-   "text": "Riley'e Calloway'i sor",
-   "requires": [
     "flag:aksam"
-   ],
-   "until": [
-    "clue:riley_ifadesi"
    ]
   },
   {
-   "text": "Kanıt tahtası: Calloway ne aldı?",
-   "requires": [
-    "clue:riley_ifadesi",
-    "clue:tutanak"
-   ],
-   "until": [
-    "ded:d_calloway"
-   ]
-  },
-  {
-   "text": "Calloway'in evine git, yüzleş",
-   "requires": [
-    "ded:d_calloway"
-   ],
+   "text": "Şef Calloway neyi saklıyor?",
    "until": [
     "flag:calloway_itiraf"
    ]
   },
   {
-   "text": "Lillian'ın odasına bak",
-   "requires": [
-    "flag:gece"
-   ],
-   "until": [
-    "visited:lillian_oda"
-   ]
-  },
-  {
-   "text": "Fotoğrafı Leo'ya götür",
-   "requires": [
-    "clue:eski_foto"
-   ],
-   "until": [
-    "clue:leo_ifadesi"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: kırık tırnak kimin?",
-   "requires": [
-    "clue:kirik_tirnak",
-    "clue:tirnak_kutusu"
-   ],
-   "until": [
-    "ded:d_tirnak"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Lillian kim?",
-   "requires": [
-    "clue:eski_foto",
-    "clue:leo_ifadesi"
-   ],
-   "until": [
-    "ded:d_lily"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Marcus neden öldü?",
-   "requires": [
-    "clue:marcus_notu",
-    "clue:defter_sayfa"
-   ],
-   "until": [
-    "ded:d_sebep"
-   ]
-  },
-  {
-   "text": "Sahnede Lillian ile yüzleş",
-   "requires": [
-    "ded:d_tirnak",
-    "ded:d_lily",
-    "ded:d_sebep"
-   ],
+   "text": "1998'de o kolu çeken kız şimdi nerede?",
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -3815,7 +3937,7 @@
    "requires": [
     "visited:sahne_alti"
    ],
-   "h1": "Kapak pimle kilitlenir. Pimin yerine bak.",
+   "h1": "Bu kapağı tutan bir şey olmalıydı. Nerede?",
    "h2": "Sahne altında kolun yanındaki emniyet yuvasına tıkla.",
    "room": "sahne_alti"
   },
@@ -3826,20 +3948,9 @@
    "requires": [
     "visited:sahne_alti"
    ],
-   "h1": "Kapak çok sessiz açılmış. Menteşelere bak.",
+   "h1": "Eski kapaklar gıcırdar. Bu gıcırdamamış, kimse duymamış.",
    "h2": "Sahne altında kapağın menteşesine tıkla.",
    "room": "sahne_alti"
-  },
-  {
-   "until": [
-    "ded:d_kaza_degil"
-   ],
-   "requires": [
-    "clue:pim_yok",
-    "clue:yagli_mentese"
-   ],
-   "h1": "Pim yok, menteşe yağlı. Tahtada bağla.",
-   "h2": "Tahtada emniyet yuvasını menteşeyle bağla."
   },
   {
    "until": [
@@ -3848,7 +3959,7 @@
    "requires": [
     "flag:ogle"
    ],
-   "h1": "Yağ nereden geldi? Sahne amirinin çantasına bak.",
+   "h1": "Bu yağı kim taşır yanında? Kırk yıldır bu binayı tamir eden biri var.",
    "h2": "Sahnede Owen'ın alet çantasındaki yağ kutusuna tıkla.",
    "room": "sahne"
   },
@@ -3859,8 +3970,8 @@
    "requires": [
     "clue:yag_kutusu"
    ],
-   "h1": "Owen 'mekanizmaya dokunmadım' diyor. Yağ tersini söylüyor.",
-   "h2": "Owen ile konuş, 'Üzerine git' de, yağ kutusunu göster.",
+   "h1": "'Dokunmadım' dedi. Elleri de çantası da başka şey söylüyor.",
+   "h2": "Owen ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, yağ kutusunu göster.",
    "room": "sahne"
   },
   {
@@ -3870,20 +3981,9 @@
    "requires": [
     "visited:fuaye"
    ],
-   "h1": "Teddy provayı kaydetmiş.",
+   "h1": "Teddy o cihazı iki eliyle tutuyor. İçinde duymak istemediği bir şey var.",
    "h2": "Fuayede Teddy'ye 'Bandı bana ver' de.",
    "room": "fuaye"
-  },
-  {
-   "until": [
-    "ded:d_owen"
-   ],
-   "requires": [
-    "clue:owen_ifadesi",
-    "clue:teddy_bant"
-   ],
-   "h1": "Owen düşme anında neredeydi? Bant söylüyor.",
-   "h2": "Tahtada Owen'ın itirafını Teddy'nin bandıyla bağla."
   },
   {
    "until": [
@@ -3892,7 +3992,7 @@
    "requires": [
     "flag:aksam"
    ],
-   "h1": "Marcus o geceyi araştırıyormuş. Dosyası yapım ofisinde.",
+   "h1": "Marcus 1998'i kurcalıyormuş. Kurcalayan adam dosya tutar.",
    "h2": "Fuayeden yapım ofisine gir, Marcus'un köşesindeki tutanağa tıkla.",
    "room": "hugo_ofis"
   },
@@ -3903,20 +4003,9 @@
    "requires": [
     "flag:aksam"
    ],
-   "h1": "Riley sabah bir şey saklıyordu.",
+   "h1": "Riley sana bir şey söyleyecekti, vazgeçti. Bir daha sorsan söyler.",
    "h2": "Sahnede Riley'e 'Şef dün gece ne yaptı?' diye sor.",
    "room": "sahne"
-  },
-  {
-   "until": [
-    "ded:d_calloway"
-   ],
-   "requires": [
-    "clue:riley_ifadesi",
-    "clue:tutanak"
-   ],
-   "h1": "Calloway bir defter aldı. 1998'de dosyayı da o kapattı. Tahtada bağla.",
-   "h2": "Tahtada Riley'nin ifadesini tutanakla bağla."
   },
   {
    "until": [
@@ -3925,7 +4014,7 @@
    "requires": [
     "ded:d_calloway"
    ],
-   "h1": "Calloway evinde. Onunla yüzleş.",
+   "h1": "Şefin evini biliyorum. Bunu telefonda söyleyemezsin, Penn.",
    "h2": "Haritadan Calloway'in evine git, onunla konuş, 'Suçla' de. İtirazlarda Riley'nin ifadesini ve tutanağı göster.",
    "room": "calloway_ev"
   },
@@ -3936,7 +4025,7 @@
    "requires": [
     "flag:gece"
    ],
-   "h1": "Lillian'ın odası açık. Makyaj masasına bak.",
+   "h1": "Eldivenini hiç çıkarmayan kadının aynası neyi görüyor acaba?",
    "h2": "Kulisteki L. Shaw kapısından gir, masadaki tırnak kutusuna tıkla.",
    "room": "lillian_oda"
   },
@@ -3947,7 +4036,7 @@
    "requires": [
     "visited:lillian_oda"
    ],
-   "h1": "Aynanın kenarında bir fotoğraf var.",
+   "h1": "O aynanın kenarına bir şey sıkıştırılmış. Yakından baksana.",
    "h2": "Aynanın çerçevesindeki fotoğrafa tıkla.",
    "room": "lillian_oda"
   },
@@ -3958,19 +4047,8 @@
    "requires": [
     "clue:eski_foto"
    ],
-   "h1": "Fotoğrafın arkasındaki damga Leo'nun.",
-   "h2": "Haritadan Brandt Photo'ya git. Leo ile konuş, 'Üzerine git' de, fotoğrafı göster."
-  },
-  {
-   "until": [
-    "ded:d_tirnak"
-   ],
-   "requires": [
-    "clue:kirik_tirnak",
-    "clue:tirnak_kutusu"
-   ],
-   "h1": "Kırık tırnak ve eksik yuva. Tahtada bağla.",
-   "h2": "Tahtada kırık tırnağı tırnak kutusuyla bağla."
+   "h1": "Fotoğrafı çeken adam arkasını damgalamış. Onu biz içeri atmıştık.",
+   "h2": "Haritadan Brandt Photo'ya git. Leo ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, fotoğrafı göster."
   },
   {
    "until": [
@@ -3979,20 +4057,9 @@
    "requires": [
     "clue:tirnak_kutusu"
    ],
-   "h1": "Kolun çevresinde bir şey kırılmıştı.",
+   "h1": "Kolu çeken el orada bir şey bırakmış olabilir. İyi baktık mı?",
    "h2": "Sahne altında kolun yuvasındaki tırnağa tıkla.",
    "room": "sahne_alti"
-  },
-  {
-   "until": [
-    "ded:d_lily"
-   ],
-   "requires": [
-    "clue:eski_foto",
-    "clue:leo_ifadesi"
-   ],
-   "h1": "Fotoğraftaki kız ve Leo'nun kardeşi. Tahtada bağla.",
-   "h2": "Tahtada eski fotoğrafı Leo'nun ifadesiyle bağla."
   },
   {
    "until": [
@@ -4001,20 +4068,9 @@
    "requires": [
     "clue:defter_sayfa"
    ],
-   "h1": "Marcus'un masasında bir not vardı.",
+   "h1": "Marcus prömiyer için bir şey planlıyordu. Yönetmenler her şeyi yazar.",
    "h2": "Sahnede yönetmen masasındaki nota tıkla.",
    "room": "sahne"
-  },
-  {
-   "until": [
-    "ded:d_sebep"
-   ],
-   "requires": [
-    "clue:marcus_notu",
-    "clue:defter_sayfa"
-   ],
-   "h1": "Marcus prömiyerde kimi açıklayacaktı? Danny'nin defteri söylüyor.",
-   "h2": "Tahtada Marcus'un notunu Danny'nin defteriyle bağla."
   },
   {
    "until": [
@@ -4025,7 +4081,7 @@
     "ded:d_lily",
     "ded:d_sebep"
    ],
-   "h1": "Lillian sahnede, prova sürüyor. Onunla konuş.",
+   "h1": "Prova sürüyor. Başrol sahnede. Perde senin.",
    "h2": "Sahnede Lillian ile konuş, 'Suçla' de. İtirazlarda tırnağı, fotoğrafı ve defteri göster.",
    "room": "sahne"
   }

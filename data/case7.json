@@ -461,8 +461,7 @@
    "walk": [
     18,
     334
-   ],
-   "talk_text": "Birimdekilerle konuş"
+   ]
   },
   "sokak": {
    "name": "Mercer St.",
@@ -1175,7 +1174,14 @@
     "teslimat_listesi"
    ],
    "text": "Vesper'in bütün zarfları İskele 14'teki Kutu 14'ten çıkıyor. Jamie her pazartesi alıp şehre dağıtıyor.",
-   "where": "Calloway'in dökümü ve Jamie'nin listesi."
+   "where": "Calloway'in dökümü ve Jamie'nin listesi.",
+   "q": "Vesper'in zarfları nereden çıkıyor?",
+   "nudge": "Şefin dökümünde bir adres vardı. Jamie'nin listesi de pazartesi aynı yerden başlıyor. Keşke yanılsam.",
+   "mean": "Hepsi İskele 14'teki Kutu 14'ten. Jamie oradan dağıtıyor.",
+   "wrong": [
+    "Zarfları Calloway dağıtıyor, Jamie taklit ediyor.",
+    "Kutu Moretti'nin. Vesper onun paravanı."
+   ]
   },
   {
    "id": "d_odendi",
@@ -1184,7 +1190,14 @@
     "moretti_itiraf"
    ],
    "text": "Danny'nin kırk bin borcu Mart 1999'da ödendi. Danny borçtan saklanmıyor. Başka bir şeyden saklanıyor.",
-   "where": "Benny'nin çözdüğü defter ve Moretti'nin itirafı."
+   "where": "Benny'nin çözdüğü defter ve Moretti'nin itirafı.",
+   "q": "Danny hâlâ borçlu mu?",
+   "nudge": "Benny'nin çözdüğü satırda bir tarih vardı. Moretti de aynı tarihi ağzından kaçırdı.",
+   "mean": "Borç 1999'da ödenmiş. Danny başka bir şeyden saklanıyor.",
+   "wrong": [
+    "Moretti parayı alıp Danny'yi öldürttü.",
+    "Borcu Oscar'ın adına Calloway ödedi."
+   ]
   },
   {
    "id": "d_atolye",
@@ -1193,7 +1206,14 @@
     "lily_notu"
    ],
    "text": "Danny'nin atölyesi kanalda, köprünün altında. Kayıkhane 7. Jamie her hafta oraya kahve götürüyor.",
-   "where": "Walter'ın mektubu ve Lily'nin notu."
+   "where": "Walter'ın mektubu ve Lily'nin notu.",
+   "q": "Danny nerede çalışıyor?",
+   "nudge": "Walter bir kanaldan söz ediyor, Lily de. Bu şehirde kaç köprünün altında kahve içilir?",
+   "mean": "Köprünün altında, Kayıkhane 7'de.",
+   "wrong": [
+    "Walter'ın eski bakkalının deposunda.",
+    "Gloriana'nın sahne altında."
+   ]
   },
   {
    "id": "d_eller",
@@ -1202,7 +1222,14 @@
     "pim_1998"
    ],
    "text": "1998'de pim gerçekten kırıldı. Kapak Danny'nin elinin üstüne kapandı. Danny ölmedi ama bir daha numara yapamadı.",
-   "where": "Atelli eldiven ve kırık pim."
+   "where": "Atelli eldiven ve kırık pim.",
+   "q": "1998'de Danny'ye ne oldu?",
+   "nudge": "O eldivenin parmakları kapanmıyor. Cebindeki kırık pime dokunduğunda ben de aynı şeyi düşündüm.",
+   "mean": "Pim kırıldı, kapak elini ezdi. Bir daha numara yapamadı.",
+   "wrong": [
+    "Danny pimi kendisi kırıp kaçtı.",
+    "Danny elini Moretti'nin adamlarına kaptırdı."
+   ]
   },
   {
    "id": "d_plan",
@@ -1211,7 +1238,14 @@
     "vesper_kart"
    ],
    "text": "Danny bu gece Kaybolan Adam'ı yeniden sahneliyor. Kapakta kendisi duracak, kolu ben çekeceğim. Şilte var mı, bilmiyorum.",
-   "where": "Kapak çizimi ve kafesteki kart."
+   "where": "Kapak çizimi ve kafesteki kart.",
+   "q": "Danny bu gece ne yapacak?",
+   "nudge": "Kafesteki kartta bir davet vardı. Bu çizimde de senin adın yazıyor, Penn. Hoşuma gitmedi.",
+   "mean": "Numarayı yeniden kuracak. Kapakta kendi duracak, kolu bana çektirecek.",
+   "wrong": [
+    "Beni kapaktan düşürüp öcünü alacak.",
+    "Numarayı Gloriana'yı yakmak için kullanacak."
+   ]
   }
  ],
  "speakers": {
@@ -1274,7 +1308,6 @@
     ]
    ],
    "claim": "Söz verdim, Penn. Vesper'in her kuruşu.",
-   "can_press": false,
    "topics": [
     {
      "q": "Vesper'in parası nereden geliyor?",
@@ -1292,7 +1325,31 @@
       ]
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "inan",
+    "tell": "Bu sefer bardak yoktu. Masada iki eli de açık duruyordu.",
+    "right": [
+     [
+      "Oscar",
+      "İnanıyorum, Şef."
+     ],
+     [
+      "Şef Calloway",
+      "İnanma. Bak, say, sonra inan. Sana öğretmem gereken ilk şey buydu."
+     ],
+     [
+      "Şef Calloway",
+      "Cole'un kardeşini bul. Geri kalanını ben taşırım."
+     ]
+    ],
+    "angry": [
+     [
+      "Şef Calloway",
+      "Hak ettim. Devam et."
+     ]
+    ]
+   }
   },
   "riley": {
    "name": "Memur Riley",
@@ -1304,7 +1361,6 @@
     ]
    ],
    "claim": "Ben buradayım. Bu sefer şef 'kaza yaz' demiyor.",
-   "can_press": false,
    "topics": [
     {
      "q": "Lily'den haber var mı?",
@@ -1353,7 +1409,6 @@
     ]
    ],
    "claim": "Kafese kimse dokunmadı. Ben bütün gece buradaydım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Gece bir şey duydunuz mu?",
@@ -1372,7 +1427,31 @@
       ]
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "inan",
+    "tell": "Kafesin kapağını tutuyordu. Bırakmıyordu. Kira konuşurken bile elleri böyle titremezdi.",
+    "right": [
+     [
+      "Oscar",
+      "Size inanıyorum, Bayan Kowalski."
+     ],
+     [
+      "Bayan Kowalski",
+      "Yaşlı kadınım, uyumam. Ama o ıslığı duyunca bir an yirmi yıl önceye gittim. Kalkıp bakmadım. Bakacaktım."
+     ],
+     [
+      "Oscar",
+      "O ıslık beni de yatağa çivilerdi."
+     ]
+    ],
+    "angry": [
+     [
+      "Bayan Kowalski",
+      "Benim evimde bana yalancı mı diyorsun, Penn? Yirmi iki yıl kiranı bekledim ben!"
+     ]
+    ]
+   }
   },
   "benny": {
    "name": "Benny Kowalski",
@@ -1388,7 +1467,6 @@
     ]
    ],
    "claim": "Bana bir şifre ver. Gerisi kolay.",
-   "can_press": false,
    "topics": [
     {
      "q": "Bu defteri çözebilir misin?",
@@ -1447,7 +1525,6 @@
     ]
    ],
    "claim": "Ben bekçiyim. Kimseyi görmem, bir şey duymam. Maaşım ona yetiyor.",
-   "can_press": false,
    "topics": [
     {
      "q": "Bisikletli çocuk?",
@@ -1475,7 +1552,45 @@
       ]
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "suphe",
+    "tell": "'Kimseyi' derken postane kutularının olduğu duvara baktı.",
+    "right": [
+     [
+      "Oscar",
+      "Victor için de böyle demiştin, Tommy."
+     ],
+     [
+      "Tommy",
+      "...Victor için sustum, az kalsın bir katil kaçıyordu. Bir daha susmam dedim. Yine susuyorum."
+     ],
+     [
+      "Tommy",
+      "O çocuk iyi çocuk. Bana her pazartesi bir çörek bırakırdı. Dün bırakmadı."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Bir maaş için az iş değil."
+     ],
+     [
+      "Tommy",
+      "Değil."
+     ],
+     [
+      "Maya",
+      "Kardeşimi gördü, Penn. Yüzünden okudum. Bir daha dene."
+     ]
+    ],
+    "angry": [
+     [
+      "Tommy",
+      "Kanıtın varsa göster, yoksa iskele kapalı."
+     ]
+    ]
+   }
   },
   "moretti": {
    "name": "Sal Moretti",
@@ -1496,7 +1611,6 @@
     ]
    ],
    "claim": "Danny Rourke bana hâlâ kırk bin borçlu. Ölüler borcunu ödemez, Valentino. Diriler öder.",
-   "can_press": true,
    "lie": {
     "on": "claim",
     "needs": "cozulmus_defter",
@@ -1536,6 +1650,21 @@
       "Moretti",
       "Faiz sabrı ödüllendirir."
      ]
+    ],
+    "tell": "'Hâlâ' derken bir an durdu. Sonra önündeki hesap defterini kapattı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Kırk bin çok para."
+     ],
+     [
+      "Moretti",
+      "Çok. Bunu Danny'ye söyle."
+     ],
+     [
+      "Maya",
+      "Sen rakamı söyleyince defterin üstüne elini koydu, Penn."
+     ]
     ]
    },
    "topics": [
@@ -1569,7 +1698,6 @@
     ]
    ],
    "claim": "Ben sadece arabada oturuyorum. Radyo dinliyorum.",
-   "can_press": false,
    "topics": [
     {
      "q": "Jamie'yi gördün mü?",
@@ -1603,7 +1731,45 @@
       ]
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "suphe",
+    "tell": "Radyonun kapalı olduğunu ikimiz de duyuyorduk.",
+    "right": [
+     [
+      "Oscar",
+      "Radyo kapalı, Frankie."
+     ],
+     [
+      "Frankie",
+      "Haha. Tamam. Dinlemiyorum, düşünüyorum."
+     ],
+     [
+      "Frankie",
+      "Patron 'bul' dedi. Bulunca ne olacağını söylemedi. Ben de sormadım. Bu sefer soracaktım, Valentino. Korktum."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Güzel şarkı."
+     ],
+     [
+      "Frankie",
+      "Di mi?"
+     ],
+     [
+      "Maya",
+      "Penn. Radyo kapalıydı."
+     ]
+    ],
+    "angry": [
+     [
+      "Frankie",
+      "Patronun arabasında bana yalancı deme. Araba bile duyar."
+     ]
+    ]
+   }
   },
   "jamie": {
    "name": "Jamie Cole",
@@ -1627,7 +1793,6 @@
     ]
    ],
    "claim": "Ben sadece zarf taşıdım. Ne olduğunu bilmeden. Sonra bildim. Yine taşıdım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Danny nasıl biri?",
@@ -1655,7 +1820,35 @@
       ]
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "inan",
+    "tell": "Tavşanı bırakmadı. Konuşurken gözü hep ablasındaydı.",
+    "right": [
+     [
+      "Oscar",
+      "Sana inanıyorum."
+     ],
+     [
+      "Jamie",
+      "Danny de öyle derdi. İlk o inandı bana."
+     ],
+     [
+      "Maya",
+      "İlk ben inandım, Jamie. Sadece söylemedim."
+     ],
+     [
+      "",
+      "Jamie başını ablasının omzuna koydu. Tavşan ikisinin arasında kaldı."
+     ]
+    ],
+    "angry": [
+     [
+      "Jamie",
+      "Ablam da böyle bakıyordu. Bu yüzden anlatmadım."
+     ]
+    ]
+   }
   },
   "danny": {
    "name": "Danny Rourke",
@@ -1679,7 +1872,6 @@
     ]
    ],
    "claim": "Ben Vesper değilim, Oscar. Vesper bir sahne adı. Danny Rourke 1998'de öldü. Gazete yazdı.",
-   "can_press": false,
    "topics": [
     {
      "q": "Neden şimdi?",
@@ -1954,8 +2146,7 @@
      "Moretti de Danny'yi arıyor."
     ]
    ],
-   "msg": "Kutu 14'ü aç. Haritada Moretti Bakery açıldı.",
-   "hint": "Calloway'in dökümünü Jamie'nin listesiyle bağla."
+   "msg": "Haritada Moretti Bakery açıldı."
   },
   {
    "flag": "aksam",
@@ -1987,8 +2178,7 @@
      "sfx:radio_static"
     ]
    ],
-   "msg": "FCD'de Riley'nin notu var.",
-   "hint": "Benny'nin çözdüğü defteri Moretti'nin itirafıyla bağla."
+   "msg": "Büroda sana bırakılmış bir not var."
   },
   {
    "flag": "gece",
@@ -2094,8 +2284,7 @@
      "if:!flag:martha_dost"
     ]
    ],
-   "msg": "Salona gir. Danny sahnede.",
-   "hint": "Atölyedeki eldiveni pimle, çizimi kafesteki kartla bağla."
+   "msg": "Perde birazdan açılacak."
   }
  ],
  "tricks": {},
@@ -2585,176 +2774,37 @@
  },
  "goals": [
   {
-   "text": "Masadaki pime ve defter sayfasına bak",
-   "requires": [
-    "here:oscar_ofis"
-   ],
-   "until": [
-    "clue:pim_1998",
-    "clue:danny_sayfa"
-   ]
-  },
-  {
-   "text": "Koridora çık",
-   "requires": [
-    "here:oscar_ofis",
-    "flag:ofis_done"
-   ],
-   "until": [
-    "visited:koridor"
-   ]
-  },
-  {
-   "text": "Kowalski'nin evine gir, tavşan kafesine bak",
+   "text": "Bay Fındık'ı kim aldı?",
    "until": [
     "clue:vesper_kart"
    ]
   },
   {
-   "text": "Asansörle FCD'ye in",
-   "requires": [
-    "clue:vesper_kart"
-   ],
-   "until": [
-    "visited:fcd"
-   ]
-  },
-  {
-   "text": "Calloway'in hesap dökümünü al",
-   "requires": [
-    "visited:fcd"
-   ],
-   "until": [
-    "clue:hesap_dokumu"
-   ]
-  },
-  {
-   "text": "Haritadan İskele 14'e git",
-   "requires": [
-    "visited:fcd"
-   ],
-   "until": [
-    "visited:iskele"
-   ]
-  },
-  {
-   "text": "Jamie'nin bisikletine bak",
-   "requires": [
-    "visited:iskele"
-   ],
-   "until": [
-    "clue:teslimat_listesi"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Vesper'in zarfları nereden çıkıyor?",
-   "requires": [
-    "clue:hesap_dokumu",
-    "clue:teslimat_listesi"
-   ],
+   "text": "Vesper'in parası nereden çıkıyor?",
    "until": [
     "ded:d_kutu"
    ]
   },
   {
-   "text": "Postanede Kutu 14'ü aç",
-   "requires": [
-    "ded:d_kutu"
-   ],
-   "until": [
-    "clue:kutu_defteri"
-   ]
-  },
-  {
-   "text": "Defteri Benny'ye götür",
-   "requires": [
-    "clue:kutu_defteri"
-   ],
-   "until": [
-    "clue:cozulmus_defter"
-   ]
-  },
-  {
-   "text": "Moretti'yi defterle sıkıştır",
-   "requires": [
-    "clue:cozulmus_defter"
-   ],
-   "until": [
-    "clue:moretti_itiraf"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Danny'nin borcu",
-   "requires": [
-    "clue:cozulmus_defter",
-    "clue:moretti_itiraf"
-   ],
+   "text": "Danny Rourke kimden saklanıyor?",
    "until": [
     "ded:d_odendi"
    ]
   },
   {
-   "text": "Benny'ye Bay Abbott'u sor",
-   "requires": [
-    "flag:aksam"
-   ],
-   "until": [
-    "clue:walter_mektubu"
-   ]
-  },
-  {
-   "text": "FCD'de Riley'den Lily'nin notunu al",
-   "requires": [
-    "flag:aksam"
-   ],
-   "until": [
-    "clue:lily_notu"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Danny nerede?",
-   "requires": [
-    "clue:walter_mektubu",
-    "clue:lily_notu"
-   ],
-   "until": [
-    "ded:d_atolye"
-   ]
-  },
-  {
-   "text": "Haritadan Kayıkhane 7'ye git",
-   "requires": [
-    "ded:d_atolye"
-   ],
+   "text": "Danny ile Jamie nerede?",
    "until": [
     "visited:kanal_atolye"
    ]
   },
   {
-   "text": "Kanıt tahtası: 1998'de Danny'ye ne oldu?",
-   "requires": [
-    "clue:eldiven",
-    "clue:pim_1998"
-   ],
+   "text": "Danny bu gece ne yapmak istiyor?",
    "until": [
-    "ded:d_eller"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Danny bu gece ne yapacak?",
-   "requires": [
-    "clue:kapak_cizimi",
-    "clue:vesper_kart"
-   ],
-   "until": [
-    "ded:d_plan"
-   ]
-  },
-  {
-   "text": "Gloriana'da Danny ile yüzleş",
-   "requires": [
     "flag:gece"
-   ],
+   ]
+  },
+  {
+   "text": "Perde açıldı. Danny seni bekliyor.",
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -2769,7 +2819,7 @@
    "requires": [
     "visited:kowalski_ev"
    ],
-   "h1": "Kafes boş ama içinde bir şey var.",
+   "h1": "Bay Fındık kağıt yemez. O kafeste bir şey kalmış.",
    "h2": "Kowalski'nin evinde tavşan kafesine tıkla.",
    "room": "kowalski_ev"
   },
@@ -2780,7 +2830,7 @@
    "requires": [
     "visited:fcd"
    ],
-   "h1": "Calloway Vesper'in parasını beş yıl aldı. Dökümü FCD'de.",
+   "h1": "Şef parayı kimden aldığını söyledi. Nereden geldiğini söylemedi.",
    "h2": "FCD'de Calloway'e (ya da Park'a) dökümü sor.",
    "room": "fcd"
   },
@@ -2791,20 +2841,9 @@
    "requires": [
     "visited:iskele"
    ],
-   "h1": "Jamie'nin bisikletinde bir çanta var.",
+   "h1": "Bu Jamie'nin bisikleti. Kardeşim çantasını hiç bırakmazdı.",
    "h2": "İskelede bisiklete tıkla.",
    "room": "iskele"
-  },
-  {
-   "until": [
-    "ded:d_kutu"
-   ],
-   "requires": [
-    "clue:hesap_dokumu",
-    "clue:teslimat_listesi"
-   ],
-   "h1": "Döküm ve liste aynı adresi söylüyor. Tahtada bağla.",
-   "h2": "Tahtada hesap dökümünü Jamie'nin listesiyle bağla."
   },
   {
    "until": [
@@ -2813,7 +2852,7 @@
    "requires": [
     "ded:d_kutu"
    ],
-   "h1": "Kutu 14 postanede.",
+   "h1": "O adrese gidelim. Ben yolda konuşamayacağım, sen konuş.",
    "h2": "İskelede postaneye tıkla, kutuyu aç.",
    "room": "iskele"
   },
@@ -2824,7 +2863,7 @@
    "requires": [
     "clue:kutu_defteri"
    ],
-   "h1": "Satranç gibi yazılmış. Satrancı kim iyi bilir?",
+   "h1": "Bu satrançsa ben anlamam. Ama on iki yaşında birini tanıyoruz.",
    "h2": "Kowalski'nin evinde Benny'ye 'Bu defteri çözebilir misin?' diye sor.",
    "room": "kowalski_ev"
   },
@@ -2835,20 +2874,9 @@
    "requires": [
     "clue:cozulmus_defter"
    ],
-   "h1": "Moretti 'Danny hâlâ borçlu' diyor. Defter başka bir şey söylüyor.",
-   "h2": "Haritadan Moretti Bakery'ye git. Moretti ile konuş, 'Üzerine git' de, çözülmüş defteri göster.",
+   "h1": "Moretti 'hâlâ borçlu' diyor. Defter öyle demiyor. Patrona bunu kim söyleyecek?",
+   "h2": "Haritadan Moretti Bakery'ye git. Moretti ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, çözülmüş defteri göster.",
    "room": "firin"
-  },
-  {
-   "until": [
-    "ded:d_odendi"
-   ],
-   "requires": [
-    "clue:cozulmus_defter",
-    "clue:moretti_itiraf"
-   ],
-   "h1": "Defter ve Moretti aynı şeyi söylüyor. Tahtada bağla.",
-   "h2": "Tahtada çözülmüş defteri Moretti'nin itirafıyla bağla."
   },
   {
    "until": [
@@ -2857,7 +2885,7 @@
    "requires": [
     "flag:aksam"
    ],
-   "h1": "Walter Benny'ye yazıyor.",
+   "h1": "Walter hapiste ama bir tek Benny'yle yazışıyormuş.",
    "h2": "Kowalski'nin evinde Benny'ye 'Bay Abbott'tan haber var mı?' diye sor.",
    "room": "kowalski_ev"
   },
@@ -2868,20 +2896,9 @@
    "requires": [
     "flag:aksam"
    ],
-   "h1": "Riley'de bir not var.",
+   "h1": "Riley telsizde 'not' dedi. Kimden olduğunu söylemedi.",
    "h2": "FCD'de Riley'e 'Lily'den haber var mı?' diye sor.",
    "room": "fcd"
-  },
-  {
-   "until": [
-    "ded:d_atolye"
-   ],
-   "requires": [
-    "clue:walter_mektubu",
-    "clue:lily_notu"
-   ],
-   "h1": "Walter ve Lily aynı yeri söylüyor. Tahtada bağla.",
-   "h2": "Tahtada Walter'ın mektubunu Lily'nin notuyla bağla."
   },
   {
    "until": [
@@ -2890,7 +2907,7 @@
    "requires": [
     "ded:d_atolye"
    ],
-   "h1": "Köprünün altı. Kayıkhane 7.",
+   "h1": "Köprünün altı. Hadi, Penn. Kardeşim orada.",
    "h2": "Arabaya bin, haritadan Kayıkhane 7'ye git."
   },
   {
@@ -2900,7 +2917,7 @@
    "requires": [
     "visited:kanal_atolye"
    ],
-   "h1": "Çizim masasına bak.",
+   "h1": "Danny burada çalışıyormuş. Ellerine ne olduğunu bir gör.",
    "h2": "Kayıkhanede çizim masasındaki eldivene tıkla.",
    "room": "kanal_atolye"
   },
@@ -2911,31 +2928,9 @@
    "requires": [
     "visited:kanal_atolye"
    ],
-   "h1": "Masada bir çizim var.",
+   "h1": "Masada bitmemiş bir numara var. Senin numaran.",
    "h2": "Kayıkhanede çizim masasındaki kağıda tıkla.",
    "room": "kanal_atolye"
-  },
-  {
-   "until": [
-    "ded:d_eller"
-   ],
-   "requires": [
-    "clue:eldiven",
-    "clue:pim_1998"
-   ],
-   "h1": "Kırık pim ve atelli eldiven. Tahtada bağla.",
-   "h2": "Tahtada eldiveni 1998 pimiyle bağla."
-  },
-  {
-   "until": [
-    "ded:d_plan"
-   ],
-   "requires": [
-    "clue:kapak_cizimi",
-    "clue:vesper_kart"
-   ],
-   "h1": "Çizim ve kafesteki kart. Tahtada bağla.",
-   "h2": "Tahtada kapak çizimini maça kızıyla bağla."
   },
   {
    "until": [
@@ -2944,7 +2939,7 @@
    "requires": [
     "flag:gece"
    ],
-   "h1": "Danny sahnede.",
+   "h1": "Ben buradayım. Bunu tek başına yapman gerekiyor, biliyorum.",
    "h2": "Salona gir, Danny ile konuş, 'Yüzleş' de. İtirazlarda defteri, pimi ve cebindeki sayfayı göster.",
    "room": "sahne"
   }

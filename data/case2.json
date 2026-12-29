@@ -544,8 +544,7 @@
    "walk": [
     18,
     334
-   ],
-   "talk_text": "Birimdekilerle konuş"
+   ]
   },
   "sokak": {
    "name": "Mercer St.",
@@ -1861,7 +1860,14 @@
     "otopsi"
    ],
    "text": "Sid 22:00'de, yayından bir saat önce ölmüş. O zaman 23:00'te konuşan kimdi?",
-   "where": "Stüdyodaki kahveyi Oscar'ın Gözü ile bul, otopsiyi Şef'ten al."
+   "where": "Stüdyodaki kahveyi Oscar'ın Gözü ile bul, otopsiyi Şef'ten al.",
+   "q": "Sid gerçekten yayında mı öldü?",
+   "nudge": "Kahvesinin üstü kaymak bağlamıştı, hatırlıyor musun? Otopsideki saate bir daha bak istersen.",
+   "mean": "Sid yayından bir saat önce ölmüştü.",
+   "wrong": [
+    "Sid zehirlendi, sonra vuruldu.",
+    "Sid kahvesini unutup yayına geç kaldı."
+   ]
   },
   {
    "id": "d_ciglik",
@@ -1870,7 +1876,14 @@
     "giris_defteri"
    ],
    "text": "Çığlık canlıydı, yani atan kişi 23:00'te binadaydı. Lorraine 22:10'da çıkmış. Binada kalan tek kadın Nina.",
-   "where": "Banttaki yayını lobideki giriş defteriyle karşılaştır."
+   "where": "Banttaki yayını lobideki giriş defteriyle karşılaştır.",
+   "q": "Çığlığı kim attı?",
+   "nudge": "Bantta çığlık yoktu ama bütün şehir duydu. O saatte binada kim kalmıştı, defterde yazıyor olmalı.",
+   "mean": "Çığlık canlıydı. O saatte binada kalan tek kadın Nina'ydı.",
+   "wrong": [
+    "Çığlığı koridordan geçen Lorraine attı.",
+    "Çığlık da banda önceden kaydedilmişti."
+   ]
   },
   {
    "id": "d_bant",
@@ -1879,7 +1892,14 @@
     "bant_makinesi"
    ],
    "text": "23:00'te yayında olan Sid değildi, önceden kaydedilmiş bir banttı. Silah sesi de bantta. Ama çığlık bantta yok, o canlıydı.",
-   "where": "Çöpteki makarayı kontrol odasındaki makineye tak."
+   "where": "Çöpteki makarayı kontrol odasındaki makineye tak.",
+   "q": "23:00'te mikrofonda kim vardı?",
+   "nudge": "Boş bir makine, çöpte de bir makara kutusu. Radyoda büyümedim ama bu ikisi bana birlikte tuhaf geliyor.",
+   "mean": "Mikrofonda kimse yoktu. Bir bant dönüyordu.",
+   "wrong": [
+    "Sid yayını yedeklemek için kaydediyordu.",
+    "Biri kaydı yayından sonra yaptı."
+   ]
   },
   {
    "id": "d_ray",
@@ -1888,7 +1908,14 @@
     "plak_karti"
    ],
    "text": "Silah da silah sesi de arşivden. Ray'in etiketi, Ray'in kaydı.",
-   "where": ""
+   "where": "",
+   "q": "Bütün izler neden Ray'e çıkıyor?",
+   "nudge": "Silah Ray'in kutusunda, silah sesi Ray'in plağında. Biraz fazla düzgün durmuyor mu?",
+   "mean": "Hepsi arşivden alınmış. Oraya giren biri Ray'in malını kullandı.",
+   "wrong": [
+    "Ray silahı kendi kutusuna saklayacak kadar dikkatsiz.",
+    "Silah arşive yıllar önce yanlışlıkla karışmış."
+   ]
   },
   {
    "id": "d_lorraine",
@@ -1897,7 +1924,14 @@
     "otopsi"
    ],
    "text": "Lorraine içerideyken Sid ölmüş. Saat tam oturuyor.",
-   "where": ""
+   "where": "",
+   "q": "Lorraine çıktığında Sid yaşıyor muydu?",
+   "nudge": "Lorraine 'çıkarken yaşıyordu' dedi. Defterdeki saatini bir de doktorun saatiyle yan yana koy.",
+   "mean": "Lorraine oradayken ya da hemen sonra öldü. Şüpheli kalıyor.",
+   "wrong": [
+    "Lorraine cinayetten bir saat sonra geldi.",
+    "Otopsi Lorraine'i tamamen aklıyor."
+   ]
   },
   {
    "id": "d_tuzak",
@@ -1910,7 +1944,14 @@
    ],
    "not_yet": "Oscar: Notun altında 'T' var. Önce Teddy'ye notu gösterelim, ne diyecek görelim.",
    "text": "Notu Teddy yazmadı. Gece Kuşu'nun daktilosu yazdı. Biri Teddy'yi yakmaya çalışmış.",
-   "where": "Kapıdaki notu panodaki mektuplarla karşılaştır."
+   "where": "Kapıdaki notu panodaki mektuplarla karşılaştır.",
+   "q": "Kapıdaki notu gerçekten Teddy mi yazdı?",
+   "nudge": "Kapıdaki notla panodaki mektupları bir kez daha mı incelesen? Harflerde gözümü alan bir şey var.",
+   "mean": "Not, mektupların daktilosuyla yazılmış. Biri Teddy'yi yakmak istedi.",
+   "wrong": [
+    "Teddy yıllardır Gece Kuşu adıyla yazıyormuş.",
+    "Sid notu kendine yazıp Teddy'yi suçlayacaktı."
+   ]
   },
   {
    "id": "d_perde",
@@ -1919,7 +1960,14 @@
     "mektup"
    ],
    "text": "Gece Kuşu, Nina'ymış. Sekiz yıldır mektupları da şakaları da o yazıyormuş, alkışı Sid alıyormuş.",
-   "where": "Nina'nın ofisindeki kilitli çekmeceyi aç."
+   "where": "Nina'nın ofisindeki kilitli çekmeceyi aç.",
+   "q": "Gece Kuşu yıllardır kimdi?",
+   "nudge": "Çekmeceden çıkan sayfaları okurken panodaki mektupların sesi geldi kulağıma. Sana da öyle oldu mu?",
+   "mean": "Mektupları da şakaları da Nina yazıyordu.",
+   "wrong": [
+    "Nina, Gece Kuşu'nun mektuplarını Sid'den saklıyordu.",
+    "Mektupları Sid yazdı, Nina temize çekti."
+   ]
   },
   {
    "id": "d_motif",
@@ -1928,7 +1976,14 @@
     "zarf"
    ],
    "text": "Sid, Nina'nın adını New York sözleşmesinden silmiş. Nina bu yüzden öfkeliydi. Sid'in ona bıraktığı zarftan ise haberi yoktu.",
-   "where": "Lorraine'de Sid'den kalan bir zarf var."
+   "where": "Lorraine'de Sid'den kalan bir zarf var.",
+   "q": "Sid, Nina'yı gerçekten sildi mi?",
+   "nudge": "Sözleşmede karalanmış bir isim, zarfın üstünde de bir isim. Sid sonunda ne yapmaya çalışıyordu acaba?",
+   "mean": "Sid adını silmişti. Zarfla geri adım attı ama Nina bunu bilmiyordu.",
+   "wrong": [
+    "Sid, Nina'ya rüşvet verip susturmak istedi.",
+    "Nina zarfı gördü ve yine de öldürdü."
+   ]
   }
  ],
  "speakers": {
@@ -1967,7 +2022,6 @@
     ]
    ],
    "claim": "Dün gecenin bandı bende, Penn. Bedava değil.",
-   "can_press": false,
    "topics": [
     {
      "q": "Bandında ne var?",
@@ -2077,6 +2131,34 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Pazarlık ediyordu ama gözünü kırpmadı. Kulaklığın bir ucunu bana doğru itti.",
+    "right": [
+     [
+      "Oscar",
+      "İnanıyorum. Birini her gece kaydeden insan onu sever ya da nefret eder."
+     ],
+     [
+      "Ruby",
+      "İkisi de. Radyo böyle bir şey."
+     ],
+     [
+      "Ruby",
+      "Dün gece yayını 'gökyüzü kupkuru' diye açtı. Dışarıda bardaktan boşanıyordu. Canlı yayında yağmuru kim duymaz?"
+     ],
+     [
+      "Maya",
+      "Bunu bedavaya verdi, Penn."
+     ]
+    ],
+    "angry": [
+     [
+      "Ruby",
+      "Gazeteciye yalancı demek için önce gazete okumak lazım, Penn."
+     ]
+    ]
    }
   },
   "sef": {
@@ -2168,7 +2250,6 @@
     ]
    ],
    "claim": "Bütün gece arşivdeydim. Bir şey duymadım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Stüdyo neden kimseyi duymuyor?",
@@ -2319,6 +2400,48 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "Nefesi viski kokuyordu. 'Bütün gece' derken duvar saatine baktı, sonra başka yere.",
+    "right": [
+     [
+      "Oscar",
+      "Arşivdeydin. Ama uyanık mıydın?"
+     ],
+     [
+      "Ray",
+      "...Biraz uyumuş olabilirim. On buçuk gibi. Otuz yılda ilk kez, yazmayın."
+     ],
+     [
+      "Ray",
+      "Uyanınca ilk iş kemerime baktım. Anahtar yerindeydi. Arşive benden başka kimse giremez."
+     ],
+     [
+      "Maya",
+      "O anahtardan bir tane mi var?"
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Otuz yıllık adam yalan söylemez."
+     ],
+     [
+      "Ray",
+      "Söylemez."
+     ],
+     [
+      "",
+      "Kemerindeki kancayı düzeltti. Bir şey anlatacaktı, vazgeçti."
+     ]
+    ],
+    "angry": [
+     [
+      "Ray",
+      "Otuz yıldır bu binanın kablosunu ben çekiyorum! Gidin başka kapıyı çalın."
+     ]
+    ]
    }
   },
   "nina": {
@@ -2350,7 +2473,6 @@
     ]
    ],
    "claim": "Camdan izliyordum. Yayındaydık. Vurulduğunu gördüm.",
-   "can_press": true,
    "topics": [
     {
      "q": "Gece Kuşu kim?",
@@ -2406,6 +2528,21 @@
       "Nina",
       "Gece yarısı arkadaşımı kaybettim. Tahmin oyunu oynamayalım."
      ]
+    ],
+    "tell": "Camı anlatırken cama hiç bakmadı. Sesi de spiker gibi çıkıyordu, tek bir kelimede takılmadı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Bunu görmek zor olmalı."
+     ],
+     [
+      "Nina",
+      "Zordu, Oscar Bey."
+     ],
+     [
+      "",
+      "Mendilini gözüne götürdü. Mendil kuru kaldı."
+     ]
     ]
    }
   },
@@ -2418,7 +2555,6 @@
     ]
    ],
    "claim": "Sid'i aylardır görmedim.",
-   "can_press": true,
    "topics": [
     {
      "q": "Sigortanın mirasçısı sizsiniz.",
@@ -2470,6 +2606,21 @@
       "Lorraine",
       "Gece vardiyasından çıktım, Penn. Herkesin eli titrer."
      ]
+    ],
+    "tell": "Kahveyi doldururken eli titredi. Fincanı bana değil, tabağa koydu.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Aylar uzun süre."
+     ],
+     [
+      "Lorraine",
+      "Çok uzun. Şekerini kendin al."
+     ],
+     [
+      "Maya",
+      "Aylardır görmediği adamın öldüğü saati sormadı, Penn."
+     ]
     ]
    }
   },
@@ -2506,7 +2657,6 @@
     ]
    ],
    "claim": "Binaya hiç girmedim. O not da benim değil.",
-   "can_press": true,
    "topics": [
     {
      "q": "Ruby Sloane sizi de yazacakmış.",
@@ -2608,6 +2758,21 @@
       "Teddy",
       "Sabah programı, dedektif. Kravat her şeydir."
      ]
+    ],
+    "tell": "Hardal rengi kravatını düzeltti. 'Hiç' kelimesini fazla uzattı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Biz ceket kardeşleri birbirimize yalan söylemeyiz."
+     ],
+     [
+      "Teddy",
+      "Ha ha. Tabii."
+     ],
+     [
+      "",
+      "Gülüşü bir saniye geç geldi."
+     ]
     ]
    }
   },
@@ -2651,7 +2816,49 @@
       ]
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "suphe",
+    "tell": "'O kadar' dedi. Ama kutuların hiçbirine Sid'in eşyasını koymamıştı. Hepsi kendi kağıtlarıydı.",
+    "right": [
+     [
+      "Oscar",
+      "Kendi kutularınızı topluyorsunuz, Nina. Gidecek yeriniz mi var?"
+     ],
+     [
+      "Nina",
+      "Sekiz yıl. İki sandalye, bir mikrofon. Mikrofon hep onun önündeydi."
+     ],
+     [
+      "Nina",
+      "Bir kere bana dönsün istedim, Oscar Bey. Bir kere. Çok mu?"
+     ],
+     [
+      "",
+      "Cevap vermedim. Çok değildi."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Kolay gelsin."
+     ],
+     [
+      "Nina",
+      "Sağ olun."
+     ],
+     [
+      "",
+      "Kutunun kapağını, ben etikete bakamadan kapattı."
+     ]
+    ],
+    "angry": [
+     [
+      "Nina",
+      "Bir kadının kutu toplaması size neyi kanıtlıyor, Oscar Bey?"
+     ]
+    ]
+   }
   },
   "ray2": {
    "name": "Ray Dunn",
@@ -2670,7 +2877,6 @@
     ]
    ],
    "claim": "Sid'in silahından haberim yoktu. Silahla işim olmaz.",
-   "can_press": true,
    "topics": [
     {
      "q": "Dün gece kapıda bir şişe vardı.",
@@ -2746,6 +2952,21 @@
       "Ray",
       "Üşüyorum, Penn. Bodrumda kalorifer yok."
      ]
+    ],
+    "tell": "Silah lafı geçince ellerini cebine soktu. Oda sıcaktı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Silahla işin olmaz. Kabloyla olur."
+     ],
+     [
+      "Ray",
+      "İşte! Bir kişi anladı."
+     ],
+     [
+      "Maya",
+      "Ray'in kutusunda silah vardı, Penn. Unuttun mu?"
+     ]
     ]
    }
   },
@@ -2753,7 +2974,6 @@
    "name": "Lorraine Harlow",
    "intro": [],
    "claim": "Bana hiçbir şey vermedi. Bir kuruş bile.",
-   "can_press": true,
    "topics": [
     {
      "q": "Sid'le neden ayrıldınız?",
@@ -2846,6 +3066,21 @@
      [
       "Lorraine",
       "Bahşiş koyuyorum, Penn. Siz de koyabilirsiniz."
+     ]
+    ],
+    "tell": "'Bir kuruş bile' derken çantasının ağzını dirseğiyle kapattı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Sid cimri adamdı."
+     ],
+     [
+      "Lorraine",
+      "Cimrinin önde gideniydi."
+     ],
+     [
+      "",
+      "Dirseğini çantadan çekmedi."
      ]
     ]
    }
@@ -3254,7 +3489,6 @@
     ]
    ],
    "msg": "Arabaya bin: harita açılır.",
-   "hint": "Sid'i kim öldürdü? Takılırsan Maya'ya tıkla.",
    "day_time": "sabah"
   },
   {
@@ -3277,8 +3511,7 @@
      "Maya",
      "Şef'i aradım. Nina'nın ofisi için izin çıktı. Kontrol odasının yanındaki kapı."
     ]
-   ],
-   "hint": "Kapıdaki not ile Gece Kuşu mektuplarını tahtada bağla."
+   ]
   }
  ],
  "final": {
@@ -3715,197 +3948,43 @@
  "music": "vaka2",
  "goals": [
   {
-   "text": "Koridora çık",
-   "requires": [
-    "here:oscar_ofis",
-    "flag:ofis_done"
-   ],
-   "until": [
-    "visited:koridor"
-   ]
-  },
-  {
-   "text": "Koridorun sonundaki asansörle aşağı in",
-   "until": [
-    "visited:fcd"
-   ]
-  },
-  {
-   "text": "Birimdekilerle konuş, Şef'ten vakayı al",
+   "text": "Şef Calloway büroda bekliyor.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Binadan çık, arabaya bin",
+   "text": "Olay yeri: Ravenport Radyosu.",
    "until": [
     "visited:radyo_onu"
    ]
   },
   {
-   "text": "Binanın önüne bir göz at",
+   "text": "Sid Harlow canlı yayında nasıl vuruldu?",
    "until": [
-    "clue:teddy_sise",
-    "visited:radyo_lobi"
-   ]
-  },
-  {
-   "text": "Radyo binasına gir, lobideki görevlinin ifadesini al",
-   "until": [
-    "flag:seen_ray"
-   ]
-  },
-  {
-   "text": "Arşivin anahtarını lobideki görevliden bir yolunu bulup al",
-   "requires": [
-    "flag:seen_ray"
-   ],
-   "until": [
-    "clue:arsiv_anahtari"
-   ]
-  },
-  {
-   "text": "Stüdyoyu ara, yerdeki çöpü ve duvarları atlama",
-   "until": [
-    "clue:bant_kutusu"
-   ]
-  },
-  {
-   "text": "Kontrol odasındaki yapımcının ifadesini al",
-   "until": [
-    "flag:seen_nina"
-   ]
-  },
-  {
-   "text": "Yayında gerçekte ne oldu? Makarayı bant makinesinde dinle",
-   "requires": [
-    "clue:bant_kutusu"
-   ],
-   "until": [
-    "clue:bant_makinesi"
-   ]
-  },
-  {
-   "text": "Lobideki dosya dolabının kilitli çekmecesini aç",
-   "requires": [
-    "clue:arsiv_anahtari"
-   ],
-   "until": [
-    "clue:tabanca"
-   ]
-  },
-  {
-   "text": "Şef'e git, otopsi raporunu al",
-   "requires": [
     "flag:gun2"
-   ],
-   "until": [
-    "clue:otopsi"
    ]
   },
   {
-   "text": "Birimde gözaltındaki Ray ile konuş (arşivci, şapkalı)",
-   "requires": [
-    "flag:gun2"
-   ],
-   "until": [
-    "flag:seen_ray2|clue:plak_karti"
-   ]
-  },
-  {
-   "text": "Silah neden Ray'in dolabındaydı? Ray'e tabancayı göster",
-   "requires": [
-    "flag:gun2",
-    "flag:seen_ray2",
-    "clue:tabanca"
-   ],
-   "until": [
-    "clue:plak_karti"
-   ]
-  },
-  {
-   "text": "Arabaya bin, haritadan kafeye git, sahibinin ifadesini al",
-   "requires": [
-    "flag:gun2"
-   ],
-   "until": [
-    "flag:seen_lorraine"
-   ]
-  },
-  {
-   "text": "Radyoya dön, stüdyodaki sunucunun ifadesini al",
-   "requires": [
-    "flag:gun2"
-   ],
-   "until": [
-    "flag:seen_teddy"
-   ]
-  },
-  {
-   "text": "Notu Teddy mi yazdı? Notu Teddy'ye göster",
-   "requires": [
-    "flag:gun2",
-    "clue:tehdit_notu"
-   ],
-   "until": [
-    "flag:teddy_not|ded:d_tuzak"
-   ]
-  },
-  {
-   "text": "Kapıdaki notu Gece Kuşu mektuplarıyla tahtada bağla",
-   "requires": [
-    "flag:gun2",
-    "flag:teddy_not"
-   ],
+   "text": "Şef, Ray'in yaptığına emin. Ya biri bizi ona yolladıysa?",
    "until": [
     "ded:d_tuzak"
    ]
   },
   {
-   "text": "Yapımcının ofisine gir, içeriye bak",
-   "requires": [
-    "ded:d_tuzak"
-   ],
-   "until": [
-    "visited:nina_ofis"
-   ]
-  },
-  {
-   "text": "Kilitli çekmeceyi aç (şifre bir mektupta saklı)",
-   "requires": [
-    "visited:nina_ofis"
-   ],
+   "text": "Gece Kuşu kim?",
    "until": [
     "clue:taslaklar"
    ]
   },
   {
-   "text": "Stüdyoya git, Nina'nın bıraktığı bandı bul",
-   "requires": [
-    "clue:taslaklar"
-   ],
+   "text": "Nina stüdyoda bir bant bıraktığını söylüyor. Neden şimdi?",
    "until": [
     "flag:studyo_kurtuldu"
    ]
   },
   {
-   "text": "Sid'i kim öldürdü? Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
-   "requires": [
-    "flag:studyo_kurtuldu"
-   ],
-   "until": [
-    "ded:d_erken",
-    "ded:d_bant",
-    "ded:d_ciglik",
-    "ded:d_perde",
-    "ded:d_motif"
-   ]
-  },
-  {
-   "text": "FCD'ye dön, Nina'yı sorgu odasına al",
-   "requires": [
-    "flag:studyo_kurtuldu"
-   ],
+   "text": "Sid Harlow'u kim öldürdü?",
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -4017,7 +4096,7 @@
    "until": [
     "flag:studyo_kurtuldu"
    ],
-   "h1": "Nina seni stüdyoya çağırdı. Tuzak kokuyor ama bant orada. Stüdyodaki masaya bak.",
+   "h1": "Tuzak kokuyor. Ama sen zaten gideceksin, değil mi? Arkandayım.",
    "h2": "Kontrol odasından stüdyoya geç. Mikrofon masasındaki makaraya tıkla."
   },
   {
@@ -4025,7 +4104,7 @@
     "flag:seen_ray",
     "clue:teddy_sise"
    ],
-   "h1": "Radyo binasının kapısının önünde bir viski şişesi var. Al onu, işimize yarayacak.",
+   "h1": "Yağmurun altında unutulmuş bir hediye. Kimse almamış, tuhaf.",
    "h2": "Radyo binasının kapısının önündeki viski şişesini al.",
    "room": "radyo_onu"
   },
@@ -4036,7 +4115,7 @@
    "requires": [
     "flag:seen_ray"
    ],
-   "h1": "Arşiv anahtarı Ray'in kemerinde asılı. Ray içkiye zaafı olan biri: viskiyi ona ver, o içerken anahtarı al.",
+   "h1": "Ray o anahtarlığı ölse bırakmaz. Bir yudum bir şey olsa belki, demedi mi?",
    "h2": "Ray ile konuş, 'Kanıt göster', viski şişesi. Ya da defterden şişeyi seçip Ray'e kullan. Çubuk sarıdayken bas, birkaç kere.",
    "room": "radyo_lobi"
   },
@@ -4044,7 +4123,7 @@
    "until": [
     "clue:bant_makinesi"
    ],
-   "h1": "Kontrol odasındaki bant makinesi boş dönüyor. Bandın kutusu stüdyonun çöp kutusunda olabilir.",
+   "h1": "Makine boş dönüyor. Bandı kim çıkardıysa bir yere atmış olmalı.",
    "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan. Bant kendiliğinden çalar: silahtan hemen önceki tık sesinde boşluğa bas ya da makineye tıkla.",
    "room": "kontrol"
   },
@@ -4055,7 +4134,7 @@
    "requires": [
     "clue:arsiv_anahtari"
    ],
-   "h1": "Ray'in arşiv anahtarı lobideki dosya dolabının alt çekmecesini açıyor.",
+   "h1": "O anahtar kapı anahtarına benzemiyor. Daha küçük bir kilit için sanki.",
    "h2": "Lobideki gri dosya dolabına arşiv anahtarını kullan.",
    "room": "radyo_lobi"
   },
@@ -4063,7 +4142,7 @@
    "until": [
     "clue:kahve"
    ],
-   "h1": "Sid'in son kahvesi stüdyo masasında. Oscar'ın Gözü'nü aç ({key:eye}), masaya bak.",
+   "h1": "Stüdyoda bir şeye bakıp geçtik gibi geliyor. O gözünle bir daha bak.",
    "h2": "Stüdyoda Oscar'ın Gözü'nü aç ({key:eye}), masadaki kahveyi al.",
    "room": "studyo"
   },
@@ -4074,18 +4153,18 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Otopsi sonucu çıkmış olmalı. Arabaya bin, FCD'ye dön, Şef Calloway'e sor.",
+   "h1": "Doktor işini bitirmiştir. Sid'in saatini bir tek o söyler.",
    "h2": "FCD'de Şef Calloway'e otopsiyi sor."
   },
   {
    "until": [
-    "ded:d_tuzak"
+    "flag:teddy_not"
    ],
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Önce tehdit notunu Teddy'ye göster, altında onun harfi var. Sonra notu Gece Kuşu mektuplarıyla tahtada bağla.",
-   "h2": "Tahtada tehdit notunu Gece Kuşu mektuplarıyla bağla. İkisinde de 'e' yarım."
+   "h1": "O notun altında bir harf var. Sahibi olduğunu düşündüğümüz adama hiç göstermedik.",
+   "h2": "Tehdit notunu stüdyodaki Teddy'ye göster."
   },
   {
    "until": [
@@ -4094,7 +4173,7 @@
    "requires": [
     "flag:gun2"
    ],
-   "h1": "Sid'in ajandasındaki 'L.' Lorraine. Kafesine gidip yalanını yakalayalım.",
+   "h1": "Ajandada 'L.' yazıyor. Eski bir eş, eski bir hesap. Kahvesi de fena değilmiş.",
    "h2": "Lorraine'in yalanını giriş defteriyle yakala, sonra ajandayı göster. Ya da zarfı çantasından kendin al."
   },
   {
@@ -4104,7 +4183,7 @@
    "requires": [
     "flag:izin_nina"
    ],
-   "h1": "Nina'nın çekmecesi dört rakamla açılıyor. Gece Kuşu mektuplarının köşesinde bir numara vardı. Defteri aç, mektuplara bak.",
+   "h1": "Sekiz yıl mektup yazan biri sayılarını da saklar. Kağıdın köşelerine hiç baktın mı?",
    "h2": "Mektupların köşesindeki numara 2847. Çekmeceye 2847 yaz.",
    "room": "nina_ofis"
   }

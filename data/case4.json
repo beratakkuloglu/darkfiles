@@ -433,8 +433,7 @@
    "walk": [
     18,
     334
-   ],
-   "talk_text": "Birimdekilerle konuş"
+   ]
   },
   "sokak": {
    "name": "Mercer St.",
@@ -1447,7 +1446,14 @@
     "kum_torbasi"
    ],
    "text": "Sandık kendi devrilmedi. Biri kum torbasıyla düşürdü, sonra yerini düzeltti.",
-   "where": "Sandığın dibindeki iz ve asma kattaki torba."
+   "where": "Sandığın dibindeki iz ve asma kattaki torba.",
+   "q": "Sandık kendi mi devrildi?",
+   "nudge": "Yerde bir iz var, yukarıda da bir ağırlık. Devrilen bir sandık yukarıda bir şey bırakır mı, Penn?",
+   "mean": "Biri sandığı ağırlıkla düşürdü, sonra yerini düzeltti.",
+   "wrong": [
+    "İskelenin sallantısı sandığı kaydırdı.",
+    "Pell sandığı kendi üstüne çekti."
+   ]
   },
   {
    "id": "d_sahneci",
@@ -1456,7 +1462,14 @@
     "kum_torbasi"
    ],
    "text": "Karşı ağırlık, makinist düğümü. Bu bir sahne düzeneği. Katil perde arkasında çalışmış biri.",
-   "where": "Asma kattaki ip ve kum torbası."
+   "where": "Asma kattaki ip ve kum torbası.",
+   "q": "Bu düzeneği kim kurabilir?",
+   "nudge": "O düğüme bakarken bir yere gittin sen. İpin ucundaki torba da sana bir şey hatırlattı, değil mi?",
+   "mean": "Bu bir sahne düzeneği. Kuran kişi perde arkasında çalışmış.",
+   "wrong": [
+    "Bu bir gemici düğümü. Kuran kişi denizci.",
+    "Düzenek depodaki vinçten kalma."
+   ]
   },
   {
    "id": "d_moretti",
@@ -1465,7 +1478,14 @@
     "pell_ajanda"
    ],
    "text": "Depo geceleri Moretti'nin. Pell ona da şantaj yapıyordu: 'S.M. 2000'.",
-   "where": "Sandıktaki viski ve Pell'in ajandası."
+   "where": "Sandıktaki viski ve Pell'in ajandası.",
+   "q": "Pell, Moretti'den ne istiyordu?",
+   "nudge": "Ajandadaki S.M. harflerini şişelerin mumunda da görmüş gibiyim. Fırın kokusu mu desem?",
+   "mean": "Depodaki kaçak viski Moretti'nin. Pell bunun için para sızdırıyordu.",
+   "wrong": [
+    "Moretti, Pell'den viski satın alıyordu.",
+    "Pell, Moretti adına viski kaçırıyordu."
+   ]
   },
   {
    "id": "d_santaj",
@@ -1474,7 +1494,14 @@
     "rehin_defteri"
    ],
    "text": "'V.R.' Victor Rook. Pell ona 1999'da rehin bıraktığı bir yüzükle şantaj yapıyordu.",
-   "where": "Ajandadaki baş harfler ve rehin defteri."
+   "where": "Ajandadaki baş harfler ve rehin defteri.",
+   "q": "V.R. kim ve neyi saklıyor?",
+   "nudge": "V.R. harfleri kafama takıldı. Pell'in müşterilerini yazdığı bir defter daha vardı.",
+   "mean": "V.R., Victor Rook. Pell onu bir yüzükle tehdit ediyordu.",
+   "wrong": [
+    "Rook yüzüğü Pell'e satıp borcunu kapattı.",
+    "V.R. bir kişi değil, Vesper'in rehin fişi."
+   ]
   },
   {
    "id": "d_arka_kapi",
@@ -1483,7 +1510,14 @@
     "moretti_ifadesi"
    ],
    "text": "Katil ön kapıyı içeriden zincirleyip arka kapıdan çıktı. Arka kapının anahtarı sadece bekçide.",
-   "where": "Ön kapının zinciri ve Moretti'nin sözü."
+   "where": "Ön kapının zinciri ve Moretti'nin sözü.",
+   "q": "Katil zincirli depodan nasıl çıktı?",
+   "nudge": "Zincir içeriden takılıydı. Moretti'nin anahtar hakkında dediğini hatırla. Bana hiç rahat gelmedi.",
+   "mean": "Arka kapıdan çıktı. Oranın anahtarı bir tek bekçide var.",
+   "wrong": [
+    "Moretti'nin adamları zinciri dışarıdan taktı.",
+    "Katil polis gelene kadar içeride saklandı."
+   ]
   },
   {
    "id": "d_alibi",
@@ -1492,7 +1526,14 @@
     "tommy_ifadesi"
    ],
    "text": "Rook o gece kulübede değildi. Kartını Tommy bastı.",
-   "where": "İskele 14'teki kart ve Tommy."
+   "where": "İskele 14'teki kart ve Tommy.",
+   "q": "Rook o gece kulübesinde miydi?",
+   "nudge": "Tommy konuştuktan sonra o basılmış karta bir daha bakmak istedim. Sen istemedin mi?",
+   "mean": "Rook kulübede değildi. Kartını Tommy bastı.",
+   "wrong": [
+    "Rook kartını basıp uyuyakaldı.",
+    "Tommy kartı yanlış kişi için bastı."
+   ]
   },
   {
    "id": "d_frankie_degil",
@@ -1501,7 +1542,14 @@
     "tommy_ifadesi"
    ],
    "text": "Frankie geldi ama içeri giremedi. Kapı zincirliydi.",
-   "where": "Kapıdaki onluk ve Tommy'nin gördükleri."
+   "where": "Kapıdaki onluk ve Tommy'nin gördükleri.",
+   "q": "Frankie içeri girebildi mi?",
+   "nudge": "Eşikteki o onluk dışarıdan yuvarlanmış. Tommy'nin kapıda gördüğü adamı düşünüyorum.",
+   "mean": "Frankie kapıyı zorladı ama içeri hiç giremedi.",
+   "wrong": [
+    "Frankie içeri girdi, onluğu çıkarken düşürdü.",
+    "Onluğu Rook, Frankie'yi yakmak için koydu."
+   ]
   }
  ],
  "speakers": {
@@ -1588,7 +1636,6 @@
     ]
    ],
    "claim": "Arkanızdayım, danışman.",
-   "can_press": false,
    "topics": []
   },
   "rook": {
@@ -1617,7 +1664,6 @@
     ]
    ],
    "claim": "Bütün gece kulübedeydim. Sabah geldim, Bay Pell'i sandığın altında buldum.",
-   "can_press": true,
    "topics": [
     {
      "q": "Ne sarıyorsun?",
@@ -1680,6 +1726,21 @@
      [
       "Rook",
       "Elim bilir. Bakmama gerek yok."
+     ]
+    ],
+    "tell": "Halatı bakmadan sarıyordu. Eli hiç şaşmadı. Ama 'bütün gece' derken bir tur atladı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Uzun gece olmuş, Victor."
+     ],
+     [
+      "Rook",
+      "Alışığım, Büyük Valentino."
+     ],
+     [
+      "Maya",
+      "Bütün gece kulübede, tek başına. Gören kimse yok, Penn."
      ]
     ]
    },
@@ -1752,7 +1813,6 @@
     ]
    ],
    "claim": "Kazaydı.",
-   "can_press": false,
    "topics": []
   },
   "eli": {
@@ -1773,7 +1833,6 @@
     ]
    ],
    "claim": "Dün gece evdeydim. Erken yattım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Kasanın şifresi?",
@@ -1836,6 +1895,48 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "suphe",
+    "tell": "Kimse sormadan 'erken yattım' dedi. Ayakkabılarının kenarında kum vardı. Bu sokakta kum yok.",
+    "right": [
+     [
+      "Oscar",
+      "Erken yatan adamın gözleri böyle kızarmaz, Eli."
+     ],
+     [
+      "Eli",
+      "Yatmadım, tamam! Pistteydim. Ustam öğrenseydi beni öldürürdü."
+     ],
+     [
+      "",
+      "Söylediği şeyi duydu. Yüzü bembeyaz oldu."
+     ],
+     [
+      "Eli",
+      "O bana iş vermişti. Kötü bir adamdı ama iş vermişti. Şimdi kime kızacağım ben?"
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Peki Eli."
+     ],
+     [
+      "Eli",
+      "Peki. İyi. Peki."
+     ],
+     [
+      "Maya",
+      "Üç kere 'peki' dedi, Penn."
+     ]
+    ],
+    "angry": [
+     [
+      "Eli",
+      "Ben öldürmedim! Herkes çırağa bakar zaten! Hep çırağa!"
+     ]
+    ]
    }
   },
   "frankie": {
@@ -1866,7 +1967,6 @@
     ]
    ],
    "claim": "Dün gece depoya hiç gitmedim. Buradaydım.",
-   "can_press": false,
    "topics": [
     {
      "q": "Pell'i nereden tanırsın?",
@@ -2056,6 +2156,37 @@
       }
      ]
     }
+   },
+   "read": {
+    "truth": "yalan",
+    "tell": "Elini cebine attı, bir şey aradı, bulamadı. Sonra parmaklarıyla boşluğu çevirdi.",
+    "right": [
+     [
+      "Oscar",
+      "Cebinde bir şey eksik gibi, Frankie."
+     ],
+     [
+      "Frankie",
+      "Para. Hep para eksik."
+     ]
+    ],
+    "wrong": [
+     [
+      "Oscar",
+      "Peki. Buradaydın."
+     ],
+     [
+      "Frankie",
+      "Buradaydım. Köpeklere sor."
+     ],
+     [
+      "Maya",
+      "Köpekler yalan söylemez, Penn. O yüzden onlara sormanı istiyor."
+     ]
+    ],
+    "proof": [
+     "onluk"
+    ]
    }
   },
   "pruitt": {
@@ -2076,7 +2207,6 @@
     ]
    ],
    "claim": "Dün o dükkana hiç gitmedim.",
-   "can_press": true,
    "lie": {
     "on": "claim",
     "needs": "tebesir",
@@ -2106,6 +2236,21 @@
      [
       "Pruitt",
       "Terziyim. Her yerimde toz var."
+     ]
+    ],
+    "tell": "Kapının önüne geçmişti. Parmak uçlarında mavi bir toz vardı.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Evinizdeydiniz. Anladım."
+     ],
+     [
+      "Pruitt",
+      "İyi. Çıkarken kapıyı çekin."
+     ],
+     [
+      "",
+      "Elini eteğine sildi. Kumaşta mavi bir iz kaldı."
      ]
     ]
    },
@@ -2213,7 +2358,6 @@
     ]
    ],
    "claim": "Bay Moretti misafir sever. Silahlı misafir sevmez.",
-   "can_press": false,
    "topics": [
     {
      "q": "İçeri girebilir miyim?",
@@ -2258,7 +2402,6 @@
     ]
    ],
    "claim": "Pell'i ben öldürmedim. Ölü adam borç ödemez.",
-   "can_press": false,
    "topics": [
     {
      "q": "Depodaki viski senin.",
@@ -2387,6 +2530,30 @@
       ]
      ]
     }
+   },
+   "read": {
+    "truth": "inan",
+    "tell": "Sesi hiç yükselmedi. Yalan söylemesine gerek olmayan bir adamın sakinliği vardı.",
+    "right": [
+     [
+      "Oscar",
+      "İnanıyorum. Sen yapsan sandık devrilmezdi, sandık hiç bulunmazdı."
+     ],
+     [
+      "",
+      "Moretti uzun uzun baktı. Sonra güldü."
+     ],
+     [
+      "Moretti",
+      "Akıllı ellerin varmış, Valentino. Sana bir şey: o gece bir adamım depoya gitti, ön kapı açılmadı. Benim depomda bana kapı açılmadı."
+     ]
+    ],
+    "angry": [
+     [
+      "Moretti",
+      "Fırınımda, çöreğimi yerken bana yalancı diyorsun. Bunu bir kere duydum say. İkincisini duymam."
+     ]
+    ]
    }
   },
   "tommy": {
@@ -2407,7 +2574,6 @@
     ]
    ],
    "claim": "Victor dün gece bütün gece kulübedeydi. Kartı basılı.",
-   "can_press": true,
    "lie": {
     "on": "claim",
     "needs": "vardiya_karti",
@@ -2442,6 +2608,21 @@
      [
       "Tommy",
       "Rüzgar oradan esiyor."
+     ]
+    ],
+    "tell": "Cevap verirken denize baktı. Kulübe tam arkasındaydı, bir kere bile dönmedi.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "İyi bir arkadaşın varmış."
+     ],
+     [
+      "Tommy",
+      "Victor'un başka kimsesi yok."
+     ],
+     [
+      "Maya",
+      "Sana kulübeyi anlatmadı, Penn. Arkadaşını anlattı."
      ]
     ]
    },
@@ -2788,8 +2969,7 @@
      "Dükkanı çırağı açık tutuyormuş. Gidelim."
     ]
    ],
-   "msg": "Haritada yeni yerler açıldı.",
-   "hint": "Sandığın devrildiği yere bak, asma kata çık. Tahtada iki kanıtı bağla."
+   "msg": "Haritada yeni yerler açıldı."
   },
   {
    "flag": "aksam",
@@ -2812,8 +2992,7 @@
      "Sen içersin. Ben izlerim."
     ]
    ],
-   "msg": "Haritada yeni bir yer açıldı: Moretti Bakery.",
-   "hint": "Sandıktaki viskiyi Pell'in ajandasıyla bağla."
+   "msg": "Haritada yeni bir yer açıldı: Moretti Bakery."
   },
   {
    "flag": "sayfa_karar",
@@ -2984,8 +3163,7 @@
      "Rook'un dolabı. Önce oraya bakacağız."
     ]
    ],
-   "msg": "Rook'un dolabını aç.",
-   "hint": "Bütün kartları kur, sonra depoya dön."
+   "msg": "Depo bu gece bize açık."
   }
  ],
  "tricks": {
@@ -3571,214 +3749,43 @@
  },
  "goals": [
   {
-   "text": "Koridora çık",
-   "requires": [
-    "here:oscar_ofis",
-    "flag:ofis_done"
-   ],
-   "until": [
-    "visited:koridor"
-   ]
-  },
-  {
-   "text": "Asansörle FCD'ye in",
-   "until": [
-    "visited:fcd"
-   ]
-  },
-  {
-   "text": "Şef Calloway ile konuş",
+   "text": "Şef Calloway büroda bekliyor.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Arabaya bin, haritadan limandaki depoya git",
+   "text": "Olay yeri: limandaki depo.",
    "until": [
     "visited:ambar"
    ]
   },
   {
-   "text": "Bekçiyle konuş",
-   "requires": [
-    "visited:ambar"
-   ],
+   "text": "Herkes kaza diyor. Sandık gerçekten kendi mi devrildi?",
    "until": [
-    "flag:seen_rook"
-   ]
-  },
-  {
-   "text": "Büyük sandığın çevresine bak",
-   "requires": [
-    "visited:ambar"
-   ],
-   "until": [
-    "clue:kayma_izi"
-   ]
-  },
-  {
-   "text": "Asma kata çık (merdiven tavanda, uzun bir şey lazım)",
-   "requires": [
-    "visited:ambar"
-   ],
-   "until": [
-    "clue:kum_torbasi"
-   ]
-  },
-  {
-   "text": "Ön kapıya ve eşiğe bak",
-   "requires": [
-    "visited:ambar"
-   ],
-   "until": [
-    "clue:zincir",
-    "clue:onluk"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: sandık kendi mi devrildi?",
-   "requires": [
-    "clue:kayma_izi",
-    "clue:kum_torbasi"
-   ],
-   "until": [
-    "ded:d_kaza_degil"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: ip ve kum torbası ne anlatıyor?",
-   "requires": [
-    "clue:kesik_ip"
-   ],
-   "until": [
-    "ded:d_sahneci"
-   ]
-  },
-  {
-   "text": "Büyük sandığa dön, numarayı yeniden kur",
-   "requires": [
-    "ded:d_sahneci"
-   ],
-   "until": [
-    "clue:viski"
-   ]
-  },
-  {
-   "text": "Pell'in dükkanına git",
-   "requires": [
     "flag:ogle"
-   ],
-   "until": [
-    "visited:rehinci"
    ]
   },
   {
-   "text": "Pell'in kasasını aç (şifre dükkanla ilgili)",
-   "requires": [
-    "visited:rehinci"
-   ],
+   "text": "Isaac Pell'in ölmesi kimin işine yaradı?",
    "until": [
-    "clue:yuzuk"
-   ]
-  },
-  {
-   "text": "Onluğun sahibini köpek pistinde bul",
-   "requires": [
-    "flag:ogle",
-    "clue:onluk"
-   ],
-   "until": [
-    "flag:frankie_itiraf"
-   ]
-  },
-  {
-   "text": "Terzi Pruitt'in evine git",
-   "requires": [
-    "flag:pruitt_adi"
-   ],
-   "until": [
-    "flag:pressed:pruitt"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: depo kimin?",
-   "requires": [
-    "clue:viski",
-    "clue:pell_ajanda"
-   ],
-   "until": [
-    "ded:d_moretti"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: V.R. kim?",
-   "requires": [
-    "clue:pell_ajanda",
-    "clue:rehin_defteri"
-   ],
-   "until": [
-    "ded:d_santaj"
-   ]
-  },
-  {
-   "text": "Moretti'nin fırınına git",
-   "requires": [
     "flag:aksam"
-   ],
-   "until": [
-    "clue:moretti_ifadesi"
    ]
   },
   {
-   "text": "Kanıt tahtası: kapıyı kim zincirledi?",
-   "requires": [
-    "clue:moretti_ifadesi"
-   ],
+   "text": "Ön kapı içeriden zincirliydi. Katil nereden çıktı?",
    "until": [
     "ded:d_arka_kapi"
    ]
   },
   {
-   "text": "İskele 14'e git, Rook'un kulübesine bak",
-   "requires": [
-    "ded:d_arka_kapi"
-   ],
+   "text": "O gece söylediği yerde olmayan kim?",
    "until": [
-    "clue:vardiya_karti"
-   ]
-  },
-  {
-   "text": "Tommy'nin üzerine git",
-   "requires": [
-    "clue:vardiya_karti"
-   ],
-   "until": [
-    "clue:tommy_ifadesi"
-   ]
-  },
-  {
-   "text": "Kanıt tahtası: Rook o gece neredeydi?",
-   "requires": [
-    "clue:tommy_ifadesi"
-   ],
-   "until": [
-    "ded:d_alibi"
-   ]
-  },
-  {
-   "text": "Rook'un dolabını aç",
-   "requires": [
     "flag:gece"
-   ],
-   "until": [
-    "flag:dolap_acik"
    ]
   },
   {
-   "text": "Rook ile yüzleş",
-   "requires": [
-    "flag:dolap_acik"
-   ],
+   "text": "Perdeyi kim çekti?",
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -3793,7 +3800,7 @@
    "requires": [
     "visited:ambar"
    ],
-   "h1": "Asma kata çıkmak için uzun bir şey lazım. Duvara bak.",
+   "h1": "Tavanda bir merdiven var. Kolun yetişmez, ama birinin yetişmiş.",
    "h2": "Duvardaki kancalı sopayı al.",
    "room": "ambar"
   },
@@ -3804,7 +3811,7 @@
    "requires": [
     "clue:kanca_sopa"
    ],
-   "h1": "Kancayı merdivene kullan.",
+   "h1": "O sopayı baston diye mi taşıyacaksın? Yukarı bak.",
    "h2": "Defterde kancalı sopayı seç, 'Bunu kullan' de, tavandaki merdivene tıkla.",
    "room": "ambar"
   },
@@ -3815,30 +3822,9 @@
    "requires": [
     "visited:ambar"
    ],
-   "h1": "Sandığın dibine bak, zeminde bir şey var.",
+   "h1": "Sandığa bakıp duruyoruz. Yere kimse bakmadı.",
    "h2": "Büyük sandığın solunda, zemindeki ize tıkla.",
    "room": "ambar"
-  },
-  {
-   "until": [
-    "ded:d_kaza_degil"
-   ],
-   "requires": [
-    "clue:kayma_izi",
-    "clue:kum_torbasi"
-   ],
-   "h1": "Zemindeki iz ve kum torbası aynı şeyi söylüyor. Tahtada bağla.",
-   "h2": "Tahtada kayma izini kum torbasıyla bağla."
-  },
-  {
-   "until": [
-    "ded:d_sahneci"
-   ],
-   "requires": [
-    "clue:kesik_ip"
-   ],
-   "h1": "İp ve torba. Bir sahne düzeneği gibi. Tahtada bağla.",
-   "h2": "Tahtada kesik ipi kum torbasıyla bağla."
   },
   {
    "until": [
@@ -3847,7 +3833,7 @@
    "requires": [
     "ded:d_sahneci"
    ],
-   "h1": "Sandığa dön. Numarayı sırayla kur.",
+   "h1": "Elinde ip var, torba var. Bana o geceyi yeniden oynat.",
    "h2": "Büyük sandığa tıkla. Sıra: Pell gelir, ip kesilir, torba düşer, sandık devrilir, sandık geri çekilir.",
    "room": "ambar"
   },
@@ -3858,7 +3844,7 @@
    "requires": [
     "visited:rehinci"
    ],
-   "h1": "Kasanın şifresi dükkanın açıldığı yıl. Tabelaya bak.",
+   "h1": "Pell şifresini hiç değiştirmezmiş. Gurur duyan esnaf tarihini camına yazar.",
    "h2": "Kasaya tıkla, 1971 yaz.",
    "room": "rehinci"
   },
@@ -3869,7 +3855,7 @@
    "requires": [
     "clue:tebesir"
    ],
-   "h1": "Arka camı kimin kırdığını çırağa sor.",
+   "h1": "O camı kıran birini çırak mutlaka görmüştür ya da duymuştur.",
    "h2": "Eli'ye 'Arka camı kim kırdı?' diye sor.",
    "room": "rehinci"
   },
@@ -3881,7 +3867,7 @@
     "clue:onluk",
     "visited:pist"
    ],
-   "h1": "Frankie'ye onluğunu göster.",
+   "h1": "Frankie cebini yokluyor. Uğurlu bir şey kaybetmiş gibi.",
    "h2": "Frankie ile konuş, 'Kanıt göster', onluğu seç. Hangi eli sıkıyor, ona bak.",
    "room": "pist"
   },
@@ -3892,31 +3878,9 @@
    "requires": [
     "visited:pruitt"
    ],
-   "h1": "Pruitt 'gitmedim' diyor. Tebeşir tersini söylüyor. Üzerine git.",
-   "h2": "Pruitt ile konuş, 'Üzerine git' de, mavi tebeşiri göster.",
+   "h1": "Parmak uçlarına baktın mı? O maviyi bugün bir yerde daha gördük.",
+   "h2": "Pruitt ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, mavi tebeşiri göster.",
    "room": "pruitt"
-  },
-  {
-   "until": [
-    "ded:d_moretti"
-   ],
-   "requires": [
-    "clue:viski",
-    "clue:pell_ajanda"
-   ],
-   "h1": "Viskinin mührü ve ajandadaki S.M. Tahtada bağla.",
-   "h2": "Tahtada viskiyi ajandayla bağla."
-  },
-  {
-   "until": [
-    "ded:d_santaj"
-   ],
-   "requires": [
-    "clue:pell_ajanda",
-    "clue:rehin_defteri"
-   ],
-   "h1": "Ajandadaki V.R. ve rehin defteri. Tahtada bağla.",
-   "h2": "Tahtada ajandayı rehin defteriyle bağla."
   },
   {
    "until": [
@@ -3925,7 +3889,7 @@
    "requires": [
     "visited:firinonu"
    ],
-   "h1": "Lou ile konuş, içeri girelim.",
+   "h1": "Kapıda Lou var. Seni seviyor mu, dövecek mi, sorunca anlarız.",
    "h2": "Lou'ya 'İçeri girebilir miyim?' diye sor.",
    "room": "firinonu"
   },
@@ -3936,19 +3900,9 @@
    "requires": [
     "visited:firin"
    ],
-   "h1": "Moretti'ye viskiyi sor. Bir numara isteyecek.",
+   "h1": "Patron konuşmadan önce eğlenmek ister. Sen de eğlendirmeyi bilirsin.",
    "h2": "Moretti ile konuş, viskiyi sor, saatini çubuk sarıdayken al.",
    "room": "firin"
-  },
-  {
-   "until": [
-    "ded:d_arka_kapi"
-   ],
-   "requires": [
-    "clue:moretti_ifadesi"
-   ],
-   "h1": "Ön kapının zinciri ve Moretti'nin sözü. Tahtada bağla.",
-   "h2": "Tahtada zinciri Moretti'nin sözüyle bağla."
   },
   {
    "until": [
@@ -3957,7 +3911,7 @@
    "requires": [
     "visited:iskele"
    ],
-   "h1": "Kulübedeki kart saatine bak.",
+   "h1": "Rook 'bütün gece' dedi. Kulübede kart basılan bir saat olmalı, Penn.",
    "h2": "Kulübenin önündeki vardiya kartına tıkla.",
    "room": "iskele"
   },
@@ -3968,19 +3922,9 @@
    "requires": [
     "clue:vardiya_karti"
    ],
-   "h1": "Tommy Rook'u koruyor. Kartı göstererek üzerine git.",
-   "h2": "Tommy ile konuş, 'Üzerine git' de, vardiya kartını göster.",
+   "h1": "Tommy arkadaşı için denize bakarak konuştu. Kağıda bakarak konuşsun.",
+   "h2": "Tommy ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, vardiya kartını göster.",
    "room": "iskele"
-  },
-  {
-   "until": [
-    "ded:d_alibi"
-   ],
-   "requires": [
-    "clue:tommy_ifadesi"
-   ],
-   "h1": "Kart ve Tommy'nin ifadesi. Tahtada bağla.",
-   "h2": "Tahtada vardiya kartını Tommy'nin ifadesiyle bağla."
   },
   {
    "until": [
@@ -3989,7 +3933,7 @@
    "requires": [
     "flag:gece"
    ],
-   "h1": "Rook'un dolabı sağda.",
+   "h1": "Bir bekçinin hayatı bir dolaba sığar. Burada bir tane var.",
    "h2": "Dolaba tıkla. İzin yoksa maymuncuğu kullan.",
    "room": "ambar"
   },
@@ -4000,7 +3944,7 @@
    "requires": [
     "flag:dolap_acik"
    ],
-   "h1": "Rook indi. Onunla yüzleş.",
+   "h1": "Danışman, bekçi burada. Ben kapıdayım.",
    "h2": "Rook ile konuş, 'Suçla' de. İtirazlarda doğru kanıtı göster."
   }
  ]

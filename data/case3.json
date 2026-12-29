@@ -805,8 +805,7 @@
    "walk": [
     18,
     334
-   ],
-   "talk_text": "Birimdekilerle konuş"
+   ]
   },
   "sokak": {
    "name": "Mercer St.",
@@ -1276,7 +1275,7 @@
        ],
        [
         "Maya",
-        "Ambulans yolda. Kanıtları tahtada topla, Penn. Walter'ı sonra FCD'ye çağırırız."
+        "Ambulans yolda. Elimizdekileri bir araya getir, Penn. Bu iş daha bitmedi."
        ]
       ]
      }
@@ -1938,7 +1937,14 @@
     "canta"
    ],
    "text": "Benny kumar borçlusu. 300 dolar, cumaya kadar. Alacaklının adı F.",
-   "where": "Benny'nin defterine ve okulun arkasındaki çantaya bak."
+   "where": "Benny'nin defterine ve okulun arkasındaki çantaya bak.",
+   "q": "Benny cumadan neden korkuyordu?",
+   "nudge": "Defterde bir harf, bir sayı, bir gün vardı. Çantasındaki not da birinin baş harfiyle bitiyor. Sence tesadüf mü?",
+   "mean": "Benny kumar borcuna batmış. Cumaya 300 dolar lazım.",
+   "wrong": [
+    "Benny cuma günü pistte işe başlayacaktı.",
+    "Biri Benny'ye 300 dolar borçluydu."
+   ]
   },
   {
    "id": "d_kagit",
@@ -1947,7 +1953,14 @@
     "fis_rulosu"
    ],
    "text": "Fidye notu Walter'ın kasa rulosundan yırtılmış.",
-   "where": "Fidye notunu bakkalın kasa rulosuyla karşılaştır."
+   "where": "Fidye notunu bakkalın kasa rulosuyla karşılaştır.",
+   "q": "Fidye notunun kağıdı nereden geldi?",
+   "nudge": "O notun kenarı düz kesilmemişti. Bakkalda da gözün bir şeye takıldı, gördüm.",
+   "mean": "Not, Walter'ın kasa rulosundan yırtılmış.",
+   "wrong": [
+    "Walter da aynı kırtasiyeden alışveriş ediyor.",
+    "Not okuldaki bir defterden koparılmış."
+   ]
   },
   {
    "id": "d_kulube",
@@ -1956,7 +1969,14 @@
     "corek"
    ],
    "text": "Arayan un ve tarçınla çalışan biri. Bakkalın karşısındaki kulübeden aradı.",
-   "where": "Kulübedeki ahizeye ve Walter'ın çöreğine bak."
+   "where": "Kulübedeki ahizeye ve Walter'ın çöreğine bak.",
+   "q": "Telefon eden kişi elinde ne taşıyordu?",
+   "nudge": "Ahizeyi koklayınca yüzün değişti. Demin çörek yerken de aynı yüzü yaptın.",
+   "mean": "Arayanın elinde un ve tarçın vardı. Çöreği yoğuran biri.",
+   "wrong": [
+    "Arayan, çörek almış bir müşteri.",
+    "Benny kulübede çörek yemiş."
+   ]
   },
   {
    "id": "d_borc",
@@ -1965,7 +1985,14 @@
     "fidye_notu"
    ],
    "text": "Fidye neredeyse tam Walter'ın borcu kadar. Vadesi cuma, yani bugün.",
-   "where": "Frankie'nin listesine ve fidye notuna bak."
+   "where": "Frankie'nin listesine ve fidye notuna bak.",
+   "q": "Neden tam on iki bin dolar?",
+   "nudge": "Fidyeciler yuvarlak para ister. On iki bin tuhaf bir rakam. Frankie'nin listesindeki sayılara baktın mı?",
+   "mean": "Fidye, Walter'ın borcunu faiziyle kapatacak kadar.",
+   "wrong": [
+    "Frankie, Benny'nin borcunu ninesinden istiyor.",
+    "Stan kendi borcunun altı katını istiyor."
+   ]
   },
   {
    "id": "d_depo",
@@ -1974,7 +2001,14 @@
     "hale_ifadesi"
    ],
    "text": "Benny bakkala para kazanmaya gitti ve depodan hiç çıkmadı.",
-   "where": "Depo kapısındaki ata ve Hale'nin ifadesine bak."
+   "where": "Depo kapısındaki ata ve Hale'nin ifadesine bak.",
+   "q": "Benny okuldan çıkınca nereye gitti?",
+   "nudge": "Hale'nin anlattığı son cümle... O küçük at da kapının altından boşuna gelmedi.",
+   "mean": "Benny bakkala gitti ve o depodan hiç çıkmadı.",
+   "wrong": [
+    "Benny atı bakkala satıp parayla kaçtı.",
+    "Walter atı okuldan almış."
+   ]
   }
  ],
  "speakers": {
@@ -2009,7 +2043,6 @@
     ]
    ],
    "claim": "Saat altıda kepenk açılır, para gelir, ben giderim. Her ay aynı.",
-   "can_press": false,
    "topics": [
     {
      "q": "Walter ne kadar borçlu?",
@@ -2074,7 +2107,31 @@
       }
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "inan",
+    "tell": "Kürdanı ağzında çevirdi. Yalan söylemeye üşenecek kadar uykusuzdu.",
+    "right": [
+     [
+      "Oscar",
+      "İnanıyorum. Sen ne iş yaptığını saklamıyorsun."
+     ],
+     [
+      "Lou",
+      "Walter beni kapıda bekletmez. İçeri alır, çay koyar. Bu sabah içeride ışık var ama kapıya gelmiyor."
+     ],
+     [
+      "Maya",
+      "Bizi görmüştür. Belki de seni görmek istemiyordur, Lou."
+     ]
+    ],
+    "angry": [
+     [
+      "Lou",
+      "Bana yalancı diyen son adamın faizi ikiye katlandı, kiracı."
+     ]
+    ]
+   }
   },
   "sef": {
    "name": "Şef Calloway",
@@ -2195,7 +2252,6 @@
     ]
    ],
    "claim": "Benny'nin bir derdi yoktu. Hiçbir derdi.",
-   "can_press": true,
    "topics": [
     {
      "q": "Bugün nasıldı?",
@@ -2271,6 +2327,21 @@
      [
       "Hale",
       "Gözlüğüm kayıyor, Penn. Saat gece yarısı."
+     ]
+    ],
+    "tell": "'Hiçbir derdi' diye iki kere söyledi. İkincisinde gözlüğünü düzeltti.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Öğrencinizi iyi tanıyorsunuz."
+     ],
+     [
+      "Hale",
+      "Tanırım. Yani... tanıdığımı sanırım."
+     ],
+     [
+      "Maya",
+      "Önce 'tanırım', sonra 'sanırım' dedi, Penn."
      ]
     ]
    },
@@ -2500,7 +2571,31 @@
       }
      ]
     }
-   ]
+   ],
+   "read": {
+    "truth": "inan",
+    "tell": "Omuz silkti. Bunu daha önce de duymuş, bıkmış bir adamın omuz silkişiydi.",
+    "right": [
+     [
+      "Oscar",
+      "Buna inanıyorum. Senin kötü olduğun yer başka."
+     ],
+     [
+      "Frankie",
+      "Bak bu güzeldi. Babam da öyle derdi."
+     ],
+     [
+      "Frankie",
+      "Çocuk geçen hafta bana geldi. Ağlamadı. 'Cumaya bulurum' dedi. Nereden bulacağını sormadım. Keşke sorsaydım."
+     ]
+    ],
+    "angry": [
+     [
+      "Frankie",
+      "Çocuk kaçıran adama benziyor muyum, Penn? Benziyorsam söyleme, annem duymasın."
+     ]
+    ]
+   }
   },
   "stan": {
    "name": "Stan Kowalski",
@@ -2527,7 +2622,6 @@
     ]
    ],
    "claim": "Oğlum beni aramaz. Bir yıldır sesini duymadım.",
-   "can_press": true,
    "topics": [
     {
      "q": "Bugün neredeydiniz?",
@@ -2644,6 +2738,21 @@
       "Stan",
       "Şişeye her zaman uzanırım, Penn."
      ]
+    ],
+    "tell": "'Aramaz' derken eli şişeye, gözü telefona gitti.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Bir yıl uzun, Stan."
+     ],
+     [
+      "Stan",
+      "Uzun."
+     ],
+     [
+      "",
+      "Omuzları düştü. Bir şeyi yutmuş gibiydi."
+     ]
     ]
    }
   },
@@ -2660,7 +2769,6 @@
     ]
    ],
    "claim": "Benny bu hafta hiç uğramadı. Okul, kulüp. O çocuğun vakti mi var?",
-   "can_press": true,
    "topics": [
     {
      "q": "Kulübeyi bu gece kullanan oldu mu?",
@@ -2712,6 +2820,21 @@
       "Walter",
       "Unlu el, Oscar Bey. Hep silerim. Hamurdan."
      ]
+    ],
+    "tell": "Benny'nin adını duyunca elini önlüğüne sildi. Eli temizdi.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Haklısın Walter. Çocukların vakti olmuyor."
+     ],
+     [
+      "Walter",
+      "Olmuyor, oğlum. Bir çörek daha al."
+     ],
+     [
+      "Maya",
+      "Sen sorarken çörekleri saydı, Penn. İki kere."
+     ]
     ]
    }
   },
@@ -2724,7 +2847,6 @@
     ]
    ],
    "claim": "Benny bu hafta hiç uğramadı. Geçen salı sakız aldı, o kadar.",
-   "can_press": true,
    "topics": [
     {
      "q": "Depoda ne var?",
@@ -2787,6 +2909,21 @@
      [
       "Walter",
       "Yaşlandım, Oscar Bey. Eller eskisi gibi değil."
+     ]
+    ],
+    "tell": "Kahveyi fincanın dışına döktü. Otuz yıldır kahve koyan bir adam.",
+    "trust_lines": [
+     [
+      "Oscar",
+      "Bir sakız. O kadar."
+     ],
+     [
+      "Walter",
+      "O kadar, Oscar Bey."
+     ],
+     [
+      "",
+      "Depo kapısına bakmamak için çok uğraştı."
      ]
     ]
    }
@@ -3355,8 +3492,7 @@
      "if:flag:polis_gizli"
     ]
    ],
-   "msg": "Arabaya bin: harita açılır. Her yolculuk saati ilerletir.",
-   "hint": "Fidye notunu ve Benny'nin odasındaki defteri bul, Kowalski ile konuş."
+   "msg": "Arabaya bin: harita açılır. Her yolculuk saati ilerletir."
   },
   {
    "flag": "iz",
@@ -3460,8 +3596,7 @@
      "Oscar",
      "Bedava."
     ]
-   ],
-   "hint": "Benny'nin borcunu tahtada çöz, Frankie ve Stan ile konuş. Kulübeye ve Walter'ın çöreğine bak."
+   ]
   }
  ],
  "final": {
@@ -4077,187 +4212,37 @@
  },
  "goals": [
   {
-   "text": "Koridora çık, ev sahibinin kapısına git",
-   "requires": [
-    "flag:ofis_done"
-   ],
+   "text": "Bayan Kowalski kapısında bekliyor. Bu sefer kira için değil.",
    "until": [
     "visited:kowalski_ev"
    ]
   },
   {
-   "text": "Ev sahibini dinle, fidye notunu al",
-   "until": [
-    "flag:seen_kowalski",
-    "clue:fidye_notu"
-   ]
-  },
-  {
-   "text": "Benny'nin odasına gir, masadaki defteri oku",
-   "until": [
-    "flag:defter_bakildi"
-   ]
-  },
-  {
-   "text": "Defterdeki şifreyi satranç tahtasında çöz",
-   "until": [
-    "clue:benny_not"
-   ]
-  },
-  {
-   "text": "Oturma odasına, Bayan Kowalski'nin yanına dön",
-   "requires": [
-    "clue:benny_not"
-   ],
+   "text": "Benny'nin başı kiminle dertteydi?",
    "until": [
     "flag:gece"
    ]
   },
   {
-   "text": "Aşağı in, arabaya bin",
-   "requires": [
-    "flag:gece"
-   ],
-   "until": [
-    "visited:sokak"
-   ]
-  },
-  {
-   "text": "Haritadan okula git, satranç hocasının ifadesini al",
-   "requires": [
-    "flag:gece"
-   ],
-   "until": [
-    "flag:seen_hale"
-   ]
-  },
-  {
-   "text": "Okulun arka kapısını açtır",
-   "requires": [
-    "flag:seen_hale"
-   ],
-   "until": [
-    "flag:okul_arka"
-   ]
-  },
-  {
-   "text": "Arka bahçeye çık, konteynere bak",
-   "requires": [
-    "flag:okul_arka"
-   ],
-   "until": [
-    "clue:canta"
-   ]
-  },
-  {
-   "text": "Hocaya çantayı göster, gerçeği söylet",
-   "requires": [
-    "clue:canta"
-   ],
+   "text": "Benny'yi en son kim gördü?",
    "until": [
     "clue:hale_ifadesi"
    ]
   },
   {
-   "text": "Benny kime borçlu? Köpek pistinde o adamı bul",
-   "requires": [
-    "clue:canta"
-   ],
+   "text": "Fidyeyi isteyen kim?",
    "until": [
-    "flag:seen_frankie"
-   ]
-  },
-  {
-   "text": "Benny'nin borcunu hallet",
-   "requires": [
-    "flag:seen_frankie"
-   ],
-   "until": [
-    "flag:frankie_karar"
-   ]
-  },
-  {
-   "text": "Pansiyonda Benny'nin babasının ifadesini al",
-   "requires": [
-    "clue:hale_ifadesi"
-   ],
-   "until": [
-    "flag:seen_stan"
-   ]
-  },
-  {
-   "text": "Fidyeci nereden aradı? Haritadan Delancey'deki kulübeye git",
-   "requires": [
-    "clue:hale_ifadesi"
-   ],
-   "until": [
-    "visited:bakkal_onu"
-   ]
-  },
-  {
-   "text": "Bakkalın önündeki kulübeden son aranan numarayı tekrar ara",
-   "requires": [
-    "clue:hale_ifadesi",
-    "visited:bakkal_onu"
-   ],
-   "until": [
-    "clue:kulube_ahize"
-   ]
-  },
-  {
-   "text": "Dağıtılan çöreklerden bir tane al",
-   "requires": [
-    "visited:bakkal_onu"
-   ],
-   "until": [
-    "clue:corek"
-   ]
-  },
-  {
-   "text": "Benny'nin defterini okuldaki çantayla tahtada bağla",
-   "requires": [
-    "clue:canta"
-   ],
-   "until": [
-    "ded:d_kumar"
-   ]
-  },
-  {
-   "text": "Bakkala gir, kasaya ve depo kapısının eşiğine bak",
-   "requires": [
     "flag:safak"
-   ],
-   "until": [
-    "clue:fis_rulosu",
-    "clue:at_tasi"
    ]
   },
   {
-   "text": "Depo kapısını aç",
-   "requires": [
-    "clue:at_tasi"
-   ],
+   "text": "Saat sekize az kaldı. Benny nerede?",
    "until": [
     "flag:benny_kurtuldu"
    ]
   },
   {
-   "text": "Fidye notunu kim yazdı? Kanıt tahtasındaki eksik bağlantıları kur (takılırsan Maya'ya sor)",
-   "requires": [
-    "flag:benny_kurtuldu"
-   ],
-   "until": [
-    "ded:d_kagit",
-    "ded:d_kulube",
-    "ded:d_borc",
-    "ded:d_depo"
-   ]
-  },
-  {
-   "text": "Bakkalla konuş, onu FCD'ye çağır",
-   "requires": [
-    "flag:benny_kurtuldu"
-   ],
+   "text": "Benny'yi oraya kim kapattı? Neden?",
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -4617,7 +4602,7 @@
    "until": [
     "clue:fidye_notu"
    ],
-   "h1": "Fidye notu Kowalski'nin evinde, masanın üstünde. Onu alalım.",
+   "h1": "Kapının altından ne geldiğini daha görmedik.",
    "h2": "Kowalski'nin evindeki masadan fidye notunu al."
   },
   {
@@ -4627,7 +4612,7 @@
    "requires": [
     "clue:fidye_notu"
    ],
-   "h1": "Benny'nin odasına gidelim. Masasındaki defteri oku.",
+   "h1": "Bir çocuğu tanımak istiyorsan odasına bak. Benimki de öyleydi.",
    "h2": "Benny'nin odasında masadaki defteri oku."
   },
   {
@@ -4637,7 +4622,7 @@
    "requires": [
     "flag:defter_bakildi"
    ],
-   "h1": "Defterdeki harf-rakam çiftleri satranç kareleri. Odadaki satranç tahtasına tıkla, kareleri defterdeki sırayla seç.",
+   "h1": "Harf, rakam, harf, rakam. Benny'nin her gün baktığı şey ne?",
    "h2": "Satranç tahtasına tıkla, kareleri sırayla seç: c6, a1, e5, e5, h2, d4, b7, g3. Harf soldan sağa, rakam aşağıdan yukarı.",
    "room": "benny_oda"
   },
@@ -4648,7 +4633,7 @@
    "requires": [
     "flag:seen_hale"
    ],
-   "h1": "Hale okulun arka kapısını açmıyor. Bana tıkla, 'Rozetini göster' de, kapıyı açtırayım.",
+   "h1": "Hale o kapıdan söz edince dikleşti. Kibarlık işe yaramadı, sıra bende.",
    "h2": "Bana tıkla, 'Rozetini göster' de. Kapı açılınca arka bahçeye çık.",
    "room": "okul"
   },
@@ -4659,7 +4644,7 @@
    "requires": [
     "flag:okul_arka"
    ],
-   "h1": "Arka bahçedeki konteynerin üstünde bir çanta var. Git bak.",
+   "h1": "Bir çocuk aceleyle çıkarsa arkasında bir şey bırakır.",
    "h2": "Okulun sağındaki arka kapıdan bahçeye çık, konteynerin kapağındaki çantayı al."
   },
   {
@@ -4669,8 +4654,8 @@
    "requires": [
     "clue:canta"
    ],
-   "h1": "Hale 'derdi yoktu' dedi ama çanta tersini söylüyor. Hale'nin üzerine git, çantayı göster.",
-   "h2": "Hale ile konuş, 'Üzerine git' de, çantayı göster.",
+   "h1": "'Derdi yoktu' dedi. Bahçede bulduğun şey pek öyle demiyor.",
+   "h2": "Hale ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, çantayı göster.",
    "room": "okul"
   },
   {
@@ -4680,7 +4665,7 @@
    "requires": [
     "flag:seen_frankie"
    ],
-   "h1": "Frankie borcu unutmaz. Öde, korkut ya da köpekleri oku.",
+   "h1": "Frankie'nin sevdiği üç şey var: para, korku, köpek. Seç birini.",
    "h2": "Yağmur yağıyor. Duman'ın bakıcısı 'çamurda uçar' diyor, Gece Yağmuru topallıyor, Şans'a Frankie karar veriyor.",
    "room": "pist"
   },
@@ -4691,7 +4676,7 @@
    "requires": [
     "flag:frankie_tehdit"
    ],
-   "h1": "Rozetim Frankie'nin ağzını kapattı. Ama defteri hâlâ cebinde.",
+   "h1": "Rozetim ağzını kapattı, cebini değil. Ellerin hâlâ hızlı mı?",
    "h2": "Bana tıkla, 'Frankie'yi oyala' de. Çubuk sarıdayken bas.",
    "room": "pist"
   },
@@ -4703,7 +4688,7 @@
     "flag:frankie_karar",
     "!flag:frankie_tehdit"
    ],
-   "h1": "Frankie artık konuşur. Moretti'ye borcu olan başkalarını sor.",
+   "h1": "Borç kapanınca insan konuşkan olur. O defterde bir tek Benny yoktu.",
    "h2": "Frankie ile konuş, 'Moretti'ye borcu olan başka kim var?' diye sor.",
    "room": "pist"
   },
@@ -4715,7 +4700,7 @@
     "flag:kulube_bakildi",
     "flag:polis_resmi"
    ],
-   "h1": "Telefon ekibi kulübeyi taradı. Bana sor.",
+   "h1": "Telefon ekibi işini bitirdi. Bana sorman yeter.",
    "h2": "Bana tıkla, 'Telefon ekibine sor' de.",
    "room": "bakkal_onu"
   },
@@ -4727,8 +4712,8 @@
     "flag:seen_stan",
     "clue:benny_not"
    ],
-   "h1": "Stan 'oğlum beni aramaz' diyor ama Benny'nin defteri tersini söylüyor. Stan'in üzerine git, defteri göster.",
-   "h2": "Stan ile konuş, 'Üzerine git' de, Benny'nin defterini göster.",
+   "h1": "Bir baba 'aramaz' derken telefona bakmaz. Benny bir şey yazmıştı.",
+   "h2": "Stan ile konuş, 'Sözünü tart' de, yalan olduğunu söyle, Benny'nin defterini göster.",
    "room": "pansiyon"
   },
   {
@@ -4739,7 +4724,7 @@
     "flag:kulube_bakildi",
     "flag:polis_gizli"
    ],
-   "h1": "Kulübe jeton istiyor. Senin cebin boş ama sen sihirbazsın, değil mi?",
+   "h1": "Kulübe para istiyor. Sende yok. Ama senin mesleğin olmayan parayı bulmaktı.",
    "h2": "Bana tıkla, 'Kulağından jeton çıkar' de. Çubuk sarıdayken bas.",
    "room": "bakkal_onu"
   },
@@ -4750,7 +4735,7 @@
    "requires": [
     "clue:jeton"
    ],
-   "h1": "Jeton cebinde, kulübe karşında.",
+   "h1": "Jetonu bana gösterip durma. O telefon bekliyor.",
    "h2": "Defterde jetonu seç, 'Bunu kullan', sonra kulübeye tıkla.",
    "room": "bakkal_onu"
   },
@@ -4761,20 +4746,9 @@
    "requires": [
     "visited:bakkal_onu"
    ],
-   "h1": "Walter herkese çörek dağıtıyor. Bir tane al, aç kalma.",
+   "h1": "Bütün gece koşturdun, yüzün bembeyaz. Bir şey ye.",
    "h2": "Bakkalın önündeki çörek tepsisine tıkla.",
    "room": "bakkal_onu"
-  },
-  {
-   "until": [
-    "ded:d_kumar"
-   ],
-   "requires": [
-    "clue:canta",
-    "clue:benny_not"
-   ],
-   "h1": "Benny'nin defteri ile çanta aynı borcu anlatıyor. Kanıt tahtasında ikisini bağla.",
-   "h2": "Tahtada Benny'nin defterini çantayla bağla."
   },
   {
    "until": [
@@ -4783,7 +4757,7 @@
    "requires": [
     "flag:safak"
    ],
-   "h1": "Depo kapısının önüne bak.",
+   "h1": "Bir tıkırtı duydum, Penn. Aşağıdan geldi. Yere bak.",
    "h2": "Depo kapısının eşiğindeki beyaz atı al.",
    "room": "bakkal"
   },
@@ -4794,51 +4768,9 @@
    "requires": [
     "clue:at_tasi"
    ],
-   "h1": "At kapının altından gelmiş. Kapıyı açma vakti.",
+   "h1": "Bu taş kapının altından geldi. Yani arkasında biri var.",
    "h2": "Depo kapısına tıkla. Dumanda Walter'ın kahve makinesini hatırla.",
    "room": "bakkal"
-  },
-  {
-   "until": [
-    "ded:d_kagit"
-   ],
-   "requires": [
-    "clue:fis_rulosu"
-   ],
-   "h1": "Fidye notunun yırtık kenarı bakkalın kasa rulosuna uyuyor. Kanıt tahtasında ikisini bağla.",
-   "h2": "Tahtada fidye notunu kasa rulosuyla bağla."
-  },
-  {
-   "until": [
-    "ded:d_kulube"
-   ],
-   "requires": [
-    "clue:kulube_ahize",
-    "clue:corek"
-   ],
-   "h1": "Kulübenin ahizesinde tarçın kokusu vardı. Walter'ın çöreği de tarçınlı. Kanıt tahtasında ikisini bağla.",
-   "h2": "Tahtada kulübeyi çörekle bağla."
-  },
-  {
-   "until": [
-    "ded:d_borc"
-   ],
-   "requires": [
-    "clue:tahsilat_listesi"
-   ],
-   "h1": "Fidye 12.000 dolar. Tahsilat listesinde W. Abbott'ın 11.000 dolarlık borcu var, vadesi cuma. Kanıt tahtasında ikisini bağla.",
-   "h2": "Tahtada tahsilat listesini fidye notuyla bağla."
-  },
-  {
-   "until": [
-    "ded:d_depo"
-   ],
-   "requires": [
-    "clue:at_tasi",
-    "clue:hale_ifadesi"
-   ],
-   "h1": "Hale'nin ifadesi ve kapının altından gelen at aynı yeri gösteriyor. Kanıt tahtasında ikisini bağla.",
-   "h2": "Tahtada satranç atını Hale'nin ifadesiyle bağla."
   },
   {
    "until": [
@@ -4850,7 +4782,7 @@
     "ded:d_borc",
     "ded:d_depo"
    ],
-   "h1": "Walter'ı getirme zamanı.",
+   "h1": "Bunu ona ben söyleyemem. Sana çörek veren adam o.",
    "h2": "Walter ile konuş, FCD'ye çağır, sonra numarayı sırayla kur."
   }
  ]

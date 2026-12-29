@@ -51,7 +51,8 @@ var eye_on: bool = false
 var eye_uses: int = 3
 var debt: int = 12480
 var wrong_shows: int = 0
-var wrong_press: int = 0   # doğru söyleyen birinin üzerine gidildi
+var wrong_press: int = 0   # yanlış okunan ifade
+var right_reads: int = 0   # doğru okunan ifade
 var final_hint_shown: bool = false
 var hinted: Dictionary = {}
 var looked: Dictionary = {}
@@ -840,6 +841,7 @@ func _build_ui() -> void:
 	hint_btn.pressed.connect(func():
 		_sfx("click")
 		board_preview.texture = null
+		board_preview.visible = false
 		notebook_info.text = _hint_text())
 	right.add_child(hint_btn)
 	notebook_inspect_btn = Button.new()
@@ -1120,7 +1122,7 @@ func _menu_item(box: Control, text: String, big: bool, cb: Callable) -> Button:
 # ================================================================ kayıt
 
 const SAVE_KEYS := ["flags", "clues", "lab_done", "deductions", "pending_lab", "eye_uses", "debt",
-	"wrong_shows", "wrong_press", "wrong_accuse", "final_hint_shown", "hinted", "looked",
+	"wrong_shows", "wrong_press", "right_reads", "wrong_accuse", "final_hint_shown", "hinted", "looked",
 	"found_details", "day_time", "day_time_fresh", "drives_today", "maya_bag", "maya_bag_base"]
 
 
@@ -1810,7 +1812,7 @@ func _build_sfx() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
 	_load_settings()
-	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme", "kapi_gum", "cep_telefon", "kart_dusme", "jeton", "hat_zil"]:
+	for n in ["blip", "pickup", "door", "click", "deduce", "wrong", "solve", "eye", "car_door", "engine", "lighter", "car_remote", "trunk_open", "trunk_close", "book", "gunshot", "kart", "daktilo", "daktilo2", "step_ahsap", "step_beton", "step_beton2", "step_beton3", "kopek", "klavye", "klavye2", "kasa_tus", "kasa_acilis", "kadran_tik", "kadran_sec", "ahize", "asansor", "kagit", "kilitli", "raptiye", "telefon_zil", "yaris", "alarm", "anahtar", "bant_tak", "su_dokme", "kapi_gum", "cep_telefon", "kart_dusme", "jeton", "hat_zil", "kalp"]:
 		var p: String = "res://sfx/" + n + ".wav"
 		for ext in [".ogg", ".mp3"]:
 			if not ResourceLoader.exists(p) and ResourceLoader.exists("res://sfx/" + n + ext):
@@ -3339,7 +3341,7 @@ func _npc_open(did: String) -> bool:
 	return false
 
 
-## Sol üstte "yapılacaklar": odadaki konuşulmamış kişiler, incelenmemiş şeyler, sıradaki adım.
+## Sol üstte vakanın o anki sorusu.
 func _build_goals() -> void:
 	goals_box = PanelContainer.new()
 	goals_box.position = Vector2(8, BAR_H + 4)
@@ -3373,65 +3375,26 @@ func _build_goals() -> void:
 func _update_goals() -> void:
 	if goals_label == null:
 		return
-	var vis := not busy and not paused and not in_car and not _no_player() and room_id != "sorgu"
-	if not vis:
-		goals_box.visible = false
-		return
-	var items: Array = []
-	# Vakanın adım adım hedefi (data "goals": [{text, requires, until}]): ilk bitmemiş adım en üstte.
-	var step := ""
+	var txt := ""
+	if not busy and not paused and not in_car and not _no_player() and room_id != "sorgu":
+		txt = _goal_text()
+	if txt != goals_label.text:
+		goals_label.text = txt
+		goals_box.reset_size()
+	goals_box.visible = txt != ""
+
+
+## Vakanın o anki sorusu (data "goals": [{text, requires, until}], ilk bitmemiş olan).
+## Kural (Berat 2026-12-29): burada cevap, kanıt adı, şifre ya da "şununla konuş" yazmaz.
+func _goal_text() -> String:
 	for g in data.get("goals", []):
 		var gd: Dictionary = g
 		if not _cond_ok(gd.get("requires", [])):
 			continue
 		if _cond_ok(gd.get("until", [])) and not (gd.get("until", []) as Array).is_empty():
 			continue
-		step = str(gd["text"])
-		break
-	if step != "":
-		items.append(step)
-	for e in room_objects:
-		var o: Dictionary = e["data"]
-		if str(o["type"]) != "npc" or not (e["node"] as Control).visible:
-			continue
-		var did := str(o["dialogue"])
-		if _npc_open(did):
-			var nm := _npc_label(did)
-			if step.find("konuş") >= 0 or step.find("ifade") >= 0 or step.find("dinle") >= 0 or (nm != "???" and step.find(nm.split(" ")[0]) >= 0):
-				continue   # adım zaten kiminle konuşulacağını söylüyor
-			var talk := str(data["rooms"][room_id].get("talk_text", "Buradakilerle konuş"))
-			var line := talk if nm == "???" else nm.split(" ")[0] + " ile konuş"
-			if not items.has(line):
-				items.append(line)
-	var left := 0
-	for e in room_objects:
-		if str(e["data"]["type"]) == "clue" and (e["node"] as Control).visible:
-			left += 1
-	if left == 1:
-		items.append("Burada incelenecek bir şey daha var")
-	elif left > 1:
-		items.append("Burada incelenecek " + str(left) + " şey var")
-	if not data.has("goals"):
-		for ph in data.get("phases", []):
-			if not flags.has(str(ph["flag"])) and ph.has("hint"):
-				items.append(str(ph["hint"]))
-				break
-	var req: Array = _cur_required()
-	if not req.is_empty() and not data.has("goals"):
-		var all_done := true
-		for r in req:
-			if not deductions.has(r):
-				all_done = false
-		if all_done:
-			items.append("Suçluyla konuş ve onu FCD'ye çağır")
-	var txt := ""
-	for it in items:
-		txt += "• " + str(it) + "\n"
-	var new_txt := txt.strip_edges()
-	if new_txt != goals_label.text:
-		goals_label.text = new_txt
-		goals_box.reset_size()
-	goals_box.visible = new_txt != ""
+		return str(gd["text"])
+	return ""
 
 
 ## Bir diyaloğun portre çizimi: speakers tablosu, yoksa id'nin rakamsız hali (vivian2 -> vivian).
@@ -3697,6 +3660,9 @@ func _variant_obj(o: Dictionary, rv: String) -> Dictionary:
 
 func load_room(id: String, spawn_x: float) -> void:
 	enter_hold.clear()
+	if id != room_id:
+		patience.clear()
+		shut_npc.clear()
 	flags["visited:" + id] = true
 	room_id = id
 	# Ortam sesi: odada "ambient" yoksa dış mekanlarda yağmur (Ravenport'ta hep yağar).
@@ -4685,7 +4651,7 @@ func _complete_lab() -> void:
 func _ready_pairs() -> Array:
 	var out: Array = []
 	for d in data["deductions"]:
-		if deductions.has(d["id"]):
+		if deductions.has(d["id"]) or not _cond_ok(d.get("requires", [])):
 			continue
 		var p: Array = d["pair"]
 		if clues.has(p[0]) and clues.has(p[1]) and not pending_lab.has(p[0]) and not pending_lab.has(p[1]):
@@ -4693,44 +4659,30 @@ func _ready_pairs() -> Array:
 	return out
 
 
-func _add_link_hint(lines: Array) -> void:
+## İki delil bağlanabilir olunca Maya komut vermeden sezdirir (deduction "nudge").
+## Maya yanda değilse soru Oscar'ın kendi aklına gelir.
+func _nudge_line(d: Dictionary) -> Array:
+	if flags.has("maya_away") or not d.has("nudge"):
+		return ["", "Kafama bir soru takıldı: " + str(d.get("q", "Bu iki şey neden aklımda?"))]
+	return ["Maya", str(d["nudge"])]
+
+
+func _next_nudge() -> Dictionary:
 	for d in _ready_pairs():
 		if not hinted.has(d["id"]):
-			hinted[d["id"]] = true
-			lines.append(["Oscar", "Dur bir dakika... Defterimdeki iki ipucu birbirine bağlanıyor. Kanıt tahtasına bakmalıyım. {key:notebook}"])
-			return
+			return d
+	return {}
+
+
+func _add_link_hint(lines: Array) -> void:
+	var d := _next_nudge()
+	if not d.is_empty():
+		hinted[d["id"]] = true
+		lines.append(_nudge_line(d))
 
 
 func _hint_text() -> String:
-	if room_id in ["oscar_ofis", "koridor", "fcd", "sokak"]:
-		if flags.has("gun2"):
-			return "Maya: Araba aşağıda. Bin, haritadan bir yer seç."
-		return "Maya: Araba binanın önünde. Asansörle in, çıkıştan dışarı."
-	for ph in data.get("phases", []):
-		if not flags.has(str(ph["flag"])) and ph.has("hint"):
-			if _cond_ok(ph.get("hint_if", [])):
-				return "Maya: " + str(ph["hint"])
-			break
-	var req: Array = _cur_required()
-	var ready_list := _ready_pairs()
-	var pick: Dictionary = {}
-	for d in ready_list:
-		if req.has(d["id"]):
-			pick = d
-			break
-	if pick.is_empty() and not ready_list.is_empty():
-		pick = ready_list[0]
-	if not pick.is_empty():
-		var p: Array = pick["pair"]
-		return "Maya: '" + str(data["clues"][p[0]]["name"]) + "' ve '" + str(data["clues"][p[1]]["name"]) + "'. Bu ikisini kanıt tahtasında bağla."
-	if _final_ready():
-		return "Maya: Yeterince kanıtın var. Kim olduğunu düşünüyorsan onunla konuş ve FCD'ye çağır."
-	if not pending_lab.is_empty():
-		return "Maya: Laboratuvar sonucu bekleniyor. Başka bir mekana geç, sonuç gelir."
-	for d in data["deductions"]:
-		if req.has(d["id"]) and not deductions.has(d["id"]):
-			return "Maya: " + str(d.get("where", "Bir şey eksik. Mekanları tekrar ara."))
-	return "Maya: Bilmiyorum, Penn. Sen danışmansın."
+	return "Maya: " + _maya_hint()
 
 
 func _update_hud() -> void:
@@ -4877,8 +4829,6 @@ func _next_line() -> void:
 			_play_music(tg.substr(6))
 		elif tg == "maya_in":
 			_maya_comes_in()
-	if l.size() > 2 and str(l[2]) == "LIE" and current_npc != "":
-		_offer_press(true)
 
 
 ## Satır etiketi "splash:<ad>": o kişinin/nesnenin (diyalog id ya da çizim adı) tepesinden su dökülür.
@@ -5048,21 +4998,6 @@ func _add_choice(text: String, cb: Callable) -> Button:
 
 func _ask_topic(t: Dictionary, akey: String) -> void:
 	flags[akey] = true
-	var d: Dictionary = data["dialogues"][current_npc]
-	var lie: Dictionary = d.get("lie", {})
-	var on := str(lie.get("on", ""))
-	if on.begins_with("topic:") and not flags.has("pressed:" + current_npc):
-		var parts := on.split(":")
-		if int(parts[1]) == (d.get("topics", []) as Array).find(t):
-			var r: Dictionary = t.duplicate(true)
-			var li := int(parts[2])
-			var ls: Array = r.get("lines", [])
-			if li < ls.size():
-				var row: Array = (ls[li] as Array).duplicate()
-				row.append("LIE")
-				ls[li] = row
-			_run_result(r)
-			return
 	_run_result(t)
 
 
@@ -5093,6 +5028,9 @@ func _close_dialog() -> void:
 func start_dialogue(did: String) -> void:
 	current_npc = did
 	var d: Dictionary = data["dialogues"][did]
+	if shut_npc.has(did):
+		play_lines([["", _npc_first_name(did) + " başını çevirdi. Şimdilik benimle konuşmayacak."]], _close_dialog)
+		return
 	var key := "seen_" + did
 	var lines: Array = []
 	if not flags.has(key):
@@ -5103,71 +5041,213 @@ func start_dialogue(did: String) -> void:
 	play_lines(lines, _npc_menu)
 
 
-# ================================================================ yalan sezme
+# ================================================================ sorgu: sözünü tart
 
-## Yalan (ya da doğru) cümlede: tik oynar, "Bastır" seçeneği çıkar.
-## in_lines: konu satırının ortasında (Bastır/Devam), değilse soru menüsünde.
-func _offer_press(in_lines: bool) -> void:
+## Kişi sözünü söyler, Oscar yüzüne bakar (tell), oyuncu karar verir: İnan / Şüphelen / Yalan.
+## "lie" olan yalan söylüyor (doğru kanıt "needs"); "read": {truth: "inan"|"suphe", tell, right, wrong}.
+## Yanlış okuma sabır götürür. Sabır bitince kişi, Oscar odadan çıkana kadar konuşmaz. Oyun kilitlenmez.
+const PATIENCE := 2
+const MISS_POOL := [
+	"Bunun benim söylediğimle ne ilgisi var?",
+	"Elinizdekini gösterip yüzüme mi bakacaksınız?",
+	"Bu mu? Bununla mı geldiniz?",
+]
+var patience: Dictionary = {}   # diyalog id -> kalan sabır
+var shut_npc: Dictionary = {}   # odadan çıkana kadar konuşmayanlar
+var focus_rect: TextureRect
+var focus_tween: Tween
+
+
+func _can_judge(did: String) -> bool:
+	var d: Dictionary = data["dialogues"][did]
+	return (d.has("lie") or d.has("read")) and not flags.has("pressed:" + did)
+
+
+func _npc_first_name(did: String) -> String:
+	var nm := str(data["dialogues"][did]["name"])
+	return nm if nm.begins_with("Şef") or nm.begins_with("Bay") or nm.begins_with("Memur") else nm.split(" ")[0]
+
+
+## Kenarlar kararır, kalp atışı gelir: o an sadece karşıdaki yüz var.
+func _focus(on: bool) -> void:
+	if focus_rect == null:
+		var gr := Gradient.new()
+		gr.set_color(0, Color(0.02, 0.01, 0.01, 0.25))
+		gr.set_color(1, Color(0.02, 0.01, 0.01, 0.96))
+		gr.set_offset(1, 0.85)
+		var gt := GradientTexture2D.new()
+		gt.gradient = gr
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.62, 0.45)
+		gt.fill_to = Vector2(1.1, 0.45)
+		gt.width = 160
+		gt.height = 90
+		focus_rect = TextureRect.new()
+		focus_rect.texture = gt
+		focus_rect.size = Vector2(VIEW_W, VIEW_H)
+		focus_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		focus_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		focus_rect.modulate.a = 0.0
+		ui_root.add_child(focus_rect)
+		# Portrelerin ve diyalog kutusunun arkasında kalsın.
+		var idx := dialog_panel.get_index()
+		for side in big_portraits:
+			idx = mini(idx, (big_portraits[side]["root"] as Control).get_index())
+		ui_root.move_child(focus_rect, idx)
+	if focus_tween:
+		focus_tween.kill()
+	focus_tween = create_tween()
+	focus_tween.tween_property(focus_rect, "modulate:a", 1.0 if on else 0.0, 0.5 if on else 0.25)
+	if on:
+		_sfx("kalp")
+	elif sfx.has("kalp"):
+		(sfx["kalp"] as AudioStreamPlayer).stop()
+
+
+func _open_judge() -> void:
 	var did := current_npc
 	var d: Dictionary = data["dialogues"][did]
-	var lie: Dictionary = d.get("lie", {})
-	if not lie.is_empty():
-		_play_tik(str(lie.get("tik", "")))
-	if in_lines:
-		var rest: Array = line_queue.duplicate()
-		var after := after_lines
-		var resume := func():
-			line_queue = rest
-			after_lines = after
-			_clear_choices()
-			_next_line()
-		var b := _add_choice("Üzerine git", _press_lie.bind(did, resume))
-		b.add_theme_color_override("font_color", C_YELLOW)
-		_add_choice("Devam", func():
-			_clear_choices()
-			_next_line())
-		continue_label.visible = false
-		_layout_dialog()
-	else:
-		var b2 := _add_choice("Üzerine git", _press_lie.bind(did, _npc_menu))
-		b2.add_theme_color_override("font_color", C_YELLOW)
+	var info: Dictionary = d.get("lie", d.get("read", {}))
+	_clear_choices()
+	_focus(true)
+	var lines: Array = []
+	if info.has("tell"):
+		lines.append(["", str(info["tell"])])
+	if int(patience.get(did, PATIENCE)) < PATIENCE:
+		lines.append(["", "Sabrı tükeniyordu. Bir kere daha yanılırsam susacak."])
+	play_lines(lines, func():
+		_clear_choices()
+		_show_line(str(d["name"]), "\"" + str(d.get("claim", "...")) + "\"", false)
+		_light_face()
+		_play_tik(str(info.get("tik", "")))
+		_add_choice("İnan. Doğruyu söylüyor.", _judge.bind(did, "inan"))
+		_add_choice("Şüphelen. Bir şey saklıyor.", _judge.bind(did, "suphe"))
+		_add_choice("Yalan söylüyor. Bunu kanıtlayabilirim.", _judge.bind(did, "yalan"))
+		_add_choice("Bekle. Daha karar vermedim.", func():
+			_focus(false)
+			_npc_menu())
+		_layout_dialog())
+	_light_face()
 
 
-func _press_lie(did: String, resume: Callable) -> void:
+## Karanlıkta sadece karşıdaki yüz aydınlık kalır.
+func _light_face() -> void:
+	if big_portraits.has("right"):
+		(big_portraits["right"]["root"] as Control).modulate = Color(1.12, 1.08, 1.0)
+
+
+func _judge(did: String, verdict: String) -> void:
 	_clear_choices()
 	var d: Dictionary = data["dialogues"][did]
-	var nm: String = str(d["name"]).split(" ")[0]
-	if d.has("lie"):
-		var lie: Dictionary = d["lie"]
-		var needs := str(lie.get("needs", ""))
-		var needs_flag := str(lie.get("needs_flag", ""))
-		if (needs != "" and not clues.has(needs)) or (needs_flag != "" and not flags.has(needs_flag)):
-			# Yalan var ama elde kanıt yok: Oscar takılır, ceza yok, sonra yeniden denenebilir.
-			play_lines(lie.get("nofact_lines", [["Oscar", "Bir şey saklıyorsunuz. Ama ne olduğunu bilmiyorum."], [nm, "O zaman ben de söylemem."]]), resume)
-			return
-		flags["pressed:" + did] = true
-		_sfx("raptiye")
+	var nm := _npc_first_name(did)
+	if verdict == "yalan":
+		# Kanıt seçilir; vazgeçmek serbest (_close_notebook menüye döner).
+		open_notebook("press")
+		return
+	var rd: Dictionary = d.get("read", {})
+	if d.has("lie") or str(rd.get("truth", "")) == "yalan":
+		# read "yalan": yalanı çürüten kanıtın cevabı kişinin "show" sahnesinde (proof).
+		var lie: Dictionary = d.get("lie", {"nofact_lines": rd.get("right", []), "trust_lines": rd.get("wrong", [])})
+		if verdict == "suphe":
+			# Doğru koku, ama kanıtsız: kişi lafı çevirir, ceza yok.
+			_sfx("raptiye")
+			var l: Array = (lie.get("nofact_lines", [["Oscar", "Bir şey saklıyorsunuz. Ama ne olduğunu bilmiyorum."], [nm, "O zaman ben de söylemem."]]) as Array).duplicate()
+			l.append(["", "Kaçtı. Şüphe tek başına yetmiyor, bunu yüzüne vuracak bir şey lazım."])
+			play_lines(l, _judge_back)
+		else:
+			_judge_miss(did, lie.get("trust_lines", [["Oscar", "Peki. Size inanıyorum."], ["", "Omuzları düştü. Fazla rahatladı."]]))
+		return
+	flags["pressed:" + did] = true
+	if verdict == str(rd.get("truth", "inan")):
+		right_reads += 1
 		_sfx("deduce")
-		var lines: Array = (lie.get("press_lines", []) as Array).duplicate()
-		if lie.has("hint"):
-			lines.append(["", "İpucu: " + str(lie["hint"])])
-		if lie.has("hint_flag"):
-			flags[str(lie["hint_flag"])] = true
-		var gives := str(lie.get("gives", ""))
-		play_lines(lines, func():
-			if gives != "" and not clues.has(gives):
-				give_clue(gives, resume)
-			else:
-				resume.call())
-	else:
-		# Doğru söyleyen birinin üzerine gidildi: kırılır, tavrı değişir, raporda kesinti.
-		flags["pressed:" + did] = true
-		flags["kizgin:" + did] = true
-		_sfx("wrong")
+		play_lines(rd.get("right", []), _judge_back)
+	elif verdict == "inan":
+		# Sakladığı şey saklı kaldı: bilgi gitti, ama kişi küsmedi.
 		wrong_press += 1
-		var lines2: Array = (d.get("angry_lines", d.get("truth_lines", [])) as Array).duplicate()
-		lines2.append(["Maya", str(data.get("press_warning", "Penn. Kimin üzerine gittiğine dikkat et."))])
-		play_lines(lines2, resume)
+		_sfx("wrong")
+		play_lines(rd.get("wrong", [["Oscar", "Peki. Size inanıyorum."], ["", "Gözlerini kaçırdı. Bir şeyi elimden kaçırdım, ne olduğunu bilmiyorum."]]), _judge_back)
+	else:
+		_judge_offend(did)
+
+
+func _judge_back() -> void:
+	_focus(false)
+	_npc_menu()
+
+
+## Doğru söyleyen (ya da kanıtsız suçlanan) biri kırılır; tavrı kalıcı değişir.
+func _judge_offend(did: String) -> void:
+	var d: Dictionary = data["dialogues"][did]
+	flags["pressed:" + did] = true
+	flags["kizgin:" + did] = true
+	_sfx("wrong")
+	wrong_press += 1
+	var lines: Array = (d.get("read", {}).get("angry", d.get("angry_lines", [[_npc_first_name(did), "Demek bana böyle bakıyorsunuz. Anladım."]])) as Array).duplicate()
+	lines.append(["Maya", str(data.get("press_warning", "Penn. Kimin üzerine gittiğine dikkat et."))])
+	play_lines(lines, _judge_back)
+
+
+## Yalancı karşısında yanlış hamle: sabır azalır, biterse konuşma kapanır.
+func _judge_miss(did: String, lines_in: Array) -> void:
+	_sfx("wrong")
+	wrong_press += 1
+	patience[did] = int(patience.get(did, PATIENCE)) - 1
+	var lines := lines_in.duplicate()
+	if int(patience[did]) > 0:
+		play_lines(lines, _judge_back)
+		return
+	shut_npc[did] = true
+	lines.append([_npc_first_name(did), "Bu konuşma burada bitti."])
+	lines.append(["Maya", "Kapandı. Biraz dolaşalım, sonra yeniden dene. Bu sefer elinde ne olduğunu bilerek."])
+	play_lines(lines, func():
+		_focus(false)
+		_close_dialog())
+
+
+## "Yalan" dedikten sonra seçilen kanıt.
+func _press_pick(id: String) -> void:
+	var did := current_npc
+	if not data["dialogues"].has(did):
+		_close_notebook()
+		return
+	var d: Dictionary = data["dialogues"][did]
+	var nm := _npc_first_name(did)
+	var rd: Dictionary = d.get("read", {})
+	if (rd.get("proof", []) as Array).has(id):
+		_focus(false)
+		_show_clue(id)   # kanıtın kendi sahnesi oynar
+		return
+	if not d.has("lie") and str(rd.get("truth", "")) != "yalan":
+		_judge_offend(did)
+		return
+	var lie: Dictionary = d.get("lie", {})
+	if id != str(lie.get("needs", "")):
+		_judge_miss(did, [["Oscar", "Peki bunu nasıl açıklıyorsunuz?"], [nm, str(MISS_POOL[randi() % MISS_POOL.size()])], ["", "Haklıydı. Elimdeki, söylediği cümleyi çürütmüyordu."]])
+		return
+	var nf := str(lie.get("needs_flag", ""))
+	if nf != "" and not flags.has(nf):
+		play_lines([["", "Doğru kanıt buydu, hissediyordum. Ama tek başına bir şey anlatmıyordu. Bir parçası eksik."]], _judge_back)
+		return
+	_catch_lie(did)
+
+
+## Yalan yakalandı.
+func _catch_lie(did: String) -> void:
+	var lie: Dictionary = data["dialogues"][did]["lie"]
+	flags["pressed:" + did] = true
+	right_reads += 1
+	_sfx("raptiye")
+	_sfx("deduce")
+	if lie.has("hint_flag"):
+		flags[str(lie["hint_flag"])] = true
+	var gives := str(lie.get("gives", ""))
+	play_lines(lie.get("press_lines", []), func():
+		_focus(false)
+		if gives != "" and not clues.has(gives):
+			give_clue(gives, _npc_menu)
+		else:
+			_npc_menu())
 
 
 ## Sağdaki büyük portrede <ad>_tik.png (32 px kareler) bir kez oynar, sonra normale döner.
@@ -5233,9 +5313,9 @@ func _npc_menu() -> void:
 	var angry := flags.has("kizgin:" + current_npc)
 	var claim_txt := str(d.get("angry_claim", d.get("claim", "..."))) if angry else str(d.get("claim", "..."))
 	_show_line(str(d["name"]), "\"" + claim_txt + "\"", false)
-	var lie: Dictionary = d.get("lie", {})
-	if bool(d.get("can_press", false)) and not flags.has("pressed:" + current_npc):
-		_offer_press(false)
+	if _can_judge(current_npc):
+		var jb := _add_choice("Sözünü tart", _open_judge)
+		jb.add_theme_color_override("font_color", C_YELLOW)
 	var ti := -1
 	for t in d.get("topics", []):
 		ti += 1
@@ -5298,6 +5378,9 @@ func _show_clue(id: String) -> void:
 	var d: Dictionary = data["dialogues"][current_npc]
 	var shows: Dictionary = d.get("show", {})
 	if shows.has(id):
+		if _can_judge(current_npc) and (d.get("read", {}).get("proof", []) as Array).has(id):
+			flags["pressed:" + current_npc] = true
+			right_reads += 1
 		_sfx("raptiye")
 		var r: Dictionary = shows[id]
 		# Seçimli bir gösterme (rüşvet, takas) bir kez yaşanır; tekrar gösterilince etkisi yinelenmez
@@ -5311,6 +5394,8 @@ func _show_clue(id: String) -> void:
 		used_item = id if r.has("choices") else ""
 		_sfx("deduce")
 		_run_result(r)
+	elif _can_judge(current_npc) and str(d.get("lie", {}).get("needs", "")) == id:
+		_press_pick(id)   # yalanı çürüten kanıt "Kanıt göster" ile de işler
 	else:
 		wrong_shows += 1
 		_sfx("wrong")
@@ -5332,7 +5417,7 @@ func open_notebook(mode: String) -> void:
 	dialog_panel.visible = false
 	_hide_big_portraits()
 	notebook_panel.visible = true
-	_fill_notebook("Bir ipucuna tıkla, ayrıntısını gör." if mode == "" else "Hangi kanıtı göstereceksin?")
+	_fill_notebook("Bir ipucuna tıkla, ayrıntısını gör." if mode == "" else ("Söylediği şey: \"" + str(data["dialogues"][current_npc].get("claim", "")) + "\"\n\nBunu hangi kanıt yalanlıyor?" if mode == "press" else "Hangi kanıtı göstereceksin?"))
 
 
 func _fill_notebook(info: String) -> void:
@@ -5344,6 +5429,8 @@ func _fill_notebook(info: String) -> void:
 	match select_mode:
 		"show":
 			notebook_title.text = "KANIT GÖSTER"
+		"press":
+			notebook_title.text = "YALANINI ÇÜRÜT"
 		"link":
 			notebook_title.text = "KANIT TAHTASI  (bağlanacak iki kanıtı seç)"
 		"combine":
@@ -5352,22 +5439,14 @@ func _fill_notebook(info: String) -> void:
 			notebook_title.text = "İTİRAZ  (çürütecek kanıtı seç)"
 		_:
 			notebook_title.text = "KANIT TAHTASI  (" + str(clues.keys().filter(func(i): return not bool(data["clues"][i].get("item", false))).size()) + " kanıt)"
-	var shows: Dictionary = {}
-	if select_mode == "show" and current_npc != "":
-		shows = data["dialogues"][current_npc].get("show", {})
-	var ids: Array = clues.keys()
-	if not shows.is_empty():
-		var rel: Array = ids.filter(func(i): return shows.has(i))
-		var rest: Array = ids.filter(func(i): return not shows.has(i))
-		ids = rel + rest
-	else:
-		ids = _board_order(ids)
+	# İşe yarayan kartlar öne alınmaz, parlatılmaz: hangisi olduğunu oyuncu bulur.
+	var ids: Array = _board_order(clues.keys())
 	var n_items := 0
 	for id in ids:
 		var is_item := bool(data["clues"][id].get("item", false))
 		if is_item:
 			n_items += 1
-		_add_board_card(str(id), shows.has(id), item_list if is_item else notebook_list)
+		_add_board_card(str(id), item_list if is_item else notebook_list)
 	item_header.visible = n_items > 0
 	item_header.text = "EŞYALAR  (" + str(n_items) + ")"
 	board_content.custom_minimum_size = board_vbox.get_combined_minimum_size() + Vector2(12, 12)
@@ -5378,8 +5457,17 @@ func _fill_notebook(info: String) -> void:
 	for d in data["deductions"]:
 		if deductions.has(d["id"]):
 			concl += "\n- " + str(d["text"])
+	# Eldeki kanıtlarla cevaplanabilecek sorular: neyi bağlayacağını soru söyler, cevabı söylemez.
+	var open_q := ""
+	if select_mode == "" or select_mode == "link":
+		for d in _ready_pairs():
+			if d.has("q"):
+				open_q += "\n? " + str(d["q"])
+	if open_q != "":
+		info += "\n\nAÇIK SORULAR" + open_q
 	board_default_info = info + ("\n\nSONUÇLAR" + concl if concl != "" else "")
 	board_preview.texture = null
+	board_preview.visible = false
 	notebook_info.text = board_default_info
 	notebook_selected = ""
 	notebook_inspect_btn.visible = false
@@ -5415,12 +5503,12 @@ func _fill_notebook(info: String) -> void:
 	link_button.visible = select_mode == ""
 	accuse_button.visible = false
 	if select_mode == "" and _final_ready():
-		progress_label.text += "\nHAZIR: Suçluyla konuş ve onu FCD'ye çağır."
+		progress_label.text += "\nBu kadarı yeter. Kim yaptı?"
 
 
 
 ## Bir kanıt polaroidi: çizim, ad, raptiye; üstüne gelince büyür ve sağda detayı gösterir.
-func _add_board_card(id: String, relevant: bool, grid: Control = null) -> void:
+func _add_board_card(id: String, grid: Control = null) -> void:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(CARD_W, CARD_H)
 	b.focus_mode = Control.FOCUS_NONE
@@ -5431,8 +5519,6 @@ func _add_board_card(id: String, relevant: bool, grid: Control = null) -> void:
 	st.shadow_offset = Vector2(2, 2)
 	st.set_border_width_all(2)
 	st.border_color = Color("#efe6cf")
-	if relevant:
-		st.border_color = C_YELLOW
 	if id == link_first:
 		st.border_color = Color("#b3261e")
 	var hv := st.duplicate() as StyleBoxFlat
@@ -5498,20 +5584,19 @@ func _add_board_card(id: String, relevant: bool, grid: Control = null) -> void:
 		b.scale = Vector2(1.18, 1.18)
 		b.z_index = 2
 		board_preview.texture = _art("items/" + id)
+		board_preview.visible = board_preview.texture != null
 		notebook_info.text = _clue_text(id))
 	b.mouse_exited.connect(func():
 		b.scale = Vector2.ONE
 		b.z_index = 0
 		if notebook_selected != "":
 			board_preview.texture = _art("items/" + notebook_selected)
+			board_preview.visible = board_preview.texture != null
 			notebook_info.text = _clue_text(notebook_selected)
 		else:
 			board_preview.texture = null
+			board_preview.visible = false
 			notebook_info.text = board_default_info)
-	if relevant:
-		var gt := b.create_tween().set_loops()
-		gt.tween_property(b, "modulate", Color(1.3, 1.2, 0.85), 0.5)
-		gt.tween_property(b, "modulate", Color(1, 1, 1), 0.5)
 	board_cards[id] = b
 
 
@@ -5598,6 +5683,11 @@ func _on_clue_pressed(id: String) -> void:
 			dialog_panel.visible = true
 			select_mode = ""
 			_show_clue(id)
+		"press":
+			notebook_panel.visible = false
+			dialog_panel.visible = true
+			select_mode = ""
+			_press_pick(id)
 		"objection":
 			notebook_panel.visible = false
 			dialog_panel.visible = true
@@ -5611,7 +5701,7 @@ func _on_clue_pressed(id: String) -> void:
 				var a := link_first
 				link_first = ""
 				select_mode = ""
-				_fill_notebook(_try_link(a, id))
+				_link_pick(a, id)
 		"combine":
 			var a := link_first
 			link_first = ""
@@ -5637,6 +5727,72 @@ func _start_link() -> void:
 	_fill_notebook("Bağlamak istediğin ilk ipucunu seç.")
 
 
+## İki kart bağlandı: ip tutuyorsa önce "bu ne demek?" sorulur, sonuç oyuncunun yorumuyla çıkar.
+func _link_pick(a: String, b: String) -> void:
+	for d in _ready_pairs():
+		var p: Array = d["pair"]
+		if a != b and p.has(a) and p.has(b) and d.has("mean"):
+			_ask_meaning(d, func(): _fill_notebook(_try_link(a, b)))
+			return
+	_fill_notebook(_try_link(a, b))
+
+
+func _ask_meaning(d: Dictionary, done: Callable) -> void:
+	_sfx("raptiye")
+	var layer := _puzzle_layer(0.8)
+	var box := _puzzle_box(layer, 440, 250)
+	for i in 2:
+		var tr := TextureRect.new()
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.texture = _art("items/" + str(d["pair"][i]))
+		tr.position = box.position + Vector2(90 + i * 170, 10)
+		tr.size = Vector2(90, 64)
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		layer.add_child(tr)
+	_child_rect(layer, box.position + Vector2(186, 41), Vector2(68, 2), Color("#b3261e"))
+	var vb := VBoxContainer.new()
+	vb.position = box.position + Vector2(20, 80)
+	vb.custom_minimum_size = Vector2(400, 0)
+	vb.add_theme_constant_override("separation", 5)
+	layer.add_child(vb)
+	var q := Label.new()
+	q.text = str(d.get("q", "Bu ikisi ne anlatıyor?"))
+	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	q.custom_minimum_size = Vector2(400, 0)
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	q.add_theme_font_size_override("font_size", 11)
+	q.add_theme_color_override("font_color", C_YELLOW)
+	vb.add_child(q)
+	var said := Label.new()
+	said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	said.custom_minimum_size = Vector2(400, 0)
+	said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	said.add_theme_font_size_override("font_size", 9)
+	said.add_theme_color_override("font_color", C_PALE)
+	said.text = "Bu iki kanıt birlikte ne söylüyor?"
+	var opts: Array = [str(d["mean"])] + (d.get("wrong", []) as Array)
+	opts.shuffle()
+	for o in opts:
+		var b := Button.new()
+		b.text = str(o)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(400, 26)
+		b.add_theme_font_size_override("font_size", 9)
+		b.set_meta("dogru", str(o) == str(d["mean"]))
+		b.pressed.connect(func():
+			if bool(b.get_meta("dogru")):
+				layer.queue_free()
+				done.call()
+				return
+			_sfx("wrong")
+			wrong_shows += 1
+			b.disabled = true
+			said.text = ("" if flags.has("maya_away") else "Maya: ") + "Kanıtlar bunu söylemiyor. Bir daha bak, neyi gördük, neyi uydurduk?")
+		vb.add_child(b)
+	vb.add_child(said)
+	layer.name = "MeaningLayer"
+
+
 func _try_link(a: String, b: String) -> String:
 	if a == b:
 		return "Oscar: Aynı ipucunu kendisiyle bağlamak. Yorgunum ama bu kadar değil."
@@ -5658,9 +5814,14 @@ func _try_link(a: String, b: String) -> String:
 			var t := "YENİ SONUÇ:\n" + str(d["text"])
 			if _final_ready() and not final_hint_shown:
 				final_hint_shown = true
-				t += "\n\nOscar: Yeterince kanıtım var. Sorgu odasına gidelim."
+				t += "\n\nOscar: Artık biliyorum. Geriye bunu yüzüne söylemek kalıyor."
 			return t
 	_sfx("wrong")
+	# Kartlardan biri açık bir soruya aitse sıcak-soğuk: hangisinin doğru olduğu söylenir.
+	for d in _ready_pairs():
+		for c in [a, b]:
+			if (d["pair"] as Array).has(c):
+				return "Oscar: '" + str(data["clues"][c]["name"]) + "' bir şey anlatmak istiyor, hissediyorum. Ama yanındaki bu değil."
 	var q: Array = data["link_fail_quips"]
 	return "Oscar: " + str(q[randi() % q.size()])
 
@@ -5735,10 +5896,10 @@ func _close_notebook() -> void:
 	if select_mode == "objection":
 		return   # sorguda itiraz çürütülmeden defter kapanmaz
 	notebook_panel.visible = false
-	if select_mode == "show":
+	if select_mode == "show" or select_mode == "press":
 		select_mode = ""
 		dialog_panel.visible = true
-		_npc_menu()
+		_judge_back()
 	else:
 		select_mode = ""
 		busy = false
@@ -6652,7 +6813,8 @@ func _win() -> void:
 	var bonus := 0
 	if clues.size() >= total_clues:
 		bonus = 100
-	var pay := maxi(150, base - cut_show - cut_acc - cut_press + bonus)
+	var read_bonus := right_reads * 25
+	var pay := maxi(150, base - cut_show - cut_acc - cut_press + bonus + read_bonus)
 	if fin.has("fixed_pay"):
 		pay = int(fin["fixed_pay"])
 	# "pay_override": [{"when": [şart], "pay": n, "text": "..."}]: önceki vakadaki bir seçim ödemeyi değiştirir (V3 Ruby).
@@ -6675,9 +6837,11 @@ func _win() -> void:
 		t = pay_text + "\nKalan borç: $" + str(debt)
 	if not fin.has("pay_text"):
 		t += "Vaka ücreti: $" + str(base) + "\n"
-		t += "Yersiz kanıt gösterme (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
+		t += "Yanlış kanıt ve tahmin (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
 		if wrong_press > 0:
-			t += "Masum birinin üzerine gitme (" + str(wrong_press) + "): -$" + str(cut_press) + "\n"
+			t += "Yanlış okuduğun ifade (" + str(wrong_press) + "): -$" + str(cut_press) + "\n"
+		if right_reads > 0:
+			t += "Doğru okuduğun ifade (" + str(right_reads) + "): +$" + str(read_bonus) + "\n"
 		t += "Yanlış suçlama (" + str(wrong_accuse) + "): -$" + str(cut_acc) + "\n"
 		t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
 		t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
@@ -7595,6 +7759,14 @@ func _update_maya_chat(delta: float) -> void:
 		maya_chat_idle = 0.0
 		return
 	maya_chat_idle += delta
+	# Bir konuşma eksik parçayı tamamladıysa (yeni kanıt gelmeden) Maya ilk boşlukta sezdirir.
+	if maya_chat_idle > 2.5:
+		var nd := _next_nudge()
+		if not nd.is_empty():
+			hinted[nd["id"]] = true
+			maya_chat_idle = 0.0
+			play_lines([_nudge_line(nd)], _close_dialog)
+			return
 	if maya_chat_idle < 8.0 or maya_chat_cool > 0.0:
 		return
 	for c in data.get("maya_chats", []):
@@ -10217,7 +10389,7 @@ func _talk_to_maya() -> void:
 
 
 ## İki seviyeli ipucu: data "hints": [{requires, until, h1, h2}] sırayla; ilk açık olan.
-## Yoksa fazın hint/hint2'si, o da yoksa eski genel ipucu.
+## Yoksa eksik sonucun sorusu, sonra nerede aranacağı ("where").
 ## Maya'nın "Ne yapsak?" cevabının başı: sıradaki iş başka yerdeyse bulunduğumuz mekana göre.
 const MAYA_HERE := {
 	"oscar_ofis": "Ofiste kart karıştırarak çözemeyiz, Penn. Arabaya binelim, sonrasına bakarız.",
@@ -10228,6 +10400,19 @@ const MAYA_HERE := {
 
 
 func _maya_hint() -> String:
+	# Elde bağlanabilecek iki delil varsa önce o: ilk soruşta sezdirir, ikincide adlarını söyler.
+	var pairs := _ready_pairs()
+	if not pairs.is_empty():
+		var d: Dictionary = pairs[0]
+		for x in pairs:
+			if _cur_required().has(x["id"]):
+				d = x
+				break
+		var pk := "d:" + str(d["id"])
+		maya_hint_asked[pk] = int(maya_hint_asked.get(pk, 0)) + 1
+		if int(maya_hint_asked[pk]) == 1 and d.has("nudge"):
+			return str(d["nudge"])
+		return "Kafandaki soru şu: " + str(d.get("q", "")) + " Ben olsam şu ikisini yan yana koyardım: " + str(data["clues"][d["pair"][0]]["name"]) + " ve " + str(data["clues"][d["pair"][1]]["name"]) + "."
 	var h1 := ""
 	var h2 := ""
 	var hkey := ""
@@ -10254,15 +10439,18 @@ func _maya_hint() -> String:
 		if hkey != "":
 			break
 	if hkey == "":
-		for ph in data.get("phases", []):
-			if not flags.has(str(ph["flag"])) and ph.has("hint") and _cond_ok(ph.get("hint_if", [])):
-				h1 = str(ph["hint"])
-				h2 = str(ph.get("hint2", h1))
-				hkey = "p:" + str(ph["flag"])
+		if _final_ready():
+			return "Elimizdekiler tek bir kişiyi gösteriyor. Kim olduğunu bu sefer sen söyle, sonra yüzüne söyle."
+		if not pending_lab.is_empty():
+			return "Laboratuvar sonucunu bekliyoruz. Başka bir yere geçelim, telsizden haber verirler."
+		for d in data["deductions"]:
+			if _cur_required().has(d["id"]) and not deductions.has(d["id"]):
+				h1 = "Hâlâ şunu bilmiyoruz: " + str(d.get("q", "")) + " Oradan devam et."
+				h2 = str(d.get("where", h1))
+				hkey = "w:" + str(d["id"])
 				break
 	if hkey == "":
-		var t := _hint_text()
-		return t.substr(6) if t.begins_with("Maya: ") else t
+		return "Bilmiyorum, Penn. Danışman olan sensin."
 	var n: int = int(maya_hint_asked.get(hkey, 0)) + 1
 	maya_hint_asked[hkey] = n
 	return h1 if n == 1 else h2
