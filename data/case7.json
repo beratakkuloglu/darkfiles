@@ -746,6 +746,38 @@
         ]
        }
       ]
+     },
+     "use": {
+      "maymuncuk": {
+       "set_flag": "kutu_acildi",
+       "gives": "kutu_defteri",
+       "sleight": {
+        "title": "El çabukluğu: posta kutusu kilidi",
+        "fail_lines": [
+         [
+          "Tommy",
+          "Hey! O kutu benim nöbetimde açılmaz!"
+         ],
+         [
+          "Oscar",
+          "Anahtarımı arıyordum. Bu benim kutum değilmiş."
+         ]
+        ]
+       },
+       "lines": [
+        [
+         "",
+         "Kilit üç saniyede açıldı. Danny'nin kilidi değildi. Danny'nin kilidi olsa beş saniye sürerdi."
+        ],
+        [
+         "",
+         "Kutunun içinde tek bir şey vardı: deri bir defter. Sayfalar harf ve rakam dolu."
+        ]
+       ],
+       "requires": [
+        "ded:d_kutu"
+       ]
+      }
      }
     }
    ]
@@ -2943,5 +2975,15 @@
    "h2": "Salona gir, Danny ile konuş, 'Yüzleş' de. İtirazlarda defteri, pimi ve cebindeki sayfayı göster.",
    "room": "sahne"
   }
- ]
+ ],
+ "pocket_items": {
+  "maymuncuk": {
+   "name": "Maymuncuk takımı",
+   "icon": "maymuncuk",
+   "until": [
+    "flag:kutu_acildi"
+   ],
+   "desc": "Sahneden kalma. Üstümü arayan olursa 'dekor' diyorum."
+  }
+ }
 }

@@ -190,7 +190,7 @@
     ],
     [
      "",
-     "İnsanlarla konuş, parlayan yerlere bak. Defterdeki ({key:notebook}) bir eşyayı seçip \"Bunu kullan\" dersen onu bir şeye uygulayabilirsin. Takılırsan Maya'ya tıkla. Oscar'ın Gözü: {key:eye}."
+     "İnsanlarla konuş, parlayan yerlere bak. Aldığın eşyalar ekranın altında, cebinde durur. {key:item} ile birini eline al, bir şeyin yanında {key:interact} ile kullan. Takılırsan Maya'ya tıkla. Oscar'ın Gözü: {key:eye}."
     ]
    ],
    "place": "Finch-Moore Museum",
@@ -6064,7 +6064,7 @@
     "flag:gus_gorundu|clue:kamera"
    ],
    "h1": "Bu uyku değil, Penn. Adama su verelim diyeceğim ama sanırım bir bardak yetmez.",
-   "h2": "Salondaki şampanya kovasını al. Sonra defteri aç, kovayı seç, 'Bunu kullan' de ve Gus'a tıkla."
+   "h2": "Salondaki şampanya kovasını al. Sonra cebinden kovayı seç, Gus'a kullan."
   },
   {
    "until": [
@@ -6122,7 +6122,7 @@
     "clue:taban"
    ],
    "h1": "Aşağı düşen bir şey bir yere varır. Bu binanın altında ne var?",
-   "h2": "Bodrumdaki sandığa tıkla. Kilitliyse defterden Harold'ın anahtarlığını seç, 'Bunu kullan', sandığa tıkla.",
+   "h2": "Bodrumdaki sandığa tıkla. Kilitliyse cebinden Harold'ın anahtarlığını seç, sandığa kullan.",
    "room": "depo"
   },
   {

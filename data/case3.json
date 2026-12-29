@@ -1854,7 +1854,8 @@
      }
     ]
    },
-   "comment": "Ahizedeki tozla aynı koku."
+   "comment": "Ahizedeki tozla aynı koku.",
+   "pocket": true
   },
   "fis_rulosu": {
    "name": "Kasa rulosu",
@@ -4736,7 +4737,7 @@
     "clue:jeton"
    ],
    "h1": "Jetonu bana gösterip durma. O telefon bekliyor.",
-   "h2": "Defterde jetonu seç, 'Bunu kullan', sonra kulübeye tıkla.",
+   "h2": "Cebinden jetonu seç, telefon kulübesine kullan.",
    "room": "bakkal_onu"
   },
   {

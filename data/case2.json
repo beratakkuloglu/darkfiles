@@ -663,7 +663,7 @@
       ],
       [
        "Maya",
-       "Ray'in anahtarı sende, Penn. Defterden seç, çekmecede kullan.",
+       "Ray'in anahtarı sende, Penn. Cebinden çıkar, dolabı aç.",
        "if:clue:arsiv_anahtari"
       ]
      ],
@@ -4116,7 +4116,7 @@
     "flag:seen_ray"
    ],
    "h1": "Ray o anahtarlığı ölse bırakmaz. Bir yudum bir şey olsa belki, demedi mi?",
-   "h2": "Ray ile konuş, 'Kanıt göster', viski şişesi. Ya da defterden şişeyi seçip Ray'e kullan. Çubuk sarıdayken bas, birkaç kere.",
+   "h2": "Ray ile konuş, 'Kanıt göster', viski şişesi. Ya da cebinden şişeyi seçip Ray'e kullan. Çubuk sarıdayken bas, birkaç kere.",
    "room": "radyo_lobi"
   },
   {

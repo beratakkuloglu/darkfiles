@@ -198,8 +198,8 @@ var accuse_panel: PanelContainer
 var accuse_list: VBoxContainer
 var menu_panel: Control
 ## Atanabilir tuşlar (Ayarlar > Kontroller). user://settings.cfg [keys] bölümüne kaydedilir.
-const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "interact": KEY_F, "interact2": KEY_E, "eye": KEY_Q, "notebook": KEY_TAB, "fullscreen": KEY_F11}
-const KEY_NAMES := [["left", "Sola yürü"], ["right", "Sağa yürü"], ["interact", "Etkileşim"], ["interact2", "Etkileşim (2)"], ["eye", "Oscar'ın Gözü"], ["notebook", "Defter / kanıt tahtası"], ["fullscreen", "Tam ekran"]]
+const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "interact": KEY_F, "interact2": KEY_E, "eye": KEY_Q, "notebook": KEY_TAB, "item": KEY_R, "fullscreen": KEY_F11}
+const KEY_NAMES := [["left", "Sola yürü"], ["right", "Sağa yürü"], ["interact", "Etkileşim"], ["interact2", "Etkileşim (2)"], ["eye", "Oscar'ın Gözü"], ["notebook", "Defter / kanıt tahtası"], ["item", "Cepten eşya seç (sıradaki)"], ["fullscreen", "Tam ekran"]]
 var keys: Dictionary = DEFAULT_KEYS.duplicate()
 var controls_panel: Control
 var rebinding := ""             # tuşu değiştirilen eylem; boşsa bekleme yok
@@ -260,7 +260,9 @@ var goals_label: Label
 var goals_box: PanelContainer
 var goals_acc := 0.0
 var interjection_check := false  # yeni kanıt alındı: odadaki şüpheli hemen tepki versin
-var held_item := ""              # eşya kullan: defterden seçilip dünyada bir şeye uygulanacak kanıt/eşya
+var pocket_bar: HBoxContainer      # ekranın altındaki cep: taşınan eşyalar
+var pocket_sig := "?"
+var held_item := ""              # eşya kullan: cepten seçilip dünyada bir şeye uygulanacak kanıt/eşya
 var used_item := ""              # son kullanılan eşya ("consume": true onu düşürür)
 var maya_bag := 0                # Maya ile bağ (gizli sayaç, vakadan vakaya taşınır)
 var maya_bag_base := 0           # vaka başında önceki vakalardan gelen bağ
@@ -273,9 +275,8 @@ var key_click_t := 0.0             # son daktilo tuşu sesinden beri geçen sür
 var cut_chars_shown := 0
 var next_door_sfx := ""
 var puzzle_key: Callable = Callable()    # açık bulmaca paneli klavyeyi kendisi alır
-var held_label: Label
+var held_label: RichTextLabel
 var notice_label: Label
-var use_button: Button
 var combine_button: Button
 var found_details: Dictionary = {}
 var notebook_selected: String = ""
@@ -648,6 +649,15 @@ func _build_ui() -> void:
 	ui_root.add_child(eye_button)
 	_update_eye_button()
 
+	pocket_bar = HBoxContainer.new()
+	pocket_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	pocket_bar.add_theme_constant_override("separation", 4)
+	pocket_bar.position = Vector2(0, VIEW_H - BAR_H + 1)
+	pocket_bar.size = Vector2(VIEW_W, BAR_H - 2)
+	pocket_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pocket_bar.visible = false
+	ui_root.add_child(pocket_bar)
+
 	accuse_hud = Button.new()
 	accuse_hud.text = "SUÇLA"
 	accuse_hud.position = Vector2(VIEW_W / 2.0 - 30, 2)
@@ -852,14 +862,6 @@ func _build_ui() -> void:
 			var sel := notebook_selected
 			open_inspect(sel, func(): notebook_info.text = _clue_text(sel)))
 	right.add_child(notebook_inspect_btn)
-	use_button = Button.new()
-	use_button.text = "Bunu kullan"
-	use_button.visible = false
-	use_button.pressed.connect(func():
-		if notebook_selected != "":
-			_sfx("click")
-			_hold_item(notebook_selected))
-	right.add_child(use_button)
 	combine_button = Button.new()
 	combine_button.text = "Başka bir şeyle birleştir"
 	combine_button.visible = false
@@ -2438,6 +2440,7 @@ func _cold_open() -> void:
 	tw.tween_property(fade_rect, "color:a", 0.0, 2.0).set_trans(Tween.TRANS_SINE)
 	tw.tween_callback(func():
 		busy = false
+		_set_hud_visible(true)
 		_play_enter_lines())
 
 
@@ -4071,6 +4074,7 @@ func _hover_text(o: Dictionary) -> String:
 # ================================================================ hareket ve girdi
 
 func _process(delta: float) -> void:
+	_update_pocket()
 	_update_door_labels(delta)
 	_update_maya_chat(delta)
 	_update_maya(delta)
@@ -4134,9 +4138,9 @@ func _update_hover() -> void:
 	var o := _object_at(mpos)
 	var txt := ""
 	if held_item != "":
-		var iname := str(data["clues"][held_item]["name"])
-		if not o.is_empty() and not (str(o["type"]) in ["door", "car"]):
-			var tn := _npc_label(str(o["dialogue"])) if str(o["type"]) == "npc" else str(o.get("name", "bunu"))
+		var iname := _item_name(held_item)
+		if not o.is_empty() and (not (str(o["type"]) in ["door", "car"]) or _door_takes(o, held_item)):
+			var tn := _npc_label(str(o["dialogue"])) if str(o["type"]) == "npc" else str(o.get("name", o.get("label", "bunu")))
 			txt = "Kullan: " + iname + " > " + tn
 		elif maya and maya.visible and _maya_rect().has_point(mpos):
 			txt = "Kullan: " + iname + " > Maya"
@@ -4244,6 +4248,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				_interact_nearest()
 		elif key.keycode == _key("eye"):
 			toggle_eye()
+		elif key.keycode == _key("item"):
+			_pocket_step(1)
+		elif key.keycode >= KEY_1 and key.keycode <= KEY_9:
+			_pocket_pick(key.keycode - KEY_1)
 		return
 	var mb := event as InputEventMouseButton
 	if in_car and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not dialog_panel.visible:
@@ -4256,6 +4264,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if busy:
 		return
+	if mb != null and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+		_pocket_step(1 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
+		return
 	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT and held_item != "":
 		_drop_item()
 		return
@@ -4265,7 +4276,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			walk_to(maya_x + (24.0 if player.position.x > maya_x else -24.0), _talk_to_maya)
 			return
 		var uo := _object_at(upos)
-		if uo.is_empty() or str(uo["type"]) == "door" or str(uo["type"]) == "car":
+		if uo.is_empty() or (str(uo["type"]) in ["door", "car"] and not _door_takes(uo, held_item)):
 			_drop_item()
 			if not uo.is_empty():
 				walk_to(_approach_x(uo), _interact.bind(uo))
@@ -4401,14 +4412,13 @@ func _use_nearest() -> void:
 	var best_d := INTERACT_RANGE + 8.0
 	for e in room_objects:
 		var od: Dictionary = e["data"]
-		if not (e["node"] as Control).visible or str(od["type"]) in ["door", "car"]:
+		if not (e["node"] as Control).visible or (str(od["type"]) in ["door", "car"] and not _door_takes(od, held_item)):
 			continue
 		var d := absf(float(od["x"]) - player.position.x)
 		if d < best_d:
 			best_d = d
 			best = od
 	if best.is_empty():
-		_drop_item()
 		play_lines([["Oscar", "Bunu kullanacak bir şey yok yakınımda."]], Callable())
 	else:
 		_use_on(best)
@@ -5471,7 +5481,6 @@ func _fill_notebook(info: String) -> void:
 	notebook_info.text = board_default_info
 	notebook_selected = ""
 	notebook_inspect_btn.visible = false
-	use_button.visible = false
 	combine_button.visible = false
 	var req: Array = _cur_required()
 	var done := 0
@@ -5715,7 +5724,6 @@ func _on_clue_pressed(id: String) -> void:
 			notebook_selected = id
 			notebook_inspect_btn.visible = data["clues"][id].has("inspect") or _has_back_art(id)
 			var can_use := room_id != "sorgu" and summoned == "" and not _no_player()
-			use_button.visible = can_use
 			combine_button.visible = can_use and not data.get("combine", []).is_empty()
 			notebook_info.text = _clue_text(id)
 
@@ -8192,7 +8200,7 @@ func _build_controls() -> void:
 	panel.position = Vector2(VIEW_W / 2.0 - 150, 22)
 	outer.add_theme_constant_override("separation", 5)
 	var mouse := _make_rich(8, C_LIGHT)
-	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri", 12, HORIZONTAL_ALIGNMENT_LEFT)
+	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri     {k:1} {k:2} {k:3} ya da tekerlek: cepten eşya", 12, HORIZONTAL_ALIGNMENT_LEFT)
 	outer.add_child(mouse)
 	# Tuşlar sığmazsa liste kaydırılır (fare tekerleği / sürükleme çubuğu).
 	var scroll := ScrollContainer.new()
@@ -8682,25 +8690,158 @@ func _show_notice(text: String) -> void:
 
 func _hold_item(id: String) -> void:
 	held_item = id
-	notebook_panel.visible = false
-	select_mode = ""
-	busy = false
 	if held_label == null:
-		held_label = Label.new()
-		held_label.add_theme_font_size_override("font_size", 9)
-		held_label.add_theme_color_override("font_color", C_YELLOW)
-		held_label.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.02))
-		held_label.add_theme_constant_override("outline_size", 3)
-		held_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		held_label.size = Vector2(VIEW_W, 14)
-		held_label.position = Vector2(0, VIEW_H - BAR_H - 18)
+		held_label = _make_rich(9, C_YELLOW)
+		held_label.size = Vector2(VIEW_W, 16)
+		held_label.position = Vector2(0, VIEW_H - BAR_H - 17)
 		held_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var f := _ui_font()
-		if f:
-			held_label.add_theme_font_override("font", f)
 		ui_root.add_child(held_label)
-	held_label.text = "Elinde: " + str(data["clues"][id]["name"]) + "   (bir şeye tıkla · sağ tık ya da Esc: bırak)"
+		ui_root.move_child(held_label, pocket_bar.get_index() + 1)
+	_rich_set(held_label, _item_name(id) + "     {key:interact} kullan     {k:esc} bırak", 11, HORIZONTAL_ALIGNMENT_CENTER)
 	held_label.visible = true
+
+
+# ---------------------------------------------------------------- cep
+
+## Cepte ne var: "item": true olan (ya da "pocket": true) kanıtlar ve vakanın "pocket_items" eşyaları
+## ({id: {name, icon, has: [şart], until: [şart], desc}}). Bütün işi bitmiş eşya cepten çıkar.
+func _pocket_ids() -> Array:
+	var out: Array = []
+	for id in clues:
+		if not data["clues"].has(id):
+			continue
+		var c: Dictionary = data["clues"][id]
+		if (bool(c.get("item", false)) or bool(c.get("pocket", false))) and not _item_spent(str(id)):
+			out.append(str(id))
+	var extra: Dictionary = data.get("pocket_items", {})
+	for id in extra:
+		var it: Dictionary = extra[id]
+		if _cond_ok(it.get("has", [])) and not (it.has("until") and _cond_ok(it["until"])):
+			out.append(str(id))
+	return out
+
+
+## Eşyanın kullanıldığı her yer bittiyse true. Hiçbir yerde kullanılmayan eşya cepte kalır.
+func _item_spent(id: String) -> bool:
+	var any := false
+	for rid in data["rooms"]:
+		for o in data["rooms"][rid].get("objects", []):
+			var u: Dictionary = (o as Dictionary).get("use", {})
+			if u.has(id) and (u[id] as Dictionary).has("set_flag"):
+				any = true
+				if not _has_flags(u[id]["set_flag"]):
+					return false
+	return any
+
+
+func _item_info(id: String) -> Dictionary:
+	return data["clues"].get(id, data.get("pocket_items", {}).get(id, {}))
+
+
+func _item_name(id: String) -> String:
+	return str(_item_info(id).get("name", id))
+
+
+## Bu kapı eldeki eşyayla açılıyor mu (V5 Martha'nın odası)?
+func _door_takes(o: Dictionary, id: String) -> bool:
+	return (o.get("use", {}) as Dictionary).has(id)
+
+
+func _update_pocket() -> void:
+	var ids := _pocket_ids()
+	pocket_bar.visible = notebook_button.visible and not in_menu and not in_cutscene and not in_car and room_id != "sorgu" and summoned == "" and not ids.is_empty()
+	pocket_bar.modulate.a = 0.45 if busy else 1.0
+	if held_label:
+		held_label.visible = held_item != "" and pocket_bar.visible and not busy
+	if held_item != "" and not ids.has(held_item):
+		_drop_item()
+	var sig := ",".join(ids) + "|" + held_item
+	if sig == pocket_sig:
+		return
+	pocket_sig = sig
+	for c in pocket_bar.get_children():
+		pocket_bar.remove_child(c)
+		c.queue_free()
+	for i in ids.size():
+		pocket_bar.add_child(_pocket_slot(str(ids[i]), i))
+
+
+func _pocket_slot(id: String, i: int) -> Button:
+	var on := id == held_item
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(BAR_H - 2, BAR_H - 2)
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = _item_name(id)
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.2, 0.15, 0.07) if on else Color(0.09, 0.07, 0.05)
+	st.border_color = C_YELLOW if on else Color(0.32, 0.25, 0.16)
+	st.set_border_width_all(1)
+	var hv := st.duplicate() as StyleBoxFlat
+	hv.border_color = C_YELLOW
+	b.add_theme_stylebox_override("normal", st)
+	b.add_theme_stylebox_override("hover", hv)
+	b.add_theme_stylebox_override("pressed", hv)
+	var pic := TextureRect.new()
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	pic.texture = _art("items/" + str(_item_info(id).get("icon", id)))
+	pic.position = Vector2(3, 3)
+	pic.size = Vector2(BAR_H - 8, BAR_H - 8)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(pic)
+	var num := Label.new()
+	num.text = str(i + 1)
+	num.add_theme_font_size_override("font_size", 7)
+	num.add_theme_color_override("font_color", C_YELLOW if on else C_LIGHT)
+	num.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	num.add_theme_constant_override("outline_size", 3)
+	num.position = Vector2(2, -1)
+	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(num)
+	# Sol tık: eline al / bırak. Sağ tık: yakından bak.
+	b.gui_input.connect(func(ev: InputEvent):
+		var m := ev as InputEventMouseButton
+		if m == null or not m.pressed or busy or paused:
+			return
+		if m.button_index == MOUSE_BUTTON_LEFT:
+			_pocket_pick(i)
+		elif m.button_index == MOUSE_BUTTON_RIGHT:
+			_pocket_look(id))
+	return b
+
+
+## Sayı tuşu ya da tıklama: aynı eşyaya ikinci basış cebe geri koyar.
+func _pocket_pick(i: int) -> void:
+	var ids := _pocket_ids()
+	if not pocket_bar.visible or i < 0 or i >= ids.size():
+		return
+	_sfx("click")
+	if str(ids[i]) == held_item:
+		_drop_item()
+	else:
+		_hold_item(str(ids[i]))
+
+
+## Sıradaki eşya; sondan sonra eller boş kalır.
+func _pocket_step(dir: int) -> void:
+	var ids := _pocket_ids()
+	if not pocket_bar.visible:
+		return
+	_sfx("click")
+	var n := posmod(ids.find(held_item) + 1 + dir, ids.size() + 1) - 1
+	if n < 0:
+		_drop_item()
+	else:
+		_hold_item(str(ids[n]))
+
+
+func _pocket_look(id: String) -> void:
+	_drop_item()
+	if data["clues"].has(id) and (data["clues"][id].has("inspect") or _has_back_art(id)):
+		open_inspect(id, _close_dialog)
+	else:
+		play_lines([["", _item_name(id) + ". " + str(_item_info(id).get("desc", ""))]], _close_dialog)
 
 
 func _drop_item() -> void:
@@ -8719,9 +8860,16 @@ func _use_on(o: Dictionary) -> void:
 	if o.get("type", "") == "npc":
 		_face_each_other(o)
 		u = u if not u.is_empty() else data["dialogues"].get(str(o["dialogue"]), {}).get("use", {})
-	if u.has(item):
+	if u.has(item) and _cond_ok((u[item] as Dictionary).get("requires", [])):
 		used_item = item
-		_run_action(u[item], Callable())
+		if str(o.get("type", "")) == "door":
+			# Kapı açılınca Oscar hemen içeri girer.
+			_run_action(u[item], func():
+				_close_dialog()
+				_refresh_visibility()
+				_interact(o))
+		else:
+			_run_action(u[item], Callable())
 		return
 	_use_wrong(item, o.get("use_wrong", []))
 
@@ -8736,7 +8884,7 @@ func _use_wrong(item: String, custom: Array) -> void:
 		"Sahnede olsaydık seyirci şu an gülerdi. Burada sadece Maya bakıyor.",
 		"{item} burada işe yaramaz. Ama cebimde güzel duruyor.",
 		"Hayır. Kendime bile inandıramadım."])
-	var q: String = str(qs[randi() % qs.size()]).replace("{item}", str(data["clues"][item]["name"]))
+	var q: String = str(qs[randi() % qs.size()]).replace("{item}", _item_name(item))
 	play_lines([["Oscar", q]], Callable())
 
 

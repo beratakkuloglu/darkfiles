@@ -7,7 +7,8 @@
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
  "art_fallback": {
-  "rooms/firinonu": "rooms/bakkal_onu"
+  "rooms/firinonu": "rooms/bakkal_onu",
+  "items/oda_anahtari": "items/arsiv_anahtari"
  },
  "cutscene": [
   {
@@ -1069,7 +1070,7 @@
      "w": 42,
      "h": 80,
      "label": "Martha'nın odası",
-     "lock_flag": "oda_anahtar",
+     "lock_flag": "martha_oda_acik",
      "locked_lines": [
       [
        "Oscar",
@@ -1083,9 +1084,25 @@
       [
        "Maya",
        "Rosa'nın kilerin anahtarlarıyla dolaştığını gördüm.",
-       "if:flag:gece"
+       "if:flag:gece,!flag:oda_anahtar"
+      ],
+      [
+       "Maya",
+       "Rosa'nın anahtarı cebinde, Penn.",
+       "if:flag:oda_anahtar"
       ]
-     ]
+     ],
+     "use": {
+      "oda_anahtari": {
+       "set_flag": "martha_oda_acik",
+       "lines": [
+        [
+         "",
+         "Anahtarı çevirdim. Kilit hiç zorlanmadı, yağlanmıştı."
+        ]
+       ]
+      }
+     }
     }
    ]
   },
@@ -4047,6 +4064,17 @@
   },
   {
    "until": [
+    "flag:martha_oda_acik"
+   ],
+   "requires": [
+    "flag:oda_anahtar"
+   ],
+   "h1": "Rosa'dan aldığın şey boşuna cebinde durmasın.",
+   "h2": "Cebinden anahtarı seç, mutfaktaki Martha'nın odası kapısına kullan.",
+   "room": "mutfak"
+  },
+  {
+   "until": [
     "clue:kopca"
    ],
    "requires": [
@@ -4079,5 +4107,18 @@
    "h2": "Holde Martha ile konuş, 'Suçla' de. İtirazlarda şifreyi, cilayı ve kopçayı göster.",
    "room": "konak_hol"
   }
- ]
+ ],
+ "pocket_items": {
+  "oda_anahtari": {
+   "name": "Martha'nın oda anahtarı",
+   "icon": "oda_anahtari",
+   "has": [
+    "flag:oda_anahtar"
+   ],
+   "until": [
+    "flag:martha_oda_acik"
+   ],
+   "desc": "Rosa'nın önlüğünden. Küçük, pirinç bir oda anahtarı."
+  }
+ }
 }
