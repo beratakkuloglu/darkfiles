@@ -1138,8 +1138,8 @@ void fragment() { COLOR = vec4(sharp(TEXTURE, UV), 1.0) * tint; }
 	return t
 
 
-## Oyun açılırken bir kez (~6 sn): lamba yanar, altında adam. Kamera hızla geri çekilir, yazı "tak" diye oturur,
-## lamba yanıp söner, ana menü.
+## Oyun açılırken bir kez (~6 sn): lamba yanar, altında adam. 1,5 sn sonra "tak" diye logoya geçer,
+## yazı dururken lamba açılıp kapanır, kararır, ana menü.
 ## Hareket gölgelendiricide yapılır: düğümü ölçeklemek tam piksele yuvarlandığı için titriyordu.
 func _play_intro() -> void:
 	if _art("ui/logo_yazi") == null or _art("ui/logo_isik") == null:
@@ -1179,7 +1179,7 @@ void fragment() {
 	# z: 0 = yakın (adam ekranın ortasında), 1 = logonun tamamı ortada.
 	var place := func(z: float) -> void:
 		mat.set_shader_parameter("mid", LOGO_MAN.lerp(Vector2(672, 372), z) / art_size)
-		mat.set_shader_parameter("span", Vector2(VIEW_W, VIEW_H) / lerpf(1.0, 0.6, z) / art_size)
+		mat.set_shader_parameter("span", Vector2(VIEW_W, VIEW_H) / lerpf(1.0, 0.52, z) / art_size)
 	place.call(0.0)
 	# İlk kareler menüyü yüklerken uzun sürer; animasyon onlar bitince başlasın.
 	var me := intro_panel
@@ -1196,24 +1196,26 @@ void fragment() {
 	lamp_to.call(0.8, 0.03)
 	lamp_to.call(0.1, 0.05)
 	lamp_to.call(1.0, 0.05)
-	tw.tween_interval(1.2)
-	tw.tween_method(place, 0.0, 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	# Yazı tek karede gelir, bir an parlar.
+	tw.tween_interval(1.5)
+	# Tak: adam bir anda logodaki yerine geçer, yazı aynı anda gelir ve bir an parlar.
+	tw.tween_method(place, 0.0, 1.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func():
 		_sfx("bant_tak")
 		mat.set_shader_parameter("word", 1.25)
 		if menu_song:
 			_play_music("menu"))
 	tw.tween_property(mat, "shader_parameter/word", 1.0, 0.3)
-	tw.tween_interval(1.7)
-	# Lamba yanıp söner; yazı da onunla biraz kararır.
-	for st in [[0.15, 0.04], [1.0, 0.05], [0.3, 0.05], [1.0, 0.08]]:
-		tw.tween_property(mat, "shader_parameter/lamp", st[0], st[1])
-		tw.parallel().tween_property(mat, "shader_parameter/word", 0.45 + 0.55 * float(st[0]), st[1])
-	tw.tween_callback(_sfx.bind("kadran_sec"))
-	tw.tween_property(mat, "shader_parameter/lamp", 0.0, 0.04)
-	tw.parallel().tween_property(mat, "shader_parameter/word", 0.0, 0.06)
-	tw.tween_interval(0.25)
+	# Yazı ekranda dururken lamba iki kez açılıp kapanır.
+	for wait in [0.35, 0.5]:
+		tw.tween_interval(wait)
+		tw.tween_callback(_sfx.bind("kadran_tik"))
+		for st in [[0.0, 0.03], [0.0, 0.09], [1.0, 0.04], [0.3, 0.05], [1.0, 0.06]]:
+			lamp_to.call(st[0], st[1])
+	tw.tween_interval(0.5)
+	# Hepsi birlikte kararır.
+	tw.tween_property(mat, "shader_parameter/lamp", 0.0, 0.5)
+	tw.parallel().tween_property(mat, "shader_parameter/word", 0.0, 0.5)
+	tw.tween_interval(0.15)
 	# Karanlıktan menüye.
 	tw.tween_property(black, "color:a", 0.0, 0.6)
 	tw.tween_callback(_end_intro)
