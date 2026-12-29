@@ -71,7 +71,6 @@ var map_panel: Control          # şehir haritası
 var map_hint: Label
 var map_from_car: bool = false
 var phase_running: bool = false
-var window_fitted: bool = false
 var tik_tween: Tween            # yalan tiki (portrede)
 var lie_eye: TextureRect        # tikin üstünde yanıp sönen göz
 var sol_panel: Control          # final çözüm sayfası
@@ -231,7 +230,8 @@ var msg_tween: Tween
 # Ayarlar ve duraklatma
 const SETTINGS_PATH := "user://settings.cfg"
 const SAVE_PATH := "user://kayit.json"   # otomatik kayıt: kanıt bulununca, sonuç kartında ve oda değişince
-var settings := {"music": 0.5, "sfx": 0.8, "fullscreen": true, "text_speed": 1, "atmosphere": true, "brightness": 0.5}
+var settings := {"music": 0.5, "sfx": 0.8, "fullscreen": true, "text_speed": 1, "atmosphere": true, "brightness": 0.5,
+	"window_w": 0, "fill": false, "vsync": true, "max_fps": 0, "show_fps": false}
 var pause_panel: Control
 var settings_panel: Control
 var atmo_dust: CPUParticles2D
@@ -997,6 +997,7 @@ func _build_menu() -> void:
 	rain.scale_amount_min = 1.0
 	rain.scale_amount_max = 1.0
 	rain.color = Color(0.8, 0.75, 0.62, 0.28)
+	_rain_quality(rain)
 	menu_panel.add_child(rain)
 	# Arada bir şimşek
 	var flash := ColorRect.new()
@@ -1105,6 +1106,16 @@ func _build_menu() -> void:
 const LOGO_MENU_SCALE := 0.4             # logo çizimi 1344x756
 const LOGO_MENU_POS := Vector2(-39, -72)
 const LOGO_MAN := Vector2(901, 372)      # lambanın altındaki adamın çizimdeki yeri
+# Logo büyürken bulanıklaşmasın: çizimin her pikseli keskin kalır, sadece kenarı bir ekran pikseli yumuşar.
+const LOGO_SHARP := """
+vec3 sharp(sampler2D tex, vec2 uv) {
+	vec2 size = vec2(textureSize(tex, 0));
+	vec2 px = uv * size;
+	vec2 w = clamp(fwidth(px), 0.0001, 1.0);
+	vec2 seam = floor(px + 0.5);
+	return texture(tex, (seam + clamp((px - seam) / w, -0.5, 0.5)) / size).rgb;
+}
+"""
 var intro_panel: Control
 var intro_tw: Tween
 
@@ -1114,15 +1125,22 @@ func _logo_layer(parent: Control, art: String) -> TextureRect:
 	t.texture = _art(art)
 	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nrender_mode blend_add;\n" + LOGO_SHARP + """
+varying vec4 tint;
+void vertex() { tint = COLOR; }
+void fragment() { COLOR = vec4(sharp(TEXTURE, UV), 1.0) * tint; }
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
 	t.material = mat
 	parent.add_child(t)
 	return t
 
 
-## Oyun açılırken bir kez: karanlıkta lamba yanar, altında adam. Kamera geri çekilir, adam logodaki yerine gelir,
-## yazı belirir. Lamba yanıp söner, karanlık, ana menü.
+## Oyun açılırken bir kez (~3 sn): lamba yanar, altında adam. Kamera hızla geri çekilir, yazı "tak" diye oturur,
+## lamba yanıp söner, ana menü.
+## Hareket gölgelendiricide yapılır: düğümü ölçeklemek tam piksele yuvarlandığı için titriyordu.
 func _play_intro() -> void:
 	if _art("ui/logo_yazi") == null or _art("ui/logo_isik") == null:
 		return
@@ -1131,56 +1149,81 @@ func _play_intro() -> void:
 	intro_panel.clip_contents = true
 	ui_root.add_child(intro_panel)
 	var black := _child_rect(intro_panel, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color.BLACK)
-	var cam := Control.new()
-	cam.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	intro_panel.add_child(cam)
-	var word := _logo_layer(cam, "ui/logo_yazi")
-	var lamp := _logo_layer(cam, "ui/logo_isik")
-	word.modulate.a = 0.0
-	lamp.modulate.a = 0.0
+	var pic := _child_rect(intro_panel, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color.WHITE)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nrender_mode blend_add;\n" + LOGO_SHARP + """
+uniform sampler2D word_tex : filter_linear, repeat_disable;
+uniform sampler2D lamp_tex : filter_linear, repeat_disable;
+uniform float word = 0.0;
+uniform float lamp = 0.0;
+uniform vec2 mid = vec2(0.5);
+uniform vec2 span = vec2(1.0);
+void fragment() {
+	vec2 uv = mid + (UV - 0.5) * span;
+	COLOR = vec4(sharp(word_tex, uv) * word + sharp(lamp_tex, uv) * lamp, 1.0);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	mat.set_shader_parameter("word_tex", _art("ui/logo_yazi"))
+	mat.set_shader_parameter("lamp_tex", _art("ui/logo_isik"))
+	mat.set_shader_parameter("word", 0.0)
+	mat.set_shader_parameter("lamp", 0.0)
+	pic.material = mat
 	if music_tween:
 		music_tween.kill()
 	music_key = ""
+	var menu_song: Resource = load("res://music/menu.mp3")   # önceden yükle, animasyonun ortasında takılmasın
+	var art_size: Vector2 = _art("ui/logo_yazi").get_size()
 	# z: 0 = yakın (adam ekranın ortasında), 1 = logonun tamamı ortada.
-	var center := Vector2(VIEW_W, VIEW_H) / 2.0
 	var place := func(z: float) -> void:
-		var sc := lerpf(0.95, 0.56, z)
-		cam.scale = Vector2(sc, sc)
-		cam.position = center - LOGO_MAN.lerp(Vector2(672, 372), z) * sc
+		mat.set_shader_parameter("mid", LOGO_MAN.lerp(Vector2(672, 372), z) / art_size)
+		mat.set_shader_parameter("span", Vector2(VIEW_W, VIEW_H) / lerpf(1.0, 0.6, z) / art_size)
 	place.call(0.0)
+	# İlk kareler menüyü yüklerken uzun sürer; animasyon onlar bitince başlasın.
+	var me := intro_panel
+	for i in 4:
+		await get_tree().process_frame
+	if not is_instance_valid(me):
+		return
 	var tw := intro_panel.create_tween()
 	intro_tw = tw
 	var lamp_to := func(a: float, sec: float) -> void:
-		tw.tween_property(lamp, "modulate:a", a, sec)
-	tw.tween_interval(0.7)
+		tw.tween_property(mat, "shader_parameter/lamp", a, sec)
+	tw.tween_interval(0.2)
 	tw.tween_callback(_sfx.bind("kadran_sec"))
 	lamp_to.call(0.8, 0.03)
-	lamp_to.call(0.1, 0.07)
-	tw.tween_interval(0.12)
+	lamp_to.call(0.1, 0.05)
 	lamp_to.call(1.0, 0.05)
-	tw.tween_interval(1.3)
-	tw.tween_callback(_play_music.bind("menu"))
-	tw.tween_method(place, 0.0, 1.0, 1.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.parallel().tween_property(word, "modulate:a", 1.0, 1.5).set_delay(0.9)
-	tw.tween_interval(1.3)
+	tw.tween_interval(0.45)
+	tw.tween_method(place, 0.0, 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	# Yazı tek karede gelir, bir an parlar.
+	tw.tween_callback(func():
+		_sfx("bant_tak")
+		mat.set_shader_parameter("word", 1.25)
+		if menu_song:
+			_play_music("menu"))
+	tw.tween_property(mat, "shader_parameter/word", 1.0, 0.18)
+	tw.tween_interval(0.75)
 	# Lamba yanıp söner; yazı da onunla biraz kararır.
-	for st in [[0.15, 0.05], [1.0, 0.05], [0.4, 0.06], [1.0, 0.1], [0.05, 0.05], [0.8, 0.06]]:
-		tw.tween_property(lamp, "modulate:a", st[0], st[1])
-		tw.parallel().tween_property(word, "modulate:a", 0.45 + 0.55 * float(st[0]), st[1])
-	tw.tween_interval(0.12)
+	for st in [[0.15, 0.04], [1.0, 0.05], [0.3, 0.05], [1.0, 0.08]]:
+		tw.tween_property(mat, "shader_parameter/lamp", st[0], st[1])
+		tw.parallel().tween_property(mat, "shader_parameter/word", 0.45 + 0.55 * float(st[0]), st[1])
 	tw.tween_callback(_sfx.bind("kadran_sec"))
-	tw.tween_property(lamp, "modulate:a", 0.0, 0.04)
-	tw.parallel().tween_property(word, "modulate:a", 0.0, 0.12)
-	tw.tween_interval(0.35)
+	tw.tween_property(mat, "shader_parameter/lamp", 0.0, 0.04)
+	tw.parallel().tween_property(mat, "shader_parameter/word", 0.0, 0.06)
+	tw.tween_interval(0.12)
 	# Karanlıktan menüye.
-	tw.tween_property(black, "color:a", 0.0, 0.7)
+	tw.tween_property(black, "color:a", 0.0, 0.35)
 	tw.tween_callback(_end_intro)
 
 
 func _end_intro() -> void:
 	if intro_panel == null:
 		return
-	intro_tw.kill()
+	if intro_tw:
+		intro_tw.kill()
 	intro_panel.queue_free()
 	intro_panel = null
 	_play_music("menu")
@@ -3062,6 +3105,7 @@ func _add_screen_rain(parent: Control, slant: float) -> void:
 	rain.scale_amount_min = 1.0
 	rain.scale_amount_max = 2.0
 	rain.color = Color(0.75, 0.7, 0.6, 0.3)
+	_rain_quality(rain)
 	parent.add_child(rain)
 
 
@@ -3968,6 +4012,7 @@ func _add_rain() -> void:
 	rain.scale_amount_min = 1.0
 	rain.scale_amount_max = 1.0
 	rain.color = Color(0.75, 0.7, 0.6, 0.35)
+	_rain_quality(rain)
 	fx_layer.add_child(rain)
 
 
@@ -7295,8 +7340,8 @@ func _build_settings() -> void:
 	settings_panel = o[0]
 	var outer: VBoxContainer = o[1]
 	var panel := outer.get_parent() as PanelContainer
-	panel.custom_minimum_size = Vector2(330, 0)
-	panel.position = Vector2(VIEW_W / 2.0 - 165, 40)
+	panel.custom_minimum_size = Vector2(584, 0)
+	panel.position = Vector2(VIEW_W / 2.0 - 292, 36)
 	var psb := StyleBoxFlat.new()
 	psb.bg_color = Color(0.06, 0.045, 0.035, 0.97)
 	psb.border_color = C_BROWN
@@ -7317,26 +7362,41 @@ func _build_settings() -> void:
 	if tf:
 		title.add_theme_font_override("font", tf)
 	title.add_theme_font_size_override("font_size", 16)
-	_settings_header(outer, "SES")
-	_add_slider(outer, "Müzik", "music")
-	_add_slider(outer, "Efektler", "sfx")
-	_settings_header(outer, "OYUN")
-	var names := ["Yavaş", "Normal", "Hızlı", "Anında"]
-	var speed_btn := _settings_value_btn(_settings_row(outer, "Yazı hızı"))
-	speed_btn.text = "‹  " + str(names[int(settings["text_speed"])]) + "  ›"
-	speed_btn.pressed.connect(func():
-		settings["text_speed"] = (int(settings["text_speed"]) + 1) % 4
-		speed_btn.text = "‹  " + str(names[int(settings["text_speed"])]) + "  ›"
-		_sfx("click")
-		_save_settings())
-	_settings_header(outer, "GÖRÜNTÜ")
-	_add_toggle(outer, "Tam ekran", "fullscreen")
-	_add_slider(outer, "Parlaklık", "brightness")
-	_add_toggle(outer, "Toz efekti", "atmosphere")
-	_settings_header(outer, "KONTROLLER")
-	var kb := _settings_value_btn(_settings_row(outer, "Tuşlar"))
+	var cols := HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 26)
+	outer.add_child(cols)
+	var lcol := VBoxContainer.new()
+	var rcol := VBoxContainer.new()
+	for c in [lcol, rcol]:
+		c.custom_minimum_size = Vector2(262, 0)
+		c.add_theme_constant_override("separation", 3)
+		cols.add_child(c)
+	_settings_header(lcol, "SES")
+	_add_slider(lcol, "Müzik", "music")
+	_add_slider(lcol, "Efektler", "sfx")
+	_settings_header(lcol, "OYUN")
+	_add_choice_row(lcol, "Yazı hızı", "text_speed", func() -> Array: return [[0, "Yavaş"], [1, "Normal"], [2, "Hızlı"], [3, "Anında"]])
+	_settings_header(lcol, "KONTROLLER")
+	var kb := _settings_value_btn(_settings_row(lcol, "Tuşlar"))
 	kb.text = "Değiştir  ›"
 	kb.pressed.connect(open_controls)
+	_settings_header(rcol, "GÖRÜNTÜ")
+	_add_choice_row(rcol, "Ekran", "fullscreen", func() -> Array: return [[true, "Tam ekran"], [false, "Pencere"]])
+	_add_choice_row(rcol, "Pencere boyutu", "window_w", _window_choices)
+	_add_choice_row(rcol, "Ölçek", "fill", func() -> Array: return [[false, "Net pikseller"], [true, "Ekranı doldur"]])
+	_add_slider(rcol, "Parlaklık", "brightness")
+	_settings_header(rcol, "PERFORMANS")
+	_add_choice_row(rcol, "Kare hızı sınırı", "max_fps", func() -> Array: return [[0, "Yok"], [30, "30"], [60, "60"], [120, "120"], [144, "144"]])
+	_add_toggle(rcol, "V-Sync", "vsync")
+	_add_choice_row(rcol, "Efekt kalitesi", "atmosphere", func() -> Array: return [[true, "Yüksek"], [false, "Düşük"]])
+	_add_toggle(rcol, "FPS göster", "show_fps")
+	if _embedded():
+		var note := Label.new()
+		note.text = "Oyun Godot'un içinde açık. Tam ekran ve pencere boyutu burada çalışmaz."
+		note.add_theme_font_size_override("font_size", 8)
+		note.add_theme_color_override("font_color", C_YELLOW)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		outer.add_child(note)
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 6)
 	outer.add_child(gap)
@@ -7372,7 +7432,7 @@ func _settings_row(box: Control, label_text: String) -> HBoxContainer:
 	box.add_child(row)
 	var lb := Label.new()
 	lb.text = label_text
-	lb.custom_minimum_size = Vector2(96, 0)
+	lb.custom_minimum_size = Vector2(84, 0)
 	lb.add_theme_font_size_override("font_size", 10)
 	lb.add_theme_color_override("font_color", C_PALE)
 	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -7401,6 +7461,60 @@ func _settings_value_btn(parent: Control) -> Button:
 	return b
 
 
+var settings_paint: Array = []      # ayar düğmelerinin yazısını tazeleyenler (F11 ile de değişebilir)
+var fps_label: Label
+
+
+## Seçenekli ayar: tıklayınca sıradakine geçer. opts() -> [[değer, yazı], ...]
+func _add_choice_row(box: Control, label_text: String, key: String, opts: Callable) -> void:
+	var b := _settings_value_btn(_settings_row(box, label_text))
+	var find := func(list: Array) -> int:
+		for i in list.size():
+			if list[i][0] == settings[key]:
+				return i
+		return 0
+	var paint := func() -> void:
+		var list: Array = opts.call()
+		b.text = "‹  " + str(list[find.call(list)][1]) + "  ›"
+	paint.call()
+	settings_paint.append(paint)
+	b.pressed.connect(func():
+		var list: Array = opts.call()
+		settings[key] = list[(int(find.call(list)) + 1) % list.size()][0]
+		_sfx("click")
+		_apply_settings()
+		_save_settings())
+
+
+## Oyun Godot editörünün içindeki sekmede mi çalışıyor (pencere ayarları orada geçmez).
+func _embedded() -> bool:
+	return Engine.has_method("is_embedded_in_editor") and bool(Engine.call("is_embedded_in_editor"))
+
+
+## Ekrana gerçekten sığan pencere boyları (görev çubuğu ve başlık çubuğu dahil), büyükten küçüğe.
+## Pencere tam ekranla aynı boyda olamaz: 1080p ekranda "pencere" de ekranı kaplıyordu.
+func _window_sizes() -> Array:
+	var use := DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen()).size
+	var out: Array = []
+	for w in [3200, 2560, 1920, 1600, 1280, 960, 640]:
+		# "Net pikseller" açıkken ara boylarda siyah çerçeve kalır, sadece tam katlar.
+		if not bool(settings["fill"]) and w % int(VIEW_W) != 0:
+			continue
+		if w < use.x and w * 9 / 16 + 36 < use.y:
+			out.append(w)
+	if out.is_empty():
+		out.append(640)
+	return out
+
+
+func _window_choices() -> Array:
+	var sizes := _window_sizes()
+	var out: Array = [[0, "Otomatik (%d x %d)" % [sizes[0], sizes[0] * 9 / 16]]]
+	for w in sizes:
+		out.append([w, "%d x %d" % [w, w * 9 / 16]])
+	return out
+
+
 ## Açık / kapalı anahtarı: küçük kutu, açıkken sarı dolu.
 func _add_toggle(box: Control, label_text: String, key: String) -> void:
 	var b := _settings_value_btn(_settings_row(box, label_text))
@@ -7425,7 +7539,7 @@ func _add_slider(box: Control, label_text: String, key: String) -> void:
 	sl.max_value = 1.0
 	sl.step = 0.05
 	sl.value = float(settings[key])
-	sl.custom_minimum_size = Vector2(150, 12)
+	sl.custom_minimum_size = Vector2(126, 12)
 	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sl.focus_mode = Control.FOCUS_NONE
 	var track := StyleBoxFlat.new()
@@ -7529,26 +7643,73 @@ func _apply_settings() -> void:
 		bright_add.visible = up > 0.001
 		bright_dark.color = Color(0, 0, 0, maxf(0.0, 0.5 - b) * 1.1)
 		bright_dark.visible = b < 0.499
-	var want: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_FULLSCREEN if bool(settings["fullscreen"]) else DisplayServer.WINDOW_MODE_WINDOWED
-	if DisplayServer.window_get_mode() != want:
-		DisplayServer.window_set_mode(want)
-		if want == DisplayServer.WINDOW_MODE_WINDOWED:
-			_fit_window()
-	elif want == DisplayServer.WINDOW_MODE_WINDOWED and not window_fitted:
-		_fit_window()
-	window_fitted = true
+	Engine.max_fps = int(settings["max_fps"])
+	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL if bool(settings["fill"]) else Window.CONTENT_SCALE_STRETCH_INTEGER
+	_apply_window()
+	_show_fps(bool(settings["show_fps"]))
+	for r in get_tree().get_nodes_in_group("yagmur"):
+		_rain_quality(r)
+	for p in settings_paint:
+		p.call()
 
 
-## Pencere modunda ekrana sığan en büyük tam kat (1080p ekranda 1920x1080), sol üstten başlar.
-## HUD üst bantta olduğu için görev çubuğu en fazla alt bandı örter.
-func _fit_window() -> void:
-	var scr := DisplayServer.window_get_current_screen()
-	var full := DisplayServer.screen_get_size(scr)
-	var n := maxi(1, mini(floori(full.x / VIEW_W), floori(full.y / VIEW_H)))
-	var sz := Vector2i(int(VIEW_W) * n, int(VIEW_H) * n)
+func _apply_window() -> void:
+	if _embedded():
+		return
+	var vs := DisplayServer.VSYNC_ENABLED if bool(settings["vsync"]) else DisplayServer.VSYNC_DISABLED
+	if DisplayServer.window_get_vsync_mode() != vs:
+		DisplayServer.window_set_vsync_mode(vs)
+	if bool(settings["fullscreen"]):
+		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		Engine.set_meta("pencere", "")
+		return
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		Engine.set_meta("pencere", "")
+	# Aynı boydaysa dokunma: oyuncunun taşıdığı pencere, sahne yeniden yüklenince de yerinde kalsın.
+	var sizes := _window_sizes()
+	var w: int = int(settings["window_w"]) if sizes.has(int(settings["window_w"])) else int(sizes[0])
+	if str(Engine.get_meta("pencere", "")) == str(w):
+		return
+	Engine.set_meta("pencere", str(w))
+	var sz := Vector2i(w, w * 9 / 16)
+	var use := DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 	DisplayServer.window_set_size(sz)
-	var pos := DisplayServer.screen_get_position(scr) + Vector2i(int((full.x - sz.x) / 2.0), int((full.y - sz.y) / 2.0))
-	DisplayServer.window_set_position(pos)
+	DisplayServer.window_set_position(use.position + Vector2i((use.size.x - sz.x) / 2, maxi(32, (use.size.y - sz.y) / 2)))
+
+
+func _show_fps(on: bool) -> void:
+	if fps_label == null:
+		if not on:
+			return
+		var layer := CanvasLayer.new()
+		layer.layer = 100
+		add_child(layer)
+		fps_label = Label.new()
+		fps_label.position = Vector2(6, VIEW_H - 16)
+		fps_label.add_theme_font_size_override("font_size", 8)
+		fps_label.add_theme_color_override("font_color", C_LIGHT)
+		fps_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(fps_label)
+		var tm := Timer.new()
+		tm.wait_time = 0.5
+		tm.autostart = true
+		tm.process_mode = Node.PROCESS_MODE_ALWAYS
+		tm.timeout.connect(func(): fps_label.text = "%d FPS" % Engine.get_frames_per_second())
+		layer.add_child(tm)
+	fps_label.visible = on
+
+
+## Efekt kalitesi düşükken yağmur damlaları üçte bire iner (toz da kapanır).
+func _rain_quality(r: CPUParticles2D) -> void:
+	if not r.has_meta("tam"):
+		r.set_meta("tam", r.amount)
+		r.add_to_group("yagmur")
+	var n: int = int(r.get_meta("tam")) if bool(settings["atmosphere"]) else int(r.get_meta("tam")) / 3
+	if r.amount != n:
+		r.amount = n
 
 
 # ================================================================ eşya inceleme
@@ -8089,6 +8250,7 @@ func _build_case_select() -> void:
 	rain.initial_velocity_min = 520.0
 	rain.initial_velocity_max = 600.0
 	rain.color = Color(0.8, 0.75, 0.62, 0.18)
+	_rain_quality(rain)
 	case_panel.add_child(rain)
 
 	var tf := _title_font()
