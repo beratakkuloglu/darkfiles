@@ -324,6 +324,9 @@ func _ready() -> void:
 		# Vaka bitti: oyun baştan yüklendi, doğrudan vaka seçim ekranı açılsın.
 		Engine.remove_meta("open_cases")
 		_open_case_select.call_deferred()
+	elif not Engine.has_meta("intro_done"):
+		_play_intro()
+	Engine.set_meta("intro_done", true)
 
 
 # ================================================================ kurulum
@@ -1010,31 +1013,47 @@ func _build_menu() -> void:
 	ft.tween_interval(4.0)
 
 	var tf := _title_font()
-	var title := Label.new()
-	title.text = "BLACKSTAGE"
-	title.position = Vector2(44, 62)
-	title.size = Vector2(360, 56)
-	title.add_theme_font_size_override("font_size", 52)
-	if tf:
-		title.add_theme_font_override("font", tf)
-	title.add_theme_color_override("font_color", C_YELLOW)
-	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-	title.add_theme_constant_override("shadow_offset_x", 3)
-	title.add_theme_constant_override("shadow_offset_y", 3)
-	menu_panel.add_child(title)
-	# Eski neon tabela gibi ara ara titreyen başlık
-	var fl := title.create_tween().set_loops()
-	fl.tween_interval(3.2)
-	fl.tween_property(title, "modulate:a", 0.35, 0.04)
-	fl.tween_property(title, "modulate:a", 1.0, 0.04)
-	fl.tween_property(title, "modulate:a", 0.6, 0.05)
-	fl.tween_property(title, "modulate:a", 1.0, 0.08)
-	var line := ColorRect.new()
-	line.color = C_YELLOW
-	line.position = Vector2(46, 122)
-	line.size = Vector2(0, 2)
-	menu_panel.add_child(line)
-	line.create_tween().tween_property(line, "size:x", 210.0, 1.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# Logo: yazı ve lambanın altındaki adam ayrı katman (siyah zemin toplamalı çizimde kaybolur), sadece lamba titrer.
+	if _art("ui/logo_yazi") and _art("ui/logo_isik"):
+		var logo := Control.new()
+		logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		logo.position = LOGO_MENU_POS
+		logo.scale = Vector2.ONE * LOGO_MENU_SCALE
+		menu_panel.add_child(logo)
+		_logo_layer(logo, "ui/logo_yazi")
+		var lamp := _logo_layer(logo, "ui/logo_isik")
+		var lf := lamp.create_tween().set_loops()
+		lf.tween_interval(3.2)
+		lf.tween_property(lamp, "modulate:a", 0.35, 0.04)
+		lf.tween_property(lamp, "modulate:a", 1.0, 0.04)
+		lf.tween_property(lamp, "modulate:a", 0.6, 0.05)
+		lf.tween_property(lamp, "modulate:a", 1.0, 0.08)
+	else:
+		var title := Label.new()
+		title.text = "BLACKSTAGE"
+		title.position = Vector2(44, 62)
+		title.size = Vector2(360, 56)
+		title.add_theme_font_size_override("font_size", 52)
+		if tf:
+			title.add_theme_font_override("font", tf)
+		title.add_theme_color_override("font_color", C_YELLOW)
+		title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+		title.add_theme_constant_override("shadow_offset_x", 3)
+		title.add_theme_constant_override("shadow_offset_y", 3)
+		menu_panel.add_child(title)
+		# Eski neon tabela gibi ara ara titreyen başlık
+		var fl := title.create_tween().set_loops()
+		fl.tween_interval(3.2)
+		fl.tween_property(title, "modulate:a", 0.35, 0.04)
+		fl.tween_property(title, "modulate:a", 1.0, 0.04)
+		fl.tween_property(title, "modulate:a", 0.6, 0.05)
+		fl.tween_property(title, "modulate:a", 1.0, 0.08)
+		var line := ColorRect.new()
+		line.color = C_YELLOW
+		line.position = Vector2(46, 122)
+		line.size = Vector2(0, 2)
+		menu_panel.add_child(line)
+		line.create_tween().tween_property(line, "size:x", 210.0, 1.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	# Başlığın altında Oscar'ın kısa ön hikayesi (vaka adı Vaka seç ekranında).
 	var sub := Label.new()
 	sub.text = "Eski bir sihirbazın son numarası: gerçeği bulmak."
@@ -1081,6 +1100,92 @@ func _build_menu() -> void:
 
 
 ## Ana menü satırı: düz yazı; üzerine gelince sarıya döner ve sağa kayar. big: büyük, çerçeveli, nabız gibi atan "oyna" düğmesi.
+# ---------------------------------------------------------------- logo ve açılış
+
+const LOGO_MENU_SCALE := 0.4             # logo çizimi 1344x756
+const LOGO_MENU_POS := Vector2(-39, -72)
+const LOGO_MAN := Vector2(901, 372)      # lambanın altındaki adamın çizimdeki yeri
+var intro_panel: Control
+var intro_tw: Tween
+
+
+func _logo_layer(parent: Control, art: String) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = _art(art)
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	t.material = mat
+	parent.add_child(t)
+	return t
+
+
+## Oyun açılırken bir kez: karanlıkta lamba yanar, altında adam. Kamera geri çekilir, adam logodaki yerine gelir,
+## yazı belirir. Lamba yanıp söner, karanlık, ana menü.
+func _play_intro() -> void:
+	if _art("ui/logo_yazi") == null or _art("ui/logo_isik") == null:
+		return
+	intro_panel = Control.new()
+	intro_panel.size = Vector2(VIEW_W, VIEW_H)
+	intro_panel.clip_contents = true
+	ui_root.add_child(intro_panel)
+	var black := _child_rect(intro_panel, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color.BLACK)
+	var cam := Control.new()
+	cam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	intro_panel.add_child(cam)
+	var word := _logo_layer(cam, "ui/logo_yazi")
+	var lamp := _logo_layer(cam, "ui/logo_isik")
+	word.modulate.a = 0.0
+	lamp.modulate.a = 0.0
+	if music_tween:
+		music_tween.kill()
+	music_key = ""
+	# z: 0 = yakın (adam ekranın ortasında), 1 = logonun tamamı ortada.
+	var center := Vector2(VIEW_W, VIEW_H) / 2.0
+	var place := func(z: float) -> void:
+		var sc := lerpf(0.95, 0.56, z)
+		cam.scale = Vector2(sc, sc)
+		cam.position = center - LOGO_MAN.lerp(Vector2(672, 372), z) * sc
+	place.call(0.0)
+	var tw := intro_panel.create_tween()
+	intro_tw = tw
+	var lamp_to := func(a: float, sec: float) -> void:
+		tw.tween_property(lamp, "modulate:a", a, sec)
+	tw.tween_interval(0.7)
+	tw.tween_callback(_sfx.bind("kadran_sec"))
+	lamp_to.call(0.8, 0.03)
+	lamp_to.call(0.1, 0.07)
+	tw.tween_interval(0.12)
+	lamp_to.call(1.0, 0.05)
+	tw.tween_interval(1.3)
+	tw.tween_callback(_play_music.bind("menu"))
+	tw.tween_method(place, 0.0, 1.0, 1.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.parallel().tween_property(word, "modulate:a", 1.0, 1.5).set_delay(0.9)
+	tw.tween_interval(1.3)
+	# Lamba yanıp söner; yazı da onunla biraz kararır.
+	for st in [[0.15, 0.05], [1.0, 0.05], [0.4, 0.06], [1.0, 0.1], [0.05, 0.05], [0.8, 0.06]]:
+		tw.tween_property(lamp, "modulate:a", st[0], st[1])
+		tw.parallel().tween_property(word, "modulate:a", 0.45 + 0.55 * float(st[0]), st[1])
+	tw.tween_interval(0.12)
+	tw.tween_callback(_sfx.bind("kadran_sec"))
+	tw.tween_property(lamp, "modulate:a", 0.0, 0.04)
+	tw.parallel().tween_property(word, "modulate:a", 0.0, 0.12)
+	tw.tween_interval(0.35)
+	# Karanlıktan menüye.
+	tw.tween_property(black, "color:a", 0.0, 0.7)
+	tw.tween_callback(_end_intro)
+
+
+func _end_intro() -> void:
+	if intro_panel == null:
+		return
+	intro_tw.kill()
+	intro_panel.queue_free()
+	intro_panel = null
+	_play_music("menu")
+
+
 func _menu_item(box: Control, text: String, big: bool, cb: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -8328,6 +8433,12 @@ func _close_controls() -> void:
 
 ## Tuş atama beklerken basılan ilk tuşu yakalar (Esc iptal eder). Aynı tuş başka eylemdeyse yer değiştirir.
 func _input(event: InputEvent) -> void:
+	if intro_panel != null:
+		# Açılış: herhangi bir tuş ya da tıklama doğrudan menüye geçer.
+		if (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed() and not event.is_echo():
+			_end_intro()
+		get_viewport().set_input_as_handled()
+		return
 	if rebinding == "":
 		return
 	var k := event as InputEventKey
