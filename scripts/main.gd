@@ -2182,6 +2182,7 @@ func go_room(id: String, spawn_x: float) -> void:
 # ================================================================ asansör
 
 var elevator_arriving := false
+var anim_last_x := 0.0
 
 
 ## Odadaki kapının ekrandaki dikdörtgeni (yakalama payı olmadan).
@@ -2198,7 +2199,8 @@ func _door_rect_of(o: Dictionary) -> Rect2:
 
 
 ## Kapının çizimini (mekan resminden) iki kanada böler; kanatlar kayarak açılıp kapanır.
-## Arkada karanlık asansör içi (fx_layer, karakterlerin arkası), kanatlar front_layer'da (önü).
+## Kabin de kanatlar da fx_layer'da: dışarıdaki karakterler hep kapının önünde kalır. İçeridekiler kabinin
+## içine çizilir (_lift_put), kapı ancak onların önüne kapanır; kabinin dışına taşan yerleri kırpılır.
 func _elevator_doors(r: Rect2) -> Dictionary:
 	if bg_nodes.is_empty() or r.size.x < 4.0:
 		return {}
@@ -2209,6 +2211,7 @@ func _elevator_doors(r: Rect2) -> Dictionary:
 	inside.color = Color(0.46, 0.36, 0.24)
 	inside.position = r.position
 	inside.size = r.size
+	inside.clip_contents = true
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inside.visible = false
 	var glow_top := ColorRect.new()
@@ -2241,7 +2244,7 @@ func _elevator_doors(r: Rect2) -> Dictionary:
 	clip.size = r.size
 	clip.clip_contents = true
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	front_layer.add_child(clip)
+	fx_layer.add_child(clip)
 	var half := r.size.x / 2.0
 	var leaves: Array = []
 	for i in 2:
@@ -2278,6 +2281,25 @@ func _elevator_free(d: Dictionary) -> void:
 	(d["clip"] as Node).queue_free()
 
 
+## Kişiyi kabinin içine koyar: gerçek çizimi gizlenir, yerine kabinde duran kopyası gelir.
+## step true ise eşikten içeri bir adım atar (ayaklar zeminden kapının dibine çıkar).
+func _lift_put(d: Dictionary, spr: TextureRect, tex: Texture2D, x: float, step: bool) -> TextureRect:
+	var cab: Control = d["inside"]
+	var g := TextureRect.new()
+	g.texture = tex
+	g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	g.flip_h = spr.flip_h
+	g.size = spr.size
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var y := cab.size.y - g.size.y
+	g.position = Vector2(roundf(x - g.size.x / 2.0 - cab.position.x), y)
+	cab.add_child(g)
+	if step:
+		g.position.y = y + floor_y - cab.position.y - cab.size.y
+		g.create_tween().tween_property(g, "position:y", y, 0.18)
+	return g
+
+
 func _elevator_board(o: Dictionary, done: Callable) -> void:
 	var r := _door_rect_of(o)
 	var d := _elevator_doors(r)
@@ -2294,13 +2316,16 @@ func _elevator_board(o: Dictionary, done: Callable) -> void:
 	tw.tween_interval(0.05)
 	tw.tween_callback(func(): _elevator_slide(d, true, 0.5))
 	tw.tween_interval(0.5)
-	# Sırayla binerler (Berat: yan yana dururken kapının dışına taşıp titriyorlardı): önce Maya kapının
-	# ortasına yürüyüp içeri, arkaya geçer (görünmez olur), sonra Oscar kapının ortasına girer.
+	# Sırayla binerler: önce Maya kapının ortasına yürüyüp içeri, arkaya geçer, sonra Oscar önüne girer.
 	if maya_in:
 		var maya_t := absf(maya_x - cx) / (SPEED * 1.3)
 		tw.tween_callback(func(): maya_go(cx, 1.3, Callable()))
-		tw.tween_interval(maxf(0.1, maya_t))
-		tw.tween_property(maya, "modulate:a", 0.0, 0.2)
+		tw.tween_interval(maxf(0.1, maya_t + 0.05))
+		tw.tween_callback(func():
+			maya.modulate.a = 0.0
+			var g := _lift_put(d, maya, maya_idle[0], cx, true)
+			g.create_tween().tween_property(g, "position:x", g.position.x + 6.0, 0.25))
+		tw.tween_interval(0.25)
 	var walk_t := absf(player.position.x - cx) / SPEED
 	tw.tween_callback(func():
 		player_walking_script = true
@@ -2308,17 +2333,18 @@ func _elevator_board(o: Dictionary, done: Callable) -> void:
 	tw.tween_property(player, "position:x", cx, maxf(0.15, walk_t))
 	tw.tween_callback(func():
 		player_walking_script = false
-		_face(1.0))
-	tw.tween_interval(0.2)
+		_face(1.0)
+		player.modulate.a = 0.0
+		var g := _lift_put(d, player_sprite, idle_frames[0], cx, true)
+		if maya_in:
+			g.create_tween().tween_property(g, "position:x", g.position.x - 5.0, 0.18))
+	tw.tween_interval(0.35)
 	tw.tween_callback(func():
 		_sfx("asansor")
 		_elevator_slide(d, false, 0.55))
 	tw.tween_interval(0.85)
 	tw.tween_callback(func():
-		# Kapı kapandı: tepeden saç ucu görünmesin diye içeridekiler gizlenir (varışta geri gelir).
-		player.modulate = Color(1, 1, 1, 0)
-		if maya:
-			maya.modulate = Color(1, 1, 1, 0)
+		# Kapı kapandı, içeridekiler gizli kalır (varışta geri gelir).
 		_elevator_free(d)
 		if maya_in:
 			maya_follow()
@@ -2342,46 +2368,59 @@ func _elevator_prepare() -> Dictionary:
 	if d.is_empty():
 		return {}
 	var cx := r.position.x + r.size.x / 2.0
-	d["out_x"] = player.position.x
-	d["cx"] = cx
+	# Kapının önünde durmasınlar: en az 52 px uzağa, Maya da arkalarında kapıyı boşaltacak kadar yürürler.
+	var out_x := player.position.x
+	if absf(out_x - cx) < 52.0:
+		out_x = clampf(cx + (52.0 if cx < room_w / 2.0 else -52.0), walk_min, walk_max)
+	d["out_x"] = out_x
 	d["maya_in"] = maya != null and maya.visible
 	(d["inside"] as Control).visible = true
-	player.position.x = cx
-	player.modulate = Color(1, 1, 1, 0)
+	_face(out_x - cx)
 	if bool(d["maya_in"]):
 		maya_x = cx
 		maya_go(cx, 1.3, Callable())
-		maya.modulate = Color(1, 1, 1, 0)
+		maya.modulate.a = 0.0
+		maya.flip_h = out_x < cx
+		d["maya_g"] = _lift_put(d, maya, maya_idle[0], cx + 6.0, false)
+	player.position.x = cx
+	player.modulate.a = 0.0
+	d["oscar_g"] = _lift_put(d, player_sprite, idle_frames[0], cx - (5.0 if bool(d["maya_in"]) else 0.0), false)
 	return d
 
 
 func _elevator_open(d: Dictionary, done: Callable) -> void:
 	busy = true
-	var shade := Color(1, 1, 1)
 	var maya_in: bool = d["maya_in"]
 	var out_x: float = d["out_x"]
+	var cab: Control = d["inside"]
 	var tw := create_tween()
 	tw.tween_interval(0.15)
 	tw.tween_callback(func():
 		_sfx("asansor")
-		player.modulate = shade
 		_elevator_slide(d, true, 0.55))
-	tw.tween_interval(0.6)
-	tw.tween_property(player, "modulate", Color(1, 1, 1, 1), 0.2)
+	tw.tween_interval(0.75)
+	# Önce Oscar eşikten dışarı adım atar ve yürür, kapı boşalınca Maya peşinden çıkar.
+	var out_t := maxf(0.2, absf(out_x - player.position.x) / SPEED)
 	tw.tween_callback(func():
+		var g: Control = d["oscar_g"]
+		player.position = Vector2(cab.position.x + g.position.x + g.size.x / 2.0, cab.position.y + cab.size.y)
+		player.modulate.a = 1.0
+		g.queue_free()
 		player_walking_script = true
 		_face(out_x - player.position.x))
-	# Önce Oscar çıkar; kapıdan bir adım uzaklaşınca Maya içeriden belirip peşinden gelir.
-	var out_t := maxf(0.2, absf(out_x - player.position.x) / SPEED)
 	tw.tween_property(player, "position:x", out_x, out_t)
+	tw.parallel().tween_property(player, "position:y", floor_y, 0.18)
 	if maya_in:
 		tw.parallel().tween_callback(func():
-			maya.modulate = Color(1, 1, 1, 0)
-			maya.create_tween().tween_property(maya, "modulate", Color(1, 1, 1, 1), 0.2)
-			maya_follow()).set_delay(minf(0.45, out_t * 0.6))
-	tw.tween_callback(func():
-		player_walking_script = false
-		_elevator_slide(d, false, 0.5))
+			var mg: Control = d["maya_g"]
+			maya_x = cab.position.x + mg.position.x + mg.size.x / 2.0
+			mg.queue_free()
+			maya.modulate.a = 1.0
+			maya_follow()).set_delay(minf(0.4, out_t * 0.6))
+	tw.tween_callback(func(): player_walking_script = false)
+	if maya_in:
+		tw.tween_interval(0.35)
+	tw.tween_callback(func(): _elevator_slide(d, false, 0.5))
 	tw.tween_interval(0.55)
 	tw.tween_callback(func():
 		_elevator_free(d)
@@ -4507,6 +4546,10 @@ func _animate(delta: float) -> void:
 		player_sprite.texture = player_pose
 		return
 	var moving := not busy and (target_x >= 0.0 or Input.is_action_pressed("ui_left") or Input.is_action_pressed("ui_right") or Input.is_key_pressed(_key("left")) or Input.is_key_pressed(_key("right")))
+	# Senaryolu yürüyüşte de (asansör, kapı) adım atsın; ayakta kayıyordu.
+	if player_walking_script and absf(player.position.x - anim_last_x) > 0.05:
+		moving = true
+	anim_last_x = player.position.x
 	if moving and not walk_frames.is_empty():
 		walk_time += delta
 		var i := int(walk_time / WALK_FRAME_TIME) % walk_frames.size()
