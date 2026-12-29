@@ -199,7 +199,7 @@ var accuse_list: VBoxContainer
 var menu_panel: Control
 ## Atanabilir tuşlar (Ayarlar > Kontroller). user://settings.cfg [keys] bölümüne kaydedilir.
 const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "interact": KEY_F, "interact2": KEY_E, "eye": KEY_Q, "notebook": KEY_TAB, "item": KEY_R, "fullscreen": KEY_F11}
-const KEY_NAMES := [["left", "Sola yürü"], ["right", "Sağa yürü"], ["interact", "Etkileşim"], ["interact2", "Etkileşim (2)"], ["eye", "Oscar'ın Gözü"], ["notebook", "Defter / kanıt tahtası"], ["item", "Cepten eşya seç (sıradaki)"], ["fullscreen", "Tam ekran"]]
+const KEY_NAMES := [["left", "Sola yürü"], ["right", "Sağa yürü"], ["interact", "Etkileşim"], ["interact2", "Etkileşim (2)"], ["eye", "Oscar'ın Gözü"], ["notebook", "Defter / kanıt tahtası"], ["item", "Eşya seç (sıradaki)"], ["fullscreen", "Tam ekran"]]
 var keys: Dictionary = DEFAULT_KEYS.duplicate()
 var controls_panel: Control
 var rebinding := ""             # tuşu değiştirilen eylem; boşsa bekleme yok
@@ -260,7 +260,10 @@ var goals_label: Label
 var goals_box: PanelContainer
 var goals_acc := 0.0
 var interjection_check := false  # yeni kanıt alındı: odadaki şüpheli hemen tepki versin
-var pocket_bar: HBoxContainer      # ekranın altındaki cep: taşınan eşyalar
+var pocket_bar: Control            # Oscar'ın üstünde açılan üç eşya kutusu (Distraint gibi)
+var pocket_t := 0.0                # kutuların açık kalacağı süre
+var pocket_top := 0                # kutularda görünen ilk sıra (0 = BOŞ)
+var pocket_known: Array = []       # yeni gelen eşyayı fark etmek için
 var pocket_sig := "?"
 var held_item := ""              # eşya kullan: cepten seçilip dünyada bir şeye uygulanacak kanıt/eşya
 var used_item := ""              # son kullanılan eşya ("consume": true onu düşürür)
@@ -649,11 +652,8 @@ func _build_ui() -> void:
 	ui_root.add_child(eye_button)
 	_update_eye_button()
 
-	pocket_bar = HBoxContainer.new()
-	pocket_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	pocket_bar.add_theme_constant_override("separation", 4)
-	pocket_bar.position = Vector2(0, VIEW_H - BAR_H + 1)
-	pocket_bar.size = Vector2(VIEW_W, BAR_H - 2)
+	pocket_bar = Control.new()
+	pocket_bar.size = Vector2(POCKET_BOX, POCKET_BOX * 3 + POCKET_GAP * 2)
 	pocket_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pocket_bar.visible = false
 	ui_root.add_child(pocket_bar)
@@ -4074,7 +4074,7 @@ func _hover_text(o: Dictionary) -> String:
 # ================================================================ hareket ve girdi
 
 func _process(delta: float) -> void:
-	_update_pocket()
+	_update_pocket(delta)
 	_update_door_labels(delta)
 	_update_maya_chat(delta)
 	_update_maya(delta)
@@ -4250,8 +4250,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_eye()
 		elif key.keycode == _key("item"):
 			_pocket_step(1)
-		elif key.keycode >= KEY_1 and key.keycode <= KEY_9:
-			_pocket_pick(key.keycode - KEY_1)
 		return
 	var mb := event as InputEventMouseButton
 	if in_car and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not dialog_panel.visible:
@@ -4267,8 +4265,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if mb != null and mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
 		_pocket_step(1 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
 		return
-	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT and held_item != "":
-		_drop_item()
+	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT and held_item != "" and not busy:
+		_pocket_look(held_item)   # sağ tık: elindekine yakından bak
 		return
 	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and held_item != "":
 		var upos := get_global_mouse_position()
@@ -4399,6 +4397,15 @@ func walk_to(x: float, cb: Callable) -> void:
 
 ## Elde eşya varken etkileşim tuşu: en yakın nesneye/kişiye uygula (Maya da olabilir).
 func _use_nearest() -> void:
+	# Eşyanın işe yaradığı şey yakındaysa önce o (yanında duran Maya ya da başka bir nesne araya girmesin).
+	for e in room_objects:
+		var od0: Dictionary = e["data"]
+		var u0: Dictionary = od0.get("use", {})
+		if str(od0["type"]) == "npc" and u0.is_empty():
+			u0 = data["dialogues"].get(str(od0["dialogue"]), {}).get("use", {})
+		if (e["node"] as Control).visible and u0.has(held_item) and absf(float(od0["x"]) - player.position.x) < INTERACT_RANGE + 8.0:
+			_use_on(od0)
+			return
 	if maya and maya.visible and absf(maya_x - player.position.x) < INTERACT_RANGE + 8.0:
 		var nearest_obj := false
 		for e in room_objects:
@@ -5450,7 +5457,9 @@ func _fill_notebook(info: String) -> void:
 		_:
 			notebook_title.text = "KANIT TAHTASI  (" + str(clues.keys().filter(func(i): return not bool(data["clues"][i].get("item", false))).size()) + " kanıt)"
 	# İşe yarayan kartlar öne alınmaz, parlatılmaz: hangisi olduğunu oyuncu bulur.
-	var ids: Array = _board_order(clues.keys())
+	# Taşınan eşyalar tahtada durmaz, Oscar'ın üstündeki kutulardadır. Sadece birine göstermek/birleştirmek için
+	# açılınca ya da bir bağlantının parçasıysa (V2 makara) görünür.
+	var ids: Array = _board_order(clues.keys().filter(func(i): return not (select_mode in ["", "link"]) or not bool(data["clues"][i].get("item", false)) or _in_pair(str(i))))
 	var n_items := 0
 	for id in ids:
 		var is_item := bool(data["clues"][id].get("item", false))
@@ -5461,7 +5470,7 @@ func _fill_notebook(info: String) -> void:
 	item_header.text = "EŞYALAR  (" + str(n_items) + ")"
 	board_content.custom_minimum_size = board_vbox.get_combined_minimum_size() + Vector2(12, 12)
 	_draw_board_strings.call_deferred()
-	if clues.is_empty():
+	if ids.is_empty():
 		info = "Henüz kanıt yok. Mekanlardaki parlayan noktalara tıkla."
 	var concl := ""
 	for d in data["deductions"]:
@@ -5514,6 +5523,13 @@ func _fill_notebook(info: String) -> void:
 	if select_mode == "" and _final_ready():
 		progress_label.text += "\nBu kadarı yeter. Kim yaptı?"
 
+
+
+func _in_pair(id: String) -> bool:
+	for d in data["deductions"]:
+		if (d["pair"] as Array).has(id):
+			return true
+	return false
 
 
 ## Bir kanıt polaroidi: çizim, ad, raptiye; üstüne gelince büyür ve sağda detayı gösterir.
@@ -8200,7 +8216,7 @@ func _build_controls() -> void:
 	panel.position = Vector2(VIEW_W / 2.0 - 150, 22)
 	outer.add_theme_constant_override("separation", 5)
 	var mouse := _make_rich(8, C_LIGHT)
-	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri     {k:1} {k:2} {k:3} ya da tekerlek: cepten eşya", 12, HORIZONTAL_ALIGNMENT_LEFT)
+	_rich_set(mouse, "{k:mouse_left} yürü, incele, konuş     {k:esc} menü / geri     tekerlek: eşya seç", 12, HORIZONTAL_ALIGNMENT_LEFT)
 	outer.add_child(mouse)
 	# Tuşlar sığmazsa liste kaydırılır (fare tekerleği / sürükleme çubuğu).
 	var scroll := ScrollContainer.new()
@@ -8697,7 +8713,7 @@ func _hold_item(id: String) -> void:
 		held_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui_root.add_child(held_label)
 		ui_root.move_child(held_label, pocket_bar.get_index() + 1)
-	_rich_set(held_label, _item_name(id) + "     {key:interact} kullan     {k:esc} bırak", 11, HORIZONTAL_ALIGNMENT_CENTER)
+	_rich_set(held_label, _item_name(id) + "     {key:interact} kullan     sağ tık bak     {k:esc} bırak", 11, HORIZONTAL_ALIGNMENT_CENTER)
 	held_label.visible = true
 
 
@@ -8747,93 +8763,103 @@ func _door_takes(o: Dictionary, id: String) -> bool:
 	return (o.get("use", {}) as Dictionary).has(id)
 
 
-func _update_pocket() -> void:
+const POCKET_BOX := 32.0
+const POCKET_GAP := 7.0
+const POCKET_OPEN := 2.2
+
+func _pocket_allowed() -> bool:
+	return notebook_button.visible and not in_menu and not in_cutscene and not in_car and not paused and not _no_player() and room_id != "sorgu" and summoned == ""
+
+
+func _update_pocket(delta: float) -> void:
 	var ids := _pocket_ids()
-	pocket_bar.visible = notebook_button.visible and not in_menu and not in_cutscene and not in_car and room_id != "sorgu" and summoned == "" and not ids.is_empty()
-	pocket_bar.modulate.a = 0.45 if busy else 1.0
-	if held_label:
-		held_label.visible = held_item != "" and pocket_bar.visible and not busy
 	if held_item != "" and not ids.has(held_item):
 		_drop_item()
-	var sig := ",".join(ids) + "|" + held_item
+	var ok := _pocket_allowed() and not busy
+	if held_label:
+		held_label.visible = held_item != "" and ok
+	# Yeni eşya alınınca kutular kendiliğinden bir kez açılır.
+	if ok:
+		for id in ids:
+			if not pocket_known.has(id) and not pocket_known.is_empty():
+				pocket_t = POCKET_OPEN
+		pocket_known = ["-"] + ids
+		pocket_t = maxf(0.0, pocket_t - delta)
+	else:
+		pocket_t = 0.0
+	pocket_bar.visible = pocket_t > 0.0
+	if not pocket_bar.visible:
+		return
+	pocket_bar.modulate.a = minf(1.0, pocket_t / 0.35)
+	# Oscar'ın üstünde: en alttaki kutu gövdesine, diğer ikisi başının üstüne gelir.
+	var feet: Vector2 = get_viewport().get_canvas_transform() * player.global_position
+	pocket_bar.position = Vector2(roundf(feet.x - POCKET_BOX / 2.0), roundf(maxf(BAR_H + 4.0, feet.y - 36.0 - pocket_bar.size.y)))
+	var row: Array = [""] + ids
+	var cur := maxi(0, row.find(held_item))
+	pocket_top = clampi(pocket_top, maxi(0, cur - 2), cur)
+	pocket_top = mini(pocket_top, maxi(0, row.size() - 3))
+	var sig := ",".join(ids) + "|" + held_item + "|" + str(pocket_top)
 	if sig == pocket_sig:
 		return
 	pocket_sig = sig
 	for c in pocket_bar.get_children():
 		pocket_bar.remove_child(c)
 		c.queue_free()
-	for i in ids.size():
-		pocket_bar.add_child(_pocket_slot(str(ids[i]), i))
+	for k in 3:
+		var at := pocket_top + k
+		var b := _pocket_slot(str(row[at]) if at < row.size() else "", at == cur, at < row.size())
+		b.position = Vector2(0, k * (POCKET_BOX + POCKET_GAP))
+		pocket_bar.add_child(b)
 
 
-func _pocket_slot(id: String, i: int) -> Button:
-	var on := id == held_item
+## Seçili kutu parlak ve beyaz çerçeveli, diğerleri yarı saydam. İlk sıra "BOŞ": eller boş.
+func _pocket_slot(id: String, on: bool, real: bool) -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(BAR_H - 2, BAR_H - 2)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE   # kutular tıklamayı yutmaz, arkasındaki şeye tıklanır
+	b.custom_minimum_size = Vector2(POCKET_BOX, POCKET_BOX)
+	b.size = b.custom_minimum_size
 	b.focus_mode = Control.FOCUS_NONE
-	b.tooltip_text = _item_name(id)
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.2, 0.15, 0.07) if on else Color(0.09, 0.07, 0.05)
-	st.border_color = C_YELLOW if on else Color(0.32, 0.25, 0.16)
+	st.bg_color = Color(0.1, 0.1, 0.1, 0.92 if on else 0.55)
+	st.border_color = Color(0.93, 0.92, 0.88) if on else Color(0.45, 0.43, 0.4, 0.6)
 	st.set_border_width_all(1)
-	var hv := st.duplicate() as StyleBoxFlat
-	hv.border_color = C_YELLOW
-	b.add_theme_stylebox_override("normal", st)
-	b.add_theme_stylebox_override("hover", hv)
-	b.add_theme_stylebox_override("pressed", hv)
-	var pic := TextureRect.new()
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	pic.texture = _art("items/" + str(_item_info(id).get("icon", id)))
-	pic.position = Vector2(3, 3)
-	pic.size = Vector2(BAR_H - 8, BAR_H - 8)
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(pic)
-	var num := Label.new()
-	num.text = str(i + 1)
-	num.add_theme_font_size_override("font_size", 7)
-	num.add_theme_color_override("font_color", C_YELLOW if on else C_LIGHT)
-	num.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	num.add_theme_constant_override("outline_size", 3)
-	num.position = Vector2(2, -1)
-	num.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(num)
-	# Sol tık: eline al / bırak. Sağ tık: yakından bak.
-	b.gui_input.connect(func(ev: InputEvent):
-		var m := ev as InputEventMouseButton
-		if m == null or not m.pressed or busy or paused:
-			return
-		if m.button_index == MOUSE_BUTTON_LEFT:
-			_pocket_pick(i)
-		elif m.button_index == MOUSE_BUTTON_RIGHT:
-			_pocket_look(id))
+	for sn in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(sn, st)
+	if id != "":
+		var pic := TextureRect.new()
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		pic.texture = _art("items/" + str(_item_info(id).get("icon", id)))
+		pic.position = Vector2(3, 3)
+		pic.size = Vector2(POCKET_BOX - 6, POCKET_BOX - 6)
+		pic.modulate.a = 1.0 if on else 0.5
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(pic)
+	elif real:
+		b.text = "BOŞ"
+		b.add_theme_font_size_override("font_size", 10)
+		var tc := Color(0.95, 0.68, 0.35, 1.0 if on else 0.5)
+		for cn in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(cn, tc)
 	return b
 
 
-## Sayı tuşu ya da tıklama: aynı eşyaya ikinci basış cebe geri koyar.
-func _pocket_pick(i: int) -> void:
-	var ids := _pocket_ids()
-	if not pocket_bar.visible or i < 0 or i >= ids.size():
-		return
+func _pocket_set(id: String) -> void:
+	pocket_t = POCKET_OPEN
 	_sfx("click")
-	if str(ids[i]) == held_item:
+	if id == "":
 		_drop_item()
 	else:
-		_hold_item(str(ids[i]))
+		_hold_item(id)
 
 
-## Sıradaki eşya; sondan sonra eller boş kalır.
+## Tekerlek / tuş: kutuları açar ve sıradakine geçer; sondan sonra başa (BOŞ) döner.
 func _pocket_step(dir: int) -> void:
-	var ids := _pocket_ids()
-	if not pocket_bar.visible:
+	if busy or not _pocket_allowed():
 		return
-	_sfx("click")
-	var n := posmod(ids.find(held_item) + 1 + dir, ids.size() + 1) - 1
-	if n < 0:
-		_drop_item()
-	else:
-		_hold_item(str(ids[n]))
+	var row: Array = [""] + _pocket_ids()
+	_pocket_set(str(row[posmod(row.find(held_item) + dir, row.size())]))
 
 
 func _pocket_look(id: String) -> void:

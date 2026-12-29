@@ -190,7 +190,7 @@
     ],
     [
      "",
-     "İnsanlarla konuş, parlayan yerlere bak. Aldığın eşyalar ekranın altında, cebinde durur. {key:item} ile birini eline al, bir şeyin yanında {key:interact} ile kullan. Takılırsan Maya'ya tıkla. Oscar'ın Gözü: {key:eye}."
+     "İnsanlarla konuş, parlayan yerlere bak. Fare tekerleğini ({key:item}) çevirince aldığın eşyalar Oscar'ın üstünde açılır. Birini seç, bir şeyin yanında {key:interact} ile kullan. Takılırsan Maya'ya tıkla. Oscar'ın Gözü: {key:eye}."
     ]
    ],
    "place": "Finch-Moore Museum",
