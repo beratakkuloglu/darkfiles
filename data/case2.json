@@ -1860,7 +1860,7 @@
     "kahve",
     "otopsi"
    ],
-   "text": "Sid yayından bir saat önce ölmüş. O zaman 23:00'te kim konuştu?",
+   "text": "Sid 22:00'de, yayından bir saat önce ölmüş. O zaman 23:00'te konuşan kimdi?",
    "where": "Stüdyodaki kahveyi Oscar'ın Gözü ile bul, otopsiyi Şef'ten al."
   },
   {
@@ -1869,7 +1869,7 @@
     "bant_makinesi",
     "giris_defteri"
    ],
-   "text": "Çığlık canlıydı. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada kalan tek kadın Nina.",
+   "text": "Çığlık canlıydı, yani atan kişi 23:00'te binadaydı. Lorraine 22:10'da çıkmış. Binada kalan tek kadın Nina.",
    "where": "Banttaki yayını lobideki giriş defteriyle karşılaştır."
   },
   {
@@ -1878,7 +1878,7 @@
     "bant_kutusu",
     "bant_makinesi"
    ],
-   "text": "Herkesin duyduğu ölüm bir banttı. Önceden kaydedilmiş. Çığlık canlıydı.",
+   "text": "23:00'te yayında olan Sid değildi, önceden kaydedilmiş bir banttı. Silah sesi de bantta. Ama çığlık bantta yok, o canlıydı.",
    "where": "Çöpteki makarayı kontrol odasındaki makineye tak."
   },
   {
@@ -1918,7 +1918,7 @@
     "taslaklar",
     "mektup"
    ],
-   "text": "Gece Kuşu Nina. Sekiz yıldır mektupları da şakaları da o yazıyormuş. Sid sadece okuyordu.",
+   "text": "Gece Kuşu, Nina'ymış. Sekiz yıldır mektupları da şakaları da o yazıyormuş, alkışı Sid alıyormuş.",
    "where": "Nina'nın ofisindeki kilitli çekmeceyi aç."
   },
   {
@@ -1927,7 +1927,7 @@
     "sozlesme",
     "zarf"
    ],
-   "text": "Sid sözleşmeden bir ismi silmiş ama Nina'ya mühürlü bir zarf bırakmış. Nina zarfı hiç görmedi.",
+   "text": "Sid, Nina'nın adını New York sözleşmesinden silmiş. Nina bu yüzden öfkeliydi. Sid'in ona bıraktığı zarftan ise haberi yoktu.",
    "where": "Lorraine'de Sid'den kalan bir zarf var."
   }
  ],
@@ -3357,7 +3357,7 @@
     "lines": [
      [
       "Nina",
-      "Silahı 23:00'te herkes duydu. Ben o saatte kontrol odasındaydım. Camın arkasında, herkesin gözü önünde."
+      "Sid 23:00'te vuruldu, bütün şehir duydu. Ben o sırada kontrol odasındaydım. Onu ben vurmuş olamam."
      ]
     ],
     "answers": [
@@ -3367,30 +3367,30 @@
     "hit_lines": [
      [
       "Oscar",
-      "Ama Sid 22:00'de ölmüştü. Kahvesi bir saattir soğuktu."
+      "Sid 23:00'te değil, 22:00'de öldü. Bulduğumuzda kahvesi çoktan soğumuştu."
      ],
      [
       "Oscar",
-      "Sahnede buna 'Kaybolan Adam' derdik. Seyirci adamın kaybolduğunu gördüğünü sanır. Adam çoktan perdenin arkasındadır."
+      "23:00'te yayında olan Sid değildi, önceden kaydedilmiş bir banttı. Silah sesini de o banda siz eklediniz."
      ],
      [
       "Oscar",
-      "Sid'e yedek bir bölüm kaydettirdiniz. Sonuna arşivdeki silah sesini eklediniz. 23:00'te de canlı mikrofondan bağırdınız."
+      "Canlı olan tek şey sizin çığlığınızdı. Herkes o an vuruldu sansın diye."
      ]
     ],
     "miss_lines": [
      [
       "Nina",
-      "Sid'i 23:00'te bütün şehir duydu, Oscar Bey. Bununla mı geldiniz?"
+      "Bu, Sid'in 23:00'te ölmediğini göstermiyor ki, Oscar Bey."
      ]
     ],
-    "hint": "Otopsi Sid'in ne zaman öldüğünü söylüyordu, Penn?"
+    "hint": "Sid'in 23:00'ten önce öldüğünü gösteren bir şey lazım, Penn. Otopsi raporu ya da soğuk kahve."
    },
    {
     "lines": [
      [
       "Nina",
-      "Çığlığı ben mi attım? O gece binada başka kadınlar da vardı."
+      "Diyelim ki banttı. Çığlığı benim attığım ne malum? O gece binaya başka kadınlar da girdi."
      ]
     ],
     "answers": [
@@ -3400,7 +3400,7 @@
     "hit_lines": [
      [
       "Maya",
-      "Giriş defteri, Bayan Voss. Lorraine 22:10'da, Teddy 22:45'te çıkmış. 23:00'te binada çığlık atabilecek tek kadın sizdiniz."
+      "Giriş defteri, Bayan Voss. Lorraine 22:10'da çıkmış. 23:00'te binada sizden başka kadın yoktu."
      ],
      [
       "Oscar",
@@ -3415,16 +3415,16 @@
     "miss_lines": [
      [
       "Nina",
-      "Sesimi tanıdınız mı yani? Tebrikler."
+      "Bu, o saatte binada kimin olduğunu göstermiyor."
      ]
     ],
-    "hint": "Lobideki giriş defteri, Penn. Kim kaçta çıkmış?"
+    "hint": "23:00'te binada kim vardı, Penn? Lobideki giriş defterine bak."
    },
    {
     "lines": [
      [
       "Nina",
-      "Silah Ray'in dolabından çıktı. Not Teddy'nin kapısındaydı. Benim elimde ne var?"
+      "Tabanca Ray'in dolabından çıktı. Tehdit notunda Teddy'nin harfi var. Beni gösteren ne var elinizde?"
      ]
     ],
     "answers": [
@@ -3436,16 +3436,24 @@
     "hit_lines": [
      [
       "Oscar",
-      "Tabancayı Ray'in dolabına koydunuz. Teddy'nin notunu kendi daktilonuzda yazdınız. Çekmecenizde de sekiz yıllık Gece Kuşu var."
+      "Tehdit notunu Teddy yazmadı. Sizin daktilonuzda yazıldı. Bütün 'e'ler yarım basmış, Gece Kuşu'nun mektupları gibi."
+     ],
+     [
+      "Oscar",
+      "Gece Kuşu da sizsiniz. Sekiz yıllık taslaklar çekmecenizdeydi. Yanlarında arşivin ikinci anahtarı vardı."
+     ],
+     [
+      "Maya",
+      "Tabancayı Ray'in dolabına o anahtarla koydunuz."
      ]
     ],
     "miss_lines": [
      [
       "Nina",
-      "Ray'e sorun. Teddy'ye sorun. Bana değil."
+      "Bu Ray'i ya da Teddy'yi temize çıkarmıyor. Beni de göstermiyor."
      ]
     ],
-    "hint": "Gece Kuşu mektupları, Penn. Çekmecedeki taslaklar kimin?"
+    "hint": "Tehdit notu hangi daktiloda yazıldı, Penn? Notu, daktiloyu ya da çekmecedeki taslakları göster."
    }
   ],
   "lines": [
@@ -3685,11 +3693,15 @@
   "trick_lines": [
    [
     "Oscar",
-    "Kaybolan Adam. Bu numarayı biliyorum. Benim numaramdı."
+    "Şehir 23:00'te Sid'i değil, bir kaydı dinledi. Sid o sırada bir saattir ölüydü."
+   ],
+   [
+    "Oscar",
+    "Sahnede buna 'Kaybolan Adam' derdik. Seyirci adamı hâlâ orada sanır."
    ],
    [
     "Maya",
-    "O zaman Nina'yı getirelim."
+    "Kaydı yayına veren de, çığlığı atan da Nina. Onu sorguya alalım."
    ]
   ],
   "carry_flags": [
@@ -3946,24 +3958,25 @@
    "title": "Kaybolan Adam (Nina'nın numarası)",
    "cards": [
     {
-     "text": "Yedek bölüm",
-     "caption": "Sid'e yedek bir bölüm kaydettirildi: 'gökyüzü kupkuru'."
+     "text": "Sid yedek bir program kaydeder",
+     "caption": "Sid daha hayatta. Çöpteki makara bu kayıt: 'Gökyüzü kupkuru.'"
     },
     {
-     "text": "Silah sesi",
-     "caption": "Bandın sonuna arşivdeki silah sesi eklendi."
+     "text": "Nina kaydın sonuna silah sesi ekler",
+     "caption": "Ses, arşivdeki plaktan. Plak geçen salıdan beri kayıptı."
     },
     {
-     "text": "Sid vurulur",
-     "caption": "Sid stüdyoda vuruldu. Yayın başlamadan."
+     "text": "22:00: Nina, Sid'i vurur",
+     "caption": "Yayına bir saat var. Stüdyo ses geçirmiyor, kimse duymaz."
     },
     {
-     "text": "Bant yayında",
-     "caption": "Bant yayına girdi, canlı mikrofonda bir çığlık."
+     "text": "23:00: Kayıt yayına girer, Nina çığlık atar",
+     "caption": "Şehir ölü bir adamı canlı sanır. Canlı olan tek şey çığlık."
     }
    ],
-   "ok_line": "Seyirci adamın kaybolduğunu gördüğünü sanır. Adam çoktan perdenin arkasındadır.",
-   "wrong": "Oscar: Bu sırayla olsaydı Sid kendi ölümünü canlı anlatırdı. Baştan."
+   "ok_line": "Herkes Sid'in 23:00'te öldüğünü sandı. O saatte Sid bir saattir ölüydü.",
+   "wrong": "Oscar: Olmadı. Önce kayıt hazırlandı, sonra Sid öldü. Yayın en son. Doğru kartlar yerinde duruyor.",
+   "sub": "Şehir Sid'in vurulduğunu 23:00'te duydu. Ama Sid 22:00'de ölmüştü. Nina bunu nasıl yaptı?"
   }
  },
  "maya_actions": [],

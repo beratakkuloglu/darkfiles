@@ -5880,7 +5880,12 @@ func _next_objection(done: Callable) -> void:
 func _open_objection_pick() -> void:
 	var o: Dictionary = obj_list[obj_i]
 	open_notebook("objection")
-	_fill_notebook(str(o.get("prompt", "İtirazı hangi kanıtla çürüteceksin?")))
+	# Kanıt seçerken şüphelinin cümlesi ekranda kalsın; oyuncu neyi çürüttüğünü görsün.
+	var said: Array = o.get("lines", [])
+	var ask := "Buna hangi kanıtla cevap vereceksin?"
+	if not said.is_empty():
+		ask = str(said[-1][0]) + ": \"" + str(said[-1][1]) + "\"\n\n" + ask
+	_fill_notebook(str(o.get("prompt", ask)))
 
 
 func _objection_pick(id: String) -> void:
@@ -9832,10 +9837,14 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 	_puzzle_label(box, Vector2(0, 1), "NUMARAYI YENİDEN KUR", 9, C_PALE, pw)
 	_puzzle_label(box, Vector2(0, 18), str(td.get("title", "")), 13, C_YELLOW, pw)
 	# Solda sahne: "art" çizim kareleri (<art>_0 boş sahne, <art>_k k. kartın anı). Konan son kartın anı görünür.
+	# Çizimi olmayan numarada sahne kutusu yok: solda tam cümleli kartlar, sağda yuvalar, altta açıklama.
+	var art_base := str(td.get("art", ""))
+	var wide := art_base == ""
 	var stage_pos := Vector2(24, 42)
 	var stage_sz := Vector2(220, 160)
-	_child_rect(box, stage_pos - Vector2(2, 2), stage_sz + Vector2(4, 4), Color("#8a6a3a"))
-	_child_rect(box, stage_pos, stage_sz, Color("#120c0a"))
+	if not wide:
+		_child_rect(box, stage_pos - Vector2(2, 2), stage_sz + Vector2(4, 4), Color("#8a6a3a"))
+		_child_rect(box, stage_pos, stage_sz, Color("#120c0a"))
 	var stage := TextureRect.new()
 	stage.position = stage_pos
 	stage.size = stage_sz
@@ -9844,12 +9853,12 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 	stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(stage)
-	var art_base := str(td.get("art", ""))
 	var show_frame := func(f: int) -> void:
 		stage.texture = _art(art_base + "_" + str(f)) if art_base != "" else null
-	var caption := _puzzle_label(box, Vector2(stage_pos.x, stage_pos.y + stage_sz.y + 6), str(td.get("sub", "Kartları olduğu sırayla diz.")), 9, C_LIGHT, stage_sz.x)
+	var cap_pos := Vector2(24, 238) if wide else Vector2(stage_pos.x, stage_pos.y + stage_sz.y + 6)
+	var caption := _puzzle_label(box, cap_pos, str(td.get("sub", "Kartları olduğu sırayla diz.")), 10 if wide else 9, C_PALE if wide else C_LIGHT, pw - 48.0 if wide else stage_sz.x)
 	# Sağda numaralı yuvalar: küçük, tek satırlık kutular.
-	var sx0 := 268.0
+	var sx0 := 306.0 if wide else 268.0
 	var sw := pw - sx0 - 24.0
 	var placed: Array = []
 	var slot_labels: Array = []
@@ -9873,13 +9882,20 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 			show_frame.call(last + 1)
 			_set_label_text(caption, ccap.call(last))
 		(go_btn[0] as Button).visible = placed.size() == n
-	var sh := 26.0
+	var sh := 30.0 if wide else 26.0
+	var sgap := 6.0 if wide else 8.0
+	var sy0 := 56.0 if wide else 46.0
+	if wide:
+		_puzzle_label(box, Vector2(24, 40), "- ne oldu? -", 8, Color("#8a6a3a"), sw)
+		_puzzle_label(box, Vector2(sx0, 40), "- hangi sırayla? -", 8, Color("#8a6a3a"), sw)
 	for i in n:
-		var sy := 46.0 + i * (sh + 8.0)
+		var sy := sy0 + i * (sh + sgap)
 		_child_rect(box, Vector2(sx0 - 1, sy - 1), Vector2(sw + 2, sh + 2), Color("#8a6a3a"))
 		var slot := _child_rect(box, Vector2(sx0, sy), Vector2(sw, sh), Color("#2c211b"))
-		_puzzle_label(slot, Vector2(5, 4), str(i + 1), 12, Color("#b3261e"))
-		var lb := _puzzle_label(slot, Vector2(24, 6), "", 9, C_BLACK, sw - 30)
+		_puzzle_label(slot, Vector2(5, 6 if wide else 4), str(i + 1), 12, Color("#b3261e"))
+		var lb := _puzzle_label(slot, Vector2(24, 2 if wide else 6), "", 9, C_BLACK, sw - 30)
+		if wide:
+			_fit_two_lines(lb, sh)
 		slot_labels.append(lb)
 		slot_rects.append(slot)
 		var idx := i
@@ -9899,22 +9915,26 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 	var gap := 8.0
 	var cw := (sw - (n - 1) * gap) / n
 	var cy := 46.0 + n * (sh + 8.0) + 10.0
-	_puzzle_label(box, Vector2(sx0, cy - 12), "- kartlar -", 8, Color("#8a6a3a"), sw)
+	if not wide:
+		_puzzle_label(box, Vector2(sx0, cy - 12), "- kartlar -", 8, Color("#8a6a3a"), sw)
 	for j in n:
 		var ci: int = order[j]
-		var card := _choice_card(box, Vector2(sx0 + j * (cw + gap), cy), Vector2(cw, 44), ctext.call(ci), Color("#efe3c4"), Color("#b3261e"), func():
+		var cpos := Vector2(24, sy0 + j * (sh + sgap)) if wide else Vector2(sx0 + j * (cw + gap), cy)
+		var card := _choice_card(box, cpos, Vector2(sw, sh) if wide else Vector2(cw, 44), ctext.call(ci), Color("#efe3c4"), Color("#8a6a3a") if wide else Color("#b3261e"), func():
 			if not placed.has(ci) and placed.size() < n:
 				placed.append(ci)
 				_sfx("kart" if sfx.has("kart") else "click")
 				refresh.call())
 		card.set_meta("ci", ci)
+		if wide:
+			_fit_two_lines(card.get_child(0) as Label, sh)
 		pool.append(card)
 	go_btn[0] = _puzzle_button(box, Vector2(pw / 2.0 - 130, ph - 36), Vector2(140, 26), "Canlandır", func():
-		var right := true
-		for i in n:
-			if int(placed[i]) != i:
-				right = false
-		if right:
+		# Baştan doğru dizilen kartlar yerinde kalır; oyuncu yanlış karttan devam eder.
+		var ok_count := 0
+		while ok_count < n and int(placed[ok_count]) == ok_count:
+			ok_count += 1
+		if ok_count == n:
 			_sfx("solve")
 			(go_btn[0] as Button).visible = false
 			# Numara baştan sona oynar: her kart bir an, sonunda alkış satırı.
@@ -9935,9 +9955,9 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 		else:
 			_sfx("wrong")
 			_shake(box)
-			placed.clear()
+			placed.resize(ok_count)
 			refresh.call()
-			_set_label_text(caption, str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Baştan."))))
+			_set_label_text(caption, str(td.get("wrong", "Oscar: Bu sırayla yapsaydım kuş hâlâ kafeste olurdu. Yanlış kartları yeniden diz."))))
 	_puzzle_button(box, Vector2(pw / 2.0 + 20, ph - 36), Vector2(100, 26), "Vazgeç", func():
 		_close_puzzle(layer)
 		cancel.call())
@@ -9946,6 +9966,14 @@ func _open_trick(key: String, ok: Callable, cancel: Callable) -> void:
 		if k.keycode == KEY_ESCAPE:
 			_close_puzzle(layer)
 			cancel.call()
+
+
+## Yazıyı kutunun tam boyuna yayar ve dikey ortalar; satır arası dar, iki satır 30 px kutuya sığar.
+func _fit_two_lines(lb: Label, h: float) -> void:
+	lb.add_theme_constant_override("line_spacing", -4)
+	lb.position.y = 0.0
+	lb.size.y = h
+	lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 
 ## Tıklanabilir kart: düz renk kutu + kenar + ortalanmış, satırları kırılmış yazı. Üstüne gelince hafif aydınlanır.
