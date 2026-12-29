@@ -238,6 +238,7 @@ var atmo_dust: CPUParticles2D
 var bright_add: ColorRect    # parlaklık ayarı: aydınlatma katmanı
 var bright_dark: ColorRect   # parlaklık ayarı: karartma katmanı
 var menu_button: Button
+var menu_cont: Control            # ana menüdeki "Devam Et"
 var paused: bool = false
 var busy_before_pause: bool = false
 
@@ -1049,6 +1050,7 @@ func _build_menu() -> void:
 	menu_panel.add_child(box)
 	if FileAccess.file_exists(SAVE_PATH):
 		var cont := _menu_item(box, "DEVAM ET", true, _continue_game)
+		menu_cont = cont
 		cont.grab_focus.call_deferred()
 		_menu_item(box, "Vaka Seç", false, _open_case_select)
 	else:
@@ -1161,6 +1163,7 @@ var slots_box: Control
 var slot_sel := 0
 var slot_art: TextureRect
 var slot_status: Label
+var slot_del := -99   # silmek için onay bekleyen yuva
 var slot_confirm := -1
 
 
@@ -1218,6 +1221,7 @@ func open_slots() -> void:
 	_sfx("click")
 	slot_sel = 0
 	slot_confirm = -1
+	slot_del = -99
 	# Arkadaki menü düğmesi odakta kalırsa Enter/oklar onu tetikler.
 	get_viewport().gui_release_focus()
 	_refresh_slots()
@@ -1284,12 +1288,12 @@ func _build_slots() -> void:
 	slot_status.add_theme_color_override("font_color", C_LIGHT)
 	slots_panel.add_child(slot_status)
 	var keys := HBoxContainer.new()
-	keys.add_theme_constant_override("separation", 10)
-	keys.position = Vector2(VIEW_W - 290, VIEW_H - 27)
-	keys.size = Vector2(280, 24)
+	keys.add_theme_constant_override("separation", 6)
+	keys.position = Vector2(VIEW_W - 330, VIEW_H - 27)
+	keys.size = Vector2(320, 24)
 	keys.alignment = BoxContainer.ALIGNMENT_END
 	slots_panel.add_child(keys)
-	for kd in [["enter", "Yükle", "load"], ["s", "Kaydet", "save"], ["esc", "Geri", "back"]]:
+	for kd in [["enter", "Yükle", "load"], ["s", "Kaydet", "save"], ["x", "Sil", "delete"], ["esc", "Geri", "back"]]:
 		var b := Button.new()
 		b.text = kd[1]
 		b.name = "key_" + kd[2]
@@ -1356,6 +1360,7 @@ func _slot_card(parent: Control, y: float, id: int, st: Dictionary, selected: bo
 		else:
 			slot_sel = idx
 			slot_confirm = -1
+			slot_del = -99
 			_sfx("click")
 			_refresh_slots())
 
@@ -1384,7 +1389,13 @@ func _refresh_slots() -> void:
 	var lb := slots_panel.find_child("key_load", true, false) as Button
 	if lb:
 		lb.disabled = st.is_empty()
-	if slot_confirm == cur:
+	var db := slots_panel.find_child("key_delete", true, false) as Button
+	if db:
+		db.disabled = st.is_empty()
+	if slot_del == cur:
+		slot_status.text = "Bu kayıt silinsin mi? Silmek için bir daha Sil."
+		slot_status.add_theme_color_override("font_color", Color("#e0604a"))
+	elif slot_confirm == cur:
 		slot_status.text = "Bu yuva dolu. Üstüne yazmak için bir daha Kaydet."
 		slot_status.add_theme_color_override("font_color", C_YELLOW)
 	elif not in_menu and cur >= 0 and _save_state().is_empty():
@@ -1400,7 +1411,27 @@ func _refresh_slots() -> void:
 func _slot_action(act: String) -> void:
 	var ids := _slot_ids()
 	var cur: int = ids[clampi(slot_sel, 0, ids.size() - 1)]
+	var ask_del := slot_del == cur
+	slot_del = -99
 	match act:
+		"delete":
+			slot_confirm = -1
+			if not FileAccess.file_exists(_slot_path(cur)):
+				_refresh_slots()
+				return
+			if not ask_del:
+				slot_del = cur
+				_sfx("click")
+				_refresh_slots()
+				return
+			DirAccess.remove_absolute(_slot_path(cur))
+			_sfx("kagit")
+			_refresh_slots()
+			slot_status.text = "Kayıt silindi."
+			slot_status.add_theme_color_override("font_color", C_YELLOW)
+			# Otomatik kayıt silindiyse ana menüde "Devam Et" kalmasın.
+			if cur < 0 and in_menu and is_instance_valid(menu_cont):
+				menu_cont.queue_free()
 		"back":
 			_sfx("click")
 			_close_slots()
@@ -1418,24 +1449,28 @@ func _slot_action(act: String) -> void:
 			_save_slot(cur)
 
 
-## Kayıt ekranı açıkken klavye: yukarı/aşağı seç, Enter yükle, S kaydet.
+## Kayıt ekranı açıkken klavye: yukarı/aşağı seç, Enter yükle, S kaydet, X sil.
 func _slots_key(key: InputEventKey) -> void:
 	var n := _slot_ids().size()
 	match key.keycode:
 		KEY_UP, KEY_W:
 			slot_sel = (slot_sel - 1 + n) % n
 			slot_confirm = -1
+			slot_del = -99
 			_sfx("click")
 			_refresh_slots()
 		KEY_DOWN:
 			slot_sel = (slot_sel + 1) % n
 			slot_confirm = -1
+			slot_del = -99
 			_sfx("click")
 			_refresh_slots()
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
 			_slot_action("load")
 		KEY_S:
 			_slot_action("save")
+		KEY_X, KEY_DELETE:
+			_slot_action("delete")
 
 
 func _save_slot(i: int) -> void:
@@ -4152,7 +4187,11 @@ func _update_hover() -> void:
 		hover_label.visible = false
 		return
 	hover_label.text = txt
-	hover_label.position = get_viewport().get_mouse_position() + Vector2(12, -18)
+	hover_label.reset_size()
+	# Fare kenardayken yazı ekranın dışına taşmasın.
+	var hsz := hover_label.get_combined_minimum_size()
+	var hp := get_viewport().get_mouse_position() + Vector2(12, -18)
+	hover_label.position = Vector2(clampf(hp.x, 4.0, VIEW_W - hsz.x - 4.0), clampf(hp.y, 2.0, VIEW_H - hsz.y - 2.0))
 	hover_label.visible = true
 
 
@@ -7056,8 +7095,8 @@ func _build_pause() -> void:
 	_menu_item(box, "Ana menüye dön", false, func(): get_tree().reload_current_scene())
 	_menu_item(box, "Oyundan çık", false, func(): get_tree().quit())
 	pause_info = Control.new()
-	pause_info.position = Vector2(VIEW_W - 262, VIEW_H - 118)
-	pause_info.size = Vector2(246, 102)
+	pause_info.position = Vector2(VIEW_W - 262, VIEW_H - 132)
+	pause_info.size = Vector2(246, 116)
 	pause_panel.add_child(pause_info)
 
 
@@ -7099,9 +7138,8 @@ func _refresh_pause_info() -> void:
 	if step != "":
 		_child_rect(inner, Vector2(7, 61), Vector2(w - 16, 1), C_BROWN)
 		_puzzle_label(inner, Vector2(8, 64), "HEDEF", 8, C_LIGHT)
-		var gl := _puzzle_label(inner, Vector2(8, 74), step, 9, C_PALE)
-		gl.size = Vector2(w - 18, 24)
-		gl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var gl := _puzzle_label(inner, Vector2(8, 74), step, 9, C_PALE, w - 18)
+		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 
 func _build_settings() -> void:

@@ -1157,7 +1157,7 @@
   },
   "kutu_defteri": {
    "name": "Şifreli defter",
-   "short": "Kutu 14'ün defteri",
+   "short": "Kutu 14 defteri",
    "desc": "Kutu 14'ten çıkan deri defter. Satır satır harf ve rakam: 'e4 e5 Cf3 Cc6...' Satranç gibi. Ama değil.",
    "comment": "Danny'nin el yazısı. Her satırın başında bir tarih."
   },
@@ -1169,13 +1169,13 @@
   },
   "walter_mektubu": {
    "name": "Walter'ın mektubu",
-   "short": "Walter'ın mektubu",
+   "short": "Walter mektubu",
    "desc": "Walter Abbott'tan, hapishaneden, Benny aracılığıyla: 'Penn. 1999'dan beri her pazartesi bir çocuk bakkala gelirdi. İki kahve, bir tarçınlı çörek. Senin siparişin. Kanal tarafına, köprü altına götürürdü. Sana yıllarca söylemedim. Özür dilerim.'",
    "comment": "Danny beş yıl benim kahvemi içmiş. Köprünün altında."
   },
   "moretti_itiraf": {
    "name": "Moretti'nin itirafı",
-   "short": "Moretti'nin ifadesi",
+   "short": "Moretti ifadesi",
    "desc": "'Para Mart 1999'da geldi. Kırk bin, kuruşu kuruşuna. Vesper & Co. çeki. Ben parayı değil adamı istiyorum, Valentino. Kimse benden kaçmaz. Frankie bu sabah sizi takip ediyor.'",
    "comment": "Danny borçtan saklanmıyordu. Moretti ise hâlâ onun peşinde."
   },
