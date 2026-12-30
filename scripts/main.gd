@@ -1114,14 +1114,32 @@ func _build_menu() -> void:
 const LOGO_MENU_SCALE := 0.4             # logo çizimi 1344x756
 const LOGO_MENU_POS := Vector2(-39, -72)
 const LOGO_MAN := Vector2(901, 372)      # lambanın altındaki adamın çizimdeki yeri
-# Logo büyürken bulanıklaşmasın: çizimin her pikseli keskin kalır, sadece kenarı bir ekran pikseli yumuşar.
+const LOGO_SIZE := Vector2(1344, 756)     # yerleşim bu ölçüye göre; dosya daha büyük olsa da aynı yere oturur
+# Logo pürüzsüz bir çizim: büyürken kareleşmesin ya da bulanmasın diye çift kübik (Catmull-Rom) örneklenir.
 const LOGO_SHARP := """
 vec3 sharp(sampler2D tex, vec2 uv) {
 	vec2 size = vec2(textureSize(tex, 0));
 	vec2 px = uv * size;
-	vec2 w = clamp(fwidth(px), 0.0001, 1.0);
-	vec2 seam = floor(px + 0.5);
-	return texture(tex, (seam + clamp((px - seam) / w, -0.5, 0.5)) / size).rgb;
+	vec2 c = floor(px - 0.5) + 0.5;
+	vec2 f = px - c;
+	vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+	vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+	vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+	vec2 w3 = f * f * (-0.5 + 0.5 * f);
+	vec2 w12 = w1 + w2;
+	vec2 p0 = (c - 1.0) / size;
+	vec2 p3 = (c + 2.0) / size;
+	vec2 p12 = (c + w2 / w12) / size;
+	vec3 sum = texture(tex, vec2(p0.x, p0.y)).rgb * w0.x * w0.y;
+	sum += texture(tex, vec2(p12.x, p0.y)).rgb * w12.x * w0.y;
+	sum += texture(tex, vec2(p3.x, p0.y)).rgb * w3.x * w0.y;
+	sum += texture(tex, vec2(p0.x, p12.y)).rgb * w0.x * w12.y;
+	sum += texture(tex, p12).rgb * w12.x * w12.y;
+	sum += texture(tex, vec2(p3.x, p12.y)).rgb * w3.x * w12.y;
+	sum += texture(tex, vec2(p0.x, p3.y)).rgb * w0.x * w3.y;
+	sum += texture(tex, vec2(p12.x, p3.y)).rgb * w12.x * w3.y;
+	sum += texture(tex, p3).rgb * w3.x * w3.y;
+	return clamp(sum, 0.0, 1.0);
 }
 """
 var intro_panel: Control
@@ -1131,6 +1149,8 @@ var intro_tw: Tween
 func _logo_layer(parent: Control, art: String) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = _art(art)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.size = LOGO_SIZE
 	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sh := Shader.new()
@@ -1183,11 +1203,10 @@ void fragment() {
 		music_tween.kill()
 	music_key = ""
 	var menu_song: Resource = load("res://music/menu.mp3")   # önceden yükle, animasyonun ortasında takılmasın
-	var art_size: Vector2 = _art("ui/logo_yazi").get_size()
 	# z: 0 = yakın (adam ekranın ortasında), 1 = logonun tamamı ortada.
 	var place := func(z: float) -> void:
-		mat.set_shader_parameter("mid", LOGO_MAN.lerp(Vector2(672, 372), z) / art_size)
-		mat.set_shader_parameter("span", Vector2(VIEW_W, VIEW_H) / lerpf(0.95, 0.56, z) / art_size)
+		mat.set_shader_parameter("mid", LOGO_MAN.lerp(Vector2(672, 372), z) / LOGO_SIZE)
+		mat.set_shader_parameter("span", Vector2(VIEW_W, VIEW_H) / lerpf(0.95, 0.56, z) / LOGO_SIZE)
 	place.call(0.0)
 	# İlk kareler menüyü yüklerken uzun sürer; animasyon onlar bitince başlasın.
 	var me := intro_panel
