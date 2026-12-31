@@ -197,8 +197,8 @@ var accuse_panel: PanelContainer
 var accuse_list: VBoxContainer
 var menu_panel: Control
 ## Atanabilir tuşlar (Ayarlar > Kontroller). user://settings.cfg [keys] bölümüne kaydedilir.
-const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "interact": KEY_F, "interact2": KEY_E, "eye": KEY_Q, "notebook": KEY_TAB, "item": KEY_R, "fullscreen": KEY_F11}
-const KEY_NAMES := [["left", "Sola yürü"], ["right", "Sağa yürü"], ["interact", "Etkileşim"], ["interact2", "Etkileşim (2)"], ["eye", "Oscar'ın Gözü"], ["notebook", "Defter / kanıt tahtası"], ["item", "Eşya seç (sıradaki)"], ["fullscreen", "Tam ekran"]]
+const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "interact": KEY_F, "interact2": KEY_E, "eye": KEY_Q, "notebook": KEY_TAB, "item": KEY_R, "notes": KEY_N, "fullscreen": KEY_F11}
+const KEY_NAMES := [["left", "Sola yürü"], ["right", "Sağa yürü"], ["interact", "Etkileşim"], ["interact2", "Etkileşim (2)"], ["eye", "Oscar'ın Gözü"], ["notebook", "Kanıt tahtası"], ["notes", "Oscar'ın notları"], ["item", "Eşya seç (sıradaki)"], ["fullscreen", "Tam ekran"]]
 var keys: Dictionary = DEFAULT_KEYS.duplicate()
 var controls_panel: Control
 var rebinding := ""             # tuşu değiştirilen eylem; boşsa bekleme yok
@@ -652,6 +652,10 @@ func _build_ui() -> void:
 	notebook_button.position = Vector2(VIEW_W - 100, 2)
 	notebook_button.pressed.connect(func(): open_notebook(""))
 	ui_root.add_child(notebook_button)
+	notes_button = _hud_button("", "Notlar", _key_name("notes"))
+	notes_button.position = Vector2(VIEW_W - 162, 2)
+	notes_button.pressed.connect(func(): open_notes())
+	ui_root.add_child(notes_button)
 
 	eye_bar = ColorRect.new()
 	eye_bar.color = Color(1, 1, 1, 0.9)
@@ -860,6 +864,12 @@ func _build_ui() -> void:
 	notebook_info.custom_minimum_size = Vector2(180, 0)
 	_paper_label(notebook_info, 11, Color("#2b1d14"))
 	info_scroll.add_child(notebook_info)
+	var notes_btn := Button.new()
+	notes_btn.text = "Oscar'ın notları"
+	notes_btn.pressed.connect(func():
+		_sfx("click")
+		open_notes())
+	right.add_child(notes_btn)
 	var hint_btn := Button.new()
 	hint_btn.text = "Maya'ya sor (ipucu)"
 	hint_btn.pressed.connect(func():
@@ -1303,7 +1313,7 @@ func _menu_item(box: Control, text: String, big: bool, cb: Callable) -> Button:
 
 const SAVE_KEYS := ["flags", "clues", "lab_done", "deductions", "pending_lab", "eye_uses", "debt",
 	"wrong_shows", "wrong_press", "right_reads", "wrong_accuse", "final_hint_shown", "hinted", "looked",
-	"found_details", "day_time", "day_time_fresh", "drives_today", "maya_bag", "maya_bag_base"]
+	"found_details", "day_time", "day_time_fresh", "drives_today", "maya_bag", "maya_bag_base", "goal_since", "goal_n", "notes_got"]
 
 
 ## Sorgu, araba, ara sahne gibi yarım anlarda kayıt alınmaz; bir sonraki uygun anda alınır.
@@ -1708,7 +1718,7 @@ func _save_progress() -> void:
 		done.append(case_no)
 	var f := FileAccess.open(PROGRESS_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"debt": debt, "done": done, "story": story}))
+		f.store_string(JSON.stringify({"debt": debt, "done": done, "story": story, "last_done": case_no}))
 
 
 ## Önceki vakaların kararları yeni vakada bayrak olarak açılır; Maya bağı sayaca döner.
@@ -1720,7 +1730,17 @@ func _load_story() -> void:
 	if typeof(pr) != TYPE_DICTIONARY:
 		return
 	var story: Dictionary = pr.get("story", {})
+	# Bu vakanın ve sonrakilerin kararları yüklenmez: vaka tekrar oynanırken eski seçimler baştan yapılmış görünüyordu.
+	var early: Array = []
+	var late: Array = []
+	for i in range(1, CASES.size() + 1):
+		var cf := FileAccess.open("res://data/case%d.json" % i, FileAccess.READ)
+		var cd = JSON.parse_string(cf.get_as_text()) if cf else null
+		if typeof(cd) == TYPE_DICTIONARY:
+			(early if i < case_no else late).append_array(cd.get("final", {}).get("carry_flags", []))
 	for k in story.keys():
+		if late.has(str(k)) and not early.has(str(k)):
+			continue
 		if str(k).begins_with("maya_bag_"):
 			# Her vaka kendi katkısını saklar; aynı vakayı yeniden oynamak iki kez saymaz.
 			if str(k) != "maya_bag_" + str(case_no):
@@ -1741,6 +1761,8 @@ func _save_story(keys: Array) -> void:
 	for k in keys:
 		if flags.has(str(k)):
 			story[str(k)] = true
+		else:
+			story.erase(str(k))
 	story["maya_bag_" + str(case_no)] = maya_bag - maya_bag_base
 	pr["story"] = story
 	pr["debt"] = debt
@@ -2028,6 +2050,7 @@ func _end_cutscene() -> void:
 
 func _set_hud_visible(v: bool) -> void:
 	notebook_button.visible = v
+	notes_button.visible = v
 	menu_button.visible = v
 	eye_button.visible = v
 	debt_label.visible = false   # borç HUD'da değil, Oscar'ın odasında görünür
@@ -3242,7 +3265,7 @@ func _cond_ok(reqs: Array) -> bool:
 			var kv := part.split(":")
 			var k := kv[0]
 			var v := kv[1] if kv.size() > 1 else ""
-			var hit: bool = (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)) or (k == "bag" and maya_bag >= int(v)) or (k == "visited" and flags.has("visited:" + v)) or (k == "here" and room_id == v)
+			var hit: bool = (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)) or (k == "bag" and maya_bag >= int(v)) or (k == "visited" and flags.has("visited:" + v)) or (k == "here" and room_id == v) or (k == "looked" and looked.has(part.substr(7))) or (k == "asked" and flags.has(part)) or (k == "pairs" and not _ready_pairs().is_empty()) or (k == "pressed" and flags.has(part)) or (k == "n" and clues.size() >= int(v))
 			if hit != neg:
 				any = true
 		if not any:
@@ -3615,6 +3638,8 @@ func _npc_open(did: String) -> bool:
 			continue
 		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
 			continue
+		if not _cond_ok(t.get("requires", [])):
+			continue
 		if not flags.has("asked:" + did + ":" + str(t["q"])):
 			return true
 	return false
@@ -3651,6 +3676,8 @@ func _build_goals() -> void:
 	goals_box.add_child(goals_label)
 
 
+var goal_shown := ""
+
 func _update_goals() -> void:
 	if goals_label == null:
 		return
@@ -3660,20 +3687,39 @@ func _update_goals() -> void:
 	if txt != goals_label.text:
 		goals_label.text = txt
 		goals_box.reset_size()
+		if txt != "" and txt != goal_shown:
+			# Yeni hedef: kısa bir parlama, göz oraya kaysın.
+			goal_shown = txt
+			goals_box.modulate = Color(1.9, 1.7, 1.1)
+			goals_box.create_tween().tween_property(goals_box, "modulate", Color(1, 1, 1), 1.2)
 	goals_box.visible = txt != ""
 
 
-## Vakanın o anki sorusu (data "goals": [{text, requires, until}], ilk bitmemiş olan).
-## Kural (Berat 2026-12-29): burada cevap, kanıt adı, şifre ya da "şununla konuş" yazmaz.
+## Sol üst: şu an ne yapılacağı. data "goals": [{text, requires, until, room}]. En son açılan hedef yazılır
+## (küpe bulununca "Küpenin sahibini bul"); o bitince bir öncekine dönülür. Aynı anda açılanlarda listede sonraki kazanır.
+## Berat 2026-12-31: soru sorma, cevabı ve şifreyi söyleme; gidişatı göster, oyuncu etrafı inceledikçe değişsin.
+var goal_since: Dictionary = {}   # hedef sırası -> kaçıncı açıldığı
+var goal_n := 0
+
 func _goal_text() -> String:
-	for g in data.get("goals", []):
-		var gd: Dictionary = g
-		if not _cond_ok(gd.get("requires", [])):
+	var best := ""
+	var best_n := -1
+	var gs: Array = data.get("goals", [])
+	for i in gs.size():
+		var gd: Dictionary = gs[i]
+		var key := str(i)
+		if not _cond_ok(gd.get("requires", [])) or (gd.has("until") and not (gd["until"] as Array).is_empty() and _cond_ok(gd["until"])):
+			goal_since.erase(key)
 			continue
-		if _cond_ok(gd.get("until", [])) and not (gd.get("until", []) as Array).is_empty():
+		if not goal_since.has(key):
+			goal_n += 1
+			goal_since[key] = goal_n
+		if gd.has("room") and str(gd["room"]) != room_id:
 			continue
-		return str(gd["text"])
-	return ""
+		if int(goal_since[key]) > best_n:
+			best_n = int(goal_since[key])
+			best = str(gd["text"])
+	return best
 
 
 ## Bir diyaloğun portre çizimi: speakers tablosu, yoksa id'nin rakamsız hali (vivian2 -> vivian).
@@ -4156,7 +4202,7 @@ func _spawn_object(o: Dictionary, has_bg: bool) -> void:
 			st.tween_interval(randf_range(0.2, 1.6))
 			st.tween_property(star, "modulate:a", 1.0, 0.25)
 			st.tween_property(star, "modulate:a", 0.0, 0.5)
-		elif not bool(o.get("static", false)):
+		elif t == "clue" and not bool(o.get("static", false)):
 			# ipucu parıltısı ("static": true olan çizimli nesneler parlamaz: kapı, uyuyan bekçi)
 			var tw := n.create_tween().set_loops()
 			tw.tween_property(n, "self_modulate:a", 0.45, 0.7)
@@ -4262,7 +4308,8 @@ func _obj_visible(o: Dictionary) -> bool:
 		return false
 	if o.has("hide_if_flag") and _has_flags(o["hide_if_flag"]):
 		return false
-	if str(o["type"]) == "look" and looked.has(_look_key(o)) and not bool(o.get("keep", false)):
+	# Çizimi olan nesne (kapı, araba, ceset) bakılınca kaybolmaz.
+	if str(o["type"]) == "look" and looked.has(_look_key(o)) and not bool(o.get("keep", false)) and not o.has("art"):
 		return false
 	if str(o["type"]) == "clue":
 		if clues.has(o["id"]):
@@ -4294,6 +4341,8 @@ func _refresh_visibility() -> void:
 		var n: Control = e["node"]
 		n.visible = _obj_visible(o)
 		n.modulate = dim if (eye_on and str(o["type"]) != "clue") else Color(1, 1, 1)
+	if not wet_keys.is_empty():
+		_apply_wet()
 	for b in bg_nodes:
 		b.modulate = dim if eye_on else Color(1, 1, 1)
 	# Oscar'ın odasındaki boş sandalye ayrı çizilir; o da kararsın (Oscar'la birlikte parlamasın).
@@ -4368,6 +4417,7 @@ func _process(delta: float) -> void:
 	goals_acc += delta
 	if goals_acc > 0.3:
 		goals_acc = 0.0
+		_check_notes()
 		_update_goals()
 	if busy or paused or dialog_panel.visible:
 		return
@@ -4442,6 +4492,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null:
 		if not key.pressed or key.echo:
 			return
+		if notes_panel != null and notes_panel.visible:
+			if key.keycode in [KEY_ESCAPE, KEY_TAB, _key("notebook"), _key("notes")] or _is_interact(key):
+				_close_notes()
+			elif key.keycode in [KEY_UP, KEY_DOWN]:
+				_notes_step(1 if key.keycode == KEY_DOWN else -1)
+			return
+		if puzzle_notes and key.keycode == KEY_TAB and not dialog_panel.visible:
+			open_notes()
+			return
+		if code_talk and (key.keycode in [KEY_SPACE, KEY_ENTER, KEY_ESCAPE] or _is_interact(key)):
+			_advance()
+			return
 		if puzzle_key.is_valid() and not dialog_panel.visible:
 			puzzle_key.call(key)
 			return
@@ -4450,8 +4512,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			if key.keycode == KEY_ESCAPE:
 				_close_map(true)
 			return
-		if held_item != "" and key.keycode == KEY_ESCAPE and not busy:
+		if key.keycode == KEY_ESCAPE and not busy and (held_item != "" or pocket_t > 0.0):
+			# Esc bir basışta tek iş yapar: önce eşya bırakılıp kutular kapanır, menü bir sonraki basışta.
 			_drop_item()
+			pocket_t = 0.0
 			return
 		if in_cutscene:
 			if key.keycode == KEY_ESCAPE:
@@ -4531,6 +4595,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_eye()
 		elif key.keycode == _key("item"):
 			_pocket_step(1)
+		elif key.keycode == _key("notes"):
+			open_notes()
 		return
 	var mb := event as InputEventMouseButton
 	if in_car and mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not dialog_panel.visible:
@@ -4667,12 +4733,38 @@ func _face(dir: float) -> void:
 ## Kişilerin dibine girmeden, durduğumuz taraftan biraz uzakta dur.
 func _approach_x(o: Dictionary) -> float:
 	var x := float(o["x"])
-	if str(o["type"]) != "npc":
+	if not _is_person(o):
 		return x
 	var gap := 26.0 * char_scale
-	if absf(player.position.x - x) <= gap:
+	var d := absf(player.position.x - x)
+	if d <= gap and d >= 18.0 * char_scale:
 		return player.position.x
-	return x + (gap if player.position.x > x else -gap)
+	# Üst üste binilmez: durduğu tarafta yer yoksa öbür yana geçer.
+	var side := 1.0 if player.position.x > x else -1.0
+	if x + side * gap < walk_min or x + side * gap > walk_max:
+		side = -side
+	return x + side * gap
+
+
+## Kişi mi (uyuyan bekçi gibi "person": true nesneler dahil)?
+func _is_person(o: Dictionary) -> bool:
+	return str(o["type"]) == "npc" or bool(o.get("person", false))
+
+
+## Konuşma başlarken Oscar ya da Maya kişinin üstündeyse kenara çekilir, sonra iş başlar.
+func _clear_person(o: Dictionary, cb: Callable) -> void:
+	var x := float(o["x"])
+	var to := clampf(_approach_x(o), walk_min, walk_max)
+	var side := 1.0 if to > x else -1.0
+	if maya and maya.visible and not maya_script and absf(maya_x - x) < 18.0 * char_scale:
+		var mx := to + side * 22.0 * char_scale
+		if mx < walk_min or mx > walk_max:
+			mx = x - side * 26.0 * char_scale
+		maya_go(clampf(mx, walk_min, walk_max), 1.4, func(): maya_follow())
+	if absf(to - player.position.x) < 1.0:
+		cb.call()
+	else:
+		walk_to(to, cb)
 
 
 func walk_to(x: float, cb: Callable) -> void:
@@ -4767,7 +4859,10 @@ func _room_locked() -> bool:
 	return false
 
 
-func _interact(o: Dictionary) -> void:
+func _interact(o: Dictionary, placed: bool = false) -> void:
+	if not placed and _is_person(o) and not eye_on:
+		_clear_person(o, func(): _interact(o, true))
+		return
 	match str(o["type"]):
 		"clue":
 			if float(o.get("y", 0)) <= 6.0 and _art("oscar_crouch"):
@@ -5051,6 +5146,12 @@ func _offer_choices(chs: Array, done: Callable) -> void:
 	if not race_chs.is_empty() and race_chs.size() == chs.size():
 		_open_dog_pick(race_chs, done)
 		return
+	# "auto": true tek seçenek düğme olmaz, sahne kendiliğinden başlar (Leo'nun kaçışı).
+	for ch in chs:
+		if bool((ch as Dictionary).get("auto", false)) and _cond_ok((ch as Dictionary).get("requires", [])):
+			used_item = ""
+			_run_action(ch, done)
+			return
 	dialog_panel.visible = true
 	for ch in chs:
 		var c: Dictionary = ch
@@ -5138,8 +5239,13 @@ func _splash_on(key: String) -> void:
 	var n := _obj_node_by_key(key)
 	if n == null:
 		return
+	# Uyuyan çizim (gus_sit) sonra ayakta kişiye (gus) döner: ikisi de ıslak.
+	for k in [key, key.trim_suffix("_sit")]:
+		if not wet_keys.has(k):
+			wet_keys.append(k)
+	get_tree().create_timer(0.35).timeout.connect(_apply_wet)
 	var w := CPUParticles2D.new()
-	w.amount = 46
+	w.amount = 130
 	w.lifetime = 0.7
 	w.one_shot = true
 	w.explosiveness = 0.55
@@ -5163,6 +5269,43 @@ func _splash_on(key: String) -> void:
 	for i in 6:
 		tw.tween_property(n, "position:x", x0 + (1.0 if i % 2 == 0 else -1.0), 0.05)
 	tw.tween_property(n, "position:x", x0, 0.05)
+
+
+## Islanan kişi ıslak kalır: rengi koyulaşır, üstünden damla akar, ayağının dibinde su birikir.
+var wet_keys: Array = []
+
+func _apply_wet() -> void:
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		var n: Control = e["node"]
+		if not n.visible or n.has_meta("wet") or not (wet_keys.has(str(od.get("dialogue", "-"))) or wet_keys.has(str(od.get("art", "-")))):
+			continue
+		n.set_meta("wet", true)
+		n.self_modulate = Color(0.62, 0.76, 0.95)
+		var pud := Polygon2D.new()
+		var pts := PackedVector2Array()
+		for i in 16:
+			pts.append(Vector2(cos(i * TAU / 16.0) * (n.size.x * 0.55), sin(i * TAU / 16.0) * 2.5))
+		pud.polygon = pts
+		pud.color = Color(0.5, 0.68, 0.85, 0.5)
+		pud.position = Vector2(n.size.x / 2.0, n.size.y)
+		pud.show_behind_parent = true
+		n.add_child(pud)
+		var w := CPUParticles2D.new()
+		w.amount = 12
+		w.lifetime = 0.8
+		w.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		w.emission_rect_extents = Vector2(6, 8)
+		w.position = Vector2(n.size.x / 2.0, n.size.y * 0.45)
+		w.direction = Vector2(0, 1)
+		w.spread = 8.0
+		w.gravity = Vector2(0, 90)
+		w.initial_velocity_min = 4.0
+		w.initial_velocity_max = 12.0
+		w.scale_amount_min = 1.0
+		w.scale_amount_max = 1.0
+		w.color = Color(0.7, 0.86, 1.0, 0.95)
+		n.add_child(w)
 
 
 ## Satır etiketi "hop:<ad>": kişi irkilip zıplar (ör. uyanan bekçi).
@@ -5627,6 +5770,8 @@ func _npc_menu() -> void:
 			continue
 		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
 			continue
+		if not _cond_ok(t.get("requires", [])):
+			continue
 		if t.has("hide_if_flag") and flags.has(t["hide_if_flag"]):
 			continue
 		var akey := "asked:" + current_npc + ":" + str(t["q"])
@@ -5634,7 +5779,9 @@ func _npc_menu() -> void:
 		if flags.has(akey):
 			b.disabled = true
 			b.modulate = Color(0.55, 0.55, 0.55)
-	_add_choice("Kanıt göster", func(): open_notebook("show"))
+	var kb := _add_choice("Kanıt göster", func(): open_notebook("show"))
+	if not _useful_ids("show").is_empty():
+		kb.add_theme_color_override("font_color", C_YELLOW)
 	var base := current_npc.rstrip("0123456789")
 	if _final_ready() and _is_suspect(base) and _summon_ok(base):
 		var lbl := str(data["final"].get("summon_label", "Bizimle FCD'ye geliyorsun. (Suçla)"))
@@ -5741,7 +5888,7 @@ func _fill_notebook(info: String) -> void:
 			notebook_title.text = "İTİRAZ  (çürütecek kanıtı seç)"
 		_:
 			notebook_title.text = "KANIT TAHTASI  (" + str(clues.keys().filter(func(i): return not bool(data["clues"][i].get("item", false))).size()) + " kanıt)"
-	# İşe yarayan kartlar öne alınmaz, parlatılmaz: hangisi olduğunu oyuncu bulur.
+	# Birine gösterilecek kanıtlar parlar (_useful_ids). Bağlama ekranında parlama yok: orada Maya sezdirir.
 	# Taşınan eşyalar tahtada durmaz, Oscar'ın üstündeki kutulardadır. Sadece birine göstermek/birleştirmek için
 	# açılınca ya da bir bağlantının parçasıysa (V2 makara) görünür.
 	var ids: Array = _board_order(clues.keys().filter(func(i): return not (select_mode in ["", "link"]) or not bool(data["clues"][i].get("item", false)) or _in_pair(str(i))))
@@ -5818,6 +5965,31 @@ func _in_pair(id: String) -> bool:
 
 
 ## Bir kanıt polaroidi: çizim, ad, raptiye; üstüne gelince büyür ve sağda detayı gösterir.
+## Şu anki seçimde işe yarayan kanıtlar: karşıdaki kişide bir şey açan, yalanını ya da itirazını çürüten.
+func _useful_ids(mode: String = select_mode) -> Array:
+	var out: Array = []
+	if mode == "objection":
+		if obj_i < obj_list.size():
+			out = (obj_list[obj_i].get("answers", []) as Array).duplicate()
+	elif mode in ["show", "press"] and data["dialogues"].has(current_npc):
+		var d: Dictionary = data["dialogues"][current_npc]
+		if _can_judge(current_npc):
+			var lie: Dictionary = d.get("lie", {})
+			var nf := str(lie.get("needs_flag", ""))
+			if lie.has("needs") and (nf == "" or flags.has(nf)):
+				out.append(str(lie["needs"]))
+			out += d.get("read", {}).get("proof", [])
+		if mode == "show":
+			var shows: Dictionary = d.get("show", {})
+			for id in shows:
+				var r: Dictionary = shows[id]
+				if flags.has("shown_" + current_npc + "_" + str(id)):
+					continue
+				if r.has("set_flag") or r.has("gives_clue") or r.has("choices"):
+					out.append(str(id))
+	return out.filter(func(i): return clues.has(i))
+
+
 func _add_board_card(id: String, grid: Control = null) -> void:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(CARD_W, CARD_H)
@@ -5831,12 +6003,24 @@ func _add_board_card(id: String, grid: Control = null) -> void:
 	st.border_color = Color("#efe6cf")
 	if id == link_first:
 		st.border_color = Color("#b3261e")
+	var useful := _useful_ids().has(id)
+	if useful:
+		# Karşımızdakine şimdi gösterilecek kanıt: altın kenar, yanıp sönen ışık (Berat 2026-12-31).
+		st.border_color = Color("#ffc22e")
+		st.set_border_width_all(3)
+		st.shadow_color = Color(1.0, 0.72, 0.15, 0.95)
+		st.shadow_size = 9
+		st.shadow_offset = Vector2.ZERO
 	var hv := st.duplicate() as StyleBoxFlat
 	hv.border_color = C_YELLOW if id != link_first else Color("#b3261e")
 	b.add_theme_stylebox_override("normal", st)
 	b.add_theme_stylebox_override("hover", hv)
 	b.add_theme_stylebox_override("pressed", hv)
 	(grid if grid != null else notebook_list).add_child(b)
+	if useful:
+		var gt := b.create_tween().set_loops()
+		gt.tween_property(st, "shadow_color:a", 0.25, 0.55).set_trans(Tween.TRANS_SINE)
+		gt.tween_property(st, "shadow_color:a", 0.95, 0.55).set_trans(Tween.TRANS_SINE)
 	var icon := TextureRect.new()
 	icon.position = Vector2(4, 4)
 	icon.size = Vector2(CARD_W - 8, CARD_H - 18)
@@ -7139,29 +7323,129 @@ func _win() -> void:
 	if fin.has("carry_flags"):
 		_save_story(fin["carry_flags"])
 	_clear_choices()
+	_close_dialog()
 	busy = true
-	dialog_panel.visible = true
-	var t := "Şef Calloway'in raporu\n"
-	if pay_text != "":
-		t = pay_text + "\nKalan borç: $" + str(debt)
-	if not fin.has("pay_text"):
-		t += "Vaka ücreti: $" + str(base) + "\n"
-		t += "Yanlış kanıt ve tahmin (" + str(wrong_shows) + "): -$" + str(cut_show) + "\n"
-		if wrong_press > 0:
-			t += "Yanlış okuduğun ifade (" + str(wrong_press) + "): -$" + str(cut_press) + "\n"
-		if right_reads > 0:
-			t += "Doğru okuduğun ifade (" + str(right_reads) + "): +$" + str(read_bonus) + "\n"
-		t += "Yanlış suçlama (" + str(wrong_accuse) + "): -$" + str(cut_acc) + "\n"
-		t += "Tüm kanıtlar bulundu: " + ("+$100" if bonus > 0 else "hayır (" + str(clues.size()) + "/" + str(total_clues) + ")") + "\n"
-		t += "Ödenen: $" + str(pay) + "    Kalan borç: $" + str(debt) + "\n\nBayan Kowalski bu ay kirasını alacak. Belki."
-	_show_line("VAKA KAPANDI", t, false)
-	# Berat 2026-12-12: vaka bitince mekanlarda serbest dolaşma şimdilik kapalı ("allow_stay": true ile açılır).
-	if bool(data["final"].get("allow_stay", false)):
-		_add_stay_choice()
-	_add_choice("Vaka seçimine dön", func():
+	var rows: Array = [["Kanıt", "%d / %d" % [mini(clues.size(), total_clues), total_clues]]]
+	if right_reads > 0:
+		rows.append(["Doğru okunan ifade", str(right_reads)])
+	if wrong_shows + wrong_press + wrong_accuse > 0:
+		rows.append(["Hata", str(wrong_shows + wrong_press + wrong_accuse)])
+	if pay_text == "":
+		rows.append(["Ödeme", "$" + str(pay)])
+	rows.append(["Kalan borç", "$" + str(debt)])
+	_show_case_end(rows, pay_text)
+
+
+## Vaka sonu: kapak, sayarak dolan %100, kısa rapor ve iki düğme (sonraki vaka / tekrar oyna).
+var end_panel: Control
+
+func _show_case_end(rows: Array, note: String) -> void:
+	var layer := _puzzle_layer(1.0)
+	end_panel = layer
+	layer.modulate.a = 0.0
+	var tf := _title_font()
+	var cov := _art("ui/case%d_cover" % case_no)
+	if cov:
+		var img := TextureRect.new()
+		img.texture = cov
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		img.size = Vector2(VIEW_W, VIEW_H)
+		img.modulate = Color(0.42, 0.38, 0.34)
+		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(img)
+	var iris := _iris(layer)
+	iris.set_shader_parameter("center", Vector2(VIEW_W / 2.0, 128))
+	iris.set_shader_parameter("radius", 60.0)
+	iris.set_shader_parameter("soft", 330.0)
+	iris.set_shader_parameter("dark", 0.94)
+	var put := func(y: float, h: float, text: String, size: int, col: Color) -> Label:
+		var lb := _puzzle_label(layer, Vector2(0, y), text, size, col, VIEW_W)
+		lb.size = Vector2(VIEW_W, h)
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb.add_theme_color_override("font_outline_color", C_BLACK)
+		lb.add_theme_constant_override("outline_size", 6)
+		if tf and size > 12:
+			lb.add_theme_font_override("font", tf)
+		return lb
+	put.call(26.0, 20.0, str(data.get("case_name", "")).replace("i", "İ").to_upper(), 15, C_PALE)
+	var big: Label = put.call(52.0, 70.0, "%0", 58, C_YELLOW)
+	put.call(120.0, 20.0, "VAKA TAMAMLANDI", 17, C_PALE)
+	var y := 152.0
+	for r in rows:
+		var l: Label = _puzzle_label(layer, Vector2(VIEW_W / 2.0 - 130, y), str(r[0]), 11, C_LIGHT, 170)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var v: Label = _puzzle_label(layer, Vector2(VIEW_W / 2.0 + 30, y), str(r[1]), 11, C_PALE, 100)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		y += 17.0
+	if note != "":
+		put.call(y + 2.0, 30.0, note, 10, C_LIGHT)
+	var nx := -1
+	for i in CASES.size():
+		if int(CASES[i]["no"]) == case_no + 1 and bool(CASES[i]["open"]):
+			nx = i
+	var bw := 236.0
+	var by := VIEW_H - 86.0
+	var again := func():
+		Engine.set_meta("case_no", case_no)
+		Engine.set_meta("autostart", true)
+		get_tree().reload_current_scene()
+	if nx >= 0:
+		_end_button(layer, Vector2(VIEW_W / 2.0 + 8, by), bw, "SONRAKİ VAKA", str(CASES[nx]["title"]), true, func():
+			Engine.set_meta("case_no", case_no + 1)
+			Engine.set_meta("autostart", true)
+			get_tree().reload_current_scene())
+		_end_button(layer, Vector2(VIEW_W / 2.0 - 8 - bw, by), bw, "TEKRAR OYNA", "Vakaya baştan başla", false, again)
+	else:
+		_end_button(layer, Vector2(VIEW_W / 2.0 - bw / 2.0, by), bw, "TEKRAR OYNA", "Vakaya baştan başla", true, again)
+	var menu := Button.new()
+	menu.text = "Vaka seçimi"
+	menu.flat = true
+	menu.focus_mode = Control.FOCUS_NONE
+	menu.add_theme_font_size_override("font_size", 10)
+	menu.add_theme_color_override("font_color", C_LIGHT)
+	menu.add_theme_color_override("font_hover_color", C_YELLOW)
+	menu.size = Vector2(120, 20)
+	menu.position = Vector2(VIEW_W / 2.0 - 60, VIEW_H - 36)
+	menu.pressed.connect(func():
 		Engine.set_meta("open_cases", true)
 		get_tree().reload_current_scene())
-	_layout_dialog()
+	layer.add_child(menu)
+	var tw := layer.create_tween()
+	tw.tween_property(layer, "modulate:a", 1.0, 0.7)
+	tw.tween_method(func(v: float): big.text = "%" + str(int(v)), 0.0, 100.0, 1.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func(): _sfx("raptiye"))
+
+
+func _end_button(parent: Control, pos: Vector2, w: float, title: String, sub: String, main: bool, cb: Callable) -> void:
+	var b := Button.new()
+	b.position = pos
+	b.size = Vector2(w, 40)
+	b.focus_mode = Control.FOCUS_NONE
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.95, 0.89, 0.7, 0.95) if main else Color(0.1, 0.07, 0.05, 0.85)
+	st.border_color = Color(0.95, 0.89, 0.7)
+	st.set_border_width_all(1)
+	var hv := st.duplicate() as StyleBoxFlat
+	hv.bg_color = C_YELLOW if main else Color(0.28, 0.2, 0.12, 0.95)
+	b.add_theme_stylebox_override("normal", st)
+	b.add_theme_stylebox_override("hover", hv)
+	b.add_theme_stylebox_override("pressed", hv)
+	parent.add_child(b)
+	var col := C_BLACK if main else C_PALE
+	var t := _puzzle_label(b, Vector2(0, 3), title, 15, col, w)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var tf := _title_font()
+	if tf:
+		t.add_theme_font_override("font", tf)
+	var s2 := _puzzle_label(b, Vector2(0, 23), sub, 10, Color(col, 0.75), w)
+	s2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for l in [t, s2]:
+		(l as Label).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.mouse_entered.connect(func(): _sfx("blip"))
+	b.pressed.connect(func():
+		_sfx("click")
+		cb.call())
 
 
 func _add_stay_choice() -> void:
@@ -7372,15 +7656,7 @@ func _refresh_pause_info() -> void:
 	var pl := _puzzle_label(inner, Vector2(w - 70, 2), "%%%d" % pct, 16, C_YELLOW)
 	pl.size = Vector2(62, 20)
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	var step := ""
-	for gg in data.get("goals", []):
-		var gd: Dictionary = gg
-		if not _cond_ok(gd.get("requires", [])):
-			continue
-		if _cond_ok(gd.get("until", [])) and not (gd.get("until", []) as Array).is_empty():
-			continue
-		step = str(gd["text"])
-		break
+	var step := _goal_text()
 	if step != "":
 		_child_rect(inner, Vector2(7, 61), Vector2(w - 16, 1), C_BROWN)
 		_puzzle_label(inner, Vector2(8, 64), "HEDEF", 8, C_LIGHT)
@@ -8414,12 +8690,30 @@ func _open_case_select() -> void:
 	if case_panel == null:
 		_build_case_select()
 	_sfx("click")
-	case_idx = 0
+	case_idx = _next_case_idx()
 	_case_refresh()
 	case_panel.visible = true
 	case_panel.modulate.a = 0.0
 	ui_root.move_child(case_panel, ui_root.get_child_count() - 1)
 	case_panel.create_tween().tween_property(case_panel, "modulate:a", 1.0, 0.35)
+
+
+## Bitirilen en son vakadan sonraki vaka: seçim ekranı oradan açılır.
+func _next_case_idx() -> int:
+	if not FileAccess.file_exists(PROGRESS_PATH):
+		return 0
+	var f := FileAccess.open(PROGRESS_PATH, FileAccess.READ)
+	var pr = JSON.parse_string(f.get_as_text()) if f else null
+	var last := 0
+	if typeof(pr) == TYPE_DICTIONARY:
+		for c in pr.get("done", []):
+			last = maxi(last, int(c))
+		if pr.has("last_done"):
+			last = int(pr["last_done"])
+	for i in CASES.size():
+		if int(CASES[i]["no"]) == last + 1:
+			return i
+	return maxi(0, mini(last, CASES.size()) - 1)
 
 
 func _close_case_select() -> void:
@@ -8883,7 +9177,11 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 			_open_code(a["code"], finish, cancel)
 		elif a.has("sleight"):
 			hide_dialog.call()
-			_open_sleight(a["sleight"], finish)
+			var sc: Dictionary = (a["sleight"] as Dictionary).duplicate()
+			if not sc.has("item"):
+				var g1 = a.get("gives", "")
+				sc["item"] = str(g1[0]) if g1 is Array and not (g1 as Array).is_empty() else str(g1)
+			_open_sleight(sc, finish)
 		elif a.has("trick"):
 			hide_dialog.call()
 			_open_trick(str(a["trick"]), finish, cancel)
@@ -9470,9 +9768,14 @@ func _puzzle_button(parent: Node, pos: Vector2, sz: Vector2, text: String, cb: C
 	return b
 
 
+var puzzle_win: Callable   # testler panelleri buradan bitirir
+var puzzle_notes := false   # şifre ekranı açık: Tab notları açar
+
 func _close_puzzle(layer: Control) -> void:
 	puzzle_tick = Callable()
 	puzzle_key = Callable()
+	puzzle_win = Callable()
+	puzzle_notes = false
 	if is_instance_valid(layer):
 		layer.queue_free()
 
@@ -9636,7 +9939,6 @@ const CODE_TRIES_ALONE := {
 	"1998": [["Oscar", "Elim kendiliğinden o yıla gitti. Geri çektim."]],
 }
 var code_fails := 0
-var code_joke: Control
 
 
 ## Bu denemenin şakası varsa ekranın üstünde oynatır. count: yanlış sayılsın mı (çarklı kilitte sayılmaz).
@@ -9654,33 +9956,33 @@ func _code_try(layer: Control, cfg: Dictionary, typed: String, count: bool = tru
 	return true
 
 
-## Panelin üstünde iki satırlık laf atma. İkiden uzunsa eski satır yukarı kayar.
-func _code_say(layer: Control, lines: Array) -> void:
-	if is_instance_valid(code_joke):
-		code_joke.queue_free()
-	code_joke = null
-	if lines.is_empty():
+## Şifre ekranında laf atma: normal diyalog kutusu ve büyük portreler panelin önüne gelir, bitince panel sürer.
+var code_talk := false
+
+func _code_say(_layer: Control, lines: Array) -> void:
+	if lines.is_empty() or code_talk:
 		return
-	var strip := _child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, 32), Color(0.03, 0.02, 0.02, 0.92))
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	code_joke = strip
-	var rows: Array = []
-	for i in 2:
-		var lb := _puzzle_label(strip, Vector2(0, 3 + i * 13), "", 10, C_PALE, VIEW_W)
-		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		rows.append(lb)
-	var tw := strip.create_tween()
-	for i in lines.size():
-		var row: Array = lines[i]
-		tw.tween_callback(func():
-			if i >= 2:
-				rows[0].text = rows[1].text
-			rows[mini(i, 1)].text = str(row[0]) + ": " + str(row[1])
-			_sfx("blip"))
-		tw.tween_interval(1.5)
-	tw.tween_interval(2.5)
-	tw.tween_property(strip, "modulate:a", 0.0, 0.3)
-	tw.tween_callback(strip.queue_free)
+	code_talk = true
+	var keep := current_npc
+	current_npc = ""
+	var guard := _child_rect(ui_root, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0, 0, 0, 0.45))
+	guard.mouse_filter = Control.MOUSE_FILTER_STOP
+	guard.gui_input.connect(func(ev: InputEvent):
+		var mb := ev as InputEventMouseButton
+		if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			_advance())
+	var front: Array = [big_portraits["left"]["root"], big_portraits["right"]["root"], dialog_panel]
+	var old: Array = front.map(func(n): return (n as Control).get_index())
+	for n in front:
+		ui_root.move_child(n, ui_root.get_child_count() - 1)
+	play_lines(lines, func():
+		_close_dialog()
+		for i in front.size():
+			ui_root.move_child(front[i], old[i])
+		guard.queue_free()
+		current_npc = keep
+		code_talk = false
+		busy = true)
 
 
 ## Rakamlı kilit / kasa / bilgisayar şifresi. cfg: {answer, title, sub, wrong, style}.
@@ -9703,6 +10005,7 @@ func _open_code(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 		_open_wheels(cfg, answer, ok, cancel)
 		return
 	var layer := _puzzle_layer()
+	_notes_button(layer)
 	var pw := 250.0 if digits else 384.0
 	var ph := 270.0 if digits else 276.0
 	var box := _puzzle_box(layer, pw, ph, Color("#8d8f92") if digits else Color("#b9b096"))
@@ -9824,6 +10127,7 @@ func _open_monitor(cfg: Dictionary, answer: String, ok: Callable, cancel: Callab
 	busy = true
 	var tex := _art("ui/monitor")
 	var layer := _puzzle_layer(0.8)
+	_notes_button(layer)
 	var k := minf(360.0 / tex.get_width(), 248.0 / tex.get_height())
 	var sz := Vector2(tex.get_width(), tex.get_height()) * k
 	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 20.0)
@@ -9926,6 +10230,7 @@ func _open_dial(cfg: Dictionary, answer: String, ok: Callable, cancel: Callable)
 	var knob_num := _art("ui/kasa_kadran_rakamli")
 	var knob := knob_num if knob_num != null else _art("ui/kasa_kadran")
 	var layer := _puzzle_layer(0.8)
+	_notes_button(layer)
 	var k := minf(280.0 / door.get_width(), 272.0 / door.get_height())
 	var sz := Vector2(door.get_width(), door.get_height()) * k
 	var p0 := Vector2(roundf((VIEW_W - sz.x) / 2.0), roundf((VIEW_H - sz.y) / 2.0) - 12.0)
@@ -10066,6 +10371,7 @@ func _open_wheels(cfg: Dictionary, answer: String, ok: Callable, cancel: Callabl
 	busy = true
 	var n := answer.length()
 	var layer := _puzzle_layer(0.8)
+	_notes_button(layer)
 	var art := _art("ui/cekmece_kilit")
 	var sz := Vector2(300, 200)
 	if art:
@@ -10521,120 +10827,211 @@ func _open_chess(cfg: Dictionary, ok: Callable, cancel: Callable) -> void:
 
 # ---------------------------------------------------------------- el çabukluğu
 
-## Zamanlama çubuğu: imleç gidip gelir, sarı bölgede basılırsa bir vuruş sayılır.
-## Süre bitmeden "hits" kadar vuruş gerekir; her doğru vuruşta sarı bölge daralır, yer değiştirir, imleç hızlanır.
-## cfg: {title, hits (3), time (sn, 7), zone (px, 54), shrink (0.7), speed (px/sn, 220), fail_lines}.
-## Yanlış basış ya da süre bitişi: espri, sonra baştan.
+## Sahne ışığı: ortada yuvarlak bir ışık, dışı karanlık. El çabukluğu, tehlike ve vaka sonu ekranı kullanır.
+func _iris(parent: Control) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform vec2 center = vec2(320.0, 150.0);
+uniform vec2 screen = vec2(640.0, 360.0);
+uniform float radius = 200.0;
+uniform float soft = 40.0;
+uniform float dark = 0.93;
+uniform vec4 rim : source_color = vec4(0.0, 0.0, 0.0, 0.0);
+void fragment() {
+	float d = distance(UV * screen, center);
+	float a = smoothstep(radius, radius + soft, d);
+	float edge = smoothstep(radius - 6.0, radius, d) * (1.0 - smoothstep(radius, radius + soft * 0.8, d));
+	COLOR = vec4(mix(vec3(0.02, 0.012, 0.01), rim.rgb, edge * rim.a), max(a * dark, edge * rim.a * 0.8));
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("screen", Vector2(VIEW_W, VIEW_H))
+	var c := _child_rect(parent, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color.WHITE)
+	c.material = m
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return m
+
+
+## Dünyadaki bir x'in ekrandaki yeri (kişinin gövde yüksekliğinde).
+func _on_screen(x: float) -> Vector2:
+	return get_viewport().get_canvas_transform() * Vector2(x, floor_y - 26.0 * char_scale)
+
+
+## Karşımızdaki başka yere bakarken eşya onun yanından Oscar'ın yanına çekilir: basılı tut, sana dönerken bırak.
+## cfg: {hits (yol uzunluğu, 3), item (çekilen şeyin çizimi), mark (kişinin adı), fail_lines, title}.
+## Kişi verilmezse fail_lines'ın ilk konuşanı. art/ui/el_oscar.png gelirse eşyayı tutan el olarak çizilir.
 func _open_sleight(cfg: Dictionary, ok: Callable) -> void:
 	busy = true
-	var layer := _puzzle_layer(0.35)
-	var pw := 340.0
-	var bar_w := 300.0
-	var p0 := Vector2(roundf((VIEW_W - pw) / 2.0), VIEW_H - BAR_H - 104.0)
-	_child_rect(layer, p0 - Vector2(2, 2), Vector2(pw + 4, 84), C_YELLOW)
-	var box := _child_rect(layer, p0, Vector2(pw, 80), C_DARK)
-	_puzzle_label(box, Vector2(0, 5), str(cfg.get("title", "El çabukluğu")), 12, C_YELLOW, pw)
+	var fails: Array = cfg.get("fail_lines", [["Oscar", "Ha ha. Elim kaydı. Ceketinizde tüy vardı, onu alıyordum."]])
+	var who := str(cfg.get("mark", fails[0][0] if not fails.is_empty() else ""))
+	var speakers: Dictionary = data.get("speakers", {})
+	var key := str(speakers.get(who, _npc_art(current_npc) if current_npc != "" else ""))
 	var need := int(cfg.get("hits", 3))
-	# Vaka "sleight_harder_flag": o bayrak varsa bir vuruş fazla (V5: Rook'u vuran Oscar'ın elleri titrer).
+	# Vaka "sleight_harder_flag": o bayrak varsa yol uzar (V5: Rook'u vuran Oscar'ın elleri titrer).
 	var hf := str(data.get("sleight_harder_flag", ""))
-	if hf != "" and flags.has(hf):
-		need += 1
-	var total_t := float(cfg.get("time", 7.0))
-	_puzzle_label(box, Vector2(0, 62), "Sarıdayken bas: tıkla, Boşluk ya da etkileşim", 8, C_LIGHT, pw)
-	# Kaç vuruş kaldı: sağ üstte küçük kutucuklar, vurdukça yeşerir.
-	var pips: Array = []
-	for i in need:
-		pips.append(_child_rect(box, Vector2(pw - 14 - (need - 1 - i) * 10, 8), Vector2(7, 7), Color("#5a4636")))
-	var bar := _child_rect(box, Vector2((pw - bar_w) / 2.0, 26), Vector2(bar_w, 16), C_BROWN)
-	var zone_w := [float(cfg.get("zone", 54))]
-	var zone := _child_rect(bar, Vector2.ZERO, Vector2(zone_w[0], 16), C_YELLOW)
-	var cursor := _child_rect(bar, Vector2(0, -3), Vector2(3, 22), C_PALE)
-	# Süre şeridi: çubuğun altında, soldan sağa azalır.
-	var time_bg := _child_rect(box, Vector2((pw - bar_w) / 2.0, 48), Vector2(bar_w, 4), Color("#3a2c22"))
-	var time_fill := _child_rect(time_bg, Vector2.ZERO, Vector2(bar_w, 4), Color("#d9c7a0"))
-	var speed := [float(cfg.get("speed", 220))]
-	var pos := [0.0, 1.0]   # konum, yön
-	var st := {"hits": 0, "left": total_t, "done": false}
-	var place_zone := func() -> void:
-		var zx := randf_range(6.0, bar_w - zone_w[0] - 6.0)
-		# imlecin hemen üstüne düşmesin
-		if absf(zx + zone_w[0] / 2.0 - pos[0]) < 60.0:
-			zx = fmod(zx + bar_w / 2.0, bar_w - zone_w[0] - 6.0)
-		zone.position.x = zx
-		zone.size.x = zone_w[0]
-	var show_info := func() -> void:
-		for i in need:
-			(pips[i] as ColorRect).color = Color("#9fe870") if i < int(st["hits"]) else Color("#5a4636")
-	place_zone.call()
-	show_info.call()
+	var shaky := hf != "" and flags.has(hf)
+	var total := 0.9 + 0.75 * need + (0.9 if shaky else 0.0)
+	var layer := _puzzle_layer(0.0)
+	var iris := _iris(layer)
+	iris.set_shader_parameter("center", Vector2(VIEW_W / 2.0, 226))
+	iris.set_shader_parameter("radius", 60.0)
+	iris.set_shader_parameter("soft", 250.0)
+	iris.set_shader_parameter("dark", 0.95)
+	# İki büyük portre: solda Oscar, sağda hedef.
+	var bust := func(k: String, x: float, flip: bool) -> TextureRect:
+		var t := TextureRect.new()
+		var tex := _art(k) if k != "" else null
+		if tex:
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2(0, 0, tex.get_width(), mini(BIG_PORTRAIT_ROWS, tex.get_height()))
+			t.texture = at
+		t.size = Vector2(32, BIG_PORTRAIT_ROWS) * 5.0
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_SCALE
+		t.position = Vector2(x, VIEW_H - BAR_H - t.size.y)
+		t.pivot_offset = Vector2(t.size.x / 2.0, t.size.y)
+		t.flip_h = flip
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(t)
+		return t
+	var osc: TextureRect = bust.call("oscar", 34.0, not PLAYER_ART_FACES_RIGHT)
+	var mark: TextureRect = bust.call(key, VIEW_W - 194.0, true)
+	osc.modulate = Color(0.62, 0.56, 0.52)
+	# Çekilen şey
+	var from := Vector2(VIEW_W - 196.0, 262)
+	var to := Vector2(196, 262)
+	var path := Line2D.new()
+	path.width = 1.0
+	path.default_color = Color(C_YELLOW, 0.28)
+	var bend := func(t: float) -> Vector2:
+		return from.lerp(to, t) + Vector2(0, 26.0 * sin(t * PI))
+	for i in 25:
+		path.add_point(bend.call(i / 24.0))
+	layer.add_child(path)
+	var thing := Control.new()
+	thing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(thing)
+	var itex := _art("items/" + str(cfg.get("item", ""))) if str(cfg.get("item", "")) != "" else null
+	if itex == null:
+		itex = _art("ui/el_esya")
+	if itex:
+		var ti := TextureRect.new()
+		ti.texture = itex
+		ti.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ti.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ti.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		ti.size = Vector2(66, 66)
+		ti.position = -ti.size / 2.0
+		ti.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		thing.add_child(ti)
+	else:
+		for sp in [[Vector2(-9, -1), Vector2(18, 2)], [Vector2(-1, -9), Vector2(2, 18)], [Vector2(-3, -3), Vector2(6, 6)]]:
+			_child_rect(thing, sp[0], sp[1], C_PALE)
+	var hand := _art("ui/el_oscar")
+	if hand:
+		var hi := TextureRect.new()
+		hi.texture = hand
+		hi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		hi.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		hi.size = Vector2(150, 84)
+		hi.position = Vector2(-138, -30)
+		hi.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		thing.add_child(hi)
+	# Göz: açıksa bakıyor, kapanınca çek.
+	var eye: Control = _child_tex(layer, Vector2.ZERO, _art("ui/icon_eye")) if _art("ui/icon_eye") else _child_rect(layer, Vector2.ZERO, Vector2(16, 8), C_PALE)
+	eye.scale = Vector2(2, 2)
+	eye.pivot_offset = eye.size / 2.0
+	eye.position = Vector2(VIEW_W - 194.0 + 80.0 - eye.size.x / 2.0, mark.position.y - 22.0)
+	eye.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tip := _puzzle_label(layer, Vector2(0, VIEW_H - BAR_H - 20), "Gözü başka yerdeyken basılı tut, sana dönerken bırak.", 11, C_PALE, VIEW_W)
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tip.add_theme_color_override("font_outline_color", C_BLACK)
+	tip.add_theme_constant_override("outline_size", 5)
+	# Durum: 0 bakmıyor, 1 dönüyor (uyarı), 2 bakıyor
+	var st := {"p": 0.0, "mode": 2, "t": 1.1, "seen": 0.0, "done": false, "c": 0.0, "snd": 0.0}
+	var pose := func() -> void:
+		var m := int(st["mode"])
+		mark.flip_h = m == 2
+		mark.modulate = Color(1.08, 1.02, 0.95) if m == 2 else (Color(0.8, 0.72, 0.62) if m == 1 else Color(0.42, 0.4, 0.42))
+		eye.modulate = Color(1.3, 0.55, 0.4) if m == 2 else (C_YELLOW if m == 1 else Color(0.5, 0.45, 0.4, 0.5))
+		eye.create_tween().tween_property(eye, "scale:y", 2.0 if m == 2 else (1.1 if m == 1 else 0.25), 0.1)
+	pose.call()
+	var held := func() -> bool:
+		return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_ENTER) or Input.is_key_pressed(_key("interact")) or Input.is_key_pressed(_key("interact2"))
+	# Panel açılırken basılı kalan tuş çekiş sayılmasın.
+	var armed := [false]
+	var win := func() -> void:
+		if bool(st["done"]):
+			return
+		st["done"] = true
+		puzzle_tick = Callable()
+		_sfx("pickup")
+		var tw := layer.create_tween()
+		tw.tween_property(thing, "position", Vector2(116, 250), 0.18)
+		tw.parallel().tween_property(thing, "scale", Vector2(0.2, 0.2), 0.18)
+		tw.parallel().tween_property(osc, "modulate", Color(1.1, 1.05, 0.95), 0.18)
+		tw.tween_callback(func(): thing.visible = false)
+		tw.tween_interval(0.45)
+		tw.tween_callback(func():
+			_close_puzzle(layer)
+			ok.call())
+	puzzle_win = win
 	var fail := func() -> void:
 		st["done"] = true
 		puzzle_tick = Callable()
 		_sfx("wrong")
-		cursor.color = Color("#e05040")
+		_shake(mark)
 		var tw2 := layer.create_tween()
-		tw2.tween_interval(0.4)
+		tw2.tween_property(thing, "position", from, 0.2)
+		tw2.tween_interval(0.45)
 		tw2.tween_callback(func():
 			_close_puzzle(layer)
-			var fl: Array = cfg.get("fail_lines", [["Oscar", "Ha ha. Elim kaydı. Ceketinizde tüy vardı, onu alıyordum."]])
-			play_lines(fl, func():
+			play_lines(fails, func():
 				var keep_npc := current_npc   # kaçırınca konuşma bitmesin; başarınca menü aynı kişiyle döner
 				_close_dialog()
 				current_npc = keep_npc
 				busy = true
 				_open_sleight(cfg, ok)))
 	puzzle_tick = func(delta: float) -> void:
-		if st["done"]:
+		if bool(st["done"]):
 			return
-		st["left"] = float(st["left"]) - delta
-		time_fill.size.x = bar_w * clampf(float(st["left"]) / total_t, 0.0, 1.0)
-		if float(st["left"]) <= 0.0:
-			fail.call()
-			return
-		pos[0] += speed[0] * delta * pos[1]
-		if pos[0] >= bar_w - 3.0:
-			pos[0] = bar_w - 3.0
-			pos[1] = -1.0
-		elif pos[0] <= 0.0:
-			pos[0] = 0.0
-			pos[1] = 1.0
-		cursor.position.x = pos[0]
-	var hit := func() -> void:
-		if st["done"]:
-			return
-		var c: float = pos[0] + 1.5
-		if c >= zone.position.x and c <= zone.position.x + zone.size.x:
-			st["hits"] = int(st["hits"]) + 1
-			show_info.call()
-			if int(st["hits"]) >= need:
-				st["done"] = true
-				puzzle_tick = Callable()
-				_sfx("pickup")
-				cursor.color = Color("#9fe870")
-				var tw := layer.create_tween()
-				tw.tween_interval(0.35)
-				tw.tween_callback(func():
-					_close_puzzle(layer)
-					ok.call())
+		st["c"] = float(st["c"]) + delta
+		st["t"] = float(st["t"]) - delta
+		if float(st["t"]) <= 0.0:
+			st["mode"] = (int(st["mode"]) + 1) % 3
+			st["seen"] = 0.0
+			match int(st["mode"]):
+				0: st["t"] = randf_range(1.0, 1.9)
+				1:
+					st["t"] = 0.5
+					_sfx("blip")
+				2: st["t"] = randf_range(0.8, 1.5)
+			pose.call()
+		var pull: bool = held.call()
+		if not pull:
+			armed[0] = true
+		pull = pull and bool(armed[0])
+		if pull:
+			if int(st["mode"]) == 2:
+				st["seen"] = float(st["seen"]) + delta
+				if float(st["seen"]) > 0.16:
+					fail.call()
+					return
 			else:
-				_sfx("click")
-				zone_w[0] = maxf(14.0, zone_w[0] * float(cfg.get("shrink", 0.7)))
-				speed[0] *= 1.12
-				place_zone.call()
-				var fl := zone.create_tween()
-				zone.color = Color("#9fe870")
-				fl.tween_property(zone, "color", C_YELLOW, 0.25)
-		else:
-			fail.call()
-	layer.gui_input.connect(func(ev: InputEvent):
-		var mb := ev as InputEventMouseButton
-		if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-			hit.call())
-	puzzle_key = func(key: InputEventKey) -> void:
-		if key.echo:
-			return
-		if key.keycode == KEY_SPACE or key.keycode == KEY_ENTER or _is_interact(key):
-			hit.call()
+				st["p"] = minf(1.0, float(st["p"]) + delta / total)
+				st["snd"] = float(st["snd"]) + delta
+				if float(st["snd"]) > 0.32:
+					st["snd"] = 0.0
+					_sfx("kagit" if sfx.has("kagit") else "click")
+		var jit := 2.2 if shaky else (0.8 if pull else 0.0)
+		thing.position = bend.call(float(st["p"])) + Vector2(sin(float(st["c"]) * 41.0), cos(float(st["c"]) * 33.0)) * jit
+		thing.rotation = -0.25 * sin(float(st["p"]) * PI)
+		if float(st["p"]) >= 1.0:
+			win.call()
+	thing.position = from
+	puzzle_key = func(_key_ev: InputEventKey) -> void:
+		pass
 
 
 # ---------------------------------------------------------------- numarayı yeniden kur
@@ -10830,10 +11227,10 @@ func _choice_card(parent: Node, pos: Vector2, sz: Vector2, text: String, bg: Col
 
 # ---------------------------------------------------------------- tehlike sahnesi
 
-## data "dangers": {anahtar: {title, time (sn), intro, art, steps: [{text, options: [..], answer, wrong}], win, fail}}.
-## Önce durum ve "Başla" (süre o zaman başlar). Her adımda kısa durum + yan yana büyük seçenek kartları.
-## Yanlış seçim: adım başa döner, süre devam eder. Süre biterse "Tekrar dene"; ceza yok.
-## "art" varsa tam ekran çizim arkada (PixelLab sahnesi).
+## data "dangers": {anahtar: {title, time (sn), intro, art, focus, steps: [{text, options: [..], answer, wrong}], win, fail}}.
+## Kart, çubuk, sayaç yok: sahne ışığı. Süre azaldıkça ışık daralır, kalp hızlanır; altta durum ve yapılacaklar düz yazı.
+## Yanlış seçim: ışık birden kısılıp açılır, adım başa döner, süre sürer. Işık kapanırsa baştan; ceza yok.
+## "art" varsa çizim tam ekran arkada, yoksa oda olduğu gibi durur. "focus": [x, y] ışığın ortası (640x360 içinde).
 func _open_danger(key: String, ok: Callable) -> void:
 	var dd: Dictionary = data.get("dangers", {}).get(key, {})
 	var steps: Array = dd.get("steps", [])
@@ -10841,85 +11238,115 @@ func _open_danger(key: String, ok: Callable) -> void:
 		ok.call()
 		return
 	busy = true
-	var layer := _puzzle_layer(0.55)
+	var layer := _puzzle_layer(0.0)
+	var center := Vector2(VIEW_W / 2.0, 142)
 	var tex := _art(str(dd.get("art", "")))
+	var img: TextureRect = null
 	if tex:
-		var img := TextureRect.new()
+		img = TextureRect.new()
 		img.texture = tex
 		img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		img.size = Vector2(VIEW_W, VIEW_H)
+		img.pivot_offset = center
 		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		layer.add_child(img)
+		# Yavaş yaklaşma: sahne canlı kalsın.
+		img.create_tween().tween_property(img, "scale", Vector2(1.12, 1.12), 40.0)
 	else:
-		_child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.45, 0.05, 0.02, 0.25))
-	# Kırmızı nabız: kenarlar yavaşça yanıp söner.
-	var pulse := _child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.7, 0.05, 0.02, 0.0))
-	pulse.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ptw := pulse.create_tween().set_loops()
-	ptw.tween_property(pulse, "color:a", 0.16, 0.6)
-	ptw.tween_property(pulse, "color:a", 0.0, 0.6)
-	# Önce çizim tek başına, altta kısa durum yazısı; 2 sn sonra düzen gelir ve süre kendiliğinden başlar.
-	# Düzen (2026-12-11): üstte süre şeridi ve kalan saniye, solda kâğıt not (durum), sağda numaralı
-	# seçenek kartları (1/2/3 tuşları), adımlar nokta olarak.
-	var cap := _puzzle_label(layer, Vector2(20, VIEW_H - BAR_H - 34), str(dd.get("intro", "")), 12, C_PALE, VIEW_W - 40)
-	var hud := Control.new()
-	hud.size = Vector2(VIEW_W, VIEW_H)
-	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud.modulate.a = 0.0
-	layer.add_child(hud)
-	var shade := _child_rect(hud, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0, 0, 0, 0.45))
+		var px := _on_screen(player.position.x)
+		center = Vector2(clampf(px.x, 150.0, VIEW_W - 150.0), clampf(px.y, 90.0, 190.0))
+	if dd.has("focus"):
+		center = Vector2(float(dd["focus"][0]), float(dd["focus"][1]))
+	var iris := _iris(layer)
+	iris.set_shader_parameter("center", center)
+	iris.set_shader_parameter("soft", 46.0)
+	iris.set_shader_parameter("dark", 0.97)
+	iris.set_shader_parameter("rim", Color(0.75, 0.12, 0.05, 0.0))
+	iris.set_shader_parameter("radius", 420.0)
+	# Altta yazının okunacağı koyuluk (kutu değil, geçiş).
+	var g := Gradient.new()
+	g.set_color(0, Color(0.02, 0.012, 0.01, 0.0))
+	g.set_color(1, Color(0.02, 0.012, 0.01, 0.96))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 4
+	gt.height = 64
+	var shade := TextureRect.new()
+	shade.texture = gt
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.position = Vector2(0, VIEW_H - 190)
+	shade.size = Vector2(VIEW_W, 120)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var red := Color("#ff5a3c")
-	var top := BAR_H + 6.0
-	# Süre şeridi
-	var timer_bg := _child_rect(hud, Vector2(24, top), Vector2(VIEW_W - 92, 5), Color("#3a1a14"))
-	var timer_fg := _child_rect(timer_bg, Vector2.ZERO, Vector2(VIEW_W - 92, 5), red)
-	var secs := _puzzle_label(hud, Vector2(VIEW_W - 62, top - 6), "", 13, red, 40)
-	secs.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	# Başlık ve adım noktaları
-	var title := _puzzle_label(hud, Vector2(24, top + 10), str(dd.get("title", "Tehlike")).to_upper(), 14, red)
+	layer.add_child(shade)
+	var under := _child_rect(layer, Vector2(0, VIEW_H - 70), Vector2(VIEW_W, 70), Color(0.02, 0.012, 0.01, 0.96))
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tf := _title_font()
-	if tf:
-		title.add_theme_font_override("font", tf)
-	var dots: Array = []
-	for i in steps.size():
-		var dot := _child_rect(hud, Vector2(VIEW_W - 24 - (steps.size() - i) * 12.0, top + 16), Vector2(7, 7), Color("#5a2a20"))
-		dots.append(dot)
-	# Sol: kâğıt not
-	var paper := _child_rect(hud, Vector2(28, top + 44), Vector2(272, 150), C_PAPER)
-	paper.pivot_offset = paper.size / 2.0
-	paper.rotation = deg_to_rad(-1.5)
-	_child_rect(paper, Vector2(0, 0), Vector2(272, 3), Color("#c0392b"))
-	var text := _puzzle_label(paper, Vector2(14, 14), "", 11, Color("#2a1d14"), 244)
-	var tyf := _type_font()
-	if tyf:
-		text.add_theme_font_override("font", tyf)
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# Sağ: seçenekler
+	var say := _puzzle_label(layer, Vector2(70, VIEW_H - 146), "", 13, C_PALE, VIEW_W - 140)
+	say.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	say.add_theme_color_override("font_outline_color", C_BLACK)
+	say.add_theme_constant_override("outline_size", 6)
 	var opts := Control.new()
-	opts.position = Vector2(320, top + 44)
-	opts.size = Vector2(VIEW_W - 344, 160)
-	hud.add_child(opts)
+	opts.position = Vector2(0, VIEW_H - 106)
+	opts.size = Vector2(VIEW_W, 100)
+	opts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(opts)
 	var total := float(dd.get("time", 45)) * 1.5
-	var st := {"t": total, "i": 0, "over": true}
+	var st := {"t": total, "i": 0, "over": true, "beat": 0.0, "hit": 0.0, "sel": -1}
 	var picks: Array = []
+	var rows: Array = []
+	var talk := func(text: String) -> void:
+		_set_label_text(say, text)
+		# Durum yazısı seçeneklerin hemen üstünde biter.
+		say.position.y = opts.position.y - 8.0 - (say.text.count("\n") + 1) * 18.0
+		shade.position.y = say.position.y - 60.0
+		under.position.y = shade.position.y + shade.size.y
+		under.size.y = VIEW_H - under.position.y
+		say.modulate.a = 0.0
+		say.create_tween().tween_property(say, "modulate:a", 1.0, 0.25)
+	var mark := func() -> void:
+		for i in rows.size():
+			var on := i == int(st["sel"])
+			(rows[i] as Label).add_theme_color_override("font_color", C_YELLOW if on else Color(0.72, 0.62, 0.5))
+			(rows[i] as Label).scale = Vector2(1.08, 1.08) if on else Vector2.ONE
 	var clear_opts := func() -> void:
 		picks.clear()
+		rows.clear()
+		st["sel"] = -1
 		for c in opts.get_children():
 			c.queue_free()
-	var flash := _child_rect(layer, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0.8, 0.05, 0.02, 0.0))
-	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var win := func() -> void:
+		if bool(st["over"]) and int(st["i"]) >= steps.size():
+			return
+		st["over"] = true
+		st["i"] = steps.size()
+		puzzle_tick = Callable()
+		puzzle_key = Callable()
+		_stop_sfx("kalp")
+		_sfx("solve")
+		clear_opts.call()
+		talk.call(str(dd.get("win", "Kurtuldun.")))
+		var tw := layer.create_tween()
+		tw.tween_method(func(v: float): iris.set_shader_parameter("radius", v), lerpf(70.0, 300.0, float(st["t"]) / total), 520.0, 0.5)
+		tw.tween_interval(1.7)
+		tw.tween_callback(func():
+			_close_puzzle(layer)
+			ok.call())
+	puzzle_win = win
 	var show_step := func(_self: Callable, note: String) -> void:
 		clear_opts.call()
 		var sd: Dictionary = steps[int(st["i"])]
-		for di in dots.size():
-			(dots[di] as ColorRect).color = red if di < int(st["i"]) else (C_PAPER if di == int(st["i"]) else Color("#5a2a20"))
-		_set_label_text(text, (note + "\n\n" if note != "" else "") + str(sd.get("text", "")))
 		var options: Array = sd.get("options", [])
-		for oi in options.size():
-			var choice_i := oi
+		# Doğru cevap hep aynı sırada durmasın.
+		var order: Array = range(options.size())
+		order.shuffle()
+		var oy := 0.0
+		for row_i in order.size():
+			var choice_i: int = order[row_i]
 			var pick := func() -> void:
 				if bool(st["over"]):
 					return
@@ -10927,94 +11354,85 @@ func _open_danger(key: String, ok: Callable) -> void:
 					_sfx("click")
 					st["i"] = int(st["i"]) + 1
 					if int(st["i"]) >= steps.size():
-						st["over"] = true
-						puzzle_tick = Callable()
-						puzzle_key = Callable()
-						_sfx("solve")
-						ptw.kill()
-						pulse.color.a = 0.0
-						for d2 in dots:
-							(d2 as ColorRect).color = red
-						_set_label_text(text, str(dd.get("win", "Kurtuldun.")))
-						clear_opts.call()
-						var tw := layer.create_tween()
-						tw.tween_interval(1.6)
-						tw.tween_callback(func():
-							_close_puzzle(layer)
-							ok.call())
+						win.call()
 					else:
 						_self.call(_self, "")
 				else:
 					_sfx("wrong")
-					_shake(paper)
-					flash.color.a = 0.35
-					flash.create_tween().tween_property(flash, "color:a", 0.0, 0.35)
+					_shake(say)
+					st["hit"] = 1.0
 					st["i"] = 0
 					_self.call(_self, str(sd.get("wrong", "Olmadı. Baştan!")))
 			picks.append(pick)
-			var row := ColorRect.new()
-			row.color = Color(0.08, 0.04, 0.03, 0.9)
-			row.position = Vector2(0, oi * 48.0)
-			row.size = Vector2(opts.size.x, 40)
-			row.mouse_filter = Control.MOUSE_FILTER_STOP
-			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			opts.add_child(row)
-			var stripe := _child_rect(row, Vector2.ZERO, Vector2(3, 40), red)
-			var num := _puzzle_label(row, Vector2(10, 9), str(oi + 1), 14, red, 18)
+			var lb := _puzzle_label(opts, Vector2(80, oy), str(options[choice_i]), 13, C_LIGHT, VIEW_W - 160)
+			lb.size = Vector2(VIEW_W - 160, (lb.text.count("\n") + 1) * 18.0)
+			oy += lb.size.y + 5.0
+			lb.pivot_offset = lb.size / 2.0
+			lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lb.add_theme_color_override("font_outline_color", C_BLACK)
+			lb.add_theme_constant_override("outline_size", 5)
 			if tf:
-				num.add_theme_font_override("font", tf)
-			var ol := _puzzle_label(row, Vector2(34, 0), str(options[oi]), 10, C_PALE, row.size.x - 42)
-			ol.size.y = 40
-			ol.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			ol.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			row.mouse_entered.connect(func():
-				row.color = Color(0.28, 0.07, 0.04, 0.95)
-				stripe.size.x = 6
-				row.position.x = 4)
-			row.mouse_exited.connect(func():
-				row.color = Color(0.08, 0.04, 0.03, 0.9)
-				stripe.size.x = 3
-				row.position.x = 0)
-			row.gui_input.connect(func(ev: InputEvent) -> void:
+				lb.add_theme_font_override("font", _ui_font())
+			lb.mouse_filter = Control.MOUSE_FILTER_STOP
+			lb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			rows.append(lb)
+			lb.mouse_entered.connect(func():
+				st["sel"] = row_i
+				_sfx("blip")
+				mark.call())
+			lb.gui_input.connect(func(ev: InputEvent) -> void:
 				var mb := ev as InputEventMouseButton
 				if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
 					pick.call())
+		opts.position.y = VIEW_H - 14.0 - oy
+		talk.call((note + " " if note != "" else "") + str(sd.get("text", "")))
+		mark.call()
 	var start := func() -> void:
 		st["t"] = total
 		st["i"] = 0
 		st["over"] = false
 		show_step.call(show_step, "")
-	puzzle_key = func(key: InputEventKey) -> void:
-		var n := -1
-		match key.keycode:
-			KEY_1, KEY_KP_1:
-				n = 0
-			KEY_2, KEY_KP_2:
-				n = 1
-			KEY_3, KEY_KP_3:
-				n = 2
-			KEY_4, KEY_KP_4:
-				n = 3
-		if n >= 0 and n < picks.size():
-			(picks[n] as Callable).call()
+	puzzle_key = func(k: InputEventKey) -> void:
+		if picks.is_empty():
+			return
+		if k.keycode in [KEY_UP, KEY_W, KEY_DOWN, KEY_S]:
+			var d := 1 if k.keycode in [KEY_DOWN, KEY_S] else -1
+			st["sel"] = posmod(int(st["sel"]) + d, picks.size()) if int(st["sel"]) >= 0 else (0 if d > 0 else picks.size() - 1)
+			_sfx("blip")
+			mark.call()
+		elif k.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] or _is_interact(k):
+			if int(st["sel"]) >= 0:
+				(picks[int(st["sel"])] as Callable).call()
+		elif k.keycode >= KEY_1 and k.keycode <= KEY_4 and k.keycode - KEY_1 < picks.size():
+			(picks[k.keycode - KEY_1] as Callable).call()
+	talk.call(str(dd.get("intro", "")))
 	var itw := layer.create_tween()
-	itw.tween_interval(2.0)
-	itw.tween_property(cap, "modulate:a", 0.0, 0.2)
-	itw.tween_property(hud, "modulate:a", 1.0, 0.25)
+	itw.tween_interval(1.4)
+	itw.tween_method(func(v: float): iris.set_shader_parameter("radius", v), 420.0, 300.0, 0.9).set_trans(Tween.TRANS_CUBIC)
+	itw.tween_interval(0.5)
 	itw.tween_callback(start)
 	puzzle_tick = func(delta: float) -> void:
 		if bool(st["over"]):
 			return
 		st["t"] = float(st["t"]) - delta
-		timer_fg.size.x = maxf(0.0, (VIEW_W - 92) * float(st["t"]) / total)
-		secs.text = str(maxi(0, ceili(float(st["t"]))))
+		var left := clampf(float(st["t"]) / total, 0.0, 1.0)
+		st["hit"] = maxf(0.0, float(st["hit"]) - delta * 1.6)
+		st["beat"] = float(st["beat"]) + delta * lerpf(2.1, 0.9, left)
+		var thump := pow(maxf(0.0, sin(float(st["beat"]) * TAU)), 6.0)
+		iris.set_shader_parameter("radius", lerpf(70.0, 300.0, left) - 70.0 * float(st["hit"]) - 9.0 * thump)
+		iris.set_shader_parameter("rim", Color(0.75, 0.12, 0.05, clampf(0.15 + 0.6 * (1.0 - left) + float(st["hit"]), 0.0, 1.0) * (0.55 + 0.45 * thump)))
+		if sfx.has("kalp") and left < 0.6 and not (sfx["kalp"] as AudioStreamPlayer).playing:
+			_sfx("kalp")
 		if float(st["t"]) <= 0.0:
 			st["over"] = true
+			_stop_sfx("kalp")
 			_sfx("wrong")
-			_set_label_text(text, str(dd.get("fail", "Süre doldu.")) + "\nBaştan.")
 			clear_opts.call()
+			talk.call(str(dd.get("fail", "Süre doldu.")))
 			var rtw := layer.create_tween()
-			rtw.tween_interval(2.2)
+			rtw.tween_method(func(v: float): iris.set_shader_parameter("radius", v), 70.0, 0.0, 0.5)
+			rtw.tween_interval(1.9)
+			rtw.tween_method(func(v: float): iris.set_shader_parameter("radius", v), 0.0, 300.0, 0.5)
 			rtw.tween_callback(start)
 
 
@@ -11116,3 +11534,234 @@ func _maya_hint() -> String:
 	var n: int = int(maya_hint_asked.get(hkey, 0)) + 1
 	maya_hint_asked[hkey] = n
 	return h1 if n == 1 else h2
+
+
+# ================================================================ Oscar'ın notları
+
+## Oscar önemli gördüğünü kendiliğinden yazar. data "notes": [{id, title, text, when: [şart], art?}].
+## Konuşulan kişiler (söyledikleri, yalanları) ve bağlanan sonuçlar da buraya düşer.
+## N tuşu ya da üst çubuktaki "Notlar" açar; şifre ekranında Tab ile de açılır.
+var notes_got: Array = []   # yazılma sırasıyla not id'leri
+var notes_panel: Control
+var notes_button: Button
+var notes_sel := 0
+var notes_busy := false
+
+func _check_notes() -> void:
+	if in_menu or room_id == "" or in_cutscene:
+		return
+	for n in data.get("notes", []):
+		var nd: Dictionary = n
+		if notes_got.has(str(nd["id"])) or not _cond_ok(nd.get("when", [])):
+			continue
+		if busy or dialog_panel.visible:
+			return   # konuşma bitince yazar
+		notes_got.append(str(nd["id"]))
+		_sfx("kagit" if sfx.has("kagit") else "book")
+		_show_notice("Not aldım: " + str(nd["title"]))
+		return
+
+
+## Defterdeki bütün satırlar: [bölüm, başlık, metin, çizim].
+func _note_entries() -> Array:
+	var out: Array = []
+	for id in notes_got:
+		for n in data.get("notes", []):
+			if str(n["id"]) == str(id):
+				out.append(["OLAY", str(n["title"]), str(n["text"]), str(n.get("art", ""))])
+	out.reverse()   # en yeni not üstte
+	var done: Array = []
+	for did in data["dialogues"]:
+		var d: Dictionary = data["dialogues"][did]
+		if not flags.has("seen_" + str(did)) or not d.has("claim") or done.has(str(d["name"])) or bool(d.get("no_note", false)):
+			continue
+		done.append(str(d["name"]))
+		var t := "\"" + str(d["claim"]) + "\""
+		if flags.has("pressed:" + str(did)):
+			if d.has("lie") or str(d.get("read", {}).get("truth", "")) == "yalan":
+				t += "\n\nYalandı. Yüzüne vurdum."
+			elif flags.has("kizgin:" + str(did)):
+				t += "\n\nÜstüne fazla gittim. Bana kırgın."
+			elif str(d.get("read", {}).get("truth", "")) == "inan":
+				t += "\n\nBuna inanıyorum."
+			else:
+				t += "\n\nBir şey saklıyordu."
+		out.append(["KİŞİLER", str(d["name"]), t, _npc_art(str(did))])
+	for dd in data["deductions"]:
+		if deductions.has(dd["id"]):
+			out.append(["SONUÇLAR", str(dd.get("q", "Sonuç")), str(dd["text"]), ""])
+	return out
+
+
+func open_notes() -> void:
+	if in_menu or in_cutscene or (notes_panel != null and notes_panel.visible):
+		return
+	if busy and not puzzle_notes and not notebook_panel.visible:
+		return
+	notes_busy = busy
+	busy = true
+	notes_sel = 0
+	_sfx("kagit" if sfx.has("kagit") else "book")
+	if notes_panel == null:
+		notes_panel = Control.new()
+		notes_panel.size = Vector2(VIEW_W, VIEW_H)
+		notes_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+		ui_root.add_child(notes_panel)
+	notes_panel.visible = true
+	ui_root.move_child(notes_panel, ui_root.get_child_count() - 1)
+	_draw_notes()
+
+
+func _close_notes() -> void:
+	notes_panel.visible = false
+	busy = notes_busy
+	_sfx("click")
+
+
+func _notes_step(d: int) -> void:
+	var n := _note_entries().size()
+	if n == 0:
+		return
+	notes_sel = clampi(notes_sel + d, 0, n - 1)
+	_sfx("click")
+	_draw_notes()
+
+
+func _draw_notes() -> void:
+	for c in notes_panel.get_children():
+		c.queue_free()
+	_child_rect(notes_panel, Vector2.ZERO, Vector2(VIEW_W, VIEW_H), Color(0, 0, 0, 0.82))
+	# İki sayfalık cep defteri: kahverengi kapak, çizgili sayfalar, ortada sırt.
+	var ink := Color("#2b1d14")
+	var red := Color("#8a2417")
+	_child_rect(notes_panel, Vector2(52, 24), Vector2(536, 312), Color("#4a2d1b"))
+	_child_rect(notes_panel, Vector2(60, 30), Vector2(258, 300), Color("#e9dcc0"))
+	_child_rect(notes_panel, Vector2(322, 30), Vector2(258, 300), Color("#e9dcc0"))
+	for px in [60, 322]:
+		for i in 17:
+			_child_rect(notes_panel, Vector2(px + 8, 62 + i * 15), Vector2(242, 1), Color(0.45, 0.35, 0.25, 0.18))
+	for i in 9:
+		_child_rect(notes_panel, Vector2(316, 44 + i * 32), Vector2(8, 5), Color("#8d8f92"))
+	var tyf := _type_font()
+	var write := func(pos: Vector2, text: String, size: int, col: Color, w: float) -> Label:
+		var lb := Label.new()
+		lb.position = pos
+		_paper_label(lb, size, col)
+		lb.add_theme_constant_override("outline_size", 0)
+		if tyf:
+			lb.add_theme_font_override("font", tyf)
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb.custom_minimum_size = Vector2(w, 0)
+		lb.size = Vector2(w, 0)
+		lb.text = text
+		lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		notes_panel.add_child(lb)
+		return lb
+	write.call(Vector2(70, 36), "OSCAR'IN NOTLARI", 13, red, 240.0)
+	var close := Button.new()
+	close.text = "Kapat"
+	_keycap_button(close, "esc")
+	close.flat = true
+	close.focus_mode = Control.FOCUS_NONE
+	close.add_theme_font_size_override("font_size", 10)
+	close.position = Vector2(VIEW_W - 122, 336)
+	close.pressed.connect(_close_notes)
+	notes_panel.add_child(close)
+	var all := _note_entries()
+	if all.is_empty():
+		write.call(Vector2(334, 66), "Sayfa boş. Etrafa bakıp insanlarla konuştukça burası dolar.", 12, ink, 234.0)
+		return
+	notes_sel = clampi(notes_sel, 0, all.size() - 1)
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(66, 58)
+	scroll.size = Vector2(248, 266)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	notes_panel.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 0)
+	list.custom_minimum_size = Vector2(236, 0)
+	scroll.add_child(list)
+	var sec := ""
+	var sel_row: Button = null
+	for i in all.size():
+		var en: Array = all[i]
+		if str(en[0]) != sec:
+			sec = str(en[0])
+			var hl := Label.new()
+			_paper_label(hl, 10, red)
+			hl.add_theme_constant_override("outline_size", 0)
+			hl.text = sec
+			hl.custom_minimum_size = Vector2(0, 17)
+			hl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+			list.add_child(hl)
+		var b := Button.new()
+		b.text = str(en[1])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.focus_mode = Control.FOCUS_NONE
+		b.clip_text = true
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.custom_minimum_size = Vector2(232, 17)
+		b.add_theme_font_size_override("font_size", 11)
+		if tyf:
+			b.add_theme_font_override("font", tyf)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.85, 0.7, 0.35, 0.55) if i == notes_sel else Color(0, 0, 0, 0)
+		sb.content_margin_left = 6
+		var hb := sb.duplicate() as StyleBoxFlat
+		hb.bg_color = Color(0.85, 0.7, 0.35, 0.35 if i != notes_sel else 0.55)
+		b.add_theme_stylebox_override("normal", sb)
+		b.add_theme_stylebox_override("hover", hb)
+		b.add_theme_stylebox_override("pressed", hb)
+		for cn in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(cn, ink)
+		b.add_theme_constant_override("shadow_offset_x", 0)
+		b.add_theme_constant_override("shadow_offset_y", 0)
+		b.add_theme_constant_override("outline_size", 0)
+		b.pressed.connect(func():
+			notes_sel = i
+			_sfx("click")
+			_draw_notes())
+		list.add_child(b)
+		if i == notes_sel:
+			sel_row = b
+	if sel_row:
+		scroll.ensure_control_visible.call_deferred(sel_row)
+	var cur: Array = all[notes_sel]
+	var head: Label = write.call(Vector2(334, 40), str(cur[1]), 13, red, 234.0)
+	var y := 46.0 + head.get_combined_minimum_size().y
+	var tex := _art(str(cur[3])) if str(cur[3]) != "" else null
+	if tex:
+		var im := TextureRect.new()
+		if str(cur[0]) == "KİŞİLER":
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2(0, 0, tex.get_width(), mini(BIG_PORTRAIT_ROWS, tex.get_height()))
+			im.texture = at
+			im.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		else:
+			im.texture = tex
+			im.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		im.position = Vector2(334, y)
+		im.size = Vector2(234, 102)
+		im.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		notes_panel.add_child(im)
+		y += 110.0
+	write.call(Vector2(334, y), str(cur[2]), 12, ink, 234.0)
+
+
+## Şifre ekranlarının köşesindeki "Notlar" düğmesi.
+func _notes_button(layer: Control) -> void:
+	puzzle_notes = true
+	var b := Button.new()
+	b.text = "Notlarıma bak"
+	_keycap_button(b, "tab")
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_color_override("font_color", C_PALE)
+	b.add_theme_color_override("font_hover_color", C_YELLOW)
+	b.position = Vector2(12, BAR_H + 4)
+	b.pressed.connect(open_notes)
+	layer.add_child(b)
