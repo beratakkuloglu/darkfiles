@@ -211,6 +211,8 @@ var sfx: Dictionary = {}
 const MUSIC_DB := -16.0
 var music_player: AudioStreamPlayer
 var static_player: AudioStreamPlayer
+var radio_on := false
+var ambient_once := false          # ortam sesi ara sahne için bir kez mi çalındı
 var voice_player: AudioStreamPlayer   # kart seslendirmesi (sfx/voice/<ad>)
 var music_key := ""
 var music_tween: Tween
@@ -1821,6 +1823,11 @@ func _set_world_visible(v: bool) -> void:
 	RenderingServer.set_default_clear_color(Color(0, 0, 0))
 
 
+const CUT_HINT_TIME := 5.0
+var cut_hint: Control
+var cut_hint_tw: Tween
+
+
 ## Siyah ekranda resimli, daktiloyla yazılan kartlar. Tıkla/Boşluk devam, Esc atla.
 func _play_cutscene(cards: Array, done: Callable) -> void:
 	if cards.is_empty():
@@ -1873,10 +1880,19 @@ func _play_cutscene(cards: Array, done: Callable) -> void:
 		cut_panel.add_child(cut_text)
 		var hint := _make_rich(9, C_LIGHT)
 		_rich_set(hint, "{k:mouse_left} / {k:space} devam     {k:esc} atla", 13, HORIZONTAL_ALIGNMENT_RIGHT)
-		hint.position = Vector2(0, VIEW_H - 56)
-		hint.size = Vector2(VIEW_W - 36, 20)
+		hint.position = Vector2(0, VIEW_H - 26)
+		hint.size = Vector2(VIEW_W - 16, 18)
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cut_panel.add_child(hint)
+		cut_hint = hint
+	# Tuş yazısı ara sahnenin başında gelir, birkaç saniye sonra söner.
+	if cut_hint_tw:
+		cut_hint_tw.kill()
+	cut_hint.modulate.a = 0.0
+	cut_hint_tw = create_tween()
+	cut_hint_tw.tween_property(cut_hint, "modulate:a", 1.0, 0.4)
+	cut_hint_tw.tween_interval(CUT_HINT_TIME)
+	cut_hint_tw.tween_property(cut_hint, "modulate:a", 0.0, 0.8)
 	ui_root.move_child(cut_panel, -1)
 	cut_panel.visible = true
 	cut_panel.modulate.a = 1.0
@@ -1994,6 +2010,9 @@ func _end_cutscene() -> void:
 	_play_voice("")
 	_set_radio(false)
 	if room_id != "":
+		# Ara sahnede bir kez çalıp susan ses odada da varsa yeniden, bu sefer döngüyle başlar.
+		if ambient_once or not ambient_player.playing:
+			ambient_key = ""
 		_set_ambient(_room_ambient(room_id))
 	if cut_tween:
 		cut_tween.kill()
@@ -2049,15 +2068,17 @@ func _build_sfx() -> void:
 	ambient_player.bus = "SFX"
 	ambient_player.volume_db = -80.0
 	add_child(ambient_player)
-	ambient_player.finished.connect(ambient_player.play)
-	# Radyo cızırtısı: ara sahne kartında "radio": true iken döngüde çalar.
+	# Odada döner; ara sahnede bir kez çalar, bitince başa sarmaz.
+	ambient_player.finished.connect(func():
+		if not in_cutscene:
+			ambient_player.play())
+	# Radyo cızırtısı: ara sahnenin "radio": true kartlarında bir kez çalar.
 	if ResourceLoader.exists("res://sfx/radio_static.wav"):
 		static_player = AudioStreamPlayer.new()
 		static_player.stream = load("res://sfx/radio_static.wav")
 		static_player.volume_db = -10.0
 		static_player.bus = "SFX"
 		add_child(static_player)
-		static_player.finished.connect(static_player.play)
 
 
 ## Müziği değiştir (yumuşak geçiş). Dosya yoksa çalan müzik sürer.
@@ -2083,8 +2104,9 @@ func _play_music(key: String) -> void:
 
 ## Radyo sahnesi: cızırtıyı aç/kapat, müziği arkaya çek.
 func _set_radio(on: bool) -> void:
-	if static_player == null or on == static_player.playing:
+	if static_player == null or on == radio_on:
 		return
+	radio_on = on
 	if on:
 		static_player.play()
 	else:
@@ -2210,6 +2232,11 @@ func _set_ambient(key: String) -> void:
 	ambient_player.volume_db = -80.0
 	ambient_player.play()
 	tw.tween_property(ambient_player, "volume_db", 0.0, 1.2)
+	ambient_once = in_cutscene
+	if ambient_once:
+		# Tekrar etmeyeceği için sonunda birden kesilmesin, yavaşça sönsün.
+		tw.tween_interval(maxf(0.1, ambient_player.stream.get_length() - 3.7))
+		tw.tween_property(ambient_player, "volume_db", -40.0, 2.4)
 
 
 # ================================================================ mekan
