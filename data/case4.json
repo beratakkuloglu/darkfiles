@@ -816,7 +816,8 @@
      "art": "rook",
      "x": 290,
      "requires_flag": "dolap_acik",
-     "no_lock": true
+     "no_lock": true,
+     "door_x": 35
     },
     {
      "type": "npc",
@@ -3645,11 +3646,16 @@
       ],
       [
        "",
-       "Arabada Rook tek bir cümle söyledi. Camdan dışarı bakarak."
+       "Kelepçe takılınca Rook durdu. Fenere bakarak tek bir cümle söyledi."
       ],
       [
        "Rook",
        "Zarfların pulu hep İskele 14 postanesinden, Valentino. Hep."
+      ],
+      [
+       "",
+       "Kapıdan çıkarken bir daha konuşmadı.",
+       "exit:rook2"
       ]
      ]
     }

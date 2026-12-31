@@ -167,6 +167,9 @@ def check(path):
             if "  " in txt or txt != txt.strip():
                 warns.append(f"{lp}: fazla boşluk")
             for t in tags:
+                # Motor her etiketi ayrı öğe bekler; "if:x sfx:y" tek yazılırsa ikisi de çalışmaz.
+                if re.match(r"(if|sfx|music|enter|exit|splash|hop|shove|voice|flag|walk|show|oscar):\S+ ", str(t)):
+                    errs.append(f"{lp}: etiketler ayrı yazılmalı '{t}'")
                 for tag in str(t).split(" "):
                     if tag.startswith("if:"):
                         for k, val in conds(tag[3:].replace(",", "|")):

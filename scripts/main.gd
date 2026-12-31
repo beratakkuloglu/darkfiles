@@ -3636,7 +3636,8 @@ func _npc_label(did: String) -> String:
 ## Kafadaki ünlem: tanışılmadıysa ya da sorulmamış soru varsa görünür.
 func _refresh_npc_marks() -> void:
 	for m in npc_marks:
-		(m["mark"] as Control).visible = _npc_open(str(m["data"]["dialogue"]))
+		# Yüzleşme sahnesinde kimseye "konuş" işareti çıkmaz.
+		(m["mark"] as Control).visible = summoned == "" and _npc_open(str(m["data"]["dialogue"]))
 
 
 ## Tanışılmadıysa ya da sorulmamış bir soru kaldıysa true.
@@ -5305,6 +5306,28 @@ func _next_line() -> void:
 				line_queue.push_front(l5)
 				_next_line())
 			return
+		# "oscar:<x>[:<mx>]": Oscar x'e yürür, sonra satır gelir (V7: kapağın üstüne, Danny'nin yanına).
+		# mx verilirse Maya peşinden gelmez, orada bekler.
+		if tg0.begins_with("oscar:"):
+			var l6: Array = l.duplicate()
+			l6.erase(tg0)
+			dialog_panel.visible = false
+			_hide_big_portraits()
+			wires_open = true
+			var ox := clampf(float(tg0.get_slice(":", 1)), walk_min, walk_max)
+			if tg0.get_slice_count(":") > 2:
+				maya_go(float(tg0.get_slice(":", 2)), 1.0, Callable())
+			player_walking_script = true
+			_face(ox - player.position.x)
+			var tw6 := create_tween()
+			tw6.tween_property(player, "position:x", ox, maxf(0.15, absf(player.position.x - ox) / SPEED))
+			tw6.tween_callback(func():
+				player_walking_script = false
+				wires_open = false
+				dialog_panel.visible = true
+				line_queue.push_front(l6)
+				_next_line())
+			return
 		if tg0.begins_with("exit:") or tg0.begins_with("enter:"):
 			var l3: Array = l.duplicate()
 			l3.erase(tg0)
@@ -5556,7 +5579,7 @@ func _ask_topic(t: Dictionary, akey: String) -> void:
 func _layout_dialog() -> void:
 	dialog_panel.reset_size()
 	dialog_panel.position.y = VIEW_H - BAR_H - 4.0 - dialog_panel.get_combined_minimum_size().y
-	if _sorgu_scene():
+	if _sorgu_scene() or _epi_stage():
 		# Sorguda kutu üstte: masada oturan Oscar ve şüpheli altta görünsün (Berat: oturduklarını görmüyoruz).
 		dialog_panel.position.y = BAR_H + 4.0
 	for side in big_portraits:
@@ -6551,6 +6574,7 @@ func _summon(id: String) -> void:
 		return_room = room_id
 		return_x = player.position.x
 		current_npc = id
+		_refresh_npc_marks()
 		play_lines(fin.get("interrogation_intro", []), func(): _accuse(id))
 		return
 	var nm := str(data["dialogues"][id]["name"])
@@ -8512,6 +8536,11 @@ func _flat_color_material() -> ShaderMaterial:
 	return m
 
 
+## Epilogda kişiler sahnede duruyorsa kutu üste çıkar, büyük portre gelmez; yoksa kutu onları örter.
+func _epi_stage() -> bool:
+	return epi_actors != null and epi_actors.visible and epi_actors.get_child_count() > 0
+
+
 ## Sorgu odasında şüpheli masada: büyük portreler yerine sahnenin kendisi görünür.
 func _sorgu_scene() -> bool:
 	# Final sonrası tam ekran sahne (epilog) sorgu odasında açılsa da kutu altta durur.
@@ -8521,7 +8550,7 @@ func _sorgu_scene() -> bool:
 func _show_big_portrait(side: String, key: String, speaking: bool) -> void:
 	var p: Dictionary = big_portraits[side]
 	var root: Control = p["root"]
-	var tex: Texture2D = _art(key) if key != "" and not _sorgu_scene() else null
+	var tex: Texture2D = _art(key) if key != "" and not _sorgu_scene() and not _epi_stage() else null
 	if tex == null:
 		root.visible = false
 		p["key"] = ""

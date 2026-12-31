@@ -1195,17 +1195,20 @@
        [
         "Maya",
         "Park, levyeyi getir. Abbott Bakkaliyesi, depo kapısı. Hemen.",
-        "if:flag:polis_resmi flag:park_geliyor"
+        "if:flag:polis_resmi",
+        "flag:park_geliyor"
        ],
        [
         "",
         "Memur Park levyeyle içeri daldı. Selam bile vermedi.",
-        "if:flag:polis_resmi enter:park_depo"
+        "if:flag:polis_resmi",
+        "enter:park_depo"
        ],
        [
         "",
         "Bir hamle. Kilit yerde.",
-        "if:flag:polis_resmi sfx:kapi_gum"
+        "if:flag:polis_resmi",
+        "sfx:kapi_gum"
        ],
        [
         "Maya",
@@ -1215,7 +1218,8 @@
        [
         "",
         "Maya omzuyla kapıya yüklendi. İkinci seferde kilit dayanamadı.",
-        "shove:312 if:flag:polis_gizli"
+        "shove:312",
+        "if:flag:polis_gizli"
        ],
        [
         "",
@@ -1260,7 +1264,8 @@
        [
         "",
         "Dükkanın kapısı çarptı. Stan'di. Ayılmıştı, ya da ayılmaya çalışmıştı.",
-        "if:flag:stan_soyledi enter:stan_depo"
+        "if:flag:stan_soyledi",
+        "enter:stan_depo"
        ],
        [
         "Stan",
@@ -4174,7 +4179,8 @@
       [
        "",
        "Köşede bir taksi durdu. Kapısı, araba durmadan açıldı.",
-       "show:kowalski sfx:car_door"
+       "show:kowalski",
+       "sfx:car_door"
       ],
       [
        "Kowalski",
@@ -4282,7 +4288,8 @@
       [
        "",
        "Mutfaktaki radyoda WRVN çalıyordu. Ruby Sloane: 'Kayıp çocuk Benny Kowalski, danışman Oscar Penn'in kaynaklarına göre...'",
-       "if:flag:ruby_soz sfx:radio_static"
+       "if:flag:ruby_soz",
+       "sfx:radio_static"
       ],
       [
        "Kowalski",
@@ -4418,7 +4425,8 @@
       [
        "",
        "Telefon çaldı. Karşıda uzun bir nefes.",
-       "if:flag:stan_saklandi sfx:telefon_zil"
+       "if:flag:stan_saklandi",
+       "sfx:telefon_zil"
       ],
       [
        "Stan",
@@ -4437,7 +4445,8 @@
       [
        "",
        "Kapı açıldı. Maya bir dosya ve bir kahveyle girdi.",
-       "show:maya sfx:door"
+       "show:maya",
+       "sfx:door"
       ],
       [
        "Oscar",

@@ -1127,7 +1127,7 @@
      "type": "npc",
      "dialogue": "riley_son",
      "art": "polis1",
-     "x": 122,
+     "x": 94,
      "requires_flag": [
       "son_perde"
      ],
@@ -1149,7 +1149,7 @@
      "type": "npc",
      "dialogue": "riley_alkis",
      "art": "polis1",
-     "x": 122,
+     "x": 34,
      "requires_flag": [
       "son_alkis"
      ],
@@ -1160,7 +1160,7 @@
      "type": "npc",
      "dialogue": "jamie_son",
      "art": "jamie",
-     "x": 58,
+     "x": 60,
      "requires_flag": [
       "son_alkis"
      ],
@@ -1171,7 +1171,7 @@
      "type": "npc",
      "dialogue": "kowalski_son",
      "art": "kowalski",
-     "x": 86,
+     "x": 88,
      "requires_flag": [
       "son_alkis"
      ],
@@ -2786,7 +2786,8 @@
       ],
       [
        "",
-       "Kapağın üstüne çıktım. Danny'nin yanına. İkimiz birden, spotun altında."
+       "Kapağın üstüne çıktım. Danny'nin yanına. İkimiz birden, spotun altında.",
+       "oscar:194:128"
       ],
       [
        "Danny",
@@ -2798,7 +2799,7 @@
       ],
       [
        "",
-       "Eğildik. Salon boştu. Kapının yanında Maya alkışladı."
+       "Eğildik. Salon boştu. Önce Maya alkışladı."
       ],
       [
        "",
@@ -2905,6 +2906,20 @@
        "Danny",
        "Sen her hafta geliyorsun ya."
       ]
+     ],
+     "art": "rooms/sorgu",
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 120,
+       "y": 184
+      },
+      {
+       "art": "danny",
+       "x": 222,
+       "y": 184,
+       "left": true
+      }
      ]
     },
     {
@@ -3012,7 +3027,7 @@
       ],
       [
        "Maya",
-       "Evet. Ama kahveyi yine sen getiriyorsun.",
+       "Evet. Ama bundan sonra kahveyi sen getiriyorsun.",
        "if:flag:son_alkis,bag:14"
       ],
       [
