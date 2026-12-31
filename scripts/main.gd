@@ -9332,7 +9332,8 @@ func _run_action(a: Dictionary, done: Callable) -> void:
 				if ln is Array:
 					for tg in ln:
 						if str(tg).begins_with("enter:"):
-							enter_hold[str(tg).substr(6)] = true
+							for one in str(tg).substr(6).split(",", false):
+								enter_hold[one.strip_edges()] = true
 		_apply_effects(a)
 		var lines: Array = a.get("lines", [])
 		if bool(a.get("hint", false)):

@@ -798,7 +798,8 @@
       }
      },
      "set_flag": "gus_gorundu",
-     "static": true
+     "static": true,
+     "person": true
     },
     {
      "type": "npc",
@@ -1029,7 +1030,13 @@
      "lines_after": [
       [
        "Maya",
-       "Anahtar Harold'ın halkasında, Penn. Holde."
+       "Anahtar Harold'ın halkasında, Penn. Kendisi holde.",
+       "if:!clue:anahtar"
+      ],
+      [
+       "Maya",
+       "Anahtarlık cebinde, Penn. Sandığa onu dene.",
+       "if:clue:anahtar"
       ]
      ]
     },
@@ -2697,7 +2704,7 @@
    "short": "Kedi",
    "item": true,
    "desc": "Gus'ın masasının yanına iğnelenmiş. Tombul bir tekir. Tasmasında büyük harflerle: PEANUT.",
-   "comment": "Yirmi iki yıllık bekçinin aklındaki tek isim. Ne romantik."
+   "comment": "On beş yıllık bekçinin aklındaki tek isim. Ne romantik."
   },
   "buz_kovasi": {
    "name": "Şampanya kovası",
@@ -4237,7 +4244,8 @@
          "exit:leo,riley_leo"
         ]
        ],
-       "set_flag_after": "leo_goturuldu"
+       "set_flag_after": "leo_goturuldu",
+       "auto": true
       }
      ]
     }
@@ -4874,7 +4882,7 @@
    "felix": [
     [
      "Felix",
-     "Kırk bir yıl sonra kelepçeyle mi çıkacağım buradan? Peki. Eldivenlerimi takabilir miyim bari?"
+     "Otuz yıl sonra kelepçeyle mi çıkacağım buradan? Peki. Eldivenlerimi takabilir miyim bari?"
     ]
    ]
   },
@@ -4979,7 +4987,7 @@
    "felix": [
     {
      "art": "rooms/sokak",
-     "text": "Felix kaldırımda eldivenlerini teker teker çıkardı. 'Kırk bir yıl' dedi, kimseye değil."
+     "text": "Felix kaldırımda eldivenlerini teker teker çıkardı. 'Otuz yıl' dedi, kimseye değil."
     },
     {
      "art": "rooms/sokak",
@@ -5006,7 +5014,7 @@
     ],
     [
      "Felix",
-     "Kırk bir yıldır Kızıl Göz'e bakarım. Hiç bu kadar güzel görünmemişti."
+     "Otuz yıldır Kızıl Göz'e bakarım. Hiç bu kadar güzel görünmemişti."
     ],
     [
      "Oscar",
@@ -5654,7 +5662,7 @@
    "lines": [
     [
      "Maya",
-     "Kırk bir yıl aynı binada. Ben aynı evde üç yıl dayanamadım."
+     "Otuz yıl aynı binada. Ben aynı evde üç yıl dayanamadım."
     ]
    ],
    "choices": [
@@ -6307,10 +6315,22 @@
     "flag:gus_uyandi"
    ],
    "requires": [
-    "flag:gus_gorundu|clue:kamera"
+    "flag:gus_gorundu|clue:kamera",
+    "!clue:buz_kovasi"
    ],
    "h1": "Bu uyku değil, Penn. Adama su verelim diyeceğim ama sanırım bir bardak yetmez.",
-   "h2": "Salondaki şampanya kovasını al. Sonra cebinden kovayı seç, Gus'a kullan."
+   "h2": "Salondaki şampanya kovasını al, sonra güvenlik odasına dön."
+  },
+  {
+   "until": [
+    "flag:gus_uyandi"
+   ],
+   "requires": [
+    "clue:buz_kovasi",
+    "flag:gus_gorundu|clue:kamera"
+   ],
+   "h1": "O kovayı boşuna taşımıyorsun, değil mi? Ben arkama dönerim.",
+   "h2": "Güvenlik odasında cebinden kovayı seç, Gus'ın yanında kullan."
   },
   {
    "until": [
@@ -6321,7 +6341,7 @@
     "flag:sandik_goruldu"
    ],
    "h1": "O sandık Harold'ın. İnsan kilitlediği şeyin anahtarını yanında taşır. Oyalamak gerekirse ben varım.",
-   "h2": "Holde bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Sonra çubuk sarıdayken bas, birkaç kere.",
+   "h2": "Holde bana tıkla, 'Harold'ın dikkatini dağıt'ı seç. Gözü bendeyken çek, sana dönünce elini bırak.",
    "room": "hol"
   },
   {
@@ -6365,10 +6385,23 @@
     "clue:cam_yakut"
    ],
    "requires": [
-    "clue:taban"
+    "clue:taban",
+    "!clue:anahtar"
    ],
    "h1": "Aşağı düşen bir şey bir yere varır. Bu binanın altında ne var?",
-   "h2": "Bodrumdaki sandığa tıkla. Kilitliyse cebinden Harold'ın anahtarlığını seç, sandığa kullan.",
+   "h2": "Harold'ın odasındaki bodrum kapısından in, oluğun altındaki sandığa bak.",
+   "room": "depo"
+  },
+  {
+   "until": [
+    "clue:cam_yakut"
+   ],
+   "requires": [
+    "clue:taban",
+    "clue:anahtar"
+   ],
+   "h1": "Halkadaki o küçük eski anahtar bir kapı için değil, Penn.",
+   "h2": "Bodrumda, sandığın yanında cebinden Harold'ın anahtarlığını seç ve kullan.",
    "room": "depo"
   },
   {
@@ -6421,10 +6454,24 @@
    ],
    "requires": [
     "flag:portre_bakildi",
-    "flag:harold_disari"
+    "flag:harold_disari",
+    "looked:hol:Kurucu portresi"
    ],
-   "h1": "Harold'ın gurur duyduğu tek bir yıl var. Müzede bir duvarda okumuştun.",
-   "h2": "Müzenin holündeki kurucu portresinin plaketi: 'Kuruluş 1890'. Kasaya 1890 yaz.",
+   "h1": "Harold'ın gurur duyduğu tek bir yıl var. Holde bir plakete bakmıştın, defterine yazmışsındır.",
+   "h2": "Defterindeki 'Kurucunun plaketi' notu: 1890. Kasaya 1890 yaz.",
+   "room": "ev_calisma"
+  },
+  {
+   "until": [
+    "clue:makbuz"
+   ],
+   "requires": [
+    "flag:portre_bakildi",
+    "flag:harold_disari",
+    "!looked:hol:Kurucu portresi"
+   ],
+   "h1": "Harold'ın gurur duyduğu tek bir yıl var: dedesinin müzeyi açtığı yıl.",
+   "h2": "Müzenin holündeki kurucu portresinin plaketinde yazıyor: 1890. Kasaya 1890 yaz.",
    "room": "ev_calisma"
   },
   {
@@ -6457,55 +6504,621 @@
    ],
    "h1": "Makbuzun köşesindeki damgaya baktın mı? Bizi çağırıyor resmen.",
    "h2": "Arabaya bin, haritada Brandt Fotoğraf. Leo ile konuş, 'Kanıt göster', makbuz."
+  },
+  {
+   "until": [
+    "flag:seen_gus2"
+   ],
+   "requires": [
+    "flag:harold_itiraf"
+   ],
+   "h1": "Harold anahtarlığı kime bıraktığını söyledi. O adam uyuyordu, değil mi? Ya da biz öyle sandık.",
+   "h2": "Haritadan müzeye git, güvenlik odasında Gus'la konuş."
+  },
+  {
+   "until": [
+    "clue:cop_kahve"
+   ],
+   "requires": [
+    "flag:seen_gus2"
+   ],
+   "h1": "Bir fincan dolusu ilaçlı kahve içen adam o kadar kolay uyanmaz. O kahve nereye gitti?",
+   "h2": "Güvenlik odasında Gus'ın sandalyesinin dibindeki çöp kovasını al.",
+   "room": "guvenlik"
+  },
+  {
+   "until": [
+    "clue:fener"
+   ],
+   "requires": [
+    "clue:cop_kahve"
+   ],
+   "h1": "Taş bodruma düştü. Bodrumun havası dışarı çıkıyor, ışığı da çıkar. Orada yatan biri var.",
+   "h2": "Arka otoparkta Dooley'ye 'Işıklar sönükken müzede başka ışık gördün mü?' diye sor.",
+   "room": "otopark"
   }
  ],
  "goals": [
   {
-   "text": "Şef Calloway büroda bekliyor.",
+   "text": "Şef Calloway büroda bekliyor. Yanına git.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Olay yeri: Finch-Moore Müzesi.",
+   "text": "Maya'yla müzeye git. Araba dışarıda.",
+   "requires": [
+    "flag:briefed"
+   ],
    "until": [
     "visited:muze_onu"
    ]
   },
   {
-   "text": "Kilitli bir vitrinden yakut nasıl kaybolur?",
+   "text": "Müzeye gir.",
+   "requires": [
+    "visited:muze_onu"
+   ],
+   "until": [
+    "visited:hol"
+   ]
+  },
+  {
+   "text": "Müzede kalanlarla konuş, odaları gez.",
+   "requires": [
+    "visited:hol"
+   ],
    "until": [
     "clue:taban"
    ]
   },
   {
-   "text": "Yakut vitrinin altından aşağı kaydı. Nereye?",
+   "text": "Yakutun durduğu vitrine bak.",
+   "requires": [
+    "visited:hol"
+   ],
+   "until": [
+    "flag:vitrin_bakildi"
+   ]
+  },
+  {
+   "text": "Vitrin sağlam. Güvenlik odasında kamera kaydı olmalı.",
+   "requires": [
+    "flag:vitrin_bakildi"
+   ],
+   "until": [
+    "visited:guvenlik|clue:kamera"
+   ]
+  },
+  {
+   "text": "Kamera şifre istiyor. Bekçinin köşesini Oscar'ın Gözü'yle tara.",
+   "requires": [
+    "visited:guvenlik"
+   ],
+   "until": [
+    "clue:kedi_foto|clue:kamera"
+   ]
+  },
+  {
+   "text": "Gus'ın kedisini buldun. Kamera bilgisayarına dön.",
+   "requires": [
+    "clue:kedi_foto"
+   ],
+   "until": [
+    "clue:kamera"
+   ]
+  },
+  {
+   "text": "Gus sarsınca uyanmıyor. Galadan kalan soğuk bir şey bul.",
+   "requires": [
+    "flag:gus_gorundu"
+   ],
+   "until": [
+    "flag:gus_uyandi|clue:buz_kovasi"
+   ]
+  },
+  {
+   "text": "Kovadaki buzlu suyu Gus'ta kullan.",
+   "requires": [
+    "flag:gus_gorundu",
+    "clue:buz_kovasi"
+   ],
+   "until": [
+    "flag:gus_uyandi"
+   ]
+  },
+  {
+   "text": "Fincanın dibinde tortu var. Kahveyi Gus'la konuş.",
+   "requires": [
+    "clue:fincan",
+    "flag:gus_uyandi"
+   ],
+   "until": [
+    "asked:gus:Bu kahveyi kim getirdi?"
+   ]
+  },
+  {
+   "text": "Küpenin sahibini bul.",
+   "requires": [
+    "clue:kupe",
+    "!flag:gun2"
+   ],
+   "until": [
+    "flag:rusvet_alindi|flag:rusvet_red"
+   ]
+  },
+  {
+   "text": "Rosa madalyonunu salonda düşürmüş. Vitrinin çevresini tara.",
+   "requires": [
+    "flag:rosa_kayip",
+    "!flag:gun2"
+   ],
+   "until": [
+    "clue:madalyon"
+   ]
+  },
+  {
+   "text": "Madalyonu Rosa'ya geri götür.",
+   "requires": [
+    "bag:madalyon",
+    "!flag:gun2"
+   ],
+   "until": [
+    "flag:rosa_dost"
+   ]
+  },
+  {
+   "text": "Kayıtta vitrine dokunan yok. Taşı en iyi tanıyan Felix'le konuş.",
+   "requires": [
+    "clue:kamera"
+   ],
+   "until": [
+    "flag:guruldar|clue:taban"
+   ]
+  },
+  {
+   "text": "Biri ofise yedek kartla girmiş. Harold'ın odasına bak.",
+   "requires": [
+    "clue:kart",
+    "!flag:gun2"
+   ],
+   "until": [
+    "flag:panel_bakildi"
+   ]
+  },
+  {
+   "text": "Işıklar Harold'ın odasından sönmüş. Harold'a kart kaydını göster.",
+   "requires": [
+    "clue:kart",
+    "flag:panel_bakildi",
+    "!flag:gun2"
+   ],
+   "until": [
+    "pressed:harold"
+   ]
+  },
+  {
+   "text": "Yarım viski şişesini Toby'ye sor.",
+   "requires": [
+    "clue:sise",
+    "flag:seen_toby",
+    "!flag:gun2"
+   ],
+   "until": [
+    "pressed:toby"
+   ]
+  },
+  {
+   "text": "Toby'yi dışarıda gören biri var. Arka otoparka bak.",
+   "requires": [
+    "flag:toby_otopark|flag:toby_kart"
+   ],
+   "until": [
+    "clue:tanik"
+   ]
+  },
+  {
+   "text": "Numaranın parçaları tamam. Vitrinin başına dön.",
+   "requires": [
+    "clue:kamera",
+    "flag:panel_bakildi",
+    "flag:guruldar"
+   ],
+   "until": [
+    "clue:taban"
+   ]
+  },
+  {
+   "text": "Taş vitrinin altından aşağı düşmüş. Bodruma in.",
+   "requires": [
+    "clue:taban"
+   ],
+   "until": [
+    "flag:sandik_goruldu"
+   ]
+  },
+  {
+   "text": "Sandığın anahtarı Harold'da. Maya onu oyalayabilir.",
+   "requires": [
+    "flag:sandik_goruldu"
+   ],
+   "until": [
+    "clue:anahtar"
+   ]
+  },
+  {
+   "text": "Harold'ın anahtarlığını bodrumdaki sandıkta kullan.",
+   "requires": [
+    "clue:anahtar"
+   ],
    "until": [
     "clue:cam_yakut"
    ]
   },
   {
-   "text": "Bodrumdaki taş neden bu kadar hafif?",
+   "text": "Taş fazla hafif. Felix'e göster.",
+   "requires": [
+    "clue:cam_yakut"
+   ],
    "until": [
     "flag:sahte_yakut"
    ]
   },
   {
-   "text": "Gerçek Kızıl Göz nerede?",
+   "text": "Gerçek Kızıl Göz'ün izini sür.",
+   "requires": [
+    "flag:gun2"
+   ],
    "until": [
     "clue:yakut"
    ]
   },
   {
-   "text": "Bu hırsızlığı kim kurdu?",
+   "text": "Harold evinde. Arabaya bin.",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "visited:ev_dis"
+   ]
+  },
+  {
+   "text": "Harold'ın çalışma odasını incele.",
+   "requires": [
+    "visited:ev_calisma"
+   ],
+   "until": [
+    "clue:makbuz"
+   ]
+  },
+  {
+   "text": "Harold'la konuş.",
+   "requires": [
+    "visited:ev_calisma"
+   ],
+   "until": [
+    "flag:seen_harold2"
+   ]
+  },
+  {
+   "text": "Sigorta, kopyanın yapıldığı hafta artmış. Poliçeyi Felix'e göster.",
+   "requires": [
+    "clue:sigorta"
+   ],
+   "until": [
+    "flag:felix_anlatti"
+   ]
+  },
+  {
+   "text": "Portrenin arkasında kasa var. Harold odadan çıkmalı.",
+   "requires": [
+    "flag:portre_bakildi"
+   ],
+   "until": [
+    "flag:harold_disari"
+   ]
+  },
+  {
+   "text": "Harold bahçede. Kasayı açmayı dene.",
+   "requires": [
+    "flag:portre_bakildi",
+    "flag:harold_disari"
+   ],
+   "until": [
+    "flag:kasa_acik"
+   ]
+  },
+  {
+   "text": "Kasa için defterine bak. Dede müzede karşına çıkmıştı.",
+   "requires": [
+    "flag:portre_bakildi",
+    "flag:harold_disari",
+    "looked:hol:Kurucu portresi"
+   ],
+   "until": [
+    "flag:kasa_acik"
+   ]
+  },
+  {
+   "text": "Makbuzdaki 'L.' kim, öğren. Felix Harold'ın çevresini tanır.",
+   "requires": [
+    "clue:makbuz"
+   ],
+   "until": [
+    "flag:leo_duyuldu"
+   ]
+  },
+  {
+   "text": "Makbuzdaki damga Brandt Fotoğraf'ın. Dükkana git.",
+   "requires": [
+    "clue:makbuz",
+    "flag:leo_duyuldu"
+   ],
+   "until": [
+    "flag:seen_leo"
+   ]
+  },
+  {
+   "text": "Makbuzu Leo'ya göster.",
+   "requires": [
+    "clue:makbuz",
+    "flag:seen_leo"
+   ],
+   "until": [
+    "clue:yakut"
+   ]
+  },
+  {
+   "text": "Harold'a karşı kanıtlarını tamamla.",
+   "requires": [
+    "clue:yakut"
+   ],
    "until": [
     "flag:harold_itiraf"
    ]
   },
   {
-   "text": "Harold'ın itirafı bir yerde tutmuyor. Neresi?",
+   "text": "Harold'ın poliçesi çalışma odasında duruyor.",
+   "requires": [
+    "clue:yakut",
+    "!clue:sigorta"
+   ],
+   "until": [
+    "clue:sigorta"
+   ]
+  },
+  {
+   "text": "Gus'ın fincanı güvenlik odasında kaldı. Al.",
+   "requires": [
+    "clue:yakut",
+    "!clue:fincan"
+   ],
+   "until": [
+    "clue:fincan"
+   ]
+  },
+  {
+   "text": "Kapıların kaydı güvenlik odasında. Al.",
+   "requires": [
+    "clue:yakut",
+    "!clue:kart"
+   ],
+   "until": [
+    "clue:kart"
+   ]
+  },
+  {
+   "text": "Toby'yi dışarıda gören Dooley. Müzenin arka otoparkına git.",
+   "requires": [
+    "clue:yakut",
+    "!clue:tanik"
+   ],
+   "until": [
+    "clue:tanik"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "pairs"
+   ]
+  },
+  {
+   "text": "Harold'a karşı elin güçlü. Onu suçla.",
+   "requires": [
+    "ded:d_uyutma",
+    "ded:d_satildi",
+    "ded:d_sigorta"
+   ],
+   "until": [
+    "flag:harold_itiraf"
+   ]
+  },
+  {
+   "text": "O gece Harold'ın numarasını biri ondan önce yapmış. Onu bul.",
+   "requires": [
+    "flag:harold_itiraf"
+   ],
    "until": [
     "flag:vaka_kapandi"
+   ]
+  },
+  {
+   "text": "Anahtarlık gala gecesi Gus'taymış. Müzeye dön.",
+   "requires": [
+    "flag:harold_itiraf"
+   ],
+   "until": [
+    "flag:seen_gus2"
+   ]
+  },
+  {
+   "text": "Gus kahveyi içtiğini söylüyor. Masasının çevresine bak.",
+   "requires": [
+    "flag:seen_gus2"
+   ],
+   "until": [
+    "clue:cop_kahve"
+   ]
+  },
+  {
+   "text": "Bodrumda birini gören olabilir. Dooley'ye uğra.",
+   "requires": [
+    "flag:harold_itiraf",
+    "clue:cop_kahve"
+   ],
+   "until": [
+    "clue:fener"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "flag:harold_itiraf",
+    "pairs"
+   ]
+  },
+  {
+   "text": "Gus'ın hikayesi çöktü. Onu suçla.",
+   "requires": [
+    "flag:harold_itiraf",
+    "ded:d_anahtarlik",
+    "ded:d_uyumadi",
+    "ded:d_bodrum"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_vitrin",
+   "title": "Kaybolan Kuş",
+   "text": "Vitrinde parmak izi yok, kilit sağlam. 1996'da yaptığım numaranın aynısı.",
+   "when": [
+    "flag:vitrin_bakildi"
+   ]
+  },
+  {
+   "id": "n_kurucu",
+   "title": "Kurucunun plaketi",
+   "text": "Müzenin holünde, dedenin portresinin altında: 'Finch-Moore Müzesi · Kuruluş 1890'.",
+   "when": [
+    "looked:hol:Kurucu portresi"
+   ]
+  },
+  {
+   "id": "n_kasanotu",
+   "title": "Harold'ın kasa notu",
+   "text": "Vivian'ın fotoğrafında görünüyor: 'Kasa = dedemin müzeyi açtığı yıl.'",
+   "when": [
+    "clue:vivian_foto"
+   ]
+  },
+  {
+   "id": "n_sifre",
+   "title": "Kamera şifresi",
+   "text": "Ekranın kenarında bir not: 'Aklımdaki tek isim.' Altı harf.",
+   "when": [
+    "visited:guvenlik",
+    "!clue:kamera"
+   ]
+  },
+  {
+   "id": "n_kahve",
+   "title": "Gus'ın kahvesi",
+   "text": "Kahveyi Toby getirmiş. Patronun BOSS yazan fincanında. İlk defa.",
+   "when": [
+    "asked:gus:Bu kahveyi kim getirdi?"
+   ]
+  },
+  {
+   "id": "n_panel",
+   "title": "Işık paneli",
+   "text": "Salonun ışıkları Harold'ın odasından sönüyor.",
+   "when": [
+    "flag:panel_bakildi"
+   ]
+  },
+  {
+   "id": "n_felix",
+   "title": "Vitrinin altı",
+   "text": "Felix cama tıklatmış: 'Altı boş bir kutu gibi' guruldamış. Camı her pazartesi Gus siler.",
+   "when": [
+    "flag:guruldar"
+   ]
+  },
+  {
+   "id": "n_toby",
+   "title": "Yedek kart",
+   "text": "Harold kartın Toby'de olduğunu söylüyor. Toby 'Amcam galadan önce geri aldı' diyor.",
+   "when": [
+    "flag:toby_kart"
+   ]
+  },
+  {
+   "id": "n_otopark",
+   "title": "Toby nerede kustu",
+   "text": "Işıklar sönerken arka otoparktaymış. Bir adam ona 'yazık' demiş.",
+   "when": [
+    "flag:toby_otopark"
+   ]
+  },
+  {
+   "id": "n_vivian",
+   "title": "Tok ses",
+   "text": "Vivian karanlıkta ağır bir kapak sesi duymuş.",
+   "when": [
+    "pressed:vivian"
+   ]
+  },
+  {
+   "id": "n_kopya",
+   "title": "Felix'in camı",
+   "text": "Kızıl Göz'ün kopyasını üç ay önce Harold istemiş. Altında bir F var.",
+   "when": [
+    "flag:sahte_yakut"
+   ]
+  },
+  {
+   "id": "n_kasa",
+   "title": "Harold'ın kasası",
+   "text": "Çalışma odasında, dedenin portresinin arkasında. Dört rakam.",
+   "when": [
+    "flag:portre_bakildi"
+   ]
+  },
+  {
+   "id": "n_leo",
+   "title": "Fotoğrafçı Leo",
+   "text": "Harold sık sık Leo adında bir fotoğrafçıya gidermiş.",
+   "when": [
+    "flag:leo_duyuldu"
+   ]
+  },
+  {
+   "id": "n_ihtiyar",
+   "title": "Uykulu sesli ihtiyar",
+   "text": "Bu sabah biri Leo'yu arayıp 'kırmızı bir taşım var' demiş. Yaşlı, uykulu bir ses.",
+   "when": [
+    "clue:yakut"
+   ]
+  },
+  {
+   "id": "n_iskele",
+   "title": "Lucky Sal",
+   "text": "İskele 14, cuma 23:30. Yer ayırtan: S. Moretti.",
+   "when": [
+    "flag:iskele_kaydi"
+   ]
+  },
+  {
+   "id": "n_anahtarlik",
+   "title": "Gus'taki anahtarlık",
+   "text": "Gus gala gecelerinde patronun anahtarlığını taşıdığını kabul etti.",
+   "when": [
+    "flag:gus_anahtar"
    ]
   }
  ]

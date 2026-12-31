@@ -6,7 +6,9 @@
  "music": "vaka2",
  "music_tense": "sorgu",
  "sleight_harder_flag": "rook_oldu",
- "art_fallback": {},
+ "art_fallback": {
+  "jamie_kurye": "jamie"
+ },
  "cutscene": [
   {
    "art": "cutscene/radyo",
@@ -958,7 +960,31 @@
      "dialogue": "lillian",
      "art": "lillian",
      "x": 130,
-     "requires_flag": "gece"
+     "requires_flag": "gece",
+     "hide_if_flag": "lillian_tutuklandi",
+     "door_x": 216
+    },
+    {
+     "type": "npc",
+     "dialogue": "lillian_son",
+     "art": "lillian",
+     "x": 150,
+     "requires_flag": [
+      "lillian_tutuklandi"
+     ],
+     "no_lock": true,
+     "door_x": 216
+    },
+    {
+     "type": "npc",
+     "dialogue": "riley_son",
+     "art": "polis1",
+     "x": 182,
+     "requires_flag": [
+      "lillian_tutuklandi"
+     ],
+     "no_lock": true,
+     "door_x": 216
     }
    ]
   },
@@ -1479,7 +1505,7 @@
    "name": "Owen'ın yağ kutusu",
    "short": "Yağ kutusu",
    "desc": "Sahne amirinin alet çantasında bir makine yağı kutusu. Ağzı ıslak. Kutunun altında katlanmış bir zarf.",
-   "comment": "Menteşedeki yağ bu kutudan. Zarfın üstünde bir harf: V."
+   "comment": "Kutu daha yeni kullanılmış. Zarfın üstünde de bir harf var: V."
   },
   "marcus_notu": {
    "name": "Marcus'un notu",
@@ -1766,7 +1792,7 @@
      "lines": [
       [
        "Riley",
-       "Sabah söyleyemedim. Şefin adamları buradaydı."
+       "Telefonda hepsini söyleyemedim. Hat bürodan geçiyor."
       ],
       [
        "Riley",
@@ -1851,7 +1877,13 @@
     "press_lines": [
      [
       "Oscar",
-      "Menteşe yağ içinde, Owen. Yağ da senin çantandan."
+      "Kapağın menteşesi yağ içinde, Owen. Yağ da senin çantandan.",
+      "if:clue:yagli_mentese"
+     ],
+     [
+      "Oscar",
+      "Çantandaki yağ kutusunun ağzı ıslak, Owen. Bu hafta bir yeri yağlamışsın.",
+      "if:!clue:yagli_mentese"
      ],
      [
       "Owen",
@@ -2889,6 +2921,32 @@
      ]
     }
    }
+  },
+  "lillian_son": {
+   "name": "Lily Brandt",
+   "art": "lillian",
+   "intro": [
+    [
+     "Lillian",
+     "Söyleyeceğimi söyledim, Valentino."
+    ]
+   ],
+   "claim": "Söyleyeceğimi söyledim.",
+   "topics": [],
+   "no_note": true
+  },
+  "riley_son": {
+   "name": "Memur Riley",
+   "art": "polis1",
+   "intro": [
+    [
+     "Riley",
+     "Rapora 'kaza' yazmıyorum, danışman."
+    ]
+   ],
+   "claim": "Rapora 'kaza' yazmıyorum.",
+   "topics": [],
+   "no_note": true
   }
  },
  "scenes": {
@@ -3227,7 +3285,8 @@
    "lines": [
     [
      "",
-     "Calloway'in kapısından çıktık. Maya arabaya binmedi. Kaldırımda durdu."
+     "Calloway bardağını alıp arka odaya geçti. Maya kapının tokmağını tuttu ama çevirmedi.",
+     "exit:calloway"
     ],
     [
      "Maya",
@@ -3314,7 +3373,27 @@
     },
     {
      "art": "rooms/gloriana_dis",
-     "text": "Sahne kapısının önünde bir kurye bisikletten indi, kapıya bir zarf bıraktı ve karanlığa döndü. Maya bir adım attı. 'Jamie?' Bisiklet köşeyi dönmüştü."
+     "text": "Sahne kapısında sarı ceketli bir kurye duruyordu. Kapıya bir zarf bıraktı, bizi gördü, bisikletine atladı. Maya bir adım attı. 'Jamie?'",
+     "actors": [
+      [
+       "jamie_kurye",
+       66,
+       180,
+       false
+      ],
+      [
+       "maya",
+       200,
+       180,
+       true
+      ],
+      [
+       "oscar",
+       230,
+       180,
+       true
+      ]
+     ]
     }
    ],
    "goto": [
@@ -3728,11 +3807,17 @@
      "lines": [
       [
        "",
-       "Riley onu kanalın kenarından aldı. Lily kelepçeye bakmadı. Bana baktı."
+       "Riley onu kanalın kenarından aldı, sahneye çıkardı. Lily kelepçeye bakmadı. Bana baktı.",
+       "enter:lillian_son,riley_son"
       ],
       [
        "Lillian",
        "Leo'ya söyleyin. Bu sefer kaybolmadım."
+      ],
+      [
+       "",
+       "Kapağın yanından geçerken sol kenarına basmadı. Gıcırdadığını biliyordu.",
+       "exit:lillian_son,riley_son"
       ]
      ]
     },
@@ -3744,7 +3829,13 @@
      "lines": [
       [
        "",
-       "Kenara çekildim. Lily kapağa bastı, Owen kolu indirmedi. Merdivenden indi, tünel kapısı gıcırdadı."
+       "Kenara çekildim. Lily kapağın yanından geçti. Owen kola dokunmadı.",
+       "walk:lillian:200"
+      ],
+      [
+       "",
+       "Merdivenden indi. Aşağıda tünel kapısı gıcırdadı.",
+       "exit:lillian"
       ],
       [
        "Maya",
@@ -3810,75 +3901,164 @@
    }
   ],
   "epilogue": {
-   "art": "cutscene/pencere",
-   "lines": [
-    [
-     "",
-     "Prömiyer bir hafta ertelendi. Hugo Celia'ya başrolü verdi. Celia ilk gece kapağın üstünde durmadı.",
-     "if:flag:lillian_tutuklandi"
-    ],
-    [
-     "",
-     "Prömiyer bir hafta ertelendi. Lily Brandt'ten haber çıkmadı. Kanal kimseyi geri vermedi.",
-     "if:flag:lillian_birakildi"
-    ],
-    [
-     "",
-     "Ertesi hafta ofise siyah bir saksı geldi. İçinde beyaz bir çiçek vardı. Kartta 'Arada gri yok, Bay Penn. Rosie' yazıyordu.",
-     "if:flag:rosie_dost"
-    ],
-    [
-     "",
-     "Calloway ertesi sabah rozetini masasına bıraktı. İçişleri onu bir hafta sonra aradı. Evde değildi.",
-     "if:flag:calloway_bildirildi"
-    ],
-    [
-     "",
-     "Calloway ertesi sabah büroya geldi. Masamda bir dosya vardı: Vesper & Co.'nun beş yıllık ödemeleri.",
-     "if:flag:calloway_affedildi"
-    ],
-    [
-     "",
-     "Maya masasını topladı. Kahve fincanını bıraktı. 'Sıcak tut' yazdı altına.",
-     "if:flag:maya_gitti"
-    ],
-    [
-     "",
-     "Ofisime döndüm. Kapının altında bir zarf vardı. Sahne kapısına bırakılan zarf."
-    ],
-    [
-     "",
-     "İçinde bir emniyet pimi vardı. Eski, aşınmış, ortadan çatlamış. Bir de kart: 'D.R.'"
-    ],
-    [
-     "Oscar",
-     "1998'in pimi. Kaybolan Adam'ın. Beş yıl biri saklamış."
-    ],
-    [
-     "",
-     "Telefon çaldı.",
-     "sfx:telefon_zil"
-    ],
-    [
-     "",
-     "Ahizeden bir ses geldi: \"Merhaba Oscar.\""
-    ],
-    [
-     "",
-     "O sesi beş yıldır her gece duydum. Uykumda. Hiç uyanıkken değil."
-    ],
-    [
-     "",
-     "\"Mekanizma gerçekten aşınmıştı.\""
-    ],
-    [
-     "",
-     "Hat kapandı."
-    ],
-    [
-     "Oscar",
-     "Danny."
-    ]
+   "scenes": [
+    {
+     "title": "Ertesi sabah. Gloriana.",
+     "art": "rooms/gloriana_dis_gunduz",
+     "actors": [
+      {
+       "art": "hugo",
+       "x": 165,
+       "y": 180
+      },
+      {
+       "art": "celia",
+       "x": 200,
+       "y": 180,
+       "left": true
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Hugo prömiyeri erteledi, başrolü Celia'ya verdi. Celia'nın tek şartı vardı: kapak çivilenecek.",
+       "if:flag:lillian_tutuklandi"
+      ],
+      [
+       "",
+       "Hugo prömiyeri erteledi. Lily Brandt'ten haber çıkmadı. Kanal kimseyi geri vermedi.",
+       "if:flag:lillian_birakildi"
+      ],
+      [
+       "Celia",
+       "Repliklerin hepsini biliyorum. Yedi yıldır biliyorum."
+      ],
+      [
+       "Hugo",
+       "Marcus da öyle derdi."
+      ]
+     ]
+    },
+    {
+     "title": "Aynı sabah. FCD.",
+     "art": "rooms/fcd",
+     "if": [
+      "flag:calloway_bildirildi"
+     ],
+     "actors": [
+      {
+       "art": "memur1",
+       "x": 270,
+       "y": 181,
+       "left": true
+      },
+      {
+       "art": "memur2",
+       "x": 150,
+       "y": 181
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Calloway rozetini masasına bıraktı. Park ayağa kalktı, selam verdi. Kimse ona söylememişti."
+      ],
+      [
+       "Şef Calloway",
+       "Otur, memur. Bana değil, işine bak."
+      ]
+     ]
+    },
+    {
+     "title": "Aynı sabah. FCD.",
+     "art": "rooms/fcd",
+     "if": [
+      "flag:calloway_affedildi"
+     ],
+     "actors": [
+      {
+       "art": "memur1",
+       "x": 270,
+       "y": 181,
+       "left": true
+      },
+      {
+       "art": "oscar",
+       "x": 225,
+       "y": 181
+      }
+     ],
+     "lines": [
+      [
+       "Şef Calloway",
+       "Vesper & Co. Beş yıllık ödemeler. Yarın masanda olur, söz verdim."
+      ],
+      [
+       "",
+       "Üç gündür ilk defa ayıktı. Gözlerini kaçırmadı."
+      ]
+     ]
+    },
+    {
+     "title": "O akşam. Ofisim.",
+     "art": "rooms/oscar_ofis",
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 150,
+       "y": 180
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Maya masasını toplamış, kahve fincanını bana bırakmıştı. Altına 'Sıcak tut' yazmış.",
+       "if:flag:maya_gitti"
+      ],
+      [
+       "",
+       "Masada siyah bir saksı, içinde beyaz bir çiçek duruyordu. Kartta 'Arada gri yok, Bay Penn. Rosie' yazıyordu.",
+       "if:flag:rosie_dost"
+      ],
+      [
+       "",
+       "Kapının altında bir zarf vardı. Sahne kapısına bırakılan zarf."
+      ],
+      [
+       "",
+       "İçinde bir emniyet pimi vardı. Eski, aşınmış, ortadan çatlamış. Bir de kart: 'D.R.'"
+      ],
+      [
+       "Oscar",
+       "1998'in pimi. Kaybolan Adam'ın. Beş yıl biri saklamış."
+      ],
+      [
+       "",
+       "Telefon çaldı.",
+       "sfx:telefon_zil"
+      ],
+      [
+       "",
+       "Ahizeden bir ses geldi: \"Merhaba Oscar.\""
+      ],
+      [
+       "",
+       "O sesi beş yıldır her gece duydum. Uykumda. Hiç uyanıkken değil."
+      ],
+      [
+       "",
+       "\"Mekanizma gerçekten aşınmıştı.\""
+      ],
+      [
+       "",
+       "Hat kapandı."
+      ],
+      [
+       "Oscar",
+       "Danny."
+      ]
+     ]
+    }
    ]
   },
   "carry_flags": [
@@ -3892,37 +4072,232 @@
  },
  "goals": [
   {
-   "text": "Büroda bir tuhaflık var. Şef iki gündür gelmiyor.",
+   "text": "Şef iki gündür yok. Büroda Park'la konuş.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Olay yeri: Gloriana Tiyatrosu.",
+   "text": "Gloriana'ya git. Riley seni bekliyor.",
+   "requires": [
+    "flag:briefed"
+   ],
    "until": [
     "visited:gloriana_dis"
    ]
   },
   {
-   "text": "Kapak kendiliğinden mi açıldı?",
+   "text": "Tiyatroyu gez, prova ekibini tanı.",
+   "requires": [
+    "visited:gloriana_dis"
+   ],
    "until": [
     "flag:ogle"
    ]
   },
   {
-   "text": "Kapağı hazırlayan ile kolu çeken aynı kişi mi?",
+   "text": "Marcus sahnedeki kapaktan düşmüş. Sahneye çık.",
+   "requires": [
+    "visited:gloriana_dis"
+   ],
    "until": [
-    "flag:aksam"
+    "visited:sahne"
    ]
   },
   {
-   "text": "Şef Calloway neyi saklıyor?",
+   "text": "Riley'yle konuş, o gece ne olmuş öğren.",
+   "requires": [
+    "visited:sahne"
+   ],
+   "until": [
+    "flag:seen_riley"
+   ]
+  },
+  {
+   "text": "Kapağın altına in, mekanizmaya bak.",
+   "requires": [
+    "visited:sahne"
+   ],
+   "until": [
+    "visited:sahne_alti"
+   ]
+  },
+  {
+   "text": "Kapağı tutan parçaları incele.",
+   "requires": [
+    "visited:sahne_alti"
+   ],
+   "until": [
+    "clue:pim_yok",
+    "clue:yagli_mentese"
+   ]
+  },
+  {
+   "text": "Aşağıdaki yeşil atkının sahibini bul.",
+   "requires": [
+    "clue:atki"
+   ],
+   "until": [
+    "asked:celia:Provada ne gördün?"
+   ]
+  },
+  {
+   "text": "Kolu çeken kişiyi bul.",
+   "requires": [
+    "flag:ogle"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  },
+  {
+   "text": "Menteşeyi yeni yağlamışlar. Owen'ın alet çantasına bak.",
+   "requires": [
+    "flag:ogle",
+    "!clue:yag_kutusu"
+   ],
+   "until": [
+    "clue:yag_kutusu"
+   ]
+  },
+  {
+   "text": "Owen 'dokunmadım' diyor. Yağ kutusunu göster.",
+   "requires": [
+    "clue:yag_kutusu",
+    "flag:seen_owen"
+   ],
+   "until": [
+    "clue:owen_ifadesi"
+   ]
+  },
+  {
+   "text": "Teddy provayı kaydetmiş. Bandı ondan al.",
+   "requires": [
+    "flag:seen_teddy",
+    "flag:ogle"
+   ],
+   "until": [
+    "clue:teddy_bant"
+   ]
+  },
+  {
+   "text": "Riley sahnede el sallıyor. Yanına git.",
+   "requires": [
+    "flag:aksam"
+   ],
+   "until": [
+    "clue:riley_ifadesi"
+   ]
+  },
+  {
+   "text": "Marcus 1998'i araştırıyormuş. Yapım ofisindeki köşesine bak.",
+   "requires": [
+    "flag:aksam",
+    "clue:riley_ifadesi"
+   ],
+   "until": [
+    "clue:tutanak"
+   ]
+  },
+  {
+   "text": "Calloway defteri almış. Evine git.",
+   "requires": [
+    "flag:calloway_yol"
+   ],
+   "until": [
+    "visited:calloway_ev"
+   ]
+  },
+  {
+   "text": "Calloway'le konuş. Sonra kanıtlarını önüne koy.",
+   "requires": [
+    "visited:calloway_ev"
+   ],
    "until": [
     "flag:calloway_itiraf"
    ]
   },
   {
-   "text": "1998'de o kolu çeken kız şimdi nerede?",
+   "text": "Danny'nin defterindeki 'Lily B.'yi bul.",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  },
+  {
+   "text": "Lillian sahnede, odası boş. İçeri bak.",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "visited:lillian_oda"
+   ]
+  },
+  {
+   "text": "Lillian'ın aynasını ve makyaj masasını incele.",
+   "requires": [
+    "visited:lillian_oda"
+   ],
+   "until": [
+    "clue:tirnak_kutusu",
+    "clue:eski_foto"
+   ]
+  },
+  {
+   "text": "Fotoğrafın arkasında Leo'nun damgası var. Dükkanına git.",
+   "requires": [
+    "clue:eski_foto"
+   ],
+   "until": [
+    "flag:seen_leo"
+   ]
+  },
+  {
+   "text": "Aynadaki fotoğrafı Leo'ya göster.",
+   "requires": [
+    "clue:eski_foto",
+    "flag:seen_leo"
+   ],
+   "until": [
+    "clue:leo_ifadesi"
+   ]
+  },
+  {
+   "text": "Kutuda bir tırnak eksik. Sahne altındaki kola bir daha bak.",
+   "requires": [
+    "clue:tirnak_kutusu",
+    "!clue:kirik_tirnak"
+   ],
+   "until": [
+    "clue:kirik_tirnak"
+   ]
+  },
+  {
+   "text": "Marcus prömiyerde bir şey açıklayacakmış. Yönetmen masasına bak.",
+   "requires": [
+    "flag:gece",
+    "!clue:marcus_notu"
+   ],
+   "until": [
+    "clue:marcus_notu"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "pairs"
+   ]
+  },
+  {
+   "text": "Lillian sahnede. Onunla yüzleş.",
+   "requires": [
+    "flag:gece",
+    "ded:d_tirnak",
+    "ded:d_lily",
+    "ded:d_sebep"
+   ],
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -4084,6 +4459,104 @@
    "h1": "Prova sürüyor. Başrol sahnede. Perde senin.",
    "h2": "Sahnede Lillian ile konuş, 'Suçla' de. İtirazlarda tırnağı, fotoğrafı ve defteri göster.",
    "room": "sahne"
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_iz",
+   "title": "Tozsuz dikdörtgen",
+   "text": "Yönetmen masasında kitap boyunda bir iz. Orada duran şeyi biri almış.",
+   "when": [
+    "looked:sahne:Yönetmen masası"
+   ]
+  },
+  {
+   "id": "n_silte",
+   "title": "Şilte",
+   "text": "Kapağın altında olması gerekirken duvara dayanmış. Provadan önce yerindeymiş.",
+   "when": [
+    "looked:sahne_alti:Şilte"
+   ]
+  },
+  {
+   "id": "n_tunel",
+   "title": "Tünel kapısı",
+   "text": "Sahne altından bir kol kanala, bir kol kulise çıkıyor. Hiç kilitlenmemiş.",
+   "when": [
+    "looked:sahne_alti:Tünel kapısı"
+   ]
+  },
+  {
+   "id": "n_peruk",
+   "title": "Sarışın peruk",
+   "text": "Çığlıktan hemen önce tünelden kulise sarışın peruklu biri çıkmış. Celia arkasını görmüş.",
+   "when": [
+    "asked:celia:Provada ne gördün?"
+   ]
+  },
+  {
+   "id": "n_rol",
+   "title": "Celia'nın rolü",
+   "text": "Marcus Celia'ya 'Prömiyerden sonra rol senin' demiş.",
+   "when": [
+    "asked:celia:Marcus nasıl biriydi?"
+   ]
+  },
+  {
+   "id": "n_eldiven",
+   "title": "Lillian'ın eldivenleri",
+   "text": "İçerisi sıcak ama eldivenlerini hiç çıkarmıyor. 'Üşüyorum' diyor.",
+   "when": [
+    "asked:lillian:Marcus'la aranız nasıldı?"
+   ]
+  },
+  {
+   "id": "n_ohio",
+   "title": "Ohio",
+   "text": "Lillian 1998'de Ohio'da olduğunu söylüyor.",
+   "when": [
+    "asked:lillian:1998'de neredeydiniz?"
+   ]
+  },
+  {
+   "id": "n_zambak",
+   "title": "Zambak",
+   "text": "Marcus prömiyer gecesi için tek bir zambak istemiş. Kart boş: 'Alan anlar.'",
+   "when": [
+    "asked:rosie:Çiçekleri kim sipariş etti?"
+   ]
+  },
+  {
+   "id": "n_kapak",
+   "title": "Kapak nasıl çalışır",
+   "text": "Pim takılıyken açılmaz. Pim çekilir, kol iner, şilte tutar, aktör tünelden kulise çıkar.",
+   "when": [
+    "asked:owen:Kapak nasıl çalışıyor?"
+   ]
+  },
+  {
+   "id": "n_lily",
+   "title": "Lily B.",
+   "text": "Danny'nin defterinde: 'Kol: Lily B. Sessiz kız, işini bilir.'",
+   "when": [
+    "clue:defter_sayfa"
+   ]
+  },
+  {
+   "id": "n_telgraf",
+   "title": "İmzasız telgraf",
+   "text": "Lillian'ın aynasında: 'Kimse aşağı bakmaz. -V.'",
+   "when": [
+    "looked:lillian_oda:Telgraflar"
+   ]
+  },
+  {
+   "id": "n_jamie",
+   "title": "Zarfı bırakan kurye",
+   "text": "Gloriana'nın sahne kapısına zarf bırakan çocuk Jamie'ydi. Maya'nın kardeşi.",
+   "when": [
+    "flag:gece"
+   ]
   }
  ]
 }

@@ -3703,102 +3703,129 @@
    }
   ],
   "epilogue": {
-   "art": "cutscene/pencere",
-   "lines": [
-    [
-     "",
-     "Ertesi sabah Riley aradı.",
-     "if:flag:rook_yakalandi"
-    ],
-    [
-     "Riley",
-     "Rook hücresinde ölü bulundu, danışman. 'Kalp' diyorlar. Gece kimse girmemiş.",
-     "if:flag:rook_yakalandi"
-    ],
-    [
-     "Oscar",
-     "Kimse girmemiş. Bir kapı açık kalmış olmasın?",
-     "if:flag:rook_yakalandi"
-    ],
-    [
-     "",
-     "Calloway dosyayı bir günde kapattı. 'Meşru müdafaa.' Ellerim hâlâ titriyordu.",
-     "if:flag:rook_oldu"
-    ],
-    [
-     "",
-     "Rook'un cebinden bir kart çıkmıştı. Gloriana, 1998, sahne kapısı. Kimseye göstermeden cebime koydum."
-    ],
-    [
-     "",
-     "Ofisime döndüm. Telefon çaldı.",
-     "sfx:telefon_zil"
-    ],
-    [
-     "Moretti",
-     "Valentino. Çörekleri beğendin mi?"
-    ],
-    [
-     "Moretti",
-     "1998'de bir sihirbaz bana kırk bin dolar borçlandı. Sonra kanala atladı. Ceset çıkmadı."
-    ],
-    [
-     "Moretti",
-     "Ben ölülerin borcunu silmem. Ortağını bulursan bana haber ver."
-    ],
-    [
-     "Moretti",
-     "Bir de Frankie'yi söylediğin için bir iyilik borçluyum. Unutmam.",
-     "if:flag:moretti_iyilik"
-    ],
-    [
-     "",
-     "Hat kapandı. Danny. Kırk bin dolar. Kanal."
-    ],
-    [
-     "Oscar",
-     "Danny ölmek için fazla borçluydu. Kaybolmak için tam yetecek kadar."
-    ],
-    [
-     "",
-     "Kapı açıldı. Maya iki kahveyle girdi.",
-     "if:!flag:sayfa_verildi"
-    ],
-    [
-     "Oscar",
-     "Sıcak mı?",
-     "if:!flag:sayfa_verildi"
-    ],
-    [
-     "Maya",
-     "Abartma.",
-     "if:!flag:sayfa_verildi"
-    ],
-    [
-     "Maya",
-     "İyi iş çıkardın, Oscar.",
-     "if:!flag:sayfa_verildi"
-    ],
-    [
-     "",
-     "Adımı ilk defa söyledi. Kahvenin yarısı ceketime döküldü. Maya bir şey demeden peçete uzattı.",
-     "if:flag:rook_oldu,!flag:sayfa_verildi"
-    ],
-    [
-     "",
-     "Adımı ilk defa söyledi. Kahveyi döküp dökmediğimi hatırlamıyorum.",
-     "if:!flag:rook_oldu,!flag:sayfa_verildi"
-    ],
-    [
-     "",
-     "Kapı açılmadı. Masada dünden kalma bir kahve duruyordu. Soğuktu.",
-     "if:flag:sayfa_verildi"
-    ],
-    [
-     "Oscar",
-     "Kendi kahvemi kendim soğuttum.",
-     "if:flag:sayfa_verildi"
-    ]
+   "scenes": [
+    {
+     "title": "Ertesi sabah.",
+     "art": "cutscene/pencere",
+     "lines": [
+      [
+       "",
+       "Ertesi sabah Riley aradı.",
+       "if:flag:rook_yakalandi"
+      ],
+      [
+       "Riley",
+       "Rook hücresinde ölü bulundu, danışman. 'Kalp' diyorlar. Gece kimse girmemiş.",
+       "if:flag:rook_yakalandi"
+      ],
+      [
+       "Oscar",
+       "Kimse girmemiş. Bir kapı açık kalmış olmasın?",
+       "if:flag:rook_yakalandi"
+      ],
+      [
+       "",
+       "Calloway dosyayı bir günde kapattı. 'Meşru müdafaa.' Ellerim hâlâ titriyordu.",
+       "if:flag:rook_oldu"
+      ],
+      [
+       "",
+       "Rook'un cebinden bir kart çıkmıştı. Gloriana, 1998, sahne kapısı. Kimseye göstermeden cebime koydum."
+      ]
+     ]
+    },
+    {
+     "title": "O akşam. Ofisim.",
+     "art": "rooms/oscar_ofis",
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 150,
+       "y": 180
+      },
+      {
+       "art": "maya",
+       "x": 206,
+       "y": 180,
+       "left": true,
+       "hidden": true
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Ahize masada çalıyordu. Üçüncüde açtım.",
+       "sfx:telefon_zil"
+      ],
+      [
+       "Moretti",
+       "Valentino. Çörekleri beğendin mi?"
+      ],
+      [
+       "Moretti",
+       "1998'de bir sihirbaz bana kırk bin dolar borçlandı. Sonra kanala atladı. Ceset çıkmadı."
+      ],
+      [
+       "Moretti",
+       "Ben ölülerin borcunu silmem. Ortağını bulursan bana haber ver."
+      ],
+      [
+       "Moretti",
+       "Bir de Frankie'yi söylediğin için bir iyilik borçluyum. Unutmam.",
+       "if:flag:moretti_iyilik"
+      ],
+      [
+       "",
+       "Hat kapandı. Danny. Kırk bin dolar. Kanal."
+      ],
+      [
+       "Oscar",
+       "Danny ölmek için fazla borçluydu. Kaybolmak için tam yetecek kadar."
+      ],
+      [
+       "",
+       "Kapı açıldı. Maya iki kahveyle girdi.",
+       "if:!flag:sayfa_verildi",
+       "show:maya",
+       "sfx:door"
+      ],
+      [
+       "Oscar",
+       "Sıcak mı?",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "Maya",
+       "Abartma.",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "Maya",
+       "İyi iş çıkardın, Oscar.",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "",
+       "Adımı ilk defa söyledi. Kahvenin yarısı ceketime döküldü. Maya bir şey demeden peçete uzattı.",
+       "if:flag:rook_oldu,!flag:sayfa_verildi"
+      ],
+      [
+       "",
+       "Adımı ilk defa söyledi. Kahveyi döküp dökmediğimi hatırlamıyorum.",
+       "if:!flag:rook_oldu,!flag:sayfa_verildi"
+      ],
+      [
+       "",
+       "Kapı açılmadı. Masada dünden kalma bir kahve duruyordu. Soğuktu.",
+       "if:flag:sayfa_verildi"
+      ],
+      [
+       "Oscar",
+       "Kendi kahvemi kendim soğuttum.",
+       "if:flag:sayfa_verildi"
+      ]
+     ]
+    }
    ]
   },
   "carry_flags": [

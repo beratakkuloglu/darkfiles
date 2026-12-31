@@ -670,7 +670,8 @@
      "art": "alistair",
      "x": 110,
      "requires_flag": "gece",
-     "no_lock": true
+     "no_lock": true,
+     "hide_if_flag": "yangin_bitti"
     },
     {
      "type": "npc",
@@ -693,7 +694,8 @@
      "dialogue": "martha",
      "art": "martha",
      "x": 270,
-     "requires_flag": "gece"
+     "requires_flag": "gece",
+     "door_x": 26
     },
     {
      "type": "look",
@@ -714,6 +716,17 @@
        "Eleanor Greer. Bu adı bir yerden biliyorum. Hatırlayamadım."
       ]
      ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "riley_son",
+     "art": "polis1",
+     "x": 70,
+     "requires_flag": [
+      "yangin_bitti"
+     ],
+     "no_lock": true,
+     "door_x": 26
     }
    ]
   },
@@ -2894,7 +2907,7 @@
     ],
     [
      "Felix",
-     "Ashcombe zümrüdü. Ben o kolyeyi bir kere gördüm. Kırk yıl önce. Bir şarkıcının boynunda."
+     "Ashcombe zümrüdü. Ben o kolyeyi bir kere gördüm. Elli yıl önce. Bir şarkıcının boynunda."
     ]
    ],
    "claim": "Ben artık dürüst iş yapıyorum. Az para, çok uyku.",
@@ -2940,6 +2953,19 @@
      ]
     }
    }
+  },
+  "riley_son": {
+   "name": "Memur Riley",
+   "art": "polis1",
+   "intro": [
+    [
+     "Riley",
+     "Alistair arabada. Bu sefer kapıyı ben kapattım."
+    ]
+   ],
+   "claim": "Alistair arabada.",
+   "topics": [],
+   "no_note": true
   }
  },
  "scenes": {
@@ -3640,7 +3666,7 @@
    ],
    [
     "Martha",
-    "Öldüğü gece kasayı açtım. Vasiyeti yakmasınlar diye aldım. Kolyeyi de aldım. Annemindi."
+    "Cenaze gecesi, herkes uyurken kasayı açtım. Vasiyeti yakmasınlar diye aldım. Kolyeyi de aldım. Annemindi."
    ],
    [
     "",
@@ -3671,11 +3697,19 @@
       "!flag:cordelia_dost"
      ],
      "danger": "yangin",
-     "set_flag": "martha_tutuklandi",
+     "set_flag": [
+      "martha_tutuklandi",
+      "yangin_bitti"
+     ],
      "lines": [
       [
        "",
        "Duman dağıldığında Alistair bahçedeydi. Riley onu bu sefer bırakmadı."
+      ],
+      [
+       "",
+       "Sonra Riley hole girdi. Kelepçeyi çıkardı, Martha'ya baktı, geri taktı.",
+       "enter:riley_son"
       ],
       [
        "Martha",
@@ -3683,7 +3717,16 @@
       ],
       [
        "",
-       "Riley Martha'yı kelepçesiz götürdü. Kapıda durdu, döndü, bana bir zarf uzattı."
+       "Önlüğünün cebinden bir zarf çıkarıp bana uzattı."
+      ],
+      [
+       "Martha",
+       "Bunu siz açın. Yalnızken."
+      ],
+      [
+       "",
+       "Otuz yıldır servis kapısını kullanıyordu. O gece ön kapıdan çıktı.",
+       "exit:martha,riley_son"
       ]
      ]
     },
@@ -3693,11 +3736,19 @@
       "flag:cordelia_dost"
      ],
      "danger": "yangin_cordelia",
-     "set_flag": "martha_tutuklandi",
+     "set_flag": [
+      "martha_tutuklandi",
+      "yangin_bitti"
+     ],
      "lines": [
       [
        "",
        "Duman dağıldığında Alistair bahçedeydi. Riley onu bu sefer bırakmadı."
+      ],
+      [
+       "",
+       "Sonra Riley hole girdi. Kelepçeyi çıkardı, Martha'ya baktı, geri taktı.",
+       "enter:riley_son"
       ],
       [
        "Martha",
@@ -3705,7 +3756,16 @@
       ],
       [
        "",
-       "Riley Martha'yı kelepçesiz götürdü. Kapıda durdu, döndü, bana bir zarf uzattı."
+       "Önlüğünün cebinden bir zarf çıkarıp bana uzattı."
+      ],
+      [
+       "Martha",
+       "Bunu siz açın. Yalnızken."
+      ],
+      [
+       "",
+       "Otuz yıldır servis kapısını kullanıyordu. O gece ön kapıdan çıktı.",
+       "exit:martha,riley_son"
       ]
      ]
     },
@@ -3715,7 +3775,10 @@
       "!flag:cordelia_dost"
      ],
      "danger": "yangin",
-     "set_flag": "martha_dost",
+     "set_flag": [
+      "martha_dost",
+      "yangin_bitti"
+     ],
      "maya": 1,
      "maya_text": "Maya bunu hatırlayacak.",
      "lines": [
@@ -3733,7 +3796,7 @@
       ],
       [
        "",
-       "Martha ağlamadı. Bana bir zarf uzattı."
+       "Martha ağlamadı. Önlüğünü çözdü, katladı, sandalyenin üstüne bıraktı. Sonra bana bir zarf uzattı."
       ]
      ]
     },
@@ -3743,7 +3806,10 @@
       "flag:cordelia_dost"
      ],
      "danger": "yangin_cordelia",
-     "set_flag": "martha_dost",
+     "set_flag": [
+      "martha_dost",
+      "yangin_bitti"
+     ],
      "maya": 1,
      "maya_text": "Maya bunu hatırlayacak.",
      "lines": [
@@ -3761,7 +3827,7 @@
       ],
       [
        "",
-       "Martha ağlamadı. Bana bir zarf uzattı."
+       "Martha ağlamadı. Önlüğünü çözdü, katladı, sandalyenin üstüne bıraktı. Sonra bana bir zarf uzattı."
       ]
      ]
     }
@@ -3825,75 +3891,116 @@
    }
   ],
   "epilogue": {
-   "art": "cutscene/pencere",
-   "lines": [
-    [
-     "",
-     "Zarfın üstünde Edmund'un el yazısı vardı: 'Valentino'ya.'"
-    ],
-    [
-     "Martha",
-     "Edmund Bey ölmeden bir hafta önce verdi. 'O çocuk bir gün buraya gelirse ona ver' dedi."
-    ],
-    [
-     "",
-     "Zarfın içinde iki kağıt vardı."
-    ],
-    [
-     "",
-     "Birincisi bir satış belgesiydi. Gloriana Tiyatrosu, Kasım 1998. Alıcı: Vesper & Co."
-    ],
-    [
-     "",
-     "İkincisi bir polis tutanağıydı. 'Kaybolan Adam numarasında kaza. Ceset bulunamadı. Dosya kapatıldı.' Altında bir imza."
-    ],
-    [
-     "Oscar",
-     "R. Calloway."
-    ],
-    [
-     "",
-     "Calloway'i aradım. Telefon çaldı. Çaldı. Açan olmadı.",
-     "sfx:telefon_zil"
-    ],
-    [
-     "Maya",
-     "Bu imzayı ben her gün görüyorum, Penn. Her raporumun altında.",
-     "if:!flag:sayfa_verildi"
-    ],
-    [
-     "",
-     "Maya kağıdı geri verdi ve pencereye döndü. Uzun süre konuşmadı.",
-     "if:!flag:sayfa_verildi"
-    ],
-    [
-     "",
-     "Maya kağıda baktı, bir şey demedi ve arabaya yürüdü.",
-     "if:flag:sayfa_verildi"
-    ],
-    [
-     "Oscar",
-     "Calloway beni bu eve neden yolladı, şimdi anladım. Bu zarfı ben açmadan o açmak istiyordu."
-    ],
-    [
-     "Oscar",
-     "Ya da benim açmamı istiyordu. Henüz bilmiyorum."
-    ],
-    [
-     "",
-     "Mahkeme vasiyeti üç ay sonra tanıdı. Martha konağı satmadı. Gül yatağını büyüttü.",
-     "if:flag:martha_dost"
-    ],
-    [
-     "",
-     "Martha ifade verdi. Hakim ona bir yıl erteleme verdi. Vasiyet hâlâ mahkemede.",
-     "if:flag:martha_tutuklandi"
-    ],
-    [
-     "",
-     "Rupert'ten bir paket geldi. İçinde bir tuval: Gloriana'nın sahnesi, perdede iki sihirbaz.",
-     "if:flag:rupert_yirtildi"
-    ]
+   "scenes": [
+    {
+     "title": "Gece yarısı. Konağın önü.",
+     "art": "rooms/konak_dis",
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 150,
+       "y": 180
+      },
+      {
+       "art": "maya",
+       "x": 185,
+       "y": 180,
+       "left": true
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Zarfın üstünde Edmund'un el yazısı vardı: 'Valentino'ya.'"
+      ],
+      [
+       "",
+       "Martha zarfı verirken söylemişti. Edmund ölmeden bir hafta önce hazırlamış. 'O çocuk bir gün buraya gelirse ona ver.'"
+      ],
+      [
+       "",
+       "Zarfın içinde iki kağıt vardı."
+      ],
+      [
+       "",
+       "Birincisi bir satış belgesiydi. Gloriana Tiyatrosu, Kasım 1998. Alıcı: Vesper & Co."
+      ],
+      [
+       "",
+       "İkincisi bir polis tutanağıydı. 'Kaybolan Adam numarasında kaza. Ceset bulunamadı. Dosya kapatıldı.' Altında bir imza."
+      ],
+      [
+       "Oscar",
+       "R. Calloway."
+      ],
+      [
+       "Maya",
+       "Bu imzayı ben her gün görüyorum, Penn. Her raporumun altında.",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "",
+       "Kağıdı geri verdi, konağın pencerelerine döndü. Uzun süre konuşmadı.",
+       "if:!flag:sayfa_verildi"
+      ],
+      [
+       "",
+       "Maya kağıda baktı, bir şey demedi ve arabaya yürüdü.",
+       "if:flag:sayfa_verildi"
+      ]
+     ]
+    },
+    {
+     "title": "Aynı gece. Ofisim.",
+     "art": "rooms/oscar_ofis",
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 150,
+       "y": 180
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Calloway'i aradım. Telefon çaldı. Çaldı. Açan olmadı.",
+       "sfx:telefon_zil"
+      ],
+      [
+       "Oscar",
+       "Beni o eve neden yolladı, şimdi anladım. Bu zarfı ben açmadan o açmak istiyordu."
+      ],
+      [
+       "Oscar",
+       "Ya da benim açmamı istiyordu. Henüz bilmiyorum."
+      ]
+     ]
+    },
+    {
+     "title": "Üç hafta sonra.",
+     "art": "cutscene/pencere",
+     "lines": [
+      [
+       "",
+       "Martha'nın davası başladı. İlk gün ön sırada Rosa oturuyordu. Konak satılmadı, gül yatağı büyüdü.",
+       "if:flag:martha_dost"
+      ],
+      [
+       "",
+       "Martha her şeyi olduğu gibi anlattı. Hakim onu evine yolladı, vasiyete sonra bakacakmış.",
+       "if:flag:martha_tutuklandi"
+      ],
+      [
+       "",
+       "Rupert'ten bir paket geldi. İçinde bir tuval: Gloriana'nın sahnesi, perdede iki sihirbaz.",
+       "if:flag:rupert_yirtildi"
+      ],
+      [
+       "Oscar",
+       "Panoya bir iğne daha taktım. Üstünde bir isim yazıyordu: Calloway."
+      ]
+     ]
+    }
    ]
   },
   "carry_flags": [
@@ -3908,37 +4015,275 @@
  },
  "goals": [
   {
-   "text": "Şef Calloway büroda bekliyor.",
+   "text": "Şef Calloway büroda bekliyor. Onunla konuş.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Olay yeri: Ashcombe Konağı.",
+   "text": "Ashcombe konağına git. Araba dışarıda.",
+   "requires": [
+    "flag:briefed"
+   ],
    "until": [
     "visited:konak_dis"
    ]
   },
   {
-   "text": "Kasa zorlanmadan nasıl açıldı?",
+   "text": "Konağı gez, aileyi tanı.",
+   "requires": [
+    "visited:konak_dis"
+   ],
    "until": [
     "flag:ogle"
    ]
   },
   {
-   "text": "Rupert'in bulduğu vasiyet gerçek mi?",
+   "text": "Boşalan kasa kütüphanede. Oraya bak.",
+   "requires": [
+    "visited:konak_hol"
+   ],
    "until": [
+    "visited:kutuphane"
+   ]
+  },
+  {
+   "text": "Kasayı ve çevresini incele.",
+   "requires": [
+    "visited:kutuphane"
+   ],
+   "until": [
+    "clue:kadran_cila",
+    "clue:cilingir_notu"
+   ]
+  },
+  {
+   "text": "Rupert serada bir şey bulmuş. Yanına git.",
+   "requires": [
+    "flag:ogle"
+   ],
+   "until": [
+    "clue:sahte_vasiyet"
+   ]
+  },
+  {
+   "text": "Bu imzayı gerçeğiyle karşılaştır. Kütüphanede Edmund'un yazısını bul.",
+   "requires": [
+    "clue:sahte_vasiyet",
+    "!clue:edmund_mektup"
+   ],
+   "until": [
+    "clue:edmund_mektup"
+   ]
+  },
+  {
+   "text": "Vasiyetin gerçeğine ne olduğunu bul.",
+   "requires": [
     "flag:aksam"
-   ]
-  },
-  {
-   "text": "Edmund'un son vasiyetinde ne yazıyordu?",
+   ],
    "until": [
-    "flag:gece"
+    "flag:alistair_itiraf"
    ]
   },
   {
-   "text": "Vasiyetteki 'kızım M.' kim?",
+   "text": "Vasiyetin kopyası avukat Wilkes'te. Ofisine git.",
+   "requires": [
+    "flag:aksam"
+   ],
+   "until": [
+    "visited:wilkes_ofis"
+   ]
+  },
+  {
+   "text": "Rupert imzayı kendi çizmiş olabilir. Serada onunla konuş.",
+   "requires": [
+    "flag:aksam",
+    "visited:wilkes_ofis",
+    "clue:wilkes_ifadesi"
+   ],
+   "until": [
+    "flag:rupert_karar"
+   ]
+  },
+  {
+   "text": "Wilkes'in ofisini gez.",
+   "requires": [
+    "visited:wilkes_ofis"
+   ],
+   "until": [
+    "clue:yanik_kagit",
+    "clue:wilkes_defter"
+   ]
+  },
+  {
+   "text": "Wilkes 'kuruşu kuruşuna' diyor. Edmund'un masasındaki kağıtlara bak.",
+   "requires": [
+    "flag:seen_wilkes",
+    "!clue:ekstre"
+   ],
+   "until": [
+    "clue:ekstre"
+   ]
+  },
+  {
+   "text": "Banka ekstresini Wilkes'in önüne koy.",
+   "requires": [
+    "clue:ekstre",
+    "flag:seen_wilkes"
+   ],
+   "until": [
+    "clue:wilkes_ifadesi"
+   ]
+  },
+  {
+   "text": "Alistair kopyayı niye istedi, öğren. Kardeşi Cordelia'ya sor.",
+   "requires": [
+    "clue:wilkes_ifadesi"
+   ],
+   "until": [
+    "flag:lou_adi"
+   ]
+  },
+  {
+   "text": "Alistair'in kapısına Lou geliyormuş. Moretti Bakery'ye git.",
+   "requires": [
+    "flag:aksam",
+    "flag:lou_adi"
+   ],
+   "until": [
+    "visited:firinonu"
+   ]
+  },
+  {
+   "text": "Lou'dan Alistair'in borcunu öğren.",
+   "requires": [
+    "visited:firinonu"
+   ],
+   "until": [
+    "clue:lou_zarf"
+   ]
+  },
+  {
+   "text": "Lou o gece Cordelia'yı görmüş. Onunla konuş.",
+   "requires": [
+    "flag:cordelia_goruldu"
+   ],
+   "until": [
+    "flag:cordelia_karar"
+   ]
+  },
+  {
+   "text": "Vasiyetteki 'kızım M.'yi bul.",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  },
+  {
+   "text": "Mutfaktan pasta kokusu geliyor. Oraya bak.",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "clue:dogum_karti"
+   ]
+  },
+  {
+   "text": "Edmund şifreyi sevdiği bir güne bağlamış. Masasında yazmış olmalı.",
+   "requires": [
+    "clue:dogum_karti",
+    "!clue:gunluk"
+   ],
+   "until": [
+    "clue:gunluk"
+   ]
+  },
+  {
+   "text": "Defterine bak. Kasanın şifresi bir gün.",
+   "requires": [
+    "clue:dogum_karti",
+    "clue:gunluk"
+   ],
+   "until": [
+    "clue:kasa_sifresi"
+   ]
+  },
+  {
+   "text": "Kasadaki boş kutuya bir daha bak.",
+   "requires": [
+    "clue:kasa_sifresi"
+   ],
+   "until": [
+    "flag:numara_kuruldu"
+   ]
+  },
+  {
+   "text": "Kadranı gümüş cilasıyla silmişler. Gümüşlere kim bakıyor, öğren.",
+   "requires": [
+    "flag:numara_kuruldu"
+   ],
+   "until": [
+    "flag:oda_anahtar"
+   ]
+  },
+  {
+   "text": "Rosa'nın anahtarını Martha'nın kapısında kullan.",
+   "requires": [
+    "flag:oda_anahtar"
+   ],
+   "until": [
+    "flag:martha_oda_acik"
+   ]
+  },
+  {
+   "text": "Martha'nın odasını incele.",
+   "requires": [
+    "visited:martha_oda"
+   ],
+   "until": [
+    "clue:kopca",
+    "clue:eleanor_foto",
+    "clue:cila_kutusu"
+   ]
+  },
+  {
+   "text": "Kopçadaki yazıyı okuyacak bir büyüteç lazım. Felix'e git.",
+   "requires": [
+    "clue:kopca"
+   ],
+   "until": [
+    "clue:kopca_yazi"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "pairs"
+   ]
+  },
+  {
+   "text": "Alistair'e karşı elin güçlü. Holde onu suçla.",
+   "requires": [
+    "flag:aksam",
+    "ded:d_kopya",
+    "ded:d_borc",
+    "ded:d_sahte",
+    "ded:d_sifreli"
+   ],
+   "until": [
+    "flag:alistair_itiraf"
+   ]
+  },
+  {
+   "text": "M.'yi buldun. Holde onunla yüzleş.",
+   "requires": [
+    "flag:gece",
+    "ded:d_cila",
+    "ded:d_kombinasyon",
+    "ded:d_eleanor"
+   ],
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -4090,7 +4435,7 @@
     "clue:gunluk"
    ],
    "h1": "'En sevdiğim gün' demiş. Bu evde bir gün için hâlâ pasta kartı saklanıyor.",
-   "h2": "Kasaya tıkla, 0314 yaz.",
+   "h2": "Pasta kartında on dört Mart yazıyor. Kasaya önce ayı, sonra günü yaz: 0314.",
    "room": "kutuphane"
   },
   {
@@ -4162,5 +4507,111 @@
    ],
    "desc": "Rosa'nın önlüğünden. Küçük, pirinç bir oda anahtarı."
   }
- }
+ },
+ "notes": [
+  {
+   "id": "n_celenk",
+   "title": "Çelenkteki kart",
+   "text": "'Edmund'a. Son perdede. -W.W.' Avukatı Wilkes.",
+   "when": [
+    "looked:konak_dis:Zambaklar"
+   ]
+  },
+  {
+   "id": "n_taziye",
+   "title": "Taziye defteri",
+   "text": "Calloway cenazeye gelmiş. Bana söylemedi.",
+   "when": [
+    "looked:konak_hol:Taziye defteri"
+   ]
+  },
+  {
+   "id": "n_sifre",
+   "title": "Kasanın yeni şifresi",
+   "text": "Edmund geçen ay değiştirmiş. Alistair'e de Wilkes'e de söylememiş.",
+   "when": [
+    "asked:alistair:Kasayı kim açabilirdi?"
+   ]
+  },
+  {
+   "id": "n_ogul",
+   "title": "Rupert ve Martha",
+   "text": "Sergisine bir tek Martha gitmiş. Bir tablo almış, parasını bozuklukla ödemiş.",
+   "when": [
+    "pressed:rupert"
+   ]
+  },
+  {
+   "id": "n_fener",
+   "title": "Koridordaki fener",
+   "text": "Rosa, Cordelia'yı gece yarısı elinde fenerle kütüphaneye giderken görmüş.",
+   "when": [
+    "flag:cordelia_suphe"
+   ]
+  },
+  {
+   "id": "n_lou",
+   "title": "Alistair'in ziyaretçisi",
+   "text": "Kalın boyunlu, şapkalı, fırın kokan bir adam. Lou.",
+   "when": [
+    "flag:lou_adi"
+   ]
+  },
+  {
+   "id": "n_tablo",
+   "title": "İki tablo",
+   "text": "Cordelia gece ikide iki tabloyu kamyona yüklemiş. Lou görmüş.",
+   "when": [
+    "flag:cordelia_goruldu"
+   ]
+  },
+  {
+   "id": "n_wilkes",
+   "title": "Eski şifre",
+   "text": "Wilkes'in bildiği şifre Gloriana'nın açılışıymış. Artık geçersiz.",
+   "when": [
+    "asked:wilkes:Kasanın şifresi?"
+   ]
+  },
+  {
+   "id": "n_gun",
+   "title": "En sevdiği gün",
+   "text": "Günlük: 'Şifreyi en sevdiğim güne değiştirdim. Artık bir tek o bilir.'",
+   "when": [
+    "clue:gunluk"
+   ]
+  },
+  {
+   "id": "n_m",
+   "title": "M.'nin doğum günü",
+   "text": "Mutfaktaki pasta kartı: 'Mutlu yıllar M. On dört Mart. -E.' On dört Mart, 03 ve 14.",
+   "when": [
+    "clue:dogum_karti"
+   ]
+  },
+  {
+   "id": "n_vals",
+   "title": "Gramofondaki vals",
+   "text": "Gloriana Orkestrası, 1952. Solist: Eleanor Greer.",
+   "when": [
+    "looked:konak_hol:Gramofon"
+   ]
+  },
+  {
+   "id": "n_kolye",
+   "title": "Şarkıcının kolyesi",
+   "text": "Felix kolyeyi elli yıl önce Gloriana'da bir şarkıcının boynunda görmüş.",
+   "when": [
+    "asked:felix:Kolyeyi nerede gördün?"
+   ]
+  },
+  {
+   "id": "n_gumus",
+   "title": "Martha'nın cilası",
+   "text": "Rosa: 'Gümüşünü bile kendi cilasıyla siler, kimseye dokundurmaz.'",
+   "when": [
+    "flag:oda_anahtar"
+   ]
+  }
+ ]
 }

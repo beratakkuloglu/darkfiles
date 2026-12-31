@@ -1087,7 +1087,9 @@
      "type": "npc",
      "dialogue": "danny",
      "art": "danny",
-     "x": 168
+     "x": 168,
+     "hide_if_flag": "son_kaybolan",
+     "door_x": 24
     },
     {
      "type": "look",
@@ -1120,6 +1122,61 @@
        "İlk gösterimizde salonda tek kişi vardı. Danny'nin annesi."
       ]
      ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "riley_son",
+     "art": "polis1",
+     "x": 122,
+     "requires_flag": [
+      "son_perde"
+     ],
+     "no_lock": true,
+     "door_x": 24
+    },
+    {
+     "type": "npc",
+     "dialogue": "teddy_son",
+     "art": "teddy",
+     "x": 66,
+     "requires_flag": [
+      "son_perde"
+     ],
+     "no_lock": true,
+     "door_x": 24
+    },
+    {
+     "type": "npc",
+     "dialogue": "riley_alkis",
+     "art": "polis1",
+     "x": 122,
+     "requires_flag": [
+      "son_alkis"
+     ],
+     "no_lock": true,
+     "door_x": 24
+    },
+    {
+     "type": "npc",
+     "dialogue": "jamie_son",
+     "art": "jamie",
+     "x": 58,
+     "requires_flag": [
+      "son_alkis"
+     ],
+     "no_lock": true,
+     "door_x": 24
+    },
+    {
+     "type": "npc",
+     "dialogue": "kowalski_son",
+     "art": "kowalski",
+     "x": 86,
+     "requires_flag": [
+      "son_alkis"
+     ],
+     "no_lock": true,
+     "door_x": 24
     }
    ]
   }
@@ -1135,7 +1192,7 @@
    "name": "Danny'nin sayfası",
    "short": "Defter sayfası",
    "desc": "Danny'nin defterinden kopardığım sayfa. 'Kol: Lily B.' Altında, Danny'nin el yazısı: 'Oscar'a söyledim. Mekanizma aşındı. Dinlemedi.'",
-   "comment": "Bu satırı beş gündür kimseye göstermedim."
+   "comment": "Bu satırı günlerdir kimseye göstermedim."
   },
   "vesper_kart": {
    "name": "Kafesteki kart",
@@ -1429,7 +1486,7 @@
    "intro": [
     [
      "Bayan Kowalski",
-     "Penn! Bay Fındık! Yirmi iki yıl kira ödemedin, bir tavşanımı da sen mi aldıracaktın?"
+     "Penn! Bay Fındık! Yirmi yıl kiranı bekledim, bir de tavşanımı mı bekleyeceğim?"
     ],
     [
      "Oscar",
@@ -1480,7 +1537,7 @@
     "angry": [
      [
       "Bayan Kowalski",
-      "Benim evimde bana yalancı mı diyorsun, Penn? Yirmi iki yıl kiranı bekledim ben!"
+      "Benim evimde bana yalancı mı diyorsun, Penn? Yirmi yıl kiranı bekledim ben!"
      ]
     ]
    }
@@ -1517,7 +1574,7 @@
       ],
       [
        "Benny",
-       "Bay Abbott'a yazdığım mektuplarda aynısını kullanıyorum. Fidye notunu da böyle yazmıştım. Hatırlıyorsunuz."
+       "Bay Abbott'a yazdığım mektuplarda aynısını kullanıyorum. Kendi defterimi de böyle yazmıştım. Hatırlıyorsunuz."
       ],
       [
        "",
@@ -1950,6 +2007,71 @@
      ]
     }
    }
+  },
+  "riley_son": {
+   "name": "Memur Riley",
+   "art": "polis1",
+   "intro": [
+    [
+     "Riley",
+     "Buradayım, danışman."
+    ]
+   ],
+   "claim": "Buradayım, danışman.",
+   "topics": [],
+   "no_note": true
+  },
+  "teddy_son": {
+   "name": "Teddy",
+   "art": "teddy",
+   "intro": [
+    [
+     "Teddy",
+     "Bant dönüyor, Penn."
+    ]
+   ],
+   "claim": "Bant dönüyor, Penn.",
+   "topics": [],
+   "no_note": true
+  },
+  "riley_alkis": {
+   "name": "Memur Riley",
+   "art": "polis1",
+   "intro": [
+    [
+     "Riley",
+     "Acele etmeyin, danışman."
+    ]
+   ],
+   "claim": "Acele etmeyin, danışman.",
+   "topics": [],
+   "no_note": true
+  },
+  "jamie_son": {
+   "name": "Jamie",
+   "art": "jamie",
+   "intro": [
+    [
+     "Jamie",
+     "Bir daha yapsanıza."
+    ]
+   ],
+   "claim": "Bir daha yapsanıza.",
+   "topics": [],
+   "no_note": true
+  },
+  "kowalski_son": {
+   "name": "Bayan Kowalski",
+   "art": "kowalski",
+   "intro": [
+    [
+     "Bayan Kowalski",
+     "Güzeldi. Kirayı unutma."
+    ]
+   ],
+   "claim": "Güzeldi. Kirayı unutma.",
+   "topics": [],
+   "no_note": true
   }
  },
  "scenes": {
@@ -2436,7 +2558,7 @@
      ],
      [
       "Danny",
-      "Benny. Kowalski'nin torunu. Fidye notunu benim kodumla yazmıştı. Ona ben öğretmedim, kendisi buldu. İyi çocuk."
+      "Benny. Kowalski'nin torunu. Defterini benim kodumla yazmıştı. Ona ben öğretmedim, kendisi buldu. İyi çocuk."
      ]
     ],
     "miss_lines": [
@@ -2578,7 +2700,8 @@
      "lines": [
       [
        "",
-       "Riley salona girdi. Arkasında Teddy, elinde mikrofonla."
+       "Riley salona girdi. Arkasında Teddy, elinde mikrofonla.",
+       "enter:riley_son,teddy_son"
       ],
       [
        "Oscar",
@@ -2599,6 +2722,11 @@
       [
        "Danny",
        "Sonunda. Perdeyi sen kapattın, Oscar. İlk defa."
+      ],
+      [
+       "",
+       "Riley'nin önünde yürüdü. Kapıda durdu, tavandaki spota baktı, bir işaret yaptı. Işık söndü.",
+       "exit:danny,riley_son"
       ]
      ]
     },
@@ -2670,7 +2798,12 @@
       ],
       [
        "",
-       "Eğildik. Salon boştu. Kapının yanında Maya alkışladı. Sonra Jamie. Sonra kapıda Bayan Kowalski, kucağında Bay Fındık'la."
+       "Eğildik. Salon boştu. Kapının yanında Maya alkışladı."
+      ],
+      [
+       "",
+       "Sonra Jamie. Sonra Bayan Kowalski. Bay Fındık Jamie'nin kucağındaydı, kimse onu alkışa zorlamadı.",
+       "enter:jamie_son,kowalski_son"
       ],
       [
        "Danny",
@@ -2678,7 +2811,13 @@
       ],
       [
        "",
-       "Danny eldivenli elini omzuma koydu. Sonra Riley'e döndü, kendi yürüdü."
+       "Danny eldivenli elini omzuma koydu. Kapıda Riley bekliyordu.",
+       "enter:riley_alkis"
+      ],
+      [
+       "",
+       "Kimse onu çağırmadı. Kendi yürüdü.",
+       "exit:danny,riley_alkis"
       ]
      ]
     }
@@ -2691,111 +2830,211 @@
    }
   ],
   "epilogue": {
-   "art": "cutscene/pencere",
-   "lines": [
-    [
-     "",
-     "Danny Rourke 1998 dosyasının yeniden açılmasında ifade verdi. Calloway de. Gloriana bir ay sonra tekrar açıldı. Kapaksız.",
-     "if:flag:son_perde"
-    ],
-    [
-     "",
-     "Teddy kaydı ertesi sabah yayınladı. Kimse 'kaza' demedi. Ben de demedim.",
-     "if:flag:son_perde"
-    ],
-    [
-     "",
-     "Ertesi sabah Gloriana'nın kapağı mühürlendi. Aşağıda bir şilte, bir eldiven ve bir kart buldular: 'Teşekkürler, Oscar. -D.'",
-     "if:flag:son_kaybolan"
-    ],
-    [
-     "",
-     "Moretti üç ay boyunca kanalı taradı. Ceset çıkmadı. Bu sefer kimse aramayı bırakmadı. Bir tek ben.",
-     "if:flag:son_kaybolan"
-    ],
-    [
-     "",
-     "Danny altı ay yattı. Hakim 'sahte ölüm, belgede sahtecilik' dedi. 'Sahnede ilk iyi selam' demedi. Ben dedim.",
-     "if:flag:son_alkis"
-    ],
-    [
-     "",
-     "Her ziyaret günü bir çizim getirdim, Danny bir tane verdi. Kapaksız numaralar. Kimsenin düşmediği.",
-     "if:flag:son_alkis"
-    ],
-    [
-     "",
-     "Bay Fındık Kowalski'ye döndü. Kira beş yıl peşin ödenmişti. Kowalski bana yine de fatura yolladı. Havuç için."
-    ],
-    [
-     "",
-     "Ofisime döndüm. Kapı açıldı. Maya iki kahveyle girdi."
-    ],
-    [
-     "Oscar",
-     "Sıcak mı?"
-    ],
-    [
-     "Maya",
-     "Abartma."
-    ],
-    [
-     "Maya",
-     "Calloway'in yerine beni önerdiler. Danışmanım olur musun?",
-     "if:flag:son_perde"
-    ],
-    [
-     "Maya",
-     "Bir sihirbaz kaçıran danışmanla çalışmak. Annem görse... Neyse. Annem yok artık.",
-     "if:flag:son_kaybolan"
-    ],
-    [
-     "Oscar",
-     "Kulağında bir şey var."
-    ],
-    [
-     "",
-     "Elimi Maya'nın kulağına götürdüm. Avucumda bozuk para yoktu.",
-     "if:flag:son_alkis,bag:14"
-    ],
-    [
-     "",
-     "Bir yüzük vardı.",
-     "if:flag:son_alkis,bag:14"
-    ],
-    [
-     "Maya",
-     "...Penn. Bu numarayı ne zamandır çalışıyorsun?",
-     "if:flag:son_alkis,bag:14"
-    ],
-    [
-     "Oscar",
-     "Beş yıl. Ortağım yoktu.",
-     "if:flag:son_alkis,bag:14"
-    ],
-    [
-     "Maya",
-     "Evet. Ama kahveyi yine sen getiriyorsun.",
-     "if:flag:son_alkis,bag:14"
-    ],
-    [
-     "",
-     "Elimi Maya'nın kulağına götürdüm. Bir bozuk para çıktı. Maya gülmedi. Sonra güldü.",
-     "if:!flag:son_alkis"
-    ],
-    [
-     "",
-     "Elimi Maya'nın kulağına götürdüm. Bir bozuk para çıktı. Maya gülmedi. Sonra güldü.",
-     "if:flag:son_alkis,!bag:14"
-    ],
-    [
-     "Oscar",
-     "Kahve soğumadan iç, Cole. Bu şehirde her şey kaybolur."
-    ],
-    [
-     "",
-     "Masadaki borç defterini açtım. Kırmızı kalemle son satırı çizdim. Altına yazdım: Ödendi."
-    ]
+   "scenes": [
+    {
+     "title": "Ertesi sabah.",
+     "art": "cutscene/radyo",
+     "if": [
+      "flag:son_perde"
+     ],
+     "lines": [
+      [
+       "",
+       "Teddy kaydı sabah haberlerinde yayınladı. Kimse 'kaza' demedi. Ben de demedim."
+      ],
+      [
+       "",
+       "Danny 1998 dosyasında ifade verdi. Calloway de. Gloriana bir ay sonra yeniden açıldı. Kapaksız."
+      ]
+     ]
+    },
+    {
+     "title": "Ertesi sabah. Gloriana.",
+     "art": "rooms/gloriana_dis_gunduz",
+     "if": [
+      "flag:son_kaybolan"
+     ],
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 110,
+       "y": 180
+      },
+      {
+       "art": "polis1",
+       "x": 165,
+       "y": 180,
+       "left": true
+      }
+     ],
+     "lines": [
+      [
+       "Riley",
+       "Kapağı mühürledik. Aşağıda bir şilte, bir eldiven, bir de kart vardı. Kart size."
+      ],
+      [
+       "",
+       "'Teşekkürler, Oscar. -D.'"
+      ],
+      [
+       "",
+       "Moretti üç ay boyunca kanalı taradı. Ceset çıkmadı. Bu sefer kimse aramayı bırakmadı. Bir tek ben.",
+       "if:flag:son_kaybolan"
+      ]
+     ]
+    },
+    {
+     "title": "Bir ay sonra. Ravenport Cezaevi, ziyaret günü.",
+     "if": [
+      "flag:son_alkis"
+     ],
+     "lines": [
+      [
+       "",
+       "Hakim 'sahte ölüm, belgede sahtecilik' dedi, altı ay verdi. 'Sahnede ilk iyi selam' demedi. Ben dedim."
+      ],
+      [
+       "Danny",
+       "Bak. Bunda kapak yok. Kol yok. Kimse düşmüyor."
+      ],
+      [
+       "Oscar",
+       "Peki numara nerede?"
+      ],
+      [
+       "Danny",
+       "Sen her hafta geliyorsun ya."
+      ]
+     ]
+    },
+    {
+     "title": "Kowalski'nin evi.",
+     "art": "rooms/kowalski_ev",
+     "actors": [
+      {
+       "art": "kowalski",
+       "x": 150,
+       "y": 172
+      },
+      {
+       "art": "jamie",
+       "x": 190,
+       "y": 172,
+       "left": true
+      },
+      {
+       "art": "benny",
+       "x": 222,
+       "y": 172,
+       "left": true
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Bay Fındık kafesine döndü. Jamie kapağı iki kere kontrol etti."
+      ],
+      [
+       "Bayan Kowalski",
+       "Kira beş yıl peşin ödenmiş, Penn. Havuç hariç."
+      ],
+      [
+       "",
+       "Havucun faturasını elime verdi. Üç dolar kırk sent."
+      ]
+     ]
+    },
+    {
+     "title": "Ofisim.",
+     "art": "rooms/oscar_ofis",
+     "actors": [
+      {
+       "art": "oscar",
+       "x": 150,
+       "y": 180
+      },
+      {
+       "art": "maya",
+       "x": 196,
+       "y": 180,
+       "left": true,
+       "hidden": true
+      }
+     ],
+     "lines": [
+      [
+       "",
+       "Kapı açıldı. Maya iki kahveyle girdi.",
+       "show:maya",
+       "sfx:door"
+      ],
+      [
+       "Oscar",
+       "Sıcak mı?"
+      ],
+      [
+       "Maya",
+       "Abartma."
+      ],
+      [
+       "Maya",
+       "Calloway'in yerine beni önerdiler. Danışmanım olur musun?",
+       "if:flag:son_perde"
+      ],
+      [
+       "Maya",
+       "Bir sihirbaz kaçıran danışmanla çalışmak. Annem görse... Neyse. Annem yok artık.",
+       "if:flag:son_kaybolan"
+      ],
+      [
+       "Oscar",
+       "Kulağında bir şey var."
+      ],
+      [
+       "",
+       "Elimi Maya'nın kulağına götürdüm. Avucumda bozuk para yoktu.",
+       "if:flag:son_alkis,bag:14"
+      ],
+      [
+       "",
+       "Bir yüzük vardı.",
+       "if:flag:son_alkis,bag:14"
+      ],
+      [
+       "Maya",
+       "...Penn. Bu numarayı ne zamandır çalışıyorsun?",
+       "if:flag:son_alkis,bag:14"
+      ],
+      [
+       "Oscar",
+       "Beş yıl. Ortağım yoktu.",
+       "if:flag:son_alkis,bag:14"
+      ],
+      [
+       "Maya",
+       "Evet. Ama kahveyi yine sen getiriyorsun.",
+       "if:flag:son_alkis,bag:14"
+      ],
+      [
+       "",
+       "Elimi Maya'nın kulağına götürdüm. Bir bozuk para çıktı. Maya gülmedi. Sonra güldü.",
+       "if:!flag:son_alkis"
+      ],
+      [
+       "",
+       "Elimi Maya'nın kulağına götürdüm. Bir bozuk para çıktı. Maya gülmedi. Sonra güldü.",
+       "if:flag:son_alkis,!bag:14"
+      ],
+      [
+       "Oscar",
+       "Kahve soğumadan iç, Cole. Bu şehirde her şey kaybolur."
+      ],
+      [
+       "",
+       "Masadaki borç defterini açtım. Kırmızı kalemle son satırı çizdim. Altına yazdım: Ödendi."
+      ]
+     ]
+    }
    ]
   },
   "carry_flags": [
@@ -2806,37 +3045,192 @@
  },
  "goals": [
   {
-   "text": "Bay Fındık'ı kim aldı?",
+   "text": "Kowalski koridorda bağırıyor. Kapısına git.",
+   "until": [
+    "visited:kowalski_ev"
+   ]
+  },
+  {
+   "text": "Masandaki pimi ve defter sayfasını yanına al.",
+   "requires": [
+    "!clue:pim_1998|!clue:danny_sayfa"
+   ],
+   "until": [
+    "clue:pim_1998",
+    "clue:danny_sayfa"
+   ],
+   "room": "oscar_ofis"
+  },
+  {
+   "text": "Tavşan kafesine bak.",
+   "requires": [
+    "visited:kowalski_ev"
+   ],
    "until": [
     "clue:vesper_kart"
    ]
   },
   {
-   "text": "Vesper'in parası nereden çıkıyor?",
+   "text": "Jamie'nin bisikleti İskele 14'te. Oraya git.",
+   "requires": [
+    "clue:vesper_kart"
+   ],
    "until": [
+    "visited:iskele"
+   ]
+  },
+  {
+   "text": "Vesper'in parasını sür. FCD'de Şef'in dosyasını iste.",
+   "requires": [
+    "clue:vesper_kart"
+   ],
+   "until": [
+    "clue:hesap_dokumu"
+   ]
+  },
+  {
+   "text": "Jamie'nin bisikletine bak.",
+   "requires": [
+    "visited:iskele"
+   ],
+   "until": [
+    "clue:teslimat_listesi"
+   ]
+  },
+  {
+   "text": "Tommy her gün iskelede. Jamie'yi ona sor.",
+   "requires": [
+    "visited:iskele",
+    "flag:seen_tommy"
+   ],
+   "until": [
+    "asked:tommy:Bisikletli çocuk?"
+   ]
+  },
+  {
+   "text": "Kutu 14 iskeledeki postanede. Aç.",
+   "requires": [
     "ded:d_kutu"
-   ]
-  },
-  {
-   "text": "Danny Rourke kimden saklanıyor?",
+   ],
    "until": [
-    "ded:d_odendi"
+    "clue:kutu_defteri"
    ]
   },
   {
-   "text": "Danny ile Jamie nerede?",
+   "text": "Kutudan şifreli bir defter çıktı. Bunu Benny çözer.",
+   "requires": [
+    "clue:kutu_defteri"
+   ],
+   "until": [
+    "clue:cozulmus_defter"
+   ]
+  },
+  {
+   "text": "Defterde Moretti'nin adı var. Fırına git.",
+   "requires": [
+    "clue:cozulmus_defter"
+   ],
+   "until": [
+    "flag:seen_moretti"
+   ]
+  },
+  {
+   "text": "Moretti 'hâlâ borçlu' diyor. Çözülmüş defteri göster.",
+   "requires": [
+    "clue:cozulmus_defter",
+    "flag:seen_moretti"
+   ],
+   "until": [
+    "clue:moretti_itiraf"
+   ]
+  },
+  {
+   "text": "Danny'nin saklandığı yeri bul.",
+   "requires": [
+    "flag:aksam"
+   ],
    "until": [
     "visited:kanal_atolye"
    ]
   },
   {
-   "text": "Danny bu gece ne yapmak istiyor?",
+   "text": "Walter Benny'yle yazışıyor. Benny'ye uğra.",
+   "requires": [
+    "flag:aksam",
+    "!clue:walter_mektubu"
+   ],
    "until": [
-    "flag:gece"
+    "clue:walter_mektubu"
    ]
   },
   {
-   "text": "Perde açıldı. Danny seni bekliyor.",
+   "text": "Riley büroda sana bir not saklıyor.",
+   "requires": [
+    "flag:aksam",
+    "!clue:lily_notu"
+   ],
+   "until": [
+    "clue:lily_notu"
+   ]
+  },
+  {
+   "text": "Danny'nin yeri köprünün altında. Kayıkhane 7'ye git.",
+   "requires": [
+    "ded:d_atolye"
+   ],
+   "until": [
+    "visited:kanal_atolye"
+   ]
+  },
+  {
+   "text": "Jamie'yle konuş.",
+   "requires": [
+    "visited:kanal_atolye"
+   ],
+   "until": [
+    "flag:seen_jamie"
+   ]
+  },
+  {
+   "text": "Danny'nin çizim masasını incele.",
+   "requires": [
+    "visited:kanal_atolye"
+   ],
+   "until": [
+    "clue:eldiven",
+    "clue:kapak_cizimi"
+   ]
+  },
+  {
+   "text": "Kırık pim hâlâ ofisindeki masada. Al.",
+   "requires": [
+    "clue:eldiven",
+    "!clue:pim_1998"
+   ],
+   "until": [
+    "clue:pim_1998"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "pairs"
+   ]
+  },
+  {
+   "text": "Danny Gloriana'da bekliyor. İçeri gir.",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "visited:sahne"
+   ]
+  },
+  {
+   "text": "Danny'yle yüzleş.",
+   "requires": [
+    "visited:sahne"
+   ],
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -2985,5 +3379,85 @@
    ],
    "desc": "Sahneden kalma. Üstümü arayan olursa 'dekor' diyorum."
   }
- }
+ },
+ "default_flags": [
+  [
+   "calloway_affedildi",
+   "calloway_bildirildi"
+  ],
+  [
+   "maya_kaldi",
+   "maya_gitti"
+  ],
+  [
+   "lillian_tutuklandi",
+   "lillian_birakildi"
+  ]
+ ],
+ "notes": [
+  {
+   "id": "n_islik",
+   "title": "Gece gelen ıslık",
+   "text": "Kowalski eski bir şarkının ıslığını duymuş. Danny'yle koridorda çaldığımız şarkı.",
+   "when": [
+    "asked:kowalski:Gece bir şey duydunuz mu?"
+   ]
+  },
+  {
+   "id": "n_araba",
+   "title": "Jamie'nin bindiği araba",
+   "text": "Eski, siyah olmayan bir araba. Arkasında bir tavşan kafesi varmış.",
+   "when": [
+    "asked:tommy:Bisikletli çocuk?"
+   ]
+  },
+  {
+   "id": "n_kira",
+   "title": "Kutu 14'ün kirası",
+   "text": "Nakit, zarfla geliyor. Zarfı da Jamie getiriyor. Sahibini gören yok.",
+   "when": [
+    "asked:tommy:Kutu 14 kimin?"
+   ]
+  },
+  {
+   "id": "n_frankie",
+   "title": "Köprünün altı",
+   "text": "Frankie Jamie'yi kanala kadar izlemiş. Köprünün altında kaybolmuş.",
+   "when": [
+    "asked:frankie:Jamie'yi gördün mü?"
+   ]
+  },
+  {
+   "id": "n_uc",
+   "title": "Üç araba",
+   "text": "Moretti bu akşam Gloriana'ya üç araba yolluyor.",
+   "when": [
+    "asked:frankie:Moretti ne yapacak?"
+   ]
+  },
+  {
+   "id": "n_borc",
+   "title": "Kırk bin dolar",
+   "text": "Mart 1999'da ödenmiş. Moretti parayı değil, Danny'yi istiyor.",
+   "when": [
+    "clue:moretti_itiraf"
+   ]
+  },
+  {
+   "id": "n_solel",
+   "title": "Sol el",
+   "text": "Danny sağ elle çizerdi. Atölyedeki kalemler sol el için ayarlı.",
+   "when": [
+    "looked:kanal_atolye:Çizim masası"
+   ]
+  },
+  {
+   "id": "n_jamie",
+   "title": "Jamie'nin anlattığı",
+   "text": "Danny Jamie'nin borcunu ödemiş. Bu gece Gloriana'da, kapağın üstünde duracakmış.",
+   "when": [
+    "asked:jamie:Danny nerede?"
+   ]
+  }
+ ]
 }
