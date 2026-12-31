@@ -16,7 +16,8 @@
   "nina": "vivian",
   "ray": "gus",
   "lorraine": "rosa",
-  "teddy": "toby"
+  "teddy": "toby",
+  "jamie_kurye": "jamie"
  },
  "cutscene": [
   {
@@ -701,8 +702,36 @@
      "art": "ray",
      "x": 115,
      "hide_if_flag": [
-      "gun2"
+      "ray_goturuldu"
      ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "riley_ray",
+     "art": "polis1",
+     "x": 88,
+     "requires_flag": [
+      "gun2"
+     ],
+     "hide_if_flag": [
+      "ray_goturuldu"
+     ],
+     "no_lock": true,
+     "once": true
+    },
+    {
+     "type": "npc",
+     "dialogue": "nina_lobi",
+     "art": "nina",
+     "x": 262,
+     "requires_flag": [
+      "gun2"
+     ],
+     "hide_if_flag": [
+      "ray_goturuldu"
+     ],
+     "no_lock": true,
+     "once": true
     },
     {
      "type": "door",
@@ -1045,52 +1074,30 @@
        "pre_lines": [
         [
          "",
-         "Makarayı taktım.",
+         "Makarayı taktım. Oynat tuşuna bastım.",
          "sfx:bant_tak"
+        ],
+        [
+         "",
+         "Sid'in sesi: 'Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru...'",
+         "voice:sid_yayin"
+        ],
+        [
+         "",
+         "Bir dinleyici mektubu okudu, sonra hafif bir caz çaldı. Dün gece dinlediğim yayının aynısı.",
+         "voice:"
+        ],
+        [
+         "",
+         "Kısacık bir tık.",
+         "sfx:click"
+        ],
+        [
+         "",
+         "Silah sesi. Ardından sadece cızırtı.",
+         "sfx:gunshot"
         ]
        ],
-       "tape": {
-        "length": 22,
-        "splice": [
-         14.2,
-         15.4
-        ],
-        "intro": "Bant çalıyor. Silah sesinden hemen önce kısa bir 'tık' var. Onu duyunca durdur (boşluk ya da makineye tıkla).",
-        "early": "Daha değil. Tekrar oynat, silahtan hemen önceki tık sesini bekle.",
-        "wrong": "Kaçırdın. Bant biraz geri sarıldı. Silahtan hemen önceki tıkta durdur.",
-        "win": "Kesik! Bant burada kesilip yapıştırılmış. Silah sesi sonradan eklenmiş.",
-        "segments": [
-         {
-          "from": 0,
-          "to": 9.7,
-          "text": "Sid: \"Saat tam 23:00, Ravenport. Bu gece gökyüzü kupkuru...\"",
-          "voice": "sid_yayin"
-         },
-         {
-          "from": 9.7,
-          "to": 14.0,
-          "text": "(Sid bir dinleyici mektubu okuyor. Sonra hafif bir caz.)"
-         },
-         {
-          "from": 14.2,
-          "to": 15.4,
-          "text": "...tık.",
-          "sfx": "click"
-         },
-         {
-          "from": 15.4,
-          "to": 16.4,
-          "text": "BAM.",
-          "sfx": "gunshot",
-          "shot": true
-         },
-         {
-          "from": 16.4,
-          "to": 22,
-          "text": "Cızırtı. Başka hiçbir şey yok."
-         }
-        ]
-       },
        "lines": [
         [
          "Oscar",
@@ -1165,15 +1172,38 @@
      "locked_lines": [
       [
        "Maya",
-       "İzin yok, Penn. Kapı kolu da buna dahil."
+       "İzin yok, Penn. Kapı kolu da buna dahil.",
+       "if:!flag:gun2"
       ],
       [
        "Oscar",
-       "Kapı kolu masumdur."
+       "Kapı kolu masumdur.",
+       "if:!flag:gun2"
       ],
       [
        "Maya",
-       "Kimse masum değil."
+       "Kimse masum değil.",
+       "if:!flag:gun2"
+      ],
+      [
+       "",
+       "İçeriden koli bandı sesi geliyordu. Nina toplanıyordu.",
+       "if:flag:gun2"
+      ],
+      [
+       "Maya",
+       "İzin için Şef'e bir sebep götürmem lazım. 'İçime doğdu' saymıyor.",
+       "if:flag:gun2"
+      ],
+      [
+       "Maya",
+       "Kapıdaki notu Teddy'ye bir gösterelim. Yazmadıysa kim yazdı, oradan yürürüz.",
+       "if:flag:gun2,!flag:teddy_not"
+      ],
+      [
+       "Maya",
+       "Teddy yazmadıysa elimizde sahipsiz bir not var. Onu panodaki mektuplarla karşılaştır.",
+       "if:flag:gun2,flag:teddy_not"
       ]
      ]
     }
@@ -1353,11 +1383,16 @@
     ],
     [
      "",
-     "Kapıda bir kurye çocuk bize çarpıp geçti. Garson arkasından seslendi: 'Jamie! Paketini unuttun!'"
+     "Sarı montlu bir kurye çocuk tezgahtan fırladı, omzuma çarpıp kapıdan çıktı.",
+     "exit:jamie_kafe"
+    ],
+    [
+     "Lorraine",
+     "Jamie! Paranın üstünü unuttun!"
     ],
     [
      "",
-     "Maya olduğu yerde dondu. Çocuk sokağın kalabalığına karıştı."
+     "Maya olduğu yerde dondu. Çocuk çoktan sokağa karışmıştı."
     ],
     [
      "Oscar",
@@ -1431,6 +1466,15 @@
        "Sid 23:00'te 'kupkuru' demişti. Ya hiç pencereye bakmadı, ya da o cümleyi 23:00'te söylemedi."
       ]
      ]
+    },
+    {
+     "type": "npc",
+     "dialogue": "jamie_kafe",
+     "art": "jamie_kurye",
+     "x": 120,
+     "no_lock": true,
+     "once": true,
+     "faces": "right"
     }
    ],
    "ambient": "amb_kafe"
@@ -1941,9 +1985,9 @@
     "mektup"
    ],
    "requires": [
-    "flag:teddy_not"
+    "flag:teddy_not|asked:teddy:Kapıdaki şişe sizin miydi?"
    ],
-   "not_yet": "Oscar: Notun altında 'T' var. Önce Teddy'ye notu gösterelim, ne diyecek görelim.",
+   "not_yet": "Oscar: Notun altında 'T' var. Önce radyoda Teddy'yle konuşalım, ne diyecek görelim.",
    "text": "Notu Teddy yazmadı. Gece Kuşu'nun daktilosu yazdı. Biri Teddy'yi yakmaya çalışmış.",
    "where": "Kapıdaki notu panodaki mektuplarla karşılaştır.",
    "q": "Kapıdaki notu gerçekten Teddy mi yazdı?",
@@ -3091,11 +3135,51 @@
    "intro": [
     [
      "Riley",
-     "Şüpheli ofisinde. Kelepçe takılı."
+     "Merdivende koluma çarptı, danışman. Kahvem döküldü."
     ]
    ],
-   "claim": "Görevdeyim.",
-   "topics": []
+   "claim": "Kelepçe takılı, kahve dökülü.",
+   "topics": [],
+   "no_note": true
+  },
+  "riley_ray": {
+   "name": "Memur Riley",
+   "art": "polis1",
+   "intro": [
+    [
+     "Riley",
+     "Dunn bende."
+    ]
+   ],
+   "claim": "Dunn bende.",
+   "topics": [],
+   "no_note": true
+  },
+  "nina_lobi": {
+   "name": "Nina Voss",
+   "art": "nina",
+   "intro": [
+    [
+     "Nina",
+     "Ben kontrol odasındayım."
+    ]
+   ],
+   "claim": "Ben kontrol odasındayım.",
+   "topics": [],
+   "no_note": true
+  },
+  "jamie_kafe": {
+   "name": "Kurye çocuk",
+   "art": "jamie_kurye",
+   "intro": [
+    [
+     "",
+     "Acelesi vardı."
+    ]
+   ],
+   "claim": "...",
+   "topics": [],
+   "no_note": true
   },
   "nina_kapi": {
    "name": "Nina Voss",
@@ -3106,7 +3190,8 @@
     ]
    ],
    "claim": "Stüdyoda bekliyorum.",
-   "topics": []
+   "topics": [],
+   "no_note": true
   },
   "nina_studyo": {
    "name": "Nina Voss",
@@ -3117,18 +3202,20 @@
     ]
    ],
    "claim": "Bant masada.",
-   "topics": []
+   "topics": [],
+   "no_note": true
   },
   "nina_kelepce": {
    "name": "Nina Voss",
    "intro": [
     [
      "Nina",
-     "Söyleyeceklerimi ofisimde söylerim."
+     "Söyleyeceklerimi sorguda söylerim, Oscar Bey."
     ]
    ],
-   "claim": "Ofisimde konuşuruz.",
-   "topics": []
+   "claim": "Sorguda konuşuruz.",
+   "topics": [],
+   "no_note": true
   },
   "nina3": {
    "name": "Nina Voss",
@@ -3440,9 +3527,7 @@
   {
    "flag": "gun2",
    "rooms": [
-    "radyo_lobi",
-    "studyo",
-    "kontrol"
+    "radyo_lobi"
    ],
    "requires": [
     "clue:tabanca",
@@ -3453,15 +3538,55 @@
    "lines": [
     [
      "Maya",
-     "Şef'i aradım. Tabanca Ray'in dolabından çıktı. Şef için dava kapandı, Ray'i götürüyorlar."
+     "Şef'i aradım. Tabanca Ray'in çekmecesinden çıktı. Onun için dava kapandı."
+    ],
+    [
+     "Riley",
+     "Ray Dunn? Ellerini göreyim.",
+     "enter:riley_ray"
+    ],
+    [
+     "Ray",
+     "Ben mi? Durun. O tabancayı oraya ben koymadım!"
+    ],
+    [
+     "Riley",
+     "Merkezde anlatırsın."
+    ],
+    [
+     "Nina",
+     "Ray? Ne oluyor burada?",
+     "enter:nina_lobi"
+    ],
+    [
+     "Nina",
+     "Otuz yıldır bu binadaydı. Olamaz."
+    ],
+    [
+     "Ray",
+     "Arşivi kilitleyin! Bantlara nem değmesin!"
+    ],
+    [
+     "",
+     "Riley onu yağmura çıkardı. Ray son ana kadar arşiv kapısına baktı.",
+     "exit:ray,riley_ray"
+    ],
+    [
+     "Nina",
+     "Ben kalıyorum. Birinin istasyonu sabaha kadar açık tutması lazım."
+    ],
+    [
+     "",
+     "Kontrol odasına döndü. Arkasından kapı yavaşça kapandı.",
+     "exit:nina_lobi"
     ],
     [
      "Oscar",
-     "Ray tabancayı saklıyorsa neden kendi adını yazdığı dolaba koysun?"
+     "Tabancayı saklayan adam, neden kendi adını yazdığı dolaba koysun?"
     ],
     [
      "Maya",
-     "Bilmiyorum. Kapıdaki not da Teddy'yi gösteriyor. Sabah ikisine de bakarız."
+     "Bilmiyorum. Kapıdaki not da Teddy Marsh'ı gösteriyor. Sabah ikisine de bakarız."
     ]
    ],
    "cards": [
@@ -3482,15 +3607,22 @@
    "after_lines": [
     [
      "Maya",
-     "Günaydın. Şef otopsiyi bekliyor, Ray de aşağıda gözaltında."
+     "Günaydın. Ray gözaltında, Şef de otopsiyi bekliyor."
     ],
     [
      "Maya",
-     "Teddy Marsh radyoda, Sid'in koltuğunda sabah programı yapıyor. Sid'in eski karısı Lorraine de kafede çalışıyor."
+     "Teddy Marsh bu sabah Sid'in koltuğuna oturmuş, programı o yapıyor. Sid'in eski karısı Lorraine de kafede çalışıyor."
+    ],
+    [
+     "Maya",
+     "Nina hâlâ istasyonda. Ofisine kapanmış, eşyalarını topluyormuş. İzin olmadan o kapıdan giremeyiz."
     ]
    ],
    "msg": "Arabaya bin: harita açılır.",
-   "day_time": "sabah"
+   "day_time": "sabah",
+   "set_flag": [
+    "ray_goturuldu"
+   ]
   },
   {
    "flag": "izin_nina",
@@ -3949,43 +4081,287 @@
  "music": "vaka2",
  "goals": [
   {
-   "text": "Şef Calloway büroda bekliyor.",
+   "text": "Radyo binasına gir.",
    "until": [
-    "flag:briefed"
+    "visited:radyo_lobi"
    ]
   },
   {
-   "text": "Olay yeri: Ravenport Radyosu.",
-   "until": [
-    "visited:radyo_onu"
-   ]
-  },
-  {
-   "text": "Sid Harlow canlı yayında nasıl vuruldu?",
+   "text": "Binayı gez. Sid'in nasıl vurulduğunu öğren.",
+   "requires": [
+    "visited:radyo_lobi"
+   ],
    "until": [
     "flag:gun2"
    ]
   },
   {
-   "text": "Şef, Ray'in yaptığına emin. Ya biri bizi ona yolladıysa?",
+   "text": "Lobideki arşivciyle konuş.",
+   "requires": [
+    "visited:radyo_lobi"
+   ],
+   "until": [
+    "flag:seen_ray"
+   ]
+  },
+  {
+   "text": "Stüdyoyu iyice ara.",
+   "requires": [
+    "visited:studyo"
+   ],
+   "until": [
+    "clue:bant_kutusu",
+    "clue:tehdit_notu",
+    "clue:mektup"
+   ]
+  },
+  {
+   "text": "Yapımcı Nina'yla konuş.",
+   "requires": [
+    "visited:kontrol"
+   ],
+   "until": [
+    "flag:seen_nina"
+   ]
+  },
+  {
+   "text": "Kilitli çekmecenin anahtarı Ray'de. Onu oyalayacak bir şey bul.",
+   "requires": [
+    "looked:radyo_lobi:Arşiv dolabı",
+    "!clue:teddy_sise"
+   ],
+   "until": [
+    "clue:arsiv_anahtari"
+   ]
+  },
+  {
+   "text": "Viski şişesi Ray'i yumuşatır. Ona götür.",
+   "requires": [
+    "clue:teddy_sise",
+    "flag:seen_ray"
+   ],
+   "until": [
+    "clue:arsiv_anahtari"
+   ]
+  },
+  {
+   "text": "Ray'in anahtarını lobideki dolapta dene.",
+   "requires": [
+    "clue:arsiv_anahtari"
+   ],
+   "until": [
+    "clue:tabanca"
+   ]
+  },
+  {
+   "text": "Çöpteki makarayı dinle. Kontrol odasında makine var.",
+   "requires": [
+    "clue:bant_kutusu"
+   ],
+   "until": [
+    "clue:bant_makinesi"
+   ]
+  },
+  {
+   "text": "Tabanca Ray'in dolabından çıktı. Lobiye, Ray'in yanına dön.",
+   "requires": [
+    "clue:tabanca",
+    "clue:bant_makinesi",
+    "flag:seen_nina",
+    "flag:seen_ray"
+   ],
+   "until": [
+    "flag:gun2"
+   ]
+  },
+  {
+   "text": "Ray'e tuzak kurulmuş olabilir. Teddy radyoda, Lorraine kafede.",
+   "requires": [
+    "flag:gun2"
+   ],
    "until": [
     "ded:d_tuzak"
    ]
   },
   {
-   "text": "Gece Kuşu kim?",
+   "text": "Tabancayı Ray'e sor.",
+   "requires": [
+    "flag:gun2"
+   ],
    "until": [
-    "clue:taslaklar"
+    "pressed:ray2"
    ]
   },
   {
-   "text": "Nina stüdyoda bir bant bıraktığını söylüyor. Neden şimdi?",
+   "text": "Otopsi sonucunu Şef'ten al.",
+   "requires": [
+    "flag:gun2"
+   ],
+   "until": [
+    "clue:otopsi"
+   ]
+  },
+  {
+   "text": "Sid'in kahvesi kaçta soğudu, bul. Stüdyoda Oscar'ın Gözü'nü kullan.",
+   "requires": [
+    "clue:otopsi",
+    "!clue:kahve",
+    "visited:studyo"
+   ],
+   "until": [
+    "clue:kahve"
+   ]
+  },
+  {
+   "text": "Kapıdaki notun altında T yazıyor. Teddy'ye göster.",
+   "requires": [
+    "flag:seen_teddy",
+    "clue:tehdit_notu"
+   ],
+   "until": [
+    "flag:teddy_not|asked:teddy:Kapıdaki şişe sizin miydi?"
+   ]
+  },
+  {
+   "text": "Stüdyoda, kontrol odası kapısına bir kağıt sıkışmış. Ona bak.",
+   "requires": [
+    "flag:seen_teddy",
+    "!clue:tehdit_notu"
+   ],
+   "until": [
+    "clue:tehdit_notu"
+   ]
+  },
+  {
+   "text": "Notu, panodaki Gece Kuşu mektuplarıyla karşılaştır.",
+   "requires": [
+    "flag:teddy_not|asked:teddy:Kapıdaki şişe sizin miydi?",
+    "clue:tehdit_notu"
+   ],
+   "until": [
+    "ded:d_tuzak"
+   ]
+  },
+  {
+   "text": "Lorraine bir şey saklıyor. Giriş defterini hatırlat.",
+   "requires": [
+    "flag:seen_lorraine",
+    "clue:giris_defteri"
+   ],
+   "until": [
+    "pressed:lorraine"
+   ]
+  },
+  {
+   "text": "Sid, Lorraine'e bir zarf bırakmış. O zarfı bul.",
+   "requires": [
+    "clue:ajanda"
+   ],
+   "until": [
+    "clue:zarf"
+   ]
+  },
+  {
+   "text": "İzin çıktı. Kontrol odasından Nina'nın ofisine geç.",
+   "requires": [
+    "flag:izin_nina"
+   ],
+   "until": [
+    "visited:nina_ofis"
+   ]
+  },
+  {
+   "text": "Nina'nın ofisini ara.",
+   "requires": [
+    "visited:nina_ofis"
+   ],
+   "until": [
+    "flag:cekmece_acik"
+   ]
+  },
+  {
+   "text": "Çekmece şifreli. Defterindeki mektup notuna bak.",
+   "requires": [
+    "flag:cekmece_bakildi"
+   ],
+   "until": [
+    "flag:cekmece_acik"
+   ]
+  },
+  {
+   "text": "Nina stüdyoda bekliyor. Bandı dinlemeye git.",
+   "requires": [
+    "flag:cekmece_acik"
+   ],
    "until": [
     "flag:studyo_kurtuldu"
    ]
   },
   {
-   "text": "Sid Harlow'u kim öldürdü?",
+   "text": "Nina FCD'de. Sorgudan önce eksik parçaları tamamla.",
+   "requires": [
+    "flag:studyo_kurtuldu"
+   ],
+   "until": [
+    "flag:vaka_kapandi"
+   ]
+  },
+  {
+   "text": "Lobideki giriş defterini al. O gece binada kim varmış, gör.",
+   "requires": [
+    "flag:studyo_kurtuldu",
+    "!clue:giris_defteri"
+   ],
+   "until": [
+    "clue:giris_defteri"
+   ]
+  },
+  {
+   "text": "Stüdyo masasındaki sözleşmeye bak.",
+   "requires": [
+    "flag:studyo_kurtuldu",
+    "!clue:sozlesme"
+   ],
+   "until": [
+    "clue:sozlesme"
+   ]
+  },
+  {
+   "text": "Otopsi hâlâ Şef'te. Ondan al.",
+   "requires": [
+    "flag:studyo_kurtuldu",
+    "!clue:otopsi"
+   ],
+   "until": [
+    "clue:otopsi"
+   ]
+  },
+  {
+   "text": "Sid'in zarfı hâlâ Lorraine'de. Kafeye uğra.",
+   "requires": [
+    "flag:studyo_kurtuldu",
+    "!clue:zarf"
+   ],
+   "until": [
+    "clue:zarf"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "pairs"
+   ]
+  },
+  {
+   "text": "Kanıtların tamam. FCD'de Nina'yı sorguya al.",
+   "requires": [
+    "flag:studyo_kurtuldu",
+    "ded:d_erken",
+    "ded:d_bant",
+    "ded:d_ciglik",
+    "ded:d_perde",
+    "ded:d_motif"
+   ],
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -4117,7 +4493,7 @@
     "flag:seen_ray"
    ],
    "h1": "Ray o anahtarlığı ölse bırakmaz. Bir yudum bir şey olsa belki, demedi mi?",
-   "h2": "Ray ile konuş, 'Kanıt göster', viski şişesi. Ya da cebinden şişeyi seçip Ray'e kullan. Çubuk sarıdayken bas, birkaç kere.",
+   "h2": "Ray ile konuş, 'Kanıt göster', viski şişesi. Gözü başka yerdeyken anahtarı çek, sana dönerken bırak.",
    "room": "radyo_lobi"
   },
   {
@@ -4125,7 +4501,7 @@
     "clue:bant_makinesi"
    ],
    "h1": "Makine boş dönüyor. Bandı kim çıkardıysa bir yere atmış olmalı.",
-   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan. Bant kendiliğinden çalar: silahtan hemen önceki tık sesinde boşluğa bas ya da makineye tıkla.",
+   "h2": "Stüdyonun çöp kutusundaki makara kutusunu al, kontrol odasındaki bant makinesine kullan.",
    "room": "kontrol"
   },
   {
@@ -4141,11 +4517,60 @@
   },
   {
    "until": [
+    "clue:tehdit_notu"
+   ],
+   "requires": [
+    "visited:studyo"
+   ],
+   "h1": "Kontrol odası kapısına bir kağıt sıkıştırılmış. Postacı böyle çalışmaz.",
+   "h2": "Stüdyonun sağındaki kapıda duran notu al.",
+   "room": "studyo"
+  },
+  {
+   "until": [
+    "clue:mektup"
+   ],
+   "requires": [
+    "visited:studyo"
+   ],
+   "h1": "Sid her gece bir mektup okurdu. Hepsini atmış olamaz.",
+   "h2": "Stüdyonun panosundaki mektupları al.",
+   "room": "studyo"
+  },
+  {
+   "until": [
+    "clue:giris_defteri"
+   ],
+   "requires": [
+    "visited:radyo_lobi"
+   ],
+   "h1": "Bu binaya giren herkes bir yere adını yazıyor.",
+   "h2": "Lobideki masadan giriş defterini al.",
+   "room": "radyo_lobi"
+  },
+  {
+   "until": [
+    "flag:gun2"
+   ],
+   "requires": [
+    "clue:tabanca",
+    "clue:bant_makinesi",
+    "flag:seen_nina",
+    "flag:seen_ray"
+   ],
+   "h1": "Ray'i almaya geliyorlar. Lobide olmak isterim.",
+   "h2": "Lobiye dön."
+  },
+  {
+   "until": [
     "clue:kahve"
    ],
    "h1": "Stüdyoda bir şeye bakıp geçtik gibi geliyor. O gözünle bir daha bak.",
    "h2": "Stüdyoda Oscar'ın Gözü'nü aç ({key:eye}), masadaki kahveyi al.",
-   "room": "studyo"
+   "room": "studyo",
+   "requires": [
+    "visited:studyo"
+   ]
   },
   {
    "until": [
@@ -4159,7 +4584,7 @@
   },
   {
    "until": [
-    "flag:teddy_not"
+    "flag:teddy_not|asked:teddy:Kapıdaki şişe sizin miydi?"
    ],
    "requires": [
     "flag:gun2"
@@ -4169,13 +4594,35 @@
   },
   {
    "until": [
-    "clue:zarf"
+    "clue:ajanda|clue:zarf"
    ],
    "requires": [
     "flag:gun2"
    ],
+   "h1": "Sid'in koltuğuna başkası oturdu ama çekmeceleri hâlâ onun. Dün gece ne planlamış, yazmış olabilir.",
+   "h2": "Stüdyo masasının çekmecesindeki ajandayı al.",
+   "room": "studyo"
+  },
+  {
+   "until": [
+    "clue:zarf"
+   ],
+   "requires": [
+    "flag:gun2",
+    "clue:ajanda"
+   ],
    "h1": "Ajandada 'L.' yazıyor. Eski bir eş, eski bir hesap. Kahvesi de fena değilmiş.",
    "h2": "Lorraine'in yalanını giriş defteriyle yakala, sonra ajandayı göster. Ya da zarfı çantasından kendin al."
+  },
+  {
+   "until": [
+    "visited:nina_ofis"
+   ],
+   "requires": [
+    "flag:izin_nina"
+   ],
+   "h1": "İzin kağıdı cebimde, Penn. O kapıya artık dokunabilirsin.",
+   "h2": "Kontrol odasının sağındaki kapıdan Nina'nın ofisine gir."
   },
   {
    "until": [
@@ -4192,5 +4639,113 @@
  "wires": {
   "title": "Radyonun kabloları",
   "sub": "Yanlış fişleri çıkar, her rengi kendi soketine tak."
- }
+ },
+ "notes": [
+  {
+   "id": "n_yagmur",
+   "title": "Kupkuru gökyüzü",
+   "text": "Sid 23:00'te 'gökyüzü kupkuru' dedi. Yağmur ise akşam erkenden başlamıştı.",
+   "when": [
+    "clue:bant_makinesi|looked:diner:Tezgahtaki gazete"
+   ]
+  },
+  {
+   "id": "n_yalitim",
+   "title": "Ses yalıtımı",
+   "text": "Stüdyonun duvarları ses geçirmiyor. İçeride biri vurulsa lobi duymaz.",
+   "when": [
+    "visited:studyo"
+   ]
+  },
+  {
+   "id": "n_numara",
+   "title": "Gece Kuşu'nun numaraları",
+   "text": "Her mektubun köşesinde bir numara var. Sonuncusu 2847. 'e' harfleri yarım basmış.",
+   "when": [
+    "clue:mektup"
+   ],
+   "art": "items/mektup"
+  },
+  {
+   "id": "n_dolap",
+   "title": "Ray'in dolabı",
+   "text": "Lobideki dosya dolabının alt çekmecesi kilitli. Etiketi R.D. Anahtar Ray'in kemerinde.",
+   "when": [
+    "looked:radyo_lobi:Arşiv dolabı"
+   ]
+  },
+  {
+   "id": "n_rayuyku",
+   "title": "Ray uyumuş",
+   "text": "Ray on buçuk gibi uyuyakalmış. Uyanınca anahtarı yerindeymiş.",
+   "when": [
+    "pressed:ray"
+   ]
+  },
+  {
+   "id": "n_rayalindi",
+   "title": "Ray gözaltında",
+   "text": "Tabanca onun çekmecesinden çıktı. Riley onu lobiden aldı götürdü. 'Ben koymadım' diye bağırdı.",
+   "when": [
+    "flag:ray_goturuldu"
+   ]
+  },
+  {
+   "id": "n_onair",
+   "title": "ON AIR lambası",
+   "text": "Teddy 22:30'da stüdyonun kapısına gitmiş. Kapı kilitli, lamba yanıyormuş. Program 23:00'te başlıyordu.",
+   "when": [
+    "pressed:teddy"
+   ]
+  },
+  {
+   "id": "n_daktilo",
+   "title": "Daktilo",
+   "text": "Teddy notlarını elle yazarmış. Binada daktilo kalan tek yer Nina'nın ofisi.",
+   "when": [
+    "flag:teddy_not|asked:teddy:Kapıdaki şişe sizin miydi?"
+   ]
+  },
+  {
+   "id": "n_plak",
+   "title": "Silah sesi #4",
+   "text": "Ray'in efekt plağı geçen salı raftan kaybolmuş. Arşivin ikinci anahtarı Sid'in masasındaymış.",
+   "when": [
+    "pressed:ray2"
+   ],
+   "art": "items/plak_karti"
+  },
+  {
+   "id": "n_tarih",
+   "title": "12 Ekim 1998",
+   "text": "Plak kartındaki son tarih. Gloriana'nın son gecesi. Maya'ya söylemedim.",
+   "when": [
+    "pressed:ray2"
+   ]
+  },
+  {
+   "id": "n_saat",
+   "title": "Çığlığın arkasındaki saat",
+   "text": "Ruby'nin kaydında çığlığın arkasında bir duvar saati tıkırdıyor. Stüdyoda saat yok, kontrol odasında var.",
+   "when": [
+    "clue:ruby_bant"
+   ]
+  },
+  {
+   "id": "n_lorraine",
+   "title": "Lorraine o gece oradaymış",
+   "text": "22:00'de girmiş, para istemiş, on dakika sonra çıkmış. 'Çıkarken yaşıyordu' diyor.",
+   "when": [
+    "pressed:lorraine"
+   ]
+  },
+  {
+   "id": "n_jamie",
+   "title": "Kapıda çarpan çocuk",
+   "text": "Sarı montlu bir kurye. Lorraine arkasından 'Jamie' diye seslendi. Maya donup kaldı.",
+   "when": [
+    "visited:diner"
+   ]
+  }
+ ]
 }

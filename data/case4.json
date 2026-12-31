@@ -18,7 +18,8 @@
   {
    "art": "cutscene/radyo",
    "radio": true,
-   "text": "Radyoda Teddy: \"Limandaki bir depoda rehinci Isaac Pell ölü bulundu. Polis kaza diyor. Ravenport'ta sandıklar bile borçlu.\""
+   "text": "Radyoda Teddy: \"Limandaki bir depoda rehinci Isaac Pell ölü bulundu. Polis kaza diyor. Ravenport'ta sandıklar bile borçlu.\"",
+   "voice": "teddy_radyo"
   },
   {
    "style": "note",
@@ -27,7 +28,8 @@
   },
   {
    "art": "cutscene/pencere",
-   "text": "Calloway: \"Penn. Limanda bir rehinci, bir sandık. Kaza. Git, imzala, gel. Cole seninle.\""
+   "text": "Calloway: \"Penn. Limanda bir rehinci, bir sandık. Kaza. Git, imzala, gel. Cole seninle.\"",
+   "voice": "calloway_tel"
   }
  ],
  "wrong_quips": [
@@ -883,6 +885,12 @@
        "Eli",
        "Oğlu yok. Tabelayı ucuza almış."
       ]
+     ],
+     "lines_after": [
+      [
+       "",
+       "PELL & SON, EST. 1971. Harfler solmuş ama yıl hâlâ okunuyor."
+      ]
      ]
     },
     {
@@ -900,13 +908,17 @@
       [
        "Oscar",
        "Eski bir kasa. Dört rakamlık bir şifre."
+      ],
+      [
+       "Maya",
+       "Çırak her gün bunun yanında durmuş, Penn."
       ]
      ],
      "action": {
       "code": {
        "answer": "1971",
        "title": "Pell'in kasası",
-       "sub": "Dört rakam. Eli: 'Ustam şifreyi hiç değiştirmezdi.'",
+       "sub": "Dört rakam.",
        "wrong": "Kasa kımıldamadı. Pell ölmüş ama kasası hâlâ inatçı.",
        "tries": {
         "#3": [
@@ -1471,7 +1483,7 @@
   "maymuncuk": {
    "name": "Maymuncuk takımı",
    "short": "Maymuncuk",
-   "desc": "Tezgah çekmecesinden. Rehinden kalmış, geri alınmamış.",
+   "desc": "Pell'in tezgahının altından. Rehinden kalmış, geri alınmamış.",
    "comment": "Bunu cebe koymak hırsızlık değil. Rehin süresi dolmuş.",
    "item": true
   },
@@ -1689,7 +1701,7 @@
    "intro": [
     [
      "",
-     "Yaşlıca bir adam kapıda bir termosla bekliyordu. Elleri bir halatı sarıyordu. Durmadan."
+     "Kapıda, elinde termosla bir adam bekliyordu. Elleri bir halatı sarıyordu. Durmadan."
     ],
     [
      "Rook",
@@ -1756,7 +1768,7 @@
      ],
      [
       "Rook",
-      "Unutmuşum. Yaşlılık, Büyük Valentino."
+      "Unutmuşum. Olur, Büyük Valentino."
      ],
      [
       "Maya",
@@ -1890,6 +1902,9 @@
        "Eli",
        "Yılı bana hiç söylemedi. Güvenmezdi."
       ]
+     ],
+     "requires": [
+      "looked:rehinci:Kasa"
      ]
     },
     {
@@ -1912,6 +1927,9 @@
        "Eli",
        "Elm Sokağı. Defterde yazıyor."
       ]
+     ],
+     "requires": [
+      "clue:tebesir"
      ]
     }
    ],
@@ -2028,7 +2046,6 @@
     },
     {
      "q": "Eli Becker'ı gördün mü?",
-     "requires_flag": "frankie_itiraf",
      "set_flag": "eli_temiz",
      "lines": [
       [
@@ -2039,6 +2056,10 @@
        "Frankie",
        "Kazandı. Ama kime söyleyecek? Saat çalıntı."
       ]
+     ],
+     "requires_flag": [
+      "frankie_itiraf",
+      "seen_eli"
      ]
     }
    ],
@@ -2475,7 +2496,8 @@
           "Moretti",
           "Elin bileğimde, Valentino. Bir daha. Acele etme, ben beklerim."
          ]
-        ]
+        ],
+        "item": "el_saat"
        },
        "gives": "moretti_ifadesi",
        "set_flag": "moretti_konustu",
@@ -2642,7 +2664,7 @@
      ],
      [
       "Tommy",
-      "Bir de sizin FCD'deki kız. Rampada birini arıyordu. Kızıl saçlı bir çocuğu."
+      "Bir de sizin FCD'deki kız. Rampada birini arıyordu. Sarı saçlı bir çocuğu."
      ]
     ],
     "nofact_lines": [
@@ -3139,7 +3161,7 @@
       ],
       [
        "",
-       "Maya cüzdanından bir fotoğraf çıkardı. Kızıl saçlı, sırıtan bir çocuk."
+       "Maya cüzdanından bir fotoğraf çıkardı. Sarı saçlı, sırıtan bir çocuk."
       ],
       [
        "Maya",
@@ -3794,43 +3816,252 @@
  },
  "goals": [
   {
-   "text": "Şef Calloway büroda bekliyor.",
+   "text": "Calloway büroda seni bekliyor. Asansörle in.",
    "until": [
     "flag:briefed"
    ]
   },
   {
-   "text": "Olay yeri: limandaki depo.",
+   "text": "Arabaya bin, limandaki depoya git.",
+   "requires": [
+    "flag:briefed"
+   ],
    "until": [
     "visited:ambar"
    ]
   },
   {
-   "text": "Herkes kaza diyor. Sandık gerçekten kendi mi devrildi?",
+   "text": "Depoyu gez. Sandığın nasıl devrildiğini bul.",
+   "requires": [
+    "visited:ambar"
+   ],
    "until": [
-    "flag:ogle"
+    "ded:d_kaza_degil"
    ]
   },
   {
-   "text": "Isaac Pell'in ölmesi kimin işine yaradı?",
+   "text": "Kapıdaki bekçiyle konuş.",
+   "requires": [
+    "visited:ambar"
+   ],
+   "until": [
+    "flag:seen_rook"
+   ]
+  },
+  {
+   "text": "Tavanda katlı bir merdiven var. Yukarı çıkmanın yolunu bul.",
+   "requires": [
+    "looked:ambar:Çekme merdiven"
+   ],
+   "until": [
+    "flag:asma_kat"
+   ]
+  },
+  {
+   "text": "Kancalı sopayla uzanamadığın yere uzan.",
+   "requires": [
+    "clue:kanca_sopa"
+   ],
+   "until": [
+    "flag:asma_kat"
+   ]
+  },
+  {
+   "text": "Pell'in kimlerden para sızdırdığını öğren.",
+   "requires": [
+    "flag:ogle"
+   ],
    "until": [
     "flag:aksam"
    ]
   },
   {
-   "text": "Ön kapı içeriden zincirliydi. Katil nereden çıktı?",
+   "text": "Haritada Pell'in dükkanı açıldı. Adamı oradan tanı.",
+   "requires": [
+    "flag:ogle"
+   ],
    "until": [
-    "ded:d_arka_kapi"
+    "visited:rehinci"
    ]
   },
   {
-   "text": "O gece söylediği yerde olmayan kim?",
+   "text": "Törpülü onluk Frankie'nin uğuru. Onu pistte bul.",
+   "requires": [
+    "flag:ogle",
+    "clue:onluk"
+   ],
+   "until": [
+    "flag:frankie_itiraf"
+   ]
+  },
+  {
+   "text": "Pell'in dükkanını ara, çırağı da dinle.",
+   "requires": [
+    "visited:rehinci"
+   ],
+   "until": [
+    "clue:pell_ajanda",
+    "flag:seen_eli"
+   ]
+  },
+  {
+   "text": "Kasanın şifresini bul. Çırak bir şey biliyor olabilir.",
+   "requires": [
+    "looked:rehinci:Kasa"
+   ],
+   "until": [
+    "clue:rehin_defteri"
+   ]
+  },
+  {
+   "text": "Şifre dükkanın açıldığı yılmış. Dükkanda bir yerde yazıyordur.",
+   "requires": [
+    "asked:eli:Kasanın şifresi?"
+   ],
+   "until": [
+    "clue:rehin_defteri|flag:tabela_bakildi"
+   ]
+  },
+  {
+   "text": "Kasayı aç. Gereken her şey defterinde.",
+   "requires": [
+    "asked:eli:Kasanın şifresi?",
+    "flag:tabela_bakildi"
+   ],
+   "until": [
+    "clue:rehin_defteri"
+   ]
+  },
+  {
+   "text": "Arka pencereden biri girmiş. Çırağa sor.",
+   "requires": [
+    "clue:tebesir"
+   ],
+   "until": [
+    "flag:pruitt_adi"
+   ]
+  },
+  {
+   "text": "Terzi Bayan Pruitt'e uğra, Elm Sokağı.",
+   "requires": [
+    "flag:pruitt_adi"
+   ],
+   "until": [
+    "pressed:pruitt"
+   ]
+  },
+  {
+   "text": "Bayan Pruitt'in alyansına karar ver.",
+   "requires": [
+    "pressed:pruitt"
+   ],
+   "until": [
+    "flag:alyans_karar"
+   ]
+  },
+  {
+   "text": "Düzeneği depoda, sandığın başında canlandır.",
+   "requires": [
+    "ded:d_sahneci"
+   ],
+   "until": [
+    "clue:viski"
+   ]
+  },
+  {
+   "text": "Moretti, Walter'ın eski dükkanında. Oraya git.",
+   "requires": [
+    "flag:aksam"
+   ],
+   "until": [
+    "visited:firinonu"
+   ]
+  },
+  {
+   "text": "Kapıyı Lou tutuyor. Önce onunla konuş.",
+   "requires": [
+    "visited:firinonu"
+   ],
+   "until": [
+    "flag:lou_izin"
+   ]
+  },
+  {
+   "text": "Moretti'yi depo hakkında konuştur.",
+   "requires": [
+    "flag:lou_izin"
+   ],
+   "until": [
+    "clue:moretti_ifadesi"
+   ]
+  },
+  {
+   "text": "Ön kapının nasıl kapandığına bak, depoya dön.",
+   "requires": [
+    "clue:moretti_ifadesi",
+    "!clue:zincir"
+   ],
+   "until": [
+    "clue:zincir"
+   ]
+  },
+  {
+   "text": "Arka kapının anahtarı bekçide. İskele 14'teki kulübesine bak.",
+   "requires": [
+    "ded:d_arka_kapi"
+   ],
+   "until": [
+    "clue:vardiya_karti"
+   ]
+  },
+  {
+   "text": "Rook'un kartında bir tuhaflık var. Tommy'ye sor.",
+   "requires": [
+    "clue:vardiya_karti"
+   ],
+   "until": [
+    "clue:tommy_ifadesi"
+   ]
+  },
+  {
+   "text": "Rook hakkındaki son parçaları kanıt tahtasında birleştir.",
+   "requires": [
+    "flag:sayfa_karar"
+   ],
    "until": [
     "flag:gece"
    ]
   },
   {
-   "text": "Perdeyi kim çekti?",
+   "text": "Pell'in kasası hâlâ kapalı. Dükkana dön.",
+   "requires": [
+    "flag:sayfa_karar",
+    "!clue:rehin_defteri"
+   ],
+   "until": [
+    "clue:rehin_defteri"
+   ]
+  },
+  {
+   "text": "İki kanıt birbirine uyuyor. Kanıt tahtasına bak.",
+   "requires": [
+    "pairs"
+   ]
+  },
+  {
+   "text": "Rook'un dolabına bak.",
+   "requires": [
+    "flag:gece"
+   ],
+   "until": [
+    "flag:dolap_acik"
+   ]
+  },
+  {
+   "text": "Rook'la yüzleş. Kanıtların hazır.",
+   "requires": [
+    "flag:dolap_acik"
+   ],
    "until": [
     "flag:vaka_kapandi"
    ]
@@ -3873,6 +4104,28 @@
   },
   {
    "until": [
+    "clue:zincir"
+   ],
+   "requires": [
+    "visited:ambar"
+   ],
+   "h1": "Polis içeri girmek için bir şeyi kesmiş. Ön kapıya baktın mı?",
+   "h2": "Ön kapıdaki kesik zincire tıkla.",
+   "room": "ambar"
+  },
+  {
+   "until": [
+    "clue:onluk"
+   ],
+   "requires": [
+    "visited:ambar"
+   ],
+   "h1": "Eşikte bir şey parlıyor. Benim gözüm mü yanılıyor?",
+   "h2": "Ön kapının eşiğindeki bozuk paraya tıkla.",
+   "room": "ambar"
+  },
+  {
+   "until": [
     "clue:viski"
    ],
    "requires": [
@@ -3884,13 +4137,71 @@
   },
   {
    "until": [
-    "clue:yuzuk"
+    "looked:rehinci:Kasa"
    ],
    "requires": [
     "visited:rehinci"
    ],
-   "h1": "Pell şifresini hiç değiştirmezmiş. Gurur duyan esnaf tarihini camına yazar.",
+   "h1": "Bir rehincinin en sevdiği mobilyası nerede, biliyorsun.",
+   "h2": "Dükkanın sağındaki kasaya tıkla.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "asked:eli:Kasanın şifresi?"
+   ],
+   "requires": [
+    "looked:rehinci:Kasa",
+    "!clue:yuzuk"
+   ],
+   "h1": "Kasanın yanında her gün biri durmuş. Usta konuşamaz, çırak konuşur.",
+   "h2": "Eli'ye 'Kasanın şifresi?' diye sor.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "flag:tabela_bakildi"
+   ],
+   "requires": [
+    "asked:eli:Kasanın şifresi?",
+    "!clue:yuzuk"
+   ],
+   "h1": "'Dükkanın açıldığı yıl' demiş. Esnaf o yılı saklamaz, asar.",
+   "h2": "Kapının üstündeki tabelaya bak.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "clue:yuzuk"
+   ],
+   "requires": [
+    "asked:eli:Kasanın şifresi?",
+    "flag:tabela_bakildi"
+   ],
+   "h1": "İkisini de defterine yazdın, Penn. Aç da bak.",
    "h2": "Kasaya tıkla, 1971 yaz.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "clue:tebesir"
+   ],
+   "requires": [
+    "visited:rehinci"
+   ],
+   "h1": "Dükkanın arkasından rüzgar geliyor. Kapı kapalı ama.",
+   "h2": "Sağdaki kırık pencerenin pervazına bak.",
+   "room": "rehinci"
+  },
+  {
+   "until": [
+    "clue:pell_ajanda"
+   ],
+   "requires": [
+    "visited:rehinci"
+   ],
+   "h1": "Pell kimin ne ödediğini aklında tutacak adam değildi.",
+   "h2": "Tezgahın üstündeki ajandayı al.",
    "room": "rehinci"
   },
   {
@@ -3946,7 +4257,7 @@
     "visited:firin"
    ],
    "h1": "Patron konuşmadan önce eğlenmek ister. Sen de eğlendirmeyi bilirsin.",
-   "h2": "Moretti ile konuş, viskiyi sor, saatini çubuk sarıdayken al.",
+   "h2": "Moretti ile konuş, viskiyi sor. Saatini, gözü başka yerdeyken çek, sana dönerken bırak.",
    "room": "firin"
   },
   {
@@ -3989,8 +4300,107 @@
    "requires": [
     "flag:dolap_acik"
    ],
-   "h1": "Danışman, bekçi burada. Ben kapıdayım.",
+   "h1": "Bekçi burada. Kapıyı ben tutuyorum, konuşmayı sen yap.",
    "h2": "Rook ile konuş, 'Suçla' de. İtirazlarda doğru kanıtı göster."
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_tabela",
+   "title": "Pell'in tabelası",
+   "text": "Kapının üstünde PELL & SON, EST. 1971 yazıyor. Oğlu yokmuş, tabelayı ucuza almış.",
+   "when": [
+    "flag:tabela_bakildi"
+   ]
+  },
+  {
+   "id": "n_sifre",
+   "title": "Kasanın şifresi",
+   "text": "Eli'ye göre Pell şifreyi hiç değiştirmemiş: 'Dükkanın açıldığı yıl.' Yılı çırağına bile söylememiş.",
+   "when": [
+    "asked:eli:Kasanın şifresi?"
+   ]
+  },
+  {
+   "id": "n_merdiven",
+   "title": "Asma kat",
+   "text": "Deponun tavanında katlanmış bir merdiven var. Kancayla çekiliyor. Rook 'çürük, çıkmayın' dedi.",
+   "when": [
+    "looked:ambar:Çekme merdiven"
+   ]
+  },
+  {
+   "id": "n_kupur",
+   "title": "Kupürdeki adam",
+   "text": "1998 fotoğrafının köşesinde, perde ipinin yanında yüzü bulanık bir adam duruyor.",
+   "when": [
+    "looked:oscar_ofis:Gazete kupürü"
+   ]
+  },
+  {
+   "id": "n_halat",
+   "title": "Rook'un halatı",
+   "text": "Rook konuşurken durmadan halat sarıyor. Sahnede kullandığımız düğümle.",
+   "when": [
+    "flag:rook_halat"
+   ]
+  },
+  {
+   "id": "n_frankie",
+   "title": "Zincirli kapı",
+   "text": "Frankie o gece depoya gitmiş. Kapı içeriden zincirliymiş. Tekmelemiş, açamamış.",
+   "when": [
+    "flag:frankie_itiraf"
+   ]
+  },
+  {
+   "id": "n_eli",
+   "title": "Eli pistteymiş",
+   "text": "Frankie'ye göre Eli bütün gece pistteydi. Ustasından aşırdığı saati Duman'a yatırmış.",
+   "when": [
+    "flag:eli_temiz"
+   ]
+  },
+  {
+   "id": "n_pruitt",
+   "title": "Terzi ve alyans",
+   "text": "Pell'in arka camından Bayan Pruitt girmiş. Kocasının alyansını almış, faizini ödememiş.",
+   "when": [
+    "pressed:pruitt"
+   ]
+  },
+  {
+   "id": "n_telefon",
+   "title": "Pell'in telefonu",
+   "text": "Pruitt duymuş. Pell telefonda 'Bu gece depoda. Tamamını getir. Perdeyi sen çekersin' demiş, sonra gülmüş.",
+   "when": [
+    "flag:pruitt_telefon"
+   ]
+  },
+  {
+   "id": "n_onsira",
+   "title": "Ön sıra",
+   "text": "Moretti: 'Ön sıra hep benimdi.' Rook da beni ön sıradan izlediğini söylemişti.",
+   "when": [
+    "flag:seen_moretti",
+    "flag:seen_rook"
+   ]
+  },
+  {
+   "id": "n_perde",
+   "title": "Tommy'nin arkadaşı",
+   "text": "Rook eskiden tiyatroda çalışmış. Bir gece sarhoşken 'Perdeyi ben çekerdim' demiş.",
+   "when": [
+    "asked:tommy:Victor nasıl biridir?"
+   ]
+  },
+  {
+   "id": "n_jamie",
+   "title": "Maya'nın kardeşi",
+   "text": "Jamie, on dokuz yaşında, sarı saçlı. Biri ona bu depoya kutu taşıtıyor. Pell bunu öğrenip Maya'dan para istemiş.",
+   "when": [
+    "flag:sayfa_karar"
+   ]
   }
  ]
 }

@@ -299,6 +299,7 @@ func _ready() -> void:
 	case_no = int(Engine.get_meta("case_no", 1))
 	var f := FileAccess.open("res://data/case%d.json" % case_no, FileAccess.READ)
 	data = JSON.parse_string(f.get_as_text())
+	_fold_optional_rooms()
 	day_time = str(data.get("day_time", "gece"))   # vaka günün hangi saatinde başlıyor (Vaka 3: akşam)
 	_load_progress()
 	# Araba içi çizimi varsa ipuçları torpido/bagajda; yoksa otoparktaki arabada.
@@ -1823,6 +1824,13 @@ func _start_game() -> void:
 	_load_story()
 	maya_bag_base = maya_bag
 	# "start_flags": vaka ofiste değil olay yerinde başlıyorsa (V2 radyo önü) atlanan açılışın bayrakları.
+	# "default_flags": [[a, b]]: önceki vakanın kararı kayıtta yoksa (vaka tek başına oynanıyorsa) ilki geçerli sayılır.
+	for df in data.get("default_flags", []):
+		var some := false
+		for f0 in df:
+			some = some or flags.has(str(f0))
+		if not some:
+			flags[str(df[0])] = true
 	for fl in data.get("start_flags", []):
 		flags[str(fl)] = true
 	var opener: Callable = _office_intro if str(data["start_room"]) == "oscar_ofis" else _cold_open
@@ -3264,7 +3272,7 @@ func _cond_ok(reqs: Array) -> bool:
 				part = part.substr(1)
 			var kv := part.split(":")
 			var k := kv[0]
-			var v := kv[1] if kv.size() > 1 else ""
+			var v := part.substr(k.length() + 1)   # "flag:pressed:rook" gibi iki noktalı adlar bölünmesin
 			var hit: bool = (k == "flag" and flags.has(v)) or (k == "clue" and clues.has(v)) or (k == "ded" and deductions.has(v)) or (k == "bag" and maya_bag >= int(v)) or (k == "visited" and flags.has("visited:" + v)) or (k == "here" and room_id == v) or (k == "looked" and looked.has(part.substr(7))) or (k == "asked" and flags.has(part)) or (k == "pairs" and not _ready_pairs().is_empty()) or (k == "pressed" and flags.has(part)) or (k == "n" and clues.size() >= int(v))
 			if hit != neg:
 				any = true
@@ -3337,6 +3345,8 @@ func _run_phase(ph: Dictionary) -> void:
 		return
 	play_lines(ph.get("lines", []), func():
 		_close_dialog()
+		for pf in ph.get("set_flag", []):
+			flags[str(pf)] = true
 		var cards: Array = ph.get("cards", [])
 		var goto: Array = ph.get("goto", [])
 		if goto.is_empty():
@@ -3636,7 +3646,7 @@ func _npc_open(did: String) -> bool:
 	for t in data["dialogues"][did].get("topics", []):
 		if t.has("requires_clue") and not clues.has(t["requires_clue"]):
 			continue
-		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
+		if t.has("requires_flag") and not _has_flags(t["requires_flag"]):
 			continue
 		if not _cond_ok(t.get("requires", [])):
 			continue
@@ -3856,6 +3866,52 @@ func _maya_shove(door_x: float, done: Callable) -> void:
 			done.call()))
 
 
+## Kişi odada verilen noktaya yürür ve orada kalır (odadan çıkılınca eski yerine döner).
+func _npc_go(did: String, x: float, done: Callable) -> void:
+	var e := {}
+	for re in room_objects:
+		if str(re["data"]["type"]) == "npc" and str(re["data"].get("dialogue", "")) == did and (re["node"] as Control).visible:
+			e = re
+	if e.is_empty():
+		done.call()
+		return
+	var o: Dictionary = e["data"]
+	var n: Control = e["node"]
+	if not npc_home.has(did):
+		npc_home[did] = float(o["x"])
+	var from_x := float(o["x"])
+	var anim := {}
+	for a in npc_anims:
+		if a["node"] == n:
+			anim = a
+	var can_walk := not anim.is_empty() and not (anim["walk"] as Array).is_empty()
+	var y0 := n.position.y
+	o["_dir"] = signf(x - from_x)
+	if can_walk:
+		anim["moving"] = true
+	elif n is TextureRect:
+		(n as TextureRect).flip_h = (x > from_x) != (str(o.get("faces", "right")) == "right")
+	var was_busy := busy
+	busy = true
+	var step := func(v: float) -> void:
+		o["x"] = v
+		n.position.x = v - n.size.x / 2.0
+		if not can_walk:
+			n.position.y = y0 - (1.0 if int(absf(v - from_x) / 5.0) % 2 == 1 else 0.0)
+	var tw := create_tween()
+	tw.tween_method(step, from_x, x, maxf(0.2, absf(x - from_x) / 75.0))
+	tw.tween_callback(func():
+		if not anim.is_empty():
+			anim["moving"] = false
+		o.erase("_dir")
+		step.call(x)
+		n.position.y = y0
+		busy = was_busy
+		done.call())
+
+
+var npc_home: Dictionary = {}   # "walk:" ile yer değiştirenlerin asıl yeri
+
 func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 	# "exit:leo,riley_leo": birden fazla kişi aynı anda kapıdan çıkar (polis şüpheliyi önüne katıp götürür).
 	if "," in did:
@@ -3895,6 +3951,9 @@ func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 			if absf(dx - home) < best:
 				best = absf(dx - home)
 				door_x = dx
+	# "door_x": en yakın kapı yanlışsa (Benny depodan çıkar, dükkan kapısından değil).
+	if o.has("door_x"):
+		door_x = float(o["door_x"])
 	var anim := {}
 	for a in npc_anims:
 		if a["node"] == n:
@@ -3944,6 +4003,8 @@ func _npc_door_walk(did: String, entering: bool, done: Callable) -> void:
 		n.modulate.a = 1.0
 		# Çıkan kişi bayrağı sonradan konsa bile (set_flag_after) geri belirmesin.
 		n.visible = _obj_visible(o) if entering else false
+		if not entering and bool(o.get("once", false)):
+			flags["gone:" + did] = true
 		busy = was_busy
 		done.call())
 
@@ -3983,6 +4044,24 @@ func _variant_obj(o: Dictionary, rv: String) -> Dictionary:
 	return out
 
 
+## "optional_rooms": {oda: yerine}. Odanın çizimi (rooms/<oda>.png) henüz yoksa oda hiç yokmuş gibi davranılır:
+## haritadaki iğne "yerine" odasını açar, o odadaki kapı "else" ile verilen hedefe gider. Çizim gelince kendiliğinden açılır.
+func _fold_optional_rooms() -> void:
+	var opt: Dictionary = data.get("optional_rooms", {})
+	for id in opt:
+		if ResourceLoader.exists("res://art/rooms/" + str(id) + ".png"):
+			continue
+		data["rooms"].erase(id)
+		for pin in data.get("map", {}).get("pins", []):
+			if str(pin["room"]) == str(id):
+				pin["room"] = opt[id]
+				pin["x"] = pin.get("else_x", pin["x"])
+		for r in data["rooms"]:
+			for o in data["rooms"][r].get("objects", []):
+				if str(o.get("to", "")) == str(id):
+					o.merge(o.get("else", {}), true)
+
+
 func load_room(id: String, spawn_x: float) -> void:
 	enter_hold.clear()
 	if id != room_id:
@@ -4002,6 +4081,11 @@ func load_room(id: String, spawn_x: float) -> void:
 	for c in front_layer.get_children():
 		front_layer.remove_child(c)
 		c.queue_free()
+	for re0 in room_objects:
+		var od0: Dictionary = re0["data"]
+		if npc_home.has(str(od0.get("dialogue", ""))):
+			od0["x"] = npc_home[str(od0["dialogue"])]
+	npc_home.clear()
 	room_objects.clear()
 	npc_marks.clear()
 	bg_nodes.clear()
@@ -4301,6 +4385,9 @@ func _look_key(o: Dictionary) -> String:
 
 
 func _obj_visible(o: Dictionary) -> bool:
+	# "once": sadece bir sahne için gelen kişi (kafede çarpan çocuk). Kapıdan çıkınca bir daha görünmez.
+	if bool(o.get("once", false)) and flags.has("gone:" + str(o.get("dialogue", ""))):
+		return false
 	if o.has("requires_flag") and not _has_flags(o["requires_flag"]):
 		return false
 	# Sırada "enter:<diyalog>" satırı varsa kişi kapıdan girene kadar görünmesin (Harold garaj önünde belirmesin).
@@ -5205,6 +5292,19 @@ func _next_line() -> void:
 				line_queue.push_front(l4)
 				_next_line())
 			return
+		# "walk:<diyalog>:<x>": kişi o noktaya yürür, sonra satır gelir (Hale arka kapıya gider).
+		if tg0.begins_with("walk:"):
+			var l5: Array = l.duplicate()
+			l5.erase(tg0)
+			dialog_panel.visible = false
+			_hide_big_portraits()
+			wires_open = true
+			_npc_go(tg0.get_slice(":", 1), float(tg0.get_slice(":", 2)), func():
+				wires_open = false
+				dialog_panel.visible = true
+				line_queue.push_front(l5)
+				_next_line())
+			return
 		if tg0.begins_with("exit:") or tg0.begins_with("enter:"):
 			var l3: Array = l.duplicate()
 			l3.erase(tg0)
@@ -5224,6 +5324,13 @@ func _next_line() -> void:
 		var tg := str(l[ti])
 		if tg.begins_with("sfx:"):
 			_sfx(tg.substr(4))
+		elif tg.begins_with("flag:"):
+			flags[tg.substr(5)] = true
+			_refresh_visibility()
+		elif tg.begins_with("show:"):
+			_epi_show(tg.substr(5))
+		elif tg.begins_with("voice:"):
+			_play_voice(tg.substr(6))   # sfx/voice/<ad>.wav
 		elif tg.begins_with("splash:"):
 			_splash_on(tg.substr(7))
 		elif tg.begins_with("hop:"):
@@ -5768,11 +5875,11 @@ func _npc_menu() -> void:
 			continue
 		if t.has("requires_clue") and not clues.has(t["requires_clue"]):
 			continue
-		if t.has("requires_flag") and not flags.has(t["requires_flag"]):
+		if t.has("requires_flag") and not _has_flags(t["requires_flag"]):
 			continue
 		if not _cond_ok(t.get("requires", [])):
 			continue
-		if t.has("hide_if_flag") and flags.has(t["hide_if_flag"]):
+		if t.has("hide_if_flag") and _has_flags(t["hide_if_flag"]):
 			continue
 		var akey := "asked:" + current_npc + ":" + str(t["q"])
 		var b := _add_choice("Sor: " + str(t["q"]), _ask_topic.bind(t, akey))
@@ -6379,6 +6486,9 @@ func _accuse_decoy(dc: Dictionary) -> void:
 
 
 func _final_ready() -> bool:
+	# "requires": bağlantılar tamam olsa da önce olması gereken şey (V3: Benny kurtulmadan Walter suçlanmaz).
+	if _decoy().is_empty() and not _cond_ok(data.get("final", {}).get("requires", [])):
+		return false
 	for id in _cur_required():
 		if not deductions.has(id):
 			return false
@@ -6967,10 +7077,117 @@ func _epilogue() -> void:
 		_win()
 		return
 	_close_dialog()
+	if ep.has("scenes"):
+		_epi_scene(ep["scenes"], 0)
+		return
 	var art := str(ep.get("art", ""))
 	if _art(art) == null and ep.has("art_alt"):
 		art = str(ep["art_alt"])
 	_show_fullscreen(art, ep.get("lines", []), _win)
+
+
+## Epilog sahneleri: final.epilogue.scenes = [{title, art, art_alt, if, actors, sfx, lines}].
+## Her sahne kararıp açılır, önce "title" (zaman/yer) görünür, kişiler mekanın içinde durur.
+## actors: {art, x, y, left, if, hidden}; "hidden" olan, satırdaki "show:<art>" etiketiyle yürüyerek gelir.
+## V3 finali tek resim üstünde herkesin konuştuğu hızlı bir liste gibiydi (Berat 2026-12-31).
+var epi_actors: Control
+var epi_title: Label
+
+func _epi_scene(scenes: Array, i: int) -> void:
+	busy = true
+	if i >= scenes.size():
+		var tl := create_tween()
+		tl.tween_property(fade_rect, "color:a", 1.0, 0.8)
+		tl.tween_callback(func():
+			_full_img_hide()
+			if epi_actors:
+				epi_actors.visible = false
+			busy = false
+			_win())
+		tl.tween_property(fade_rect, "color:a", 0.0, 0.6)
+		return
+	var s: Dictionary = scenes[i]
+	var next := func(): _epi_scene(scenes, i + 1)
+	if s.has("if") and not _cond_ok(s["if"]):
+		next.call()
+		return
+	if epi_actors == null:
+		epi_actors = Control.new()
+		epi_actors.size = Vector2(VIEW_W, VIEW_H)
+		epi_actors.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui_root.add_child(epi_actors)
+		epi_title = Label.new()
+		epi_title.size = Vector2(VIEW_W, 40)
+		epi_title.position = Vector2(0, VIEW_H / 2.0 - 20)
+		epi_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		epi_title.add_theme_font_size_override("font_size", 19)
+		epi_title.add_theme_color_override("font_color", C_YELLOW)
+		epi_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var tf := _type_font()
+		if tf:
+			epi_title.add_theme_font_override("font", tf)
+		fade_rect.add_child(epi_title)
+	var tw := create_tween()
+	tw.tween_property(fade_rect, "color:a", 1.0, 0.7)
+	tw.tween_callback(func():
+		_close_dialog()
+		busy = true
+		var tex := _art(str(s.get("art", "")))
+		if tex == null:
+			tex = _art(str(s.get("art_alt", "")))
+		if tex:
+			_full_img_show(tex)
+			full_img.modulate.a = 1.0
+			ui_root.move_child(epi_actors, full_img.get_index() + 1)
+		epi_actors.visible = tex != null
+		for ch in epi_actors.get_children():
+			epi_actors.remove_child(ch)
+			ch.queue_free()
+		if tex:
+			var k := maxf(VIEW_W / float(tex.get_width()), VIEW_H / float(tex.get_height()))
+			var off := (Vector2(VIEW_W, VIEW_H) - Vector2(tex.get_size()) * k) / 2.0
+			for a in s.get("actors", []):
+				var at := _art(str(a["art"]))
+				if at == null or (a.has("if") and not _cond_ok(a["if"])):
+					continue
+				var tr := TextureRect.new()
+				tr.name = str(a["art"])
+				tr.texture = at
+				tr.size = at.get_size()
+				tr.scale = Vector2(k, k)
+				tr.position = off + Vector2(float(a["x"]) * k - at.get_width() * k / 2.0, float(a.get("y", 157)) * k - at.get_height() * k)
+				tr.flip_h = bool(a.get("left", false))
+				tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				tr.visible = not bool(a.get("hidden", false))
+				epi_actors.add_child(tr)
+		if s.has("sfx"):
+			_sfx(str(s["sfx"]))
+		epi_title.text = str(s.get("title", ""))
+		epi_title.modulate.a = 0.0)
+	if s.has("title"):
+		tw.tween_property(epi_title, "modulate:a", 1.0, 0.5)
+		tw.tween_interval(1.3)
+		tw.tween_property(epi_title, "modulate:a", 0.0, 0.4)
+	tw.tween_property(fade_rect, "color:a", 0.0, 0.9)
+	tw.tween_interval(0.5)
+	tw.tween_callback(func(): play_lines(s.get("lines", []), next))
+
+
+## Satır etiketi "show:<art>": epilog sahnesindeki gizli kişi yürüyerek yerine gelir.
+func _epi_show(key: String) -> void:
+	if epi_actors == null:
+		return
+	var n := epi_actors.get_node_or_null(NodePath(key)) as TextureRect
+	if n == null or n.visible:
+		return
+	var x := n.position.x
+	var side := 90.0 if x > VIEW_W / 2.0 else -90.0
+	n.position.x = x + side
+	n.modulate.a = 0.0
+	n.visible = true
+	var tw := n.create_tween()
+	tw.tween_property(n, "modulate:a", 1.0, 0.3)
+	tw.parallel().tween_property(n, "position:x", x, 1.1)
 
 
 ## Tam ekran resim üstünde satırlar (diyalog kutusu resmin önünde). Bitince resim söner.

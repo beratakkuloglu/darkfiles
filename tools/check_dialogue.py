@@ -22,7 +22,7 @@ LINE_KEYS = {"lines", "intro", "after_lines", "pre_lines", "press_lines", "nofac
 ENGINE_FLAGS = {"has_car_art", "koridor_done", "ofis_done", "drive_intro", "arrived",
                 "sandik_bekliyor", "numara_kuruldu", "cozum_tamam", "vaka_kapandi", "maya_away"}
 KALICI_KILIT = {"garaj_izni_yok"}  # bilerek hiç açılmayan kapılar
-ENGINE_PREFIX = ("seen_", "asked:", "pressed:", "kizgin:", "entered_", "visited:", "kilitli_",
+ENGINE_PREFIX = ("gone:", "seen_", "asked:", "pressed:", "kizgin:", "entered_", "visited:", "kilitli_",
                  "shown_", "scene_seen:", "maya_bag_")
 SFX_FALLBACK = {"cep_telefon", "kart_dusme", "jeton", "hat_zil"}  # main.gd yedek sesleri var
 BANNED = ["Bay Penn", "efendim", "evlat", "Bayanlar baylar", "Bildiğin gibi", "bildiğin üzere"]
@@ -102,6 +102,19 @@ def check(path):
                                 errs.append(f"{p}: olmayan bağlantı '{val}'")
                             elif k in ("visited", "here") and val not in rooms:
                                 errs.append(f"{p}: olmayan oda '{val}'")
+                            elif k == "looked":
+                                rm, nm = val.split(":", 1)
+                                if not any(str(ob.get("name")) == nm for ob in d["rooms"].get(rm, {}).get("objects", [])):
+                                    errs.append(f"{p}: olmayan nesne '{val}'")
+                            elif k == "pressed":
+                                if val not in dialogues:
+                                    errs.append(f"{p}: olmayan diyalog '{val}'")
+                            elif k == "asked":
+                                dn, q = val.split(":", 1)
+                                if not any(tp.get("q") == q for tp in d["dialogues"].get(dn, {}).get("topics", [])):
+                                    errs.append(f"{p}: olmayan soru '{val}'")
+                            elif k not in ("flag", "clue", "ded", "visited", "here", "bag", "pairs", "n"):
+                                errs.append(f"{p}: bilinmeyen şart '{r}'")
             for key in ("gives", "gives_clue", "needs", "reveal_item", "requires_clue", "answers"):
                 v = o.get(key)
                 for c in (v if isinstance(v, list) else [v]):
@@ -125,6 +138,15 @@ def check(path):
                     lines_all.append((p + "/" + key, v))
 
     walk(d, "", fn)
+
+    for g in d.get("goals", []):
+        if "?" in g["text"]:
+            warns.append(f"hedef soru sormaz: {g['text']}")
+        if len(g["text"]) > 75:
+            warns.append(f"hedef uzun ({len(g['text'])}): {g['text']}")
+    ids = [x["id"] for x in d.get("notes", [])]
+    if len(ids) != len(set(ids)):
+        errs.append("notes: aynı id iki kere")
 
     for blk_path, blk in lines_all:
         run_sp, run = None, 0
@@ -152,6 +174,10 @@ def check(path):
                                 read_flags[val].append(lp)
                             elif k == "clue" and val not in clues:
                                 errs.append(f"{lp}: if olmayan kanıt '{val}'")
+                    elif tag.startswith("flag:"):
+                        set_flags.add(tag[5:])
+                    elif tag.startswith("walk:") and tag.split(":")[1] not in dialogues:
+                        errs.append(f"{lp}: walk olmayan kişi '{tag}'")
                     elif tag.startswith("sfx:"):
                         s = tag[4:]
                         if not os.path.exists(os.path.join(ROOT, "sfx", s + ".wav")) and s not in SFX_FALLBACK:
