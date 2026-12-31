@@ -1231,7 +1231,8 @@
        [
         "",
         "Benny depodan çıktı. Bir elinde battaniye, öbür eli kapıya tutunuyordu.",
-        "enter:benny"
+        "enter:benny",
+        "oscar:232:208"
        ],
        [
         "Benny",
@@ -1310,7 +1311,7 @@
      "type": "npc",
      "dialogue": "park_depo",
      "art": "memur2",
-     "x": 276,
+     "x": 294,
      "requires_flag": [
       "park_geliyor"
      ],
@@ -1321,7 +1322,7 @@
      "type": "npc",
      "dialogue": "stan_depo",
      "art": "stan",
-     "x": 214,
+     "x": 184,
      "requires_flag": [
       "benny_kurtuldu",
       "stan_soyledi"

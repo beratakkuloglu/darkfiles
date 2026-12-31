@@ -119,6 +119,7 @@ var maya_idle: Array = []
 var maya_moving: bool = false
 var maya_script: bool = false     # true: Maya senaryoyla yürür, Oscar'ı takip etmez
 var maya_target: float = 0.0
+var maya_parked := false
 var maya_speed: float = 1.0
 var maya_cb: Callable = Callable()
 var maya_hold: bool = false      # diyalogda Maya yerinde çakılı
@@ -3628,6 +3629,9 @@ func _pick_quip(key: String) -> Array:
 
 ## Tanışılmamış kişinin adı görünmez.
 func _npc_label(did: String) -> String:
+	# "no_note": sahneye başka anahtarla giren tanıdık kişi (Stan depoda); adı bilinir, ünlem çıkmaz.
+	if bool(data["dialogues"][did].get("no_note", false)):
+		return str(data["dialogues"][did]["name"])
 	if not flags.has("seen_" + did) and not flags.has("seen_" + did.rstrip("0123456789")):
 		return "???"
 	return str(data["dialogues"][did]["name"])
@@ -5317,6 +5321,7 @@ func _next_line() -> void:
 			var ox := clampf(float(tg0.get_slice(":", 1)), walk_min, walk_max)
 			if tg0.get_slice_count(":") > 2:
 				maya_go(float(tg0.get_slice(":", 2)), 1.0, Callable())
+				maya_parked = true   # diyalog kapanınca yine Oscar'ı izler
 			player_walking_script = true
 			_face(ox - player.position.x)
 			var tw6 := create_tween()
@@ -5591,6 +5596,9 @@ func _layout_dialog() -> void:
 
 
 func _close_dialog() -> void:
+	if maya_parked:
+		maya_parked = false
+		maya_follow()
 	dialog_panel.visible = false
 	_hide_big_portraits()
 	typing = false
@@ -8608,13 +8616,21 @@ func _update_maya(delta: float) -> void:
 		target = maya_target
 		speed = SPEED * maya_speed
 		maya_hold = false
-	elif dialog_panel.visible and not player_walking_script and absf(maya_x - player.position.x) < 70.0:
+	elif dialog_panel.visible and not player_walking_script and absf(maya_x - player.position.x) < 70.0 and absf(maya_x - player.position.x) > 14.0 and not _maya_covers(maya_x):
 		# Diyalogda Maya olduğu yerde çakılı durur (yürüyorsa da hemen durur); sadece
 		# senaryolu sahnelerde (maya_go: anahtar çalma, kapıya omuz) yer değiştirir.
 		target = maya_x
 		maya_hold = true
 	else:
 		maya_hold = false
+		# Birinin üstünde durmasın: önce Oscar'ın arkası, doluysa önü, o da doluysa biraz açığı (Berat 2026-12-31).
+		if not _player_moving() and _maya_covers(target):
+			var back := signf(target - player.position.x)
+			for off in [-22.0, 44.0, -44.0, 66.0, -66.0]:
+				var cand: float = player.position.x + back * off * char_scale
+				if cand >= walk_min and cand <= walk_max and not _maya_covers(cand):
+					target = cand
+					break
 	target = clampf(target, walk_min, walk_max)
 	var dx := target - maya_x
 	maya_moving = absf(dx) > (0.5 if maya_script else 4.0) and not maya_hold
@@ -8640,6 +8656,15 @@ func _update_maya(delta: float) -> void:
 	var frames: Array = maya_walk if maya_moving and not maya_walk.is_empty() else maya_idle
 	var ft := WALK_FRAME_TIME if maya_moving else IDLE_FRAME_TIME
 	maya.texture = frames[int(anim_clock / ft) % frames.size()]
+
+
+## Maya x'te dursa sahnedeki birinin üstüne biner mi?
+func _maya_covers(x: float) -> bool:
+	for e in room_objects:
+		var od: Dictionary = e["data"]
+		if (e["node"] as Control).visible and _is_person(od) and absf(float(od["x"]) - x) < 20.0 * char_scale:
+			return true
+	return false
 
 
 ## Satır etiketi "maya_in": işe giden Maya en yakın kapıdan girip Oscar'ın yanına koşar.
